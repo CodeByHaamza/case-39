@@ -1,0 +1,100 @@
+"""Verifie qu'une affaire se resout, et d'une seule facon. Sans dependance.
+
+    python atelier/verifier.py
+
+C'est le test a mettre dans la CI du jeu : une affaire qui ne passe pas ici
+ne part pas en ligne.
+"""
+import json
+import re
+import sys
+from itertools import combinations
+from pathlib import Path
+
+
+def pieces_visibles(a, valides):
+    """Tout ce que les enqueteurs peuvent avoir, une fois ces liens valides."""
+    v = {x["id"] for x in a["documents"] if x["ou"] == "depart"} | {x["id"] for x in a["temoignages"]}
+    conf = {x["id"]: x for x in a["confrontations"]}
+    ouverts = {x["id"] for x in a["lieux"] if not x.get("ferme")}
+    for l in a["liens"]:
+        if l["n"] in valides:
+            v.add(l["donne"])
+            for d in conf[l["donne"]]["donne"]:
+                (ouverts if d in {x["id"] for x in a["lieux"]} else v).add(d)
+    for x in a["lieux"]:
+        if x["id"] in ouverts:
+            v |= set(x["contient"])
+    return v
+
+
+def verifier(a):
+    erreurs = []
+    dire = lambda ok, texte: None if ok else erreurs.append(texte)
+    tous = {x["id"] for k in ("indices", "temoignages", "confrontations", "documents") for x in a[k]}
+    liens = {l["n"]: l for l in a["liens"]}
+    trouvables = lambda val: {n for n, l in liens.items() if n not in val and l["a"] in (v := pieces_visibles(a, val)) and any(b in v for b in l["b"])}
+
+    # Chaque piece citee existe, et chaque piece est a un seul endroit.
+    for l in a["liens"]:
+        for c in (l["a"], *l["b"], l["donne"]):
+            dire(c in tous, f"lien {l['n']} : {c} n'existe pas")
+        dire(len(l["indices"]) == 3, f"lien {l['n']} : il faut trois pistes")
+    places = [c for x in a["lieux"] for c in x["contient"]]
+    dire(len(places) == len(set(places)), "une piece est dans deux lieux")
+    for x in a["indices"]:
+        dire(x["id"] in next(y for y in a["lieux"] if y["id"] == x["lieu"])["contient"], f"{x['id']} n'est pas dans {x['lieu']}")
+
+    # Tout finit par se trouver.
+    dire(pieces_visibles(a, set(liens)) == tous, f"introuvables : {sorted(tous - pieces_visibles(a, set(liens)))}")
+
+    # Quel que soit l'ordre des trios, on arrive au bout. On compte aussi les
+    # moments ou il reste moins de trois liens a portee : le meneur l'annonce.
+    vus, courts, bloques = set(), 0, 0
+    pile = [frozenset()]
+    while pile:
+        val = pile.pop()
+        if val in vus or len(val) == len(liens):
+            continue
+        vus.add(val)
+        libres = trouvables(val)
+        if not libres:
+            bloques += 1
+        elif len(libres) < 3:
+            courts += 1
+            pile.append(val | libres)
+        else:
+            pile += [val | set(t) for t in combinations(sorted(libres), 3)]
+    dire(not bloques, f"{bloques} parties bloquees")
+
+    # Deux liens ne se confondent pas : la meme paire ne vaut qu'une fois.
+    paires = [frozenset((l["a"], b)) for l in a["liens"] for b in l["b"]]
+    dire(len(paires) == len(set(paires)), "une meme paire sert a deux liens")
+
+    # Un seul coupable : les autres etaient ailleurs quand il fallait une main
+    # sur le tourne-disque, et chaque alibi tient par une piece trouvable.
+    f, coupable = a["faits"], a["verite"]["coupable"]
+    suspects = {p["id"] for p in a["personnages"] if not p.get("victime")}
+    libres = {s for s in suspects if s not in f["ailleurs"] or not any(f["ailleurs"][s]["debut"] <= t < f["ailleurs"][s]["fin"] for t in f["changements"])}
+    dire(libres == {coupable}, f"personnes sans alibi : {sorted(libres)}")
+    for s, e in f["ailleurs"].items():
+        dire(all(p in tous for p in e["preuves"]), f"{s} : une preuve d'alibi n'existe pas")
+
+    # Les enqueteurs ne lisent jamais la solution.
+    public = json.dumps([a["briefing"], [{k: v for k, v in p.items() if k != "jeu"} for p in a["personnages"]], a["lieux"]], ensure_ascii=False).lower()
+    for mot in ("disque", "enregistr", "belinski", "chantage", "assassin"):
+        dire(not re.search(mot, public), f"« {mot} » est ecrit dans ce que les enqueteurs ont au depart")
+    return erreurs, {"etats": len(vus), "courts": courts, "depart": sorted(trouvables(set()))}
+
+
+if __name__ == "__main__":
+    bon = True
+    for f in sorted((Path(__file__).parent.parent / "affaire").glob("*.json")):
+        a = json.loads(f.read_text(encoding="utf-8"))
+        erreurs, r = verifier(a)
+        bon &= not erreurs
+        print(f"{a['titre']} : " + ("se resout, un seul coupable" if not erreurs else "A CORRIGER"))
+        print(f"  {len(a['liens'])} liens, {r['etats']} chemins suivis, {r['courts']} fois moins de trois liens a portee, au depart : {r['depart']}")
+        for e in erreurs:
+            print("  -", e)
+    sys.exit(not bon)

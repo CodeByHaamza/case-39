@@ -1,0 +1,145 @@
+/* Tout est en millimetres : ce qu'on voit est ce qui sort de l'imprimante. */
+@font-face { font-family: "Limelight"; src: url("polices/Limelight-Regular.ttf"); }
+@font-face { font-family: "Old Standard TT"; src: url("polices/OldStandard-Regular.ttf"); }
+@font-face { font-family: "Old Standard TT"; font-style: italic; src: url("polices/OldStandard-Italic.ttf"); }
+@font-face { font-family: "Old Standard TT"; font-weight: 700; src: url("polices/OldStandard-Bold.ttf"); }
+@font-face { font-family: "Courier Prime"; src: url("polices/CourierPrime-Regular.ttf"); }
+@font-face { font-family: "Courier Prime"; font-style: italic; src: url("polices/CourierPrime-Italic.ttf"); }
+@font-face { font-family: "Courier Prime"; font-weight: 700; src: url("polices/CourierPrime-Bold.ttf"); }
+@font-face { font-family: "Special Elite"; src: url("polices/SpecialElite-Regular.ttf"); }
+@font-face { font-family: "La Belle Aurore"; src: url("polices/LaBelleAurore.ttf"); }
+@font-face { font-family: "Homemade Apple"; src: url("polices/HomemadeApple-Regular.ttf"); }
+@font-face { font-family: "Reenie Beanie"; src: url("polices/ReenieBeanie.ttf"); }
+@font-face { font-family: "Mrs Saint Delafield"; src: url("polices/MrsSaintDelafield-Regular.ttf"); }
+@font-face { font-family: "UnifrakturMaguntia"; src: url("polices/UnifrakturMaguntia-Book.ttf"); }
+
+:root { --n: #0c0b0a; --r: #b3121d; --g: #6b675f; --miles: "La Belle Aurore"; --victor: "Mrs Saint Delafield"; --sam: "Homemade Apple"; --lou: "Reenie Beanie"; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { color: var(--n); font: 11.4pt/1.42 "Old Standard TT", serif; }
+svg { display: block; }
+.page { position: relative; width: 210mm; height: 297mm; overflow: hidden; padding: 15mm 16mm; break-after: page; }
+.page:last-child { break-after: auto; }
+.paysage { width: 297mm; height: 210mm; }
+h1, h2, h3 { font-family: "Limelight"; font-weight: 400; line-height: 1.08; }
+h1 { font-size: 30pt; } h2 { font-size: 19pt; margin-bottom: 3mm; } h3 { font-size: 13pt; margin: 4.5mm 0 1.6mm; }
+p + p { margin-top: 2mm; }
+ul { list-style: none; } ul.puces li { position: relative; padding-left: 5mm; margin-bottom: 1.3mm; } ul.puces li::before { content: ""; position: absolute; left: 0; top: .62em; width: 2.2mm; height: .55mm; background: var(--r); }
+b, strong { font-weight: 700; }
+.mono { font-family: "Courier Prime"; }
+.gris { color: var(--g); }
+.pied { position: absolute; right: 16mm; bottom: 8mm; left: 16mm; display: flex; justify-content: space-between; color: var(--g); font: 8pt "Courier Prime"; }
+.bandeau { display: flex; align-items: center; justify-content: space-between; margin-bottom: 7mm; padding: 2.2mm 4mm 1.8mm; background: var(--n); color: #fff; font: 9pt "Courier Prime"; }
+.bandeau b { font: 11pt "Limelight"; }
+.ligne { border-bottom: .25mm solid var(--n); }
+
+/* --------------------------------------------------------- les cartes */
+.planche { padding: 7mm 8.5mm; }
+.grille { display: grid; grid-template-columns: repeat(4, 70mm); grid-template-rows: repeat(2, 98mm); }
+.carte { position: relative; display: flex; flex-direction: column; width: 70mm; height: 98mm; padding: 3.6mm; overflow: hidden; }
+.cadre { position: relative; display: flex; flex: 1; flex-direction: column; overflow: hidden; border: .4mm solid var(--n); }
+.carte .vue { flex: none; height: 45mm; overflow: hidden; background: var(--n); border-bottom: .4mm solid var(--n); }
+.carte .vue svg { width: 100%; height: 100%; }
+.code { position: absolute; top: 0; left: 0; min-width: 10.5mm; padding: 1.3mm 2mm .9mm; background: #fff; border-right: .4mm solid var(--n); border-bottom: .4mm solid var(--n); font: 700 12pt/1 "Courier Prime"; text-align: center; }
+.carte .corps { display: flex; flex: 1; flex-direction: column; padding: 2.6mm 3mm 2mm; }
+.carte h2 { margin-bottom: 1.6mm; font-size: 13pt; }
+.carte .corps p { font-size: 10.2pt; line-height: 1.34; }
+.carte .sorte { margin-top: auto; padding-top: 1.2mm; color: var(--g); font: 7pt/1 "Courier Prime"; text-transform: uppercase; letter-spacing: .04em; }
+.carte.dit .vue { height: 30mm; }
+.carte.dit .corps p { font: 9.3pt/1.42 "Courier Prime"; }
+.carte.dit h2 { font-size: 12.4pt; }
+.carte.suspect .vue { height: 57mm; }
+.carte.suspect h2 { font-size: 16pt; margin-bottom: .8mm; }
+.carte.suspect .corps p { font-size: 9.6pt; }
+.carte.x .cadre { border: 1.1mm solid var(--r); outline: .35mm solid var(--r); outline-offset: -2mm; }
+.carte.x .code { color: #fff; background: var(--r); border-color: var(--r); }
+.carte.x .vue { height: 27mm; border-color: var(--r); }
+.carte.x .sorte { color: var(--r); font-weight: 700; }
+.carte.x .corps { padding: 2.2mm 3mm 2.8mm; }
+.carte.x .corps p { font-size: 9.8pt; line-height: 1.34; }
+.tampon { position: absolute; padding: 1.6mm 4mm 1mm; border: .9mm solid var(--r); color: var(--r); background: #fff; font: 700 15pt/1 "Courier Prime"; text-transform: uppercase; transform: rotate(-11deg); }
+.planche .coupe { position: absolute; background: var(--n); }
+.dos { width: 70mm; height: 98mm; }
+
+/* ---------------------------------------------------------- les fiches */
+.fiche-haut { display: grid; grid-template-columns: 78mm 1fr; gap: 9mm; align-items: start; }
+.photo-fiche { position: relative; height: 99mm; border: .5mm solid var(--n); transform: rotate(-1.2deg); }
+.photo-fiche svg { width: 100%; height: 100%; }
+.fiche h1 { font-size: 35pt; }
+.fiche .metier { margin: 1mm 0 4mm; font-size: 14pt; font-style: italic; }
+.fiche .une { margin-bottom: 4mm; padding-left: 4mm; border-left: 1mm solid var(--r); font-size: 13.4pt; }
+.temps { width: 100%; margin-top: 3mm; border-collapse: collapse; table-layout: fixed; }
+.temps th, .temps td { border: .25mm solid var(--n); }
+.temps th { padding: 1.5mm 0 1mm; font: 9.4pt "Courier Prime"; }
+.temps td { height: 15mm; } .temps td:first-child, .temps th:first-child { width: 27mm; padding: 0 2mm; text-align: left; font: 9.4pt/1.2 "Courier Prime"; }
+.trait { border-bottom: .2mm solid var(--n); } .trait.clair { border-color: #a9a59c; }
+
+/* ----------------------------------------------------- les enqueteurs */
+.lettre { font: 12.4pt/1.62 "Courier Prime"; } .lettre p + p { margin-top: 5mm; }
+.regle { display: grid; grid-template-columns: 13mm 1fr; gap: 4mm; margin-bottom: 5mm; }
+.regle .num { display: grid; place-items: center; width: 12mm; height: 12mm; border-radius: 50%; background: var(--n); color: #fff; font: 15pt/1 "Limelight"; }
+.regle h3 { margin: 1mm 0 1mm; font-size: 14pt; }
+table.liens { width: 100%; border-collapse: collapse; table-layout: fixed; }
+table.liens th { padding-bottom: 1.6mm; font: 9.4pt "Courier Prime"; text-align: left; }
+table.liens td { height: 25mm; border: .25mm solid var(--n); padding: 1.4mm 2mm; vertical-align: top; font: 9pt "Courier Prime"; }
+table.liens tr.trio td { border-top: 1mm solid var(--n); }
+.case { display: inline-block; width: 3.4mm; height: 3.4mm; border: .3mm solid var(--n); vertical-align: -.4mm; margin-right: 1.4mm; }
+.tasses { display: flex; gap: 9mm; align-items: flex-end; }
+.frise { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.frise th, .frise td { border: .25mm solid #87837a; } .frise th { padding: 2mm 1mm 1.4mm; font: 10pt "Limelight"; }
+.frise td { height: 15.4mm; } .frise td:first-child { font: 10.4pt "Courier Prime"; text-align: center; border-left: 0; } .frise th:first-child { border: 0; width: 21mm; }
+.frise tr.plein td { border-top: .7mm solid var(--n); } .frise tr.plein td:first-child { font-weight: 700; }
+.rapport .champ { margin-bottom: 7mm; } .rapport h2 { font-size: 24pt; margin-bottom: 0; }
+
+/* --------------------------------------------------------- le meneur */
+.meneur { font-size: 11.6pt; line-height: 1.4; }
+.meneur table { width: 100%; border-collapse: collapse; } .meneur td, .meneur th { padding: 1.5mm 2mm 1.2mm; border-bottom: .2mm solid #a9a59c; text-align: left; vertical-align: top; }
+.meneur th { border-bottom: .5mm solid var(--n); font: 700 9.2pt "Courier Prime"; }
+.meneur td.h, .meneur td .k { font: 700 9.6pt "Courier Prime"; white-space: nowrap; }
+.encart { margin: 4mm 0; padding: 3.4mm 4.4mm 3mm; border: .5mm solid var(--n); } .encart.rouge { border-color: var(--r); border-width: .9mm; }
+.deux { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm 9mm; }
+.joue { display: grid; grid-template-columns: 44mm 1fr; gap: 6mm; padding: 6mm 0; border-top: .3mm solid var(--n); } .joue svg { width: 44mm; height: 56mm; }
+.joue h3 { margin-top: 0; }
+.qr { margin-top: 1.6mm; } .qr p { margin: 0 0 1.2mm; font-size: 11.4pt; } .qr i { color: var(--g); }
+
+/* ------------------------------------------------------ les documents */
+.refp { position: absolute; top: 5.5mm; right: 8mm; color: var(--g); font: 8.6pt "Courier Prime"; }
+.decoupe { position: relative; border: .25mm dashed #9b968c; }
+.decoupe::before { content: "✂"; position: absolute; top: -2.3mm; left: 5mm; padding: 0 1mm; background: #fff; color: #77736a; font: 10pt "Segoe UI Symbol"; }
+.teinte { background: #f6f0df; }
+
+.journal { padding: 11mm 12mm; font-size: 10.8pt; line-height: 1.31; text-align: justify; hyphens: auto; }
+.journal .titre { font: 62pt/1 "UnifrakturMaguntia"; text-align: center; }
+.journal .date { display: flex; justify-content: space-between; margin: 1.6mm 0 3mm; padding: 1.1mm 0 .7mm; border-block: .5mm double var(--n); border-top: .6mm solid; border-bottom: .3mm solid; font-size: 9.4pt; }
+.journal h1 { font: 700 36.4pt/1 "Old Standard TT"; text-align: center; letter-spacing: -.02em; }
+.journal .sous { margin: 2mm 0 3.6mm; font: italic 14.5pt/1.2 "Old Standard TT"; text-align: center; }
+.journal h2 { margin: 0 0 1.4mm; font: 700 17pt/1.04 "Old Standard TT"; text-align: left; }
+.journal .une-grille { display: grid; grid-template-columns: 1fr 64mm 1fr; gap: 5mm; padding-bottom: 4mm; border-bottom: .3mm solid var(--n); }
+.journal .bas { display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: 5mm; padding-top: 4mm; } .journal .bas > * + * { padding-left: 5mm; border-left: .2mm solid var(--n); }
+.journal figure svg { width: 64mm; height: 78mm; filter: grayscale(1); } .journal figcaption { margin-top: 1.2mm; font: italic 8.8pt/1.2 "Old Standard TT"; text-align: center; }
+.pub { margin-bottom: 4mm; padding: 3mm; border: .8mm solid var(--n); text-align: center; } .pub b { display: block; font: 21pt/1 "Limelight"; }
+.lettrine::first-letter { float: left; padding: .6mm 1.4mm 0 0; font: 700 35pt/.8 "Old Standard TT"; }
+.annonce { margin-bottom: 1.8mm; padding-bottom: 1.6mm; border-bottom: .15mm solid #87837a; }
+
+.officiel { font: 11pt/1.5 "Courier Prime"; } .officiel h1 { font: 700 18pt/1.2 "Old Standard TT"; text-align: center; letter-spacing: .03em; }
+.champs > div { display: grid; grid-template-columns: 48mm 1fr; gap: 4mm; padding: 2.6mm 0 1.6mm; border-bottom: .2mm solid var(--n); } .champs dt { font: 10.6pt/1.5 "Old Standard TT"; } .champs dd { font-size: 12pt; }
+.cachet { position: absolute; display: grid; place-content: center; width: 40mm; height: 40mm; border: .9mm solid var(--r); border-radius: 50%; outline: .4mm solid var(--r); outline-offset: -3mm; color: var(--r); font: 700 8.6pt/1.3 "Courier Prime"; text-align: center; transform: rotate(-14deg); opacity: .86; }
+
+.caisse { width: 84mm; padding: 6mm 5mm; font: 9.7pt/1.62 "Courier Prime"; } .caisse .l { display: grid; grid-template-columns: 12.5mm 1fr auto; gap: 2mm; white-space: nowrap; }
+.caisse .centre { text-align: center; }
+.recu { padding: 8mm 9mm; background: #f6f0df; font: 22pt/1.16 "Reenie Beanie"; }
+.machine { font: 12.4pt/1.75 "Special Elite"; } .machine i { position: relative; top: -.15em; font-style: normal; }
+.pli { position: absolute; right: 0; left: 0; height: 0; border-top: .2mm solid rgba(0, 0, 0, .18); box-shadow: 0 -.6mm 1.4mm rgba(0, 0, 0, .12); }
+.contrat { font-size: 11.6pt; line-height: 1.5; } .contrat h1 { font-size: 27pt; text-align: center; } .contrat h3 { font: 700 11.6pt "Old Standard TT"; margin: 4mm 0 .6mm; }
+.registre { width: 100%; border-collapse: collapse; } .registre th { padding: 1.4mm 2mm; border-bottom: .6mm solid var(--n); font: 700 10pt "Old Standard TT"; text-align: left; }
+.registre td { height: 11.4mm; padding: 0 2mm; border-bottom: .2mm solid #7d94b5; font: 11pt "Courier Prime"; vertical-align: middle; } .registre td + td, .registre th + th { border-left: .2mm solid #c98a8a; } .registre td:last-child { padding-left: 5mm; }
+.facture table { width: 100%; border-collapse: collapse; } .facture td { padding: 1.6mm 2mm 1.2mm; border-bottom: .2mm solid var(--n); font: 10.4pt "Courier Prime"; } .facture td:last-child { text-align: right; white-space: nowrap; }
+.main-miles { font-family: "La Belle Aurore"; } .main-victor { font-family: "Mrs Saint Delafield"; } .main-sam { font-family: "Homemade Apple"; }
+
+/* -------------------------------------------------- le chara design */
+.chara { padding: 8mm 10mm; } .chara .tete { display: grid; grid-template-columns: auto 1fr; gap: 10mm; align-items: end; margin-bottom: 4mm; } .chara .tete p { font-size: 10pt; line-height: 1.35; }
+.chara .cols { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4.4mm; } .chara svg { width: 100%; height: 100%; }
+.chara .grand { height: 59mm; } .chara h2 { margin: 2mm 0 0; font-size: 15pt; } .chara .m { font: italic 9.4pt/1.2 "Old Standard TT"; } .chara .i { height: 13mm; margin-top: 1.4mm; font-size: 9.4pt; line-height: 1.28; }
+.chara .paire { display: grid; grid-template-columns: 1fr 1fr; gap: 2mm; } .chara .paire > div { height: 35mm; } .chara .paire svg { height: 31mm; border: .25mm solid var(--n); } .chara .paire span { font: 7pt/1 "Courier Prime"; color: var(--g); }
+.chara .yeux { height: 17.6mm; margin: 1mm 0 2mm; } .chara .rouge { display: grid; grid-template-columns: 24mm 1fr; gap: 2.4mm; align-items: center; } .chara .rouge > div { height: 17mm; border: .25mm solid var(--n); } .chara .rouge p { font-size: 9pt; line-height: 1.25; }
+.chara .avis { display: grid; grid-template-columns: auto auto; gap: 1.4mm 3mm; margin-top: 2.4mm; font: 8pt "Courier Prime"; } .chara .avis p + p { margin: 0; } .chara .avis i { grid-column: 1 / -1; height: 4.6mm; border-bottom: .2mm solid var(--n); }

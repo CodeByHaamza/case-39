@@ -1,0 +1,45 @@
+# Le concept
+
+**Un jeu d'enquête en point & click, en film noir. Tu tires des fils rouges entre ce qu'on te dit et ce que tu trouves, jusqu'à ce que quelqu'un n'ait plus d'alibi.**
+
+Chaque affaire est un épisode. La première s'appelle *La Dernière Note*.
+
+## Ce qui le rend différent
+
+- **On ne trouve pas la solution, on la prouve.** Le jeu ne demande jamais « qui est le coupable ? » avant que le tableau le montre.
+- **Le tableau en liège est le jeu.** Les décors et les dialogues servent à le remplir.
+- **Les objets ne mentent jamais, les gens si.** C'est la seule règle à retenir, et elle suffit.
+- **Une seule couleur : le rouge.** Le fil, et un détail par personnage.
+
+## À quoi ça ressemble
+
+- **Noir et blanc, sans gris.** Des aplats d'encre, des ombres franches, de la pluie par-dessus.
+- **Un store vénitien** décide de ce qu'on voit d'un visage : toujours le regard.
+- **Un rouge par personnage.** Arthur, le foulard. Clara, la perle. Victor, le cigare. Miles, le crayon. Sam, le nœud papillon. La planche est dans [imprimer/0-chara-design.pdf](../imprimer/0-chara-design.pdf), **elle attend ta validation**.
+- **Quatre humeurs par portrait** dans le jeu : calme, en train de parler, nerveux, coincé. Pour l'instant il n'y a que « calme ».
+- **Le rouge n'est jamais le seul signal.** Un fil validé devient aussi plus épais, pour les daltoniens.
+
+## Ce qu'on entend
+
+- Du dark jazz : contrebasse lente, saxophone feutré, batterie aux balais, un peu abîmé, comme sur une vieille radio.
+- Étouffé quand on fouille, net quand on confronte.
+- Une note par lettre affichée, et une voix par personnage : grave et posée pour l'inspecteur, lourde pour Victor, feutrée pour Clara, rapide pour Miles.
+
+## Comment on joue
+
+1. **Fouiller.** Cinq lieux. Garder la loupe enfoncée assombrit la pièce et fait briller ce qui compte. Sur téléphone, un bouton.
+2. **Interroger.** Certaines questions n'apparaissent que si on a trouvé de quoi les poser.
+3. **Relier.** Deux cartes, une raison (l'heure, le lieu ou l'objet), un fil rouge.
+4. **Valider par trois.** Le tableau ne répond que lorsque trois fils sont proposés : « les trois tiennent », ou « ça ne tient pas ». Relier tout avec tout ne sert à rien.
+5. **Confronter.** Un fil validé fait parler quelqu'un, et ouvre la suite.
+6. **Boire son café.** Trois gorgées pour toute l'affaire, donc trois pistes. Après, il est froid, et l'inspecteur le fait remarquer.
+7. **Rendre son rapport.** Qui, comment, pourquoi. Un seul essai, une note sur douze, un grade.
+
+À la fin, le jeu redessine l'enquête d'un seul trait, de la victime au coupable.
+
+## Les clins d'œil
+
+- **Le Rubik's Cube** dans le bureau de l'inspecteur : « Des couleurs… je comprends pas ce truc. On dirait du bruit pour les yeux. »
+- **Le masque**, si on parle à Clara avant d'avoir rien trouvé : « Tout le monde porte un masque ici, inspecteur. Le vôtre, c'est le chapeau. »
+- **`MATCH (n) RETURN n`** dans la recherche du carnet : « Ici on résout les affaires à l'ancienne, pas en tricotant la base de données. »
+- **Cinq clics sur un objet banal**, et l'inspecteur s'agace.

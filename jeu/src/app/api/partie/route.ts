@@ -5,5 +5,5 @@ export const dynamic = "force-dynamic";
 
 /** { langue, sauvegarde?, action? } -> { vue, sauvegarde, retour } */
 export function POST(requete: Request): Promise<Response> {
-  return avecCorps(requete, (corps, cle) => enJson(traiterPartie(corps, cle)));
+  return avecCorps(requete, (corps, cles) => enJson(traiterPartie(corps, cles)));
 }

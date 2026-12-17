@@ -5,8 +5,8 @@ export const dynamic = "force-dynamic";
 
 /** { langue, sauvegarde, id } -> l'image du document, si le joueur le tient. */
 export function POST(requete: Request): Promise<Response> {
-  return avecCorps(requete, (corps, cle) => {
-    const r = traiterDocument(corps, cle);
+  return avecCorps(requete, (corps, cles) => {
+    const r = traiterDocument(corps, cles);
     if (!r.image) return enJson(r);
     return new Response(new Uint8Array(r.image), { headers: { "Content-Type": "image/jpeg", ...SANS_CACHE } });
   });

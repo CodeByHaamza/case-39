@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { nouvellePartie, rejouer, type Action } from "../src/moteur/partie";
-import { lire, SauvegardeInvalide, secret, SecretManquant, signer, TAILLE_MAX } from "../src/serveur/sauvegarde";
+import { empreinte } from "../src/serveur/empreinte";
+import { lire, SauvegardeInvalide, secret, clesDeSignature, SecretManquant, signer, TAILLE_MAX } from "../src/serveur/sauvegarde";
 import { traiterDocument, traiterPartie } from "../src/serveur/traiter";
 import { joue, valider } from "./jouer";
 import { chargerAffaire } from "./outils";
@@ -19,8 +20,15 @@ const partie = (corps: unknown) => {
 describe("la sauvegarde signee", () => {
   const actions: Action[] = [{ type: "fouiller", lieu: "salle" }, { type: "boire" }];
 
-  it("se relit a l'identique", () => {
-    expect(lire(signer(actions, CLE), CLE)).toEqual(actions);
+  it("se relit a l'identique, avec l'empreinte de l'affaire", () => {
+    expect(lire(signer(actions, CLE, "0123456789abcdef"), CLE)).toEqual({ actions, empreinte: "0123456789abcdef" });
+  });
+
+  it("se relit avec l'ancien secret pendant une rotation", () => {
+    const ANCIEN = "l-ancien-secret-encore-assez-long-0123456789";
+    const vieille = signer(actions, ANCIEN);
+    expect(lire(vieille, [CLE, ANCIEN]).actions).toEqual(actions);
+    expect(() => lire(vieille, [CLE])).toThrow(SauvegardeInvalide);
   });
 
   it("refuse un octet change, un autre secret, un format casse, une sauvegarde trop longue", () => {
@@ -47,6 +55,13 @@ describe("le secret", () => {
     expect(secret({ NODE_ENV: "production", CASE39_SECRET: CLE })).toBe(CLE);
   });
 
+  it("accepte un ancien secret, assez long lui aussi, apres le courant", () => {
+    const ANCIEN = "l-ancien-secret-encore-assez-long-0123456789";
+    expect(clesDeSignature({ NODE_ENV: "production", CASE39_SECRET: CLE, CASE39_SECRET_ANCIEN: ANCIEN })).toEqual([CLE, ANCIEN]);
+    expect(clesDeSignature({ NODE_ENV: "production", CASE39_SECRET: CLE })).toEqual([CLE]);
+    expect(() => clesDeSignature({ NODE_ENV: "production", CASE39_SECRET: CLE, CASE39_SECRET_ANCIEN: "court" })).toThrow(SecretManquant);
+  });
+
   it("a une valeur de developpement hors production", () => {
     expect(secret({ NODE_ENV: "test" }).length).toBeGreaterThanOrEqual(32);
   });
@@ -57,7 +72,7 @@ describe("POST /api/partie", () => {
     const r = partie({ langue: "en" });
     expect(r.statut).toBe(200);
     expect(r.corps.vue.cartes.map((c) => c.id)).toEqual(["D1", "D2", "D4"]);
-    expect(lire(r.corps.sauvegarde, CLE)).toEqual([]);
+    expect(lire(r.corps.sauvegarde, CLE)).toEqual({ actions: [], empreinte: empreinte(a) });
   });
 
   it("joue une action et rend la partie suivante", () => {
@@ -65,7 +80,7 @@ describe("POST /api/partie", () => {
     const r = partie({ langue: "en", sauvegarde: depart, action: { type: "fouiller", lieu: "salle" } });
     expect(r.statut).toBe(200);
     expect(r.corps.retour).toMatchObject({ type: "fouille", nouvelles: expect.arrayContaining(["I1", "D3"]) });
-    expect(lire(r.corps.sauvegarde, CLE)).toEqual([{ type: "fouiller", lieu: "salle" }]);
+    expect(lire(r.corps.sauvegarde, CLE).actions).toEqual([{ type: "fouiller", lieu: "salle" }]);
   });
 
   it("renvoie le code d'une action refusee", () => {
@@ -89,6 +104,18 @@ describe("POST /api/partie", () => {
   it("refuse une sauvegarde signee qui ne tient plus avec l'affaire", () => {
     const vieille = signer([{ type: "fouiller", lieu: "regie" }], CLE);
     expect(partie({ langue: "en", sauvegarde: vieille }).corps).toEqual({ erreur: "sauvegarde_invalide" });
+  });
+
+  it("dit que l'affaire a change, plutot que de rejouer une partie d'une autre version", () => {
+    const autre = signer([{ type: "fouiller", lieu: "salle" }], CLE, "ffffffffffffffff");
+    expect(partie({ langue: "en", sauvegarde: autre })).toEqual({ statut: 409, corps: { erreur: "affaire_changee" } });
+  });
+
+  it("signe avec le secret courant une partie venue de l'ancien", () => {
+    const ANCIEN = "l-ancien-secret-encore-assez-long-0123456789";
+    const r = traiterPartie({ langue: "en", sauvegarde: signer([], ANCIEN, empreinte(a)) }, [CLE, ANCIEN]);
+    expect(r.statut).toBe(200);
+    expect(() => lire((r.corps as Corps).sauvegarde, CLE)).not.toThrow();
   });
 
   it("lit la meme sauvegarde en francais", () => {

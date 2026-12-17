@@ -24,7 +24,12 @@ export function messageRetour(r: Retour, v: VuePartie, t: Textes): string {
 
 export function messageErreur(code: string, t: Textes): string {
   if (code === "reseau" || code === "serveur" || code === "secret_manquant") return t.hsServeur;
+  if (code === "affaire_changee") return t.affaireChangee;
+  if (code === "sauvegarde_invalide") return t.partiePerdue;
   if (code === "fil_deja_valide") return t.dejaValide;
   if (code === "fil_en_double") return t.enDouble;
   return t.erreur;
 }
+
+/** Ces erreurs-la ne se corrigent pas : la partie repart de zero. */
+export const partieIrrecuperable = (code: string) => code === "affaire_changee" || code === "sauvegarde_invalide";

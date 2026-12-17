@@ -1,6 +1,6 @@
 /** Ce que les routes partagent : lire le corps sans se laisser noyer, et ne jamais planter sans reponse. */
 import "server-only";
-import { secret, SecretManquant } from "./sauvegarde";
+import { clesDeSignature, SecretManquant } from "./sauvegarde";
 import type { Reponse } from "./traiter";
 
 /** 200 Ko de sauvegarde, plus l'action et la langue. */
@@ -30,10 +30,10 @@ async function lireTexte(requete: Request, max: number): Promise<string | null> 
 }
 
 /** Lit le corps JSON, trouve le secret, appelle `traiter` ; toute erreur inattendue devient un 500 propre. */
-export async function avecCorps(requete: Request, traiter: (corps: unknown, cle: string) => Response): Promise<Response> {
-  let cle: string;
+export async function avecCorps(requete: Request, traiter: (corps: unknown, cles: string[]) => Response): Promise<Response> {
+  let cles: string[];
   try {
-    cle = secret();
+    cles = clesDeSignature();
   } catch (e) {
     if (!(e instanceof SecretManquant)) throw e;
     console.error(e.message);
@@ -48,7 +48,7 @@ export async function avecCorps(requete: Request, traiter: (corps: unknown, cle:
     return json(400, { erreur: "requete_invalide" });
   }
   try {
-    return traiter(corps, cle);
+    return traiter(corps, cles);
   } catch (e) {
     console.error("erreur serveur :", e);
     return json(500, { erreur: "serveur" });

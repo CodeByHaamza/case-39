@@ -1,6 +1,8 @@
+import { createHmac } from "node:crypto";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { expect, test, type Page } from "@playwright/test";
+import { SECRET_E2E } from "../playwright.config";
 
 /** Le test connait la solution ; le navigateur, lui, ne doit jamais la voir. */
 const lireAffaire = (fichier: string) => JSON.parse(readFileSync(path.resolve(__dirname, "../../affaire", fichier), "utf8"));
@@ -38,12 +40,17 @@ async function tirer(page: Page, de: string, vers: string, raison: "The time" | 
 test("une enquete, du premier trio au francais, sans rien laisser fuir", async ({ page }) => {
   const reponses: string[] = [];
   const envois: string[] = [];
+  // Une violation de la Content-Security-Policy finit dans la console : il n'en faut aucune.
+  const erreurs: string[] = [];
+  page.on("console", (m) => m.type() === "error" && erreurs.push(m.text()));
+  page.on("pageerror", (e) => erreurs.push(e.message));
   page.on("request", (r) => r.url().includes("/api/") && envois.push(r.postData() ?? ""));
   page.on("response", async (r) => {
     if (r.url().includes("/api/partie")) reponses.push(await r.text());
   });
 
-  await page.goto("/");
+  const accueil = await page.goto("/");
+  expect(accueil!.headers()["content-security-policy"]).toContain("default-src 'self'");
   await page.getByRole("button", { name: "To work" }).click();
 
   // Au depart, aucune image de D11, et le texte de X9 n'est nulle part.
@@ -90,6 +97,7 @@ test("une enquete, du premier trio au francais, sans rien laisser fuir", async (
   await expect(page.locator("body")).not.toContainText(x9);
   for (const r of reponses) expect(r).not.toContain(x9);
   for (const e of envois) expect(e).not.toContain("Ma phrase");
+  expect(erreurs).toEqual([]);
 });
 
 test("changer de langue pendant une fouille ne perd pas la fouille", async ({ page }) => {
@@ -115,4 +123,20 @@ test("changer de langue pendant une fouille ne perd pas la fouille", async ({ pa
   await expect(
     page.getByRole("region", { name: /Your cards|Tes cartes/ }).getByRole("button", { name: /The coat check|Le vestiaire/ }),
   ).toBeVisible();
+});
+
+test("une sauvegarde d'une autre version de l'affaire : un message, et une nouvelle enquete", async ({ page }) => {
+  test.skip(Boolean(process.env.E2E_URL), "il faut connaitre le secret du serveur pour signer");
+  const payload = Buffer.from(JSON.stringify({ affaire: 1, empreinte: "ffffffffffffffff", actions: [] })).toString("base64url");
+  const signee = `v1.${payload}.${createHmac("sha256", SECRET_E2E).update(`v1.${payload}`).digest("base64url")}`;
+  await page.addInitScript((s) => {
+    if (!sessionStorage.getItem("pose")) {
+      localStorage.setItem("case39-sauvegarde", JSON.stringify(s));
+      sessionStorage.setItem("pose", "1");
+    }
+  }, signee);
+  await page.goto("/");
+  await expect(page.getByRole("dialog")).toBeVisible();
+  await page.getByRole("button", { name: "To work" }).click();
+  await expect(page.getByRole("status")).toContainText("The case file changed since your last visit.");
 });

@@ -6,6 +6,7 @@ import "server-only";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import type { Affaire } from "../moteur/affaire";
+import { empreinte } from "./empreinte";
 
 export const LANGUES = ["en", "fr"] as const;
 export type Langue = (typeof LANGUES)[number];
@@ -34,4 +35,12 @@ export function affaire(langue: Langue): Affaire {
     lues.set(langue, a);
   }
   return a;
+}
+
+let empreinteLue: string | undefined;
+
+/** L'empreinte de l'affaire servie : la meme dans les deux langues (un test le garantit). */
+export function empreinteCourante(): string {
+  empreinteLue ??= empreinte(affaire("en"));
+  return empreinteLue;
 }

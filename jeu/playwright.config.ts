@@ -4,6 +4,8 @@ const PORT = 3939;
 const CI = Boolean(process.env.CI);
 /** Un serveur deja lance, le conteneur Docker par exemple. Sinon, le test lance le sien. */
 const DEHORS = process.env.E2E_URL;
+/** Un secret pour les tests seulement : il ne signe rien d'autre que ces parties-la. */
+export const SECRET_E2E = "e2e-seulement-pas-un-vrai-secret-0123456789";
 
 /** De bout en bout : le vrai build, un vrai serveur, un vrai navigateur. */
 export default defineConfig({
@@ -20,7 +22,6 @@ export default defineConfig({
         url: `http://localhost:${PORT}/api/sante`,
         reuseExistingServer: !CI,
         timeout: 240_000,
-        // Un secret pour les tests seulement : il ne signe rien d'autre que ces parties-la.
-        env: { CASE39_SECRET: "e2e-seulement-pas-un-vrai-secret-0123456789" },
+        env: { CASE39_SECRET: SECRET_E2E },
       },
 });

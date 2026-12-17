@@ -11,6 +11,8 @@ services:
       - "${PORT:-3000}:3000"
     environment:
       CASE39_SECRET: ${CASE39_SECRET:?CASE39_SECRET manque, copie .env.example en .env et remplis-le}
+      # Facultatif, pendant une rotation : l'ancien secret relit les parties en cours.
+      CASE39_SECRET_ANCIEN: ${CASE39_SECRET_ANCIEN:-}
     restart: unless-stopped
     read_only: true
     tmpfs:

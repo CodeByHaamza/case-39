@@ -3,6 +3,9 @@
  *
  *   v1.<payload en base64url>.<HMAC-SHA256 en base64url>
  *
+ * Le payload : { affaire: 1, empreinte, actions }. L'empreinte dit de quelle version de l'affaire
+ * vient la partie. Pendant une rotation, CASE39_SECRET_ANCIEN relit les parties en cours.
+ *
  * Le joueur peut la lire (il n'y a que ses propres actions), pas la modifier :
  * sans le secret, il ne peut pas refaire la signature.
  */
@@ -39,25 +42,47 @@ export function secret(env: Record<string, string | undefined> = process.env): s
   return s || SECRET_DEV;
 }
 
+/** Les cles qui relisent une sauvegarde : le secret courant d'abord, puis l'ancien s'il y en a un. */
+export function clesDeSignature(env: Record<string, string | undefined> = process.env): string[] {
+  const ancien = env.CASE39_SECRET_ANCIEN;
+  if (!ancien) return [secret(env)];
+  if (env.NODE_ENV === "production" && ancien.length < 32) throw new SecretManquant();
+  return [secret(env), ancien];
+}
+
 const signature = (contenu: string, cle: string) => createHmac("sha256", cle).update(contenu).digest("base64url");
 
-export function signer(actions: Action[], cle: string): string {
-  const payload = Buffer.from(JSON.stringify({ affaire: NUMERO_AFFAIRE, actions })).toString("base64url");
+export function signer(actions: Action[], cle: string, empreinte?: string): string {
+  const payload = Buffer.from(JSON.stringify({ affaire: NUMERO_AFFAIRE, empreinte, actions })).toString("base64url");
   return `${VERSION}.${payload}.${signature(`${VERSION}.${payload}`, cle)}`;
 }
 
-/** Le journal d'une sauvegarde, si sa signature est bonne. Leve SauvegardeInvalide sinon. */
-export function lire(sauvegarde: unknown, cle: string): Action[] {
+export interface Lue {
+  actions: Action[];
+  /** Absente des sauvegardes d'avant l'empreinte. */
+  empreinte?: string;
+}
+
+const signeePar = (contenu: string, recue: string, cle: string) => {
+  const attendue = Buffer.from(signature(contenu, cle));
+  const donnee = Buffer.from(recue);
+  return donnee.length === attendue.length && timingSafeEqual(donnee, attendue);
+};
+
+/** Le journal d'une sauvegarde, si une des cles l'a signee. Leve SauvegardeInvalide sinon. */
+export function lire(sauvegarde: unknown, cles: string | readonly string[]): Lue {
   if (typeof sauvegarde !== "string" || sauvegarde.length > TAILLE_MAX) throw new SauvegardeInvalide();
   const morceaux = sauvegarde.split(".");
   if (morceaux.length !== 3 || morceaux[0] !== VERSION) throw new SauvegardeInvalide();
   const [version, payload, recue] = morceaux;
-  const attendue = Buffer.from(signature(`${version}.${payload}`, cle));
-  const donnee = Buffer.from(recue);
-  if (donnee.length !== attendue.length || !timingSafeEqual(donnee, attendue)) throw new SauvegardeInvalide();
+  const liste = typeof cles === "string" ? [cles] : cles;
+  if (!liste.some((cle) => signeePar(`${version}.${payload}`, recue, cle))) throw new SauvegardeInvalide();
   try {
     const contenu = JSON.parse(Buffer.from(payload, "base64url").toString("utf8"));
-    if (contenu?.affaire === NUMERO_AFFAIRE && Array.isArray(contenu.actions)) return contenu.actions as Action[];
+    if (contenu?.affaire === NUMERO_AFFAIRE && Array.isArray(contenu.actions)) {
+      const empreinte = typeof contenu.empreinte === "string" ? contenu.empreinte : undefined;
+      return empreinte ? { actions: contenu.actions as Action[], empreinte } : { actions: contenu.actions as Action[] };
+    }
   } catch {
     // Signee mais illisible : traitee comme invalide, juste en dessous.
   }

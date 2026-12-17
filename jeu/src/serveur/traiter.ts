@@ -7,7 +7,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { ActionRefusee, jouer, rejouer, type Partie, type Retour } from "../moteur/partie";
 import { vue } from "../moteur/vue";
-import { affaire, dossierDocuments, estLangue, type Langue } from "./affaires";
+import { affaire, dossierDocuments, empreinteCourante, estLangue, type Langue } from "./affaires";
 import { lire, SauvegardeInvalide, signer } from "./sauvegarde";
 
 export interface Reponse {
@@ -18,11 +18,19 @@ export interface Reponse {
 const erreur = (statut: number, code: string): Reponse => ({ statut, corps: { erreur: code } });
 const estObjet = (x: unknown): x is Record<string, unknown> => typeof x === "object" && x !== null && !Array.isArray(x);
 
-/** La partie d'une sauvegarde (une nouvelle s'il n'y en a pas). Leve SauvegardeInvalide. */
-function partieDe(langue: Langue, sauvegarde: unknown, cle: string): Partie {
-  const actions = sauvegarde === undefined || sauvegarde === null ? [] : lire(sauvegarde, cle);
+/** Les cles de signature : la premiere signe, toutes relisent (rotation du secret). */
+type Cles = string | readonly string[];
+const courante = (cles: Cles) => (typeof cles === "string" ? cles : cles[0]);
+
+/** Une sauvegarde d'une autre version de l'affaire : on le dit, on ne la rejoue pas. */
+class AffaireChangee extends Error {}
+
+/** La partie d'une sauvegarde (une nouvelle s'il n'y en a pas). Leve SauvegardeInvalide ou AffaireChangee. */
+function partieDe(langue: Langue, sauvegarde: unknown, cles: Cles): Partie {
+  const lue = sauvegarde === undefined || sauvegarde === null ? { actions: [] } : lire(sauvegarde, cles);
+  if ("empreinte" in lue && lue.empreinte !== empreinteCourante()) throw new AffaireChangee();
   try {
-    return rejouer(affaire(langue), actions);
+    return rejouer(affaire(langue), lue.actions);
   } catch (e) {
     // Signee par nous, mais elle ne tient plus : l'affaire a change depuis.
     if (e instanceof ActionRefusee) throw new SauvegardeInvalide();
@@ -31,15 +39,16 @@ function partieDe(langue: Langue, sauvegarde: unknown, cle: string): Partie {
 }
 
 /** POST /api/partie : { langue, sauvegarde?, action? } -> { vue, sauvegarde, retour } */
-export function traiterPartie(corps: unknown, cle: string): Reponse {
+export function traiterPartie(corps: unknown, cles: Cles): Reponse {
   if (!estObjet(corps)) return erreur(400, "requete_invalide");
   if (!estLangue(corps.langue)) return erreur(400, "langue_inconnue");
   const a = affaire(corps.langue);
   let p: Partie;
   try {
-    p = partieDe(corps.langue, corps.sauvegarde, cle);
+    p = partieDe(corps.langue, corps.sauvegarde, cles);
   } catch (e) {
     if (e instanceof SauvegardeInvalide) return erreur(400, "sauvegarde_invalide");
+    if (e instanceof AffaireChangee) return erreur(409, "affaire_changee");
     throw e;
   }
   let retour: Retour | null = null;
@@ -51,19 +60,20 @@ export function traiterPartie(corps: unknown, cle: string): Reponse {
       throw e;
     }
   }
-  return { statut: 200, corps: { vue: vue(a, p), sauvegarde: signer(p.actions, cle), retour } };
+  return { statut: 200, corps: { vue: vue(a, p), sauvegarde: signer(p.actions, courante(cles), empreinteCourante()), retour } };
 }
 
 /** POST /api/document : { langue, sauvegarde, id } -> l'image, si le joueur tient ce document. */
-export function traiterDocument(corps: unknown, cle: string): Reponse & { image?: Buffer } {
+export function traiterDocument(corps: unknown, cles: Cles): Reponse & { image?: Buffer } {
   if (!estObjet(corps)) return erreur(400, "requete_invalide");
   if (!estLangue(corps.langue)) return erreur(400, "langue_inconnue");
   if (corps.sauvegarde === undefined || corps.sauvegarde === null) return erreur(400, "sauvegarde_invalide");
   let p: Partie;
   try {
-    p = partieDe(corps.langue, corps.sauvegarde, cle);
+    p = partieDe(corps.langue, corps.sauvegarde, cles);
   } catch (e) {
     if (e instanceof SauvegardeInvalide) return erreur(400, "sauvegarde_invalide");
+    if (e instanceof AffaireChangee) return erreur(409, "affaire_changee");
     throw e;
   }
   const id = corps.id;

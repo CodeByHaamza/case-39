@@ -55,4 +55,9 @@ describe("la phrase apres une erreur", () => {
     expect(messageErreur("fil_en_double", t)).toBe(t.enDouble);
     expect(messageErreur("lieu_ferme", t)).toBe(t.erreur);
   });
+
+  it("previent quand la partie ne peut pas etre reprise", () => {
+    expect(messageErreur("affaire_changee", t)).toBe(t.affaireChangee);
+    expect(messageErreur("sauvegarde_invalide", t)).toBe(t.partiePerdue);
+  });
 });

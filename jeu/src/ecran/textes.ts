@@ -61,6 +61,8 @@ const en = {
   auTravail: "To work",
   victime: "the victim",
   hsServeur: "The line is dead. Try again.",
+  affaireChangee: "The case file changed since your last visit. A new investigation starts.",
+  partiePerdue: "Your last investigation couldn't be reopened. A new one starts.",
   genres: { indice: "Clue", temoignage: "Statement", confrontation: "Confrontation", document: "Document" },
 };
 
@@ -125,6 +127,8 @@ const fr: Textes = {
   auTravail: "Au travail",
   victime: "la victime",
   hsServeur: "La ligne est coupée. Réessaie.",
+  affaireChangee: "Le dossier a changé depuis ta dernière visite. Une nouvelle enquête commence.",
+  partiePerdue: "Ta dernière enquête n'a pas pu être rouverte. Une nouvelle commence.",
   genres: { indice: "Indice", temoignage: "Déclaration", confrontation: "Confrontation", document: "Document" },
 };
 

@@ -15,7 +15,7 @@ import { attenteDepart, noeud, noeudsDepart, placeLibre } from "./depart";
 import { Fenetre } from "./Fenetre";
 import { Lecture } from "./Lecture";
 import { cleFil, memoire, type Notes } from "./memoire";
-import { messageErreur, messageRetour } from "./messages";
+import { messageErreur, messageRetour, partieIrrecuperable } from "./messages";
 import { Panneau } from "./Panneau";
 import { Tableau } from "./Tableau";
 import { TEXTES, type Langue } from "./textes";
@@ -75,7 +75,9 @@ export default function Enquete() {
       const l = memoire.langue() ?? langueDuNavigateur();
       let s = memoire.sauvegarde();
       let r = await appeler(l, s);
-      if (!r.ok && r.erreur === "sauvegarde_invalide") {
+      let perdue = "";
+      if (!r.ok && partieIrrecuperable(r.erreur)) {
+        perdue = messageErreur(r.erreur, TEXTES[l]);
         memoire.effacer();
         s = null;
         r = await appeler(l, null);
@@ -83,6 +85,7 @@ export default function Enquete() {
       if (annule) return;
       setLangue(l);
       if (!recevoir(r, l)) return;
+      setMessage(perdue);
       setNoeuds(noeudsDepart(r.vue, memoire.positions()));
       setNotes(memoire.notes());
       setAttente(attenteDepart(r.vue, memoire.attente()));
@@ -136,8 +139,10 @@ export default function Enquete() {
     if (!vue) return null;
     const r = await demander(langue, action);
     if (!r) return null;
-    if (!r.ok && r.erreur === "sauvegarde_invalide") {
+    if (!r.ok && partieIrrecuperable(r.erreur)) {
+      const perdue = messageErreur(r.erreur, t);
       await repartir();
+      setMessage(perdue);
       return null;
     }
     if (!recevoir(r, langue)) return null;

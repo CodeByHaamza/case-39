@@ -1,13 +1,13 @@
 import { affaire, LANGUES } from "../../../serveur/affaires";
 import { json } from "../../../serveur/http";
-import { secret, SecretManquant } from "../../../serveur/sauvegarde";
+import { clesDeSignature, SecretManquant } from "../../../serveur/sauvegarde";
 
 export const dynamic = "force-dynamic";
 
 /** Pour Docker et la supervision : le serveur lit ses affaires, et il a de quoi signer. */
 export function GET(): Response {
   try {
-    secret();
+    clesDeSignature();
     for (const langue of LANGUES) affaire(langue);
     return json(200, { statut: "ok", langues: LANGUES, version: process.env.CASE39_VERSION ?? "dev" });
   } catch (e) {

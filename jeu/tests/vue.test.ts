@@ -1,0 +1,119 @@
+import { describe, expect, it } from "vitest";
+import type { Affaire } from "../src/moteur/affaire";
+import { jouer, nouvellePartie, type Partie } from "../src/moteur/partie";
+import { vue } from "../src/moteur/vue";
+import { joue, parcourir, toutJouer, valider } from "./jouer";
+import { chargerAffaire, LANGUES } from "./outils";
+
+/** Tout ce que le joueur ne doit pas lire dans cette partie. */
+function secrets(a: Affaire, p: Partie): string[] {
+  const recus = new Set(p.indices.map((i) => `${i.lien}:${i.rang}`));
+  const tient = new Set(p.cartes);
+  return [
+    ...a.liens.map((l) => l.dire),
+    ...a.liens.flatMap((l) => l.indices.filter((_, rang) => !recus.has(`${l.n}:${rang}`))),
+    a.verite.resume,
+    a.verite.rate,
+    ...a.verite.epilogue,
+    ...a.verite.pourquoi_pas.map(([, x]) => x),
+    ...a.verite.chronologie.map(([, x]) => x),
+    ...a.bareme.map(([, x]) => x),
+    ...a.personnages.flatMap((p) => (p.jeu ? [p.jeu.cache, p.jeu.veut] : [])),
+    ...[...a.indices, ...a.temoignages, ...a.confrontations].filter((c) => !tient.has(c.id)).map((c) => c.texte),
+    ...a.documents.filter((d) => !tient.has(d.id)).map((d) => d.nom),
+  ];
+}
+
+function sansFuite(a: Affaire, p: Partie) {
+  const json = JSON.stringify(vue(a, p));
+  for (const s of secrets(a, p)) expect(json.includes(s), `fuite : « ${s} »`).toBe(false);
+}
+
+describe("la vue au depart", () => {
+  const a = chargerAffaire("en");
+  const v = vue(a, nouvellePartie(a));
+
+  it("montre la lettre du capitaine et l'affaire", () => {
+    expect(v.titre).toBe("The Last Note");
+    expect(v.briefing.signature).toBe("Captain Hale");
+  });
+
+  it("donne les trois documents du depart, avec leur titre", () => {
+    expect(v.cartes).toEqual([
+      { id: "D1", genre: "document", titre: "The Beacon, Sunday edition" },
+      { id: "D2", genre: "document", titre: "The doctor's report" },
+      { id: "D4", genre: "document", titre: "The floor plan" },
+    ]);
+  });
+
+  it("garde la regie fermee", () => {
+    expect(v.lieux.find((l) => l.id === "regie")!.etat).toBe("ferme");
+    expect(v.lieux.find((l) => l.id === "salle")!.etat).toBe("ouvert");
+  });
+
+  it("ne donne pas ce que cachent les personnages", () => {
+    for (const p of v.personnages) expect(p).not.toHaveProperty("jeu");
+  });
+
+  it("annonce trois fils, neuf liens, trois gorgees", () => {
+    expect(v.tailleTrio).toBe(3);
+    expect(v.liens).toEqual({ trouves: 0, total: 9 });
+    expect(v.cafe).toEqual({ reste: 3, indices: [] });
+    expect(v.penalites).toBe(0);
+    expect(v.fini).toBe(false);
+  });
+});
+
+describe("la vue en cours de partie", () => {
+  const a = chargerAffaire("en");
+
+  it("marque les lieux fouilles, et montre le texte des cartes trouvees", () => {
+    const v = vue(a, joue(a, nouvellePartie(a), { type: "fouiller", lieu: "salle" }));
+    expect(v.lieux.find((l) => l.id === "salle")!.etat).toBe("fouille");
+    expect(v.cartes.find((c) => c.id === "I1")).toEqual({ id: "I1", genre: "indice", titre: "The coat check", texte: a.indices[0].texte, lieu: "salle" });
+    expect(v.cartes.find((c) => c.id === "T9")).toMatchObject({ genre: "temoignage", titre: "A hundred and twenty people", qui: "salle" });
+  });
+
+  it("montre la regie ouverte et les cartes rouges apres le lien 4", () => {
+    const v = vue(a, valider(a, [[1, 2, 4]]));
+    expect(v.lieux.find((l) => l.id === "regie")!.etat).toBe("ouvert");
+    expect(v.cartes.find((c) => c.id === "X4")).toMatchObject({ genre: "confrontation", qui: "perrin" });
+    expect(v.liens.trouves).toBe(3);
+    expect(v.fils).toHaveLength(3);
+  });
+
+  it("donne le texte des indices bus, et la fin quand tout est trouve", () => {
+    let p = jouer(a, nouvellePartie(a), { type: "boire" }).partie;
+    expect(vue(a, p).cafe).toEqual({ reste: 2, indices: ["At 11:10, who was playing?"] });
+    p = valider(a, [[1, 2, 3], [6, 7, 8], [4, 5], [9]], p);
+    expect(vue(a, p).fini).toBe(true);
+    expect(vue(a, p).tailleTrio).toBe(0);
+  });
+
+  it("parle francais avec l'affaire francaise", () => {
+    const fr = chargerAffaire("fr");
+    const v = vue(fr, nouvellePartie(fr));
+    expect(v.langue).toBe("fr");
+    expect(v.titre).toBe("La Dernière Note");
+    expect(v.cartes[0].titre).toBe(fr.documents[0].nom);
+  });
+});
+
+describe.each(LANGUES)("rien ne fuit, en %s", (langue) => {
+  const a = chargerAffaire(langue);
+
+  it("dans aucune des parties possibles", () => {
+    parcourir(a, (p) => sansFuite(a, p));
+  });
+
+  it("ni avant, ni apres chaque gorgee", () => {
+    let p = toutJouer(a, nouvellePartie(a));
+    for (const trio of [[1, 2, 3], [4, 7, 8], [5, 6, 9]]) {
+      sansFuite(a, p);
+      p = jouer(a, p, { type: "boire" }).partie;
+      sansFuite(a, p);
+      p = valider(a, [trio], p);
+    }
+    sansFuite(a, p);
+  });
+});

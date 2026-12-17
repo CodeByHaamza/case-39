@@ -1,0 +1,197 @@
+/**
+ * Une partie, c'est la suite des actions du joueur. On la rejoue pour la retrouver.
+ * Elle ne contient que des numeros : la meme partie se lit en anglais ou en francais.
+ *
+ * Les regles viennent du livret papier (atelier/fabriquer.py) :
+ * - fouiller donne tout ce que contient un lieu ouvert ; interroger donne les declarations ;
+ * - on propose trois fils a la fois (moins s'il reste moins de trois liens a trouver) ;
+ * - « all three hold » ou « it doesn't hold », sans jamais dire lequel cloche ;
+ * - le premier refus est gratuit, les suivants coutent un point, chaque gorgee aussi.
+ */
+import { RAISONS, suspects, type Affaire, type Raison } from "./affaire";
+import { GORGEES, lienPourCafe } from "./cafe";
+import { correspond, liensOuverts, lieuxOuverts } from "./regles";
+
+export interface Fil {
+  de: string;
+  vers: string;
+  raison: Raison;
+}
+
+export type Action =
+  | { type: "fouiller"; lieu: string }
+  | { type: "interroger"; qui: string }
+  | { type: "proposer"; fils: Fil[] }
+  | { type: "boire" };
+
+export interface Partie {
+  actions: Action[];
+  cartes: string[];
+  fouilles: string[];
+  interroges: string[];
+  valides: number[];
+  fils: Fil[];
+  refus: number;
+  gorgees: number;
+  indices: { lien: number; rang: number }[];
+}
+
+export type Retour =
+  | { type: "fouille"; lieu: string; nouvelles: string[] }
+  | { type: "interrogatoire"; qui: string; nouvelles: string[] }
+  | { type: "verdict"; tient: true; liens: number[]; nouvelles: string[]; lieux: string[] }
+  | { type: "verdict"; tient: false; gratuit: boolean }
+  | { type: "cafe"; froid: false; lien: number; rang: number; reste: number }
+  | { type: "cafe"; froid: true };
+
+export type CodeRefus =
+  | "action_inconnue"
+  | "lieu_inconnu"
+  | "lieu_ferme"
+  | "suspect_inconnu"
+  | "carte_absente"
+  | "meme_carte"
+  | "raison_inconnue"
+  | "taille_trio"
+  | "fil_en_double"
+  | "fil_deja_valide"
+  | "plus_rien_a_trouver";
+
+/** Une action impossible : rien ne change, rien n'est compte. */
+export class ActionRefusee extends Error {
+  constructor(readonly code: CodeRefus) {
+    super(code);
+    this.name = "ActionRefusee";
+  }
+}
+
+export function nouvellePartie(a: Affaire): Partie {
+  return {
+    actions: [],
+    cartes: a.documents.filter((d) => d.ou === "depart").map((d) => d.id),
+    fouilles: [],
+    interroges: [],
+    valides: [],
+    fils: [],
+    refus: 0,
+    gorgees: 0,
+    indices: [],
+  };
+}
+
+/** Combien de fils le tableau attend : trois, ou moins s'il reste moins de trois liens. Zero quand tout est trouve. */
+export function tailleTrio(a: Affaire, p: Partie): number {
+  return Math.min(3, liensOuverts(a, new Set(p.valides)).length);
+}
+
+/** Un point par gorgee, et un par trio refuse a partir du deuxieme. */
+export function penalites(p: Partie): number {
+  return p.gorgees + Math.max(0, p.refus - 1);
+}
+
+const texte = (x: unknown): x is string => typeof x === "string";
+
+/** Verifie la forme d'une action venue de l'exterieur : une sauvegarde, une requete. */
+function forme(x: unknown): Action {
+  const o = x as Record<string, unknown> | null;
+  if (typeof o === "object" && o !== null) {
+    if (o.type === "fouiller" && texte(o.lieu)) return { type: "fouiller", lieu: o.lieu };
+    if (o.type === "interroger" && texte(o.qui)) return { type: "interroger", qui: o.qui };
+    if (o.type === "boire") return { type: "boire" };
+    if (o.type === "proposer" && Array.isArray(o.fils)) {
+      const fils = o.fils.map((f: Record<string, unknown> | null) =>
+        typeof f === "object" && f !== null && texte(f.de) && texte(f.vers) && texte(f.raison) ? { de: f.de, vers: f.vers, raison: f.raison as Raison } : null,
+      );
+      if (fils.every((f) => f !== null)) return { type: "proposer", fils };
+    }
+  }
+  throw new ActionRefusee("action_inconnue");
+}
+
+const avec = (p: Partie, action: Action, change: Partial<Partie>): Partie => ({ ...p, ...change, actions: [...p.actions, action] });
+
+function fouiller(a: Affaire, p: Partie, action: { type: "fouiller"; lieu: string }) {
+  const lieu = a.lieux.find((l) => l.id === action.lieu);
+  if (!lieu) throw new ActionRefusee("lieu_inconnu");
+  if (!lieuxOuverts(a, new Set(p.valides)).has(lieu.id)) throw new ActionRefusee("lieu_ferme");
+  const retour: Retour = { type: "fouille", lieu: lieu.id, nouvelles: [] };
+  if (p.fouilles.includes(lieu.id)) return { partie: p, retour };
+  const nouvelles = lieu.contient.filter((c) => !p.cartes.includes(c));
+  return { partie: avec(p, action, { cartes: [...p.cartes, ...nouvelles], fouilles: [...p.fouilles, lieu.id] }), retour: { ...retour, nouvelles } };
+}
+
+function interroger(a: Affaire, p: Partie, action: { type: "interroger"; qui: string }) {
+  if (!suspects(a).includes(action.qui)) throw new ActionRefusee("suspect_inconnu");
+  const retour: Retour = { type: "interrogatoire", qui: action.qui, nouvelles: [] };
+  if (p.interroges.includes(action.qui)) return { partie: p, retour };
+  const nouvelles = a.temoignages.filter((t) => t.qui === action.qui && !p.cartes.includes(t.id)).map((t) => t.id);
+  return { partie: avec(p, action, { cartes: [...p.cartes, ...nouvelles], interroges: [...p.interroges, action.qui] }), retour: { ...retour, nouvelles } };
+}
+
+function proposer(a: Affaire, p: Partie, action: { type: "proposer"; fils: Fil[] }) {
+  const taille = tailleTrio(a, p);
+  if (taille === 0) throw new ActionRefusee("plus_rien_a_trouver");
+  if (action.fils.length !== taille) throw new ActionRefusee("taille_trio");
+  for (const f of action.fils) {
+    if (!(RAISONS as readonly string[]).includes(f.raison)) throw new ActionRefusee("raison_inconnue");
+    if (f.de === f.vers) throw new ActionRefusee("meme_carte");
+    if (!p.cartes.includes(f.de) || !p.cartes.includes(f.vers)) throw new ActionRefusee("carte_absente");
+  }
+  const paires = action.fils.map((f) => [f.de, f.vers].sort().join("+"));
+  if (new Set(paires).size !== paires.length) throw new ActionRefusee("fil_en_double");
+  const valides = a.liens.filter((l) => p.valides.includes(l.n));
+  if (action.fils.some((f) => valides.some((l) => correspond(l, f.de, f.vers)))) throw new ActionRefusee("fil_deja_valide");
+
+  // Chaque fil doit tomber sur un lien different. Sinon : refus, sans dire pourquoi.
+  const trouves = action.fils.map((f) => a.liens.find((l) => !p.valides.includes(l.n) && correspond(l, f.de, f.vers)));
+  const liens = trouves.map((l) => l?.n);
+  if (liens.some((n) => n === undefined) || new Set(liens).size !== liens.length) {
+    const refus = p.refus + 1;
+    return { partie: avec(p, action, { refus }), retour: { type: "verdict", tient: false, gratuit: refus === 1 } as Retour };
+  }
+
+  const ids = new Set(a.lieux.map((l) => l.id));
+  const nouvelles: string[] = [];
+  const lieux: string[] = [];
+  for (const l of trouves) {
+    nouvelles.push(l!.donne);
+    for (const d of a.confrontations.find((c) => c.id === l!.donne)!.donne) (ids.has(d) ? lieux : nouvelles).push(d);
+  }
+  const partie = avec(p, action, {
+    cartes: [...p.cartes, ...nouvelles.filter((c) => !p.cartes.includes(c))],
+    valides: [...p.valides, ...(liens as number[])],
+    fils: [...p.fils, ...action.fils],
+  });
+  return { partie, retour: { type: "verdict", tient: true, liens: liens as number[], nouvelles, lieux } as Retour };
+}
+
+function boire(a: Affaire, p: Partie, action: { type: "boire" }) {
+  if (p.gorgees >= GORGEES) return { partie: p, retour: { type: "cafe", froid: true } as Retour };
+  const lien = lienPourCafe(a, p);
+  if (lien === null) throw new ActionRefusee("plus_rien_a_trouver");
+  const rang = p.indices.filter((i) => i.lien === lien).length;
+  const gorgees = p.gorgees + 1;
+  const partie = avec(p, action, { gorgees, indices: [...p.indices, { lien, rang }] });
+  return { partie, retour: { type: "cafe", froid: false, lien, rang, reste: GORGEES - gorgees } as Retour };
+}
+
+/** Joue une action. Ne modifie jamais `p`. Leve ActionRefusee si l'action est impossible. */
+export function jouer(a: Affaire, p: Partie, brute: Action): { partie: Partie; retour: Retour } {
+  const action = forme(brute);
+  switch (action.type) {
+    case "fouiller":
+      return fouiller(a, p, action);
+    case "interroger":
+      return interroger(a, p, action);
+    case "proposer":
+      return proposer(a, p, action);
+    case "boire":
+      return boire(a, p, action);
+  }
+}
+
+/** Retrouve une partie depuis son journal. Un journal trafique leve ActionRefusee. */
+export function rejouer(a: Affaire, actions: Action[]): Partie {
+  if (!Array.isArray(actions)) throw new ActionRefusee("action_inconnue");
+  return actions.reduce((p, action) => jouer(a, p, action).partie, nouvellePartie(a));
+}

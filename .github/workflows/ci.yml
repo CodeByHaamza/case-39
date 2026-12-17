@@ -1,0 +1,40 @@
+# Une affaire qui ne se resout pas ne part pas en ligne, et le jeu doit suivre ses regles.
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  affaire:
+    name: L'affaire se resout
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: python atelier/verifier.py
+
+  jeu:
+    name: Le jeu
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: jeu
+    steps:
+      - uses: actions/checkout@v7
+      # Les tests comparent le moteur a atelier/verifier.py : il faut Python.
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: jeu/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build

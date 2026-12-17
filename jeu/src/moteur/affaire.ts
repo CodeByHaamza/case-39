@@ -1,0 +1,115 @@
+/**
+ * Les types d'une affaire, calques sur affaire/the-last-note.json.
+ * Le moteur lit le fichier tel quel : aucun champ n'est ajoute ici.
+ */
+
+export const RAISONS = ["heure", "lieu", "objet"] as const;
+export type Raison = (typeof RAISONS)[number];
+
+export interface Personnage {
+  id: string;
+  nom: string;
+  age: number;
+  metier: string;
+  victime?: boolean;
+  ligne: string;
+  connu: string[];
+  signe: string;
+  /** Pour le meneur : la voix, ce qu'il veut, ce qu'il cache. Jamais envoye tel quel au joueur. */
+  jeu?: {
+    voix: string;
+    veut: string;
+    cache: string;
+    questions: [string, string][];
+  };
+}
+
+export interface Lieu {
+  id: string;
+  nom: string;
+  texte: string;
+  ferme?: boolean;
+  contient: string[];
+}
+
+export interface Indice {
+  id: string;
+  nom: string;
+  lieu: string;
+  texte: string;
+}
+
+export interface Temoignage {
+  id: string;
+  qui: string;
+  sujet: string;
+  texte: string;
+}
+
+export interface Confrontation {
+  id: string;
+  qui: string;
+  sujet: string;
+  texte: string;
+  /** Ce que la carte apporte : des documents, ou un lieu qui s'ouvre. */
+  donne: string[];
+}
+
+export interface PieceDocument {
+  id: string;
+  nom: string;
+  /** "depart", un lieu, ou la confrontation qui le donne. */
+  ou: string;
+}
+
+export interface Lien {
+  n: number;
+  a: string;
+  b: string[];
+  raison: Raison;
+  dire: string;
+  donne: string;
+  indices: [string, string, string];
+}
+
+export interface Affaire {
+  langue: "en" | "fr";
+  titre: string;
+  numero: number;
+  date: string;
+  club: string;
+  briefing: { entete: string; texte: string[]; signature: string };
+  personnages: Personnage[];
+  lieux: Lieu[];
+  indices: Indice[];
+  temoignages: Temoignage[];
+  confrontations: Confrontation[];
+  documents: PieceDocument[];
+  liens: Lien[];
+  verite: {
+    coupable: string;
+    resume: string;
+    chronologie: [string, string][];
+    pourquoi_pas: [string, string][];
+    epilogue: string[];
+    rate: string;
+  };
+  bareme: [string, string, number][];
+  rangs: [number, string][];
+  faits: {
+    changements: string[];
+    fin_solo: string;
+    mort: string[];
+    ailleurs: Record<string, { lieu: string; debut: string; fin: string; preuves: string[] }>;
+  };
+}
+
+/** Les personnes qu'on peut interroger : tout le monde sauf la victime. */
+export function suspects(a: Affaire): string[] {
+  return a.personnages.filter((p) => !p.victime).map((p) => p.id);
+}
+
+/** Toutes les cartes de l'affaire : indices, declarations, confrontations, documents. */
+export function toutesLesPieces(a: Affaire): Set<string> {
+  return new Set([...a.indices, ...a.temoignages, ...a.confrontations, ...a.documents].map((x) => x.id));
+}

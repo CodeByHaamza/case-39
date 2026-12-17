@@ -1,0 +1,99 @@
+/**
+ * Ce que le navigateur a le droit de voir, et rien d'autre.
+ * Jamais un lien, une verite, ce que cache un personnage, ni une carte pas encore trouvee :
+ * sinon F12 donne la solution (docs/3-technique.md). Le test de fuite le verifie sur toutes les parties.
+ */
+import type { Affaire } from "./affaire";
+import { GORGEES } from "./cafe";
+import { penalites, tailleTrio, type Fil, type Partie } from "./partie";
+import { lieuxOuverts } from "./regles";
+
+export type Genre = "indice" | "temoignage" | "confrontation" | "document";
+
+export interface Carte {
+  id: string;
+  genre: Genre;
+  titre: string;
+  texte?: string;
+  /** Qui parle : un suspect, l'agent Perrin, ou la salle. */
+  qui?: string;
+  /** Ou l'indice a ete trouve. */
+  lieu?: string;
+}
+
+export interface VuePersonnage {
+  id: string;
+  nom: string;
+  age: number;
+  metier: string;
+  victime: boolean;
+  ligne: string;
+  connu: string[];
+  signe: string;
+}
+
+export interface VueLieu {
+  id: string;
+  nom: string;
+  texte: string;
+  etat: "ferme" | "ouvert" | "fouille";
+}
+
+export interface VuePartie {
+  langue: Affaire["langue"];
+  titre: string;
+  date: string;
+  club: string;
+  briefing: Affaire["briefing"];
+  personnages: VuePersonnage[];
+  lieux: VueLieu[];
+  cartes: Carte[];
+  fils: Fil[];
+  liens: { trouves: number; total: number };
+  tailleTrio: number;
+  cafe: { reste: number; indices: string[] };
+  penalites: number;
+  fini: boolean;
+}
+
+function carte(a: Affaire, id: string): Carte {
+  const i = a.indices.find((x) => x.id === id);
+  if (i) return { id, genre: "indice", titre: i.nom, texte: i.texte, lieu: i.lieu };
+  const t = a.temoignages.find((x) => x.id === id);
+  if (t) return { id, genre: "temoignage", titre: t.sujet, texte: t.texte, qui: t.qui };
+  const c = a.confrontations.find((x) => x.id === id);
+  if (c) return { id, genre: "confrontation", titre: c.sujet, texte: c.texte, qui: c.qui };
+  const d = a.documents.find((x) => x.id === id);
+  if (d) return { id, genre: "document", titre: d.nom };
+  throw new Error(`carte inconnue : ${id}`);
+}
+
+export function vue(a: Affaire, p: Partie): VuePartie {
+  const ouverts = lieuxOuverts(a, new Set(p.valides));
+  const taille = tailleTrio(a, p);
+  return {
+    langue: a.langue,
+    titre: a.titre,
+    date: a.date,
+    club: a.club,
+    briefing: a.briefing,
+    personnages: a.personnages.map(({ id, nom, age, metier, victime, ligne, connu, signe }) => ({
+      id,
+      nom,
+      age,
+      metier,
+      victime: Boolean(victime),
+      ligne,
+      connu,
+      signe,
+    })),
+    lieux: a.lieux.map(({ id, nom, texte }) => ({ id, nom, texte, etat: p.fouilles.includes(id) ? "fouille" : ouverts.has(id) ? "ouvert" : "ferme" })),
+    cartes: p.cartes.map((id) => carte(a, id)),
+    fils: p.fils,
+    liens: { trouves: p.valides.length, total: a.liens.length },
+    tailleTrio: taille,
+    cafe: { reste: GORGEES - p.gorgees, indices: p.indices.map(({ lien, rang }) => a.liens.find((l) => l.n === lien)!.indices[rang]) },
+    penalites: penalites(p),
+    fini: taille === 0,
+  };
+}

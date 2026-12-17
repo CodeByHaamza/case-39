@@ -1,0 +1,53 @@
+"""Les douze documents en images, pour le jeu a l'ecran : une image par document.
+
+    python atelier/documents_jeu.py
+
+Memes pages que le kit papier (documents.tous), dans le meme gabarit que fabriquer.py.
+Quand deux documents partagent une page, on ne garde que le bloc de chacun : D10
+n'arrive qu'avec X2, il ne doit pas se voir sur l'image de D3.
+
+Les images vont dans jeu/documents/en/, hors de jeu/public : le serveur ne les donne
+qu'au joueur qui a trouve le document.
+"""
+from pathlib import Path
+
+from documents import tous
+
+ICI = Path(__file__).parent
+SORTIE = ICI.parent / "jeu" / "documents" / "en"
+
+# id -> (numero de page dans tous(), selecteur dans la page, ou None pour la page entiere)
+DECOUPE = {
+    "D1": (0, None), "D2": (1, None), "D3": (2, ".caisse"), "D10": (2, ".recu"), "D4": (3, None),
+    "D5": (4, ".decoupe"), "D6": (5, None), "D7": (6, ":scope > div:nth-of-type(1)"), "D9": (6, ":scope > div:nth-of-type(2)"),
+    "D8": (7, ":scope > div:nth-of-type(1)"), "D12": (7, ":scope > div:nth-of-type(2)"), "D11": (8, None),
+}
+
+
+def main():
+    from playwright.sync_api import sync_playwright
+    pages = tous()
+    SORTIE.mkdir(parents=True, exist_ok=True)
+    html = ICI / "_documents_jeu.html"
+    html.write_text('<!DOCTYPE html><html lang="en"><meta charset="utf-8"><title>Case 39, documents</title><link rel="stylesheet" href="style.css">'
+                    f'<style>@page{{size:210mm 297mm;margin:0}}.sans-marge{{padding:0}}</style><body>{"".join(pages)}</body></html>', encoding="utf-8")
+    try:
+        with sync_playwright() as p:
+            nav = p.chromium.launch(channel="chromium")
+            o = nav.new_page(device_scale_factor=1.6)
+            o.goto(html.as_uri())
+            o.evaluate("document.fonts.ready")
+            manque = o.evaluate("[...document.fonts].filter(f => f.status === 'error').map(f => f.family)")
+            assert not manque, f"polices introuvables : {manque}"
+            for id, (n, selecteur) in DECOUPE.items():
+                page = o.locator("section.page").nth(n)
+                cible = page.locator(selecteur).first if selecteur else page
+                cible.screenshot(path=str(SORTIE / f"{id}.jpg"), type="jpeg", quality=82, animations="disabled")
+                print(f"{id}.jpg, {(SORTIE / f'{id}.jpg').stat().st_size // 1024} Ko")
+            nav.close()
+    finally:
+        html.unlink()
+
+
+if __name__ == "__main__":
+    main()

@@ -27,7 +27,8 @@ Ce qui est marqué « prise » est dans l'affaire 1, mais rien n'est gravé : tu
 - [x] **La perle manquante.** Sur le portrait de Clara, il ne reste que la petite perle et une tige vide. Le joueur doit le voir tout seul.
 - [x] **Arthur, Victor, Miles et Sam.** Validés tels quels le 17 décembre 2026, avec l'inspecteur et Clara.
 - [ ] **L'âge du jeu.** Une strangulation, un chantage : plutôt 12 ans et plus ?
-- [ ] **Le mobile.** Miles tue pour une chanson volée. On doit le plaindre un peu. Si tu le veux plus froid, il faut changer la fin.
+- [x] **Le mobile.** Miles tue pour une chanson volée, et on doit le plaindre un peu. Gardé tel quel le 17 décembre 2026 : « comprendre et ne pas juger », comme Simenon.
+- [x] **La fin.** Une scène plutôt qu'un formulaire (17 décembre 2026) : on choisit qui confronter, on pose ses pièces une par une, et il craque. Voir [les maîtres](6-les-maitres.md).
 - [ ] **Le nom de Clara.** Klara Belinski, arrivée sans papiers. Ça dit quelque chose de 1934, à garder si tu l'assumes.
 
 ## Pour plus tard

@@ -1,10 +1,10 @@
 # La feuille de route
 
-Case 39 est un projet perso : il avance sur le temps libre, sans date. Une étape ne commence que si la précédente a donné envie. Les étapes 0 et 1 peuvent se faire en même temps.
+Case 39 est un projet perso : il avance sur le temps libre, sans date. Une étape ne commence que si la précédente a donné envie. Le test sur papier est abandonné (17 décembre 2026) : l'affaire sera testée à l'écran, à la fin de l'étape 1.
 
 | Étape | Ce qu'on obtient |
 | --- | --- |
-| 0. Le papier | L'affaire testée sur une table, par de vraies personnes |
+| 0. Le papier | L'affaire écrite, vérifiée, et un kit à imprimer |
 | 1. Le prototype | L'affaire jouable à l'écran : les zones, les suspects, le tableau en liège |
 | 2. Le serveur | Neo4j, l'API et Docker : le jeu tourne avec une seule commande |
 | 3. Le club | Le vrai jeu : le bureau, les lieux en pixel, les dialogues |
@@ -16,46 +16,57 @@ Case 39 est un projet perso : il avance sur le temps libre, sans date. Une étap
 - [x] Écrire l'affaire 1, et vérifier par programme qu'elle se résout d'une seule façon
 - [x] Choisir le style, dessiner et valider les six personnages
 - [x] Traduire l'affaire en anglais, refaire les cartes, les fiches et les documents
-- [ ] Imprimer en couleur, à 100 %, les cartes en recto verso, et découper
-- [ ] La faire jouer à une première personne, toi en meneur, puis à une deuxième
-- [ ] Remplir la fiche de test après chaque partie (dernière page du livret du meneur)
-- [ ] Corriger `affaire/the-last-note.json`, relancer `verifier.py` et `fabriquer.py`
+- [x] Relire ce que les maîtres du genre en disent : [les leçons](6-les-maitres.md), le 17 décembre 2026
 
-**Fini quand** quelqu'un l'a résolue sans qu'on lui souffle, et demande s'il y en a une autre.
+**Le test sur table est abandonné** le 17 décembre 2026. Il passe à l'écran, à la fin de l'étape 1. Le kit reste dans `imprimer/`, si l'envie revient.
 
 ## 1. Le prototype jouable
 
-Le but : savoir si tirer un fil à l'écran est agréable, sur la vraie affaire, avec ses vrais personnages.
+Le but : savoir si tirer un fil à l'écran est agréable, sur la vraie affaire, avec ses vrais personnages. C'est aussi le premier test de l'affaire, puisque le papier est abandonné.
 
-### Le socle
+Le jeu se code **en anglais et en français** dès le départ : le moteur lit les deux versions de l'affaire. Les autres langues, on verra plus tard.
 
-- [ ] Un dossier `jeu/` : Next.js, TypeScript, React Flow pour le tableau
+Quatre lots, et chacun finit par quelque chose à voir ou à tester.
+
+### Lot 1 : le moteur, sans écran
+
+- [x] Un dossier `jeu/` : Next.js, TypeScript
+- [x] Les règles de `verifier.py` en TypeScript, et des tests qui les comparent au Python sur toutes les parties possibles, dans les deux langues
+- [x] Les trios, et un ou deux fils acceptés quand il reste moins de trois liens à trouver
+- [x] Le café : trois gorgées, l'indice du lien le plus proche, de plus en plus net
+- [x] Les tests du moteur : un trio juste, un trio faux, une carte jamais donnée trop tôt
+- [x] La CI prête : `verifier.py`, le lint, les tests, le build
+
+
+### Lot 2 : le tableau, sans décor
+
 - [ ] Le serveur garde l'affaire : le navigateur ne reçoit une carte qu'une fois trouvée
-- [ ] Une partie par navigateur, gardée en mémoire, et une sauvegarde pour reprendre le lendemain
-- [ ] La CI prête dès le premier jour : `verifier.py`, le lint, les tests, le build
-- [ ] Les tests du moteur : un trio juste, un trio faux, une carte jamais donnée trop tôt
+- [ ] Une partie par navigateur, et une sauvegarde signée pour reprendre le lendemain
+- [ ] Les lieux et les suspects en simples boutons : fouiller fait tomber les cartes dans la pile
+- [ ] Punaiser et déplacer les cartes, tirer un fil rouge entre deux (React Flow)
+- [ ] Donner la raison (l'heure, le lieu ou l'objet) en voyant ce que dira l'inspecteur, et une phrase
+- [ ] Proposer par trois : « all three hold » ou « it doesn't hold », sans dire lequel cloche
+- [ ] Un trio juste donne ses cartes rouges, et ce qu'elles ouvrent
+- [ ] Le choix de la langue, anglais ou français
+- [ ] **Premier test** : une personne joue, on la regarde sans rien dire
 
-### Les zones
+### Lot 3 : le club
 
 - [ ] La carte du club de la maquette, avec ses cinq lieux cliquables
-- [ ] Fouiller un lieu fait tomber ses cartes dans la pile
 - [ ] La régie reste fermée jusqu'à la carte X4
-
-### Les personnages
-
 - [ ] Interroger un suspect : ses déclarations deviennent des cartes
 - [ ] Ses questions, avec sa voix, ses quatre visages et ses répliques
 - [ ] Sa quatrième humeur quand on touche à ce qu'il cache, et la phrase de Clara sur les masques avant le premier indice
 - [ ] Miles aimable jusqu'au bout : rien dans son jeu ne doit le désigner
 
-### Le tableau en liège
+### Lot 4 : la fin
 
-- [ ] Punaiser et déplacer les cartes, tirer un fil rouge entre deux
-- [ ] Donner la raison (l'heure, le lieu ou l'objet) et une phrase
-- [ ] Proposer par trois : « all three hold » ou « it doesn't hold », sans dire lequel cloche
-- [ ] Un trio juste donne ses cartes rouges, et ce qu'elles ouvrent
-- [ ] Le café : trois gorgées, trois pistes, puis « It's cold. Like you. »
-- [ ] Le rapport : qui, comment, pourquoi, une note sur 12 et un grade
+- [ ] Le café à l'écran : trois tasses, puis « It's cold. Like you. »
+- [ ] Le défi au lecteur : quand tout est sur le tableau, l'inspecteur le dit
+- [ ] La fin en scène : on choisit qui confronter, on pose ses pièces une par une, il craque ; la fin ratée si on s'est trompé
+- [ ] La note sur 12 et le grade
+- [ ] **Deuxième test**, avec deux personnes : noter où chacune bloque, et ce qui la fait accuser quelqu'un
+- [ ] Corriger `affaire/the-last-note.json`, relancer `verifier.py` et `fabriquer.py`
 
 **Fini quand** deux personnes l'ont finie à l'écran sans aide, et que tirer un fil fait plaisir même sans histoire autour.
 
@@ -113,7 +124,9 @@ Le but : savoir si tirer un fil à l'écran est agréable, sur la vraie affaire,
 ## Ce qui t'attend à décider
 
 - [ ] L'âge conseillé : une strangulation et un chantage, plutôt 12 ans et plus ?
-- [ ] Le mobile : Miles à plaindre un peu, ou plus froid ?
+- [x] Le mobile : Miles reste à plaindre (17 décembre 2026)
+- [x] La fin : une scène face au suspect qu'on choisit, plus un formulaire (17 décembre 2026)
+- [x] Les liens 1, 2 et 3 n'ont qu'une pièce : on attend le premier test avant d'en ajouter (17 décembre 2026)
 - [ ] Le vrai nom de Clara, Klara Belinski : à garder ?
 - [ ] L'hébergement, et la musique
 

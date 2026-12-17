@@ -2,7 +2,7 @@
 
 Un jeu d'enquête en film noir. New York n'est pas loin, on est en 1934, il pleut, et cent vingt personnes ont entendu jouer un mort.
 
-**Où on en est, le 16 décembre 2026 :** l'affaire 1 est écrite et s'imprime. Elle se joue sur une table, avant d'écrire une ligne de code. Reste à valider le chara design, puis à la faire jouer à quelqu'un.
+**Où on en est, le 16 décembre 2026 :** l'affaire 1 est écrite et s'imprime. Elle se joue sur une table, avant d'écrire une ligne de code. Reste à choisir un autre style pour les personnages (pixel art ou autre), puis à la faire jouer à quelqu'un.
 
 ## Jouer ce soir
 

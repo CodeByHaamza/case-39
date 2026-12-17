@@ -19,7 +19,7 @@ Ce qui est marqué « prise » est dans l'affaire 1, mais rien n'est gravé : tu
 ## À décider par toi
 
 - [ ] **Le nom.** « Dossier 34 » : le numéro et l'année. « Fil Rouge » est déjà un jeu de société d'enquête, et veut dire « projet d'école ». Aucun jeu trouvé au nom « Dossier 34 », mais la recherche était rapide : à refaire avant de publier quoi que ce soit.
-- [ ] **Le chara design.** La planche est prête, une case par personnage.
+- [ ] **Le chara design.** Première planche vue le 17 décembre 2026 : pas retenue, tu l'imaginais autrement. Piste : le pixel art, ou autre chose. Style à choisir avant de redessiner.
 - [ ] **L'âge du jeu.** Une strangulation, un chantage : plutôt 12 ans et plus ?
 - [ ] **Le mobile.** Miles tue pour une chanson volée. On doit le plaindre un peu. Si tu le veux plus froid, il faut changer la fin.
 - [ ] **Le nom de Clara.** Klara Belinski, arrivée sans papiers. Ça dit quelque chose de 1934, à garder si tu l'assumes.

@@ -22,9 +22,10 @@ Ce qui est marqué « prise » est dans l'affaire 1, mais rien n'est gravé : tu
 - [x] **La langue.** L'anglais, pour que tout le monde puisse jouer. Le kit papier est encore en français.
 - [x] **L'année.** 1934. Le 39 est le numéro du dossier.
 - [x] **Le style.** Décor pixel, visages à l'encre, dialogues en éclats, bureau en accueil et en pause (17 décembre 2026).
-- [x] **Clara.** Blonde, anglaises, robe et gants noirs, cigarette : redessinée d'après un exemple choisi.
-- [ ] **L'inspecteur.** Les mèches, la cicatrice ou le chapeau. La phrase « Le vôtre, c'est le chapeau » change avec lui.
-- [ ] **La perle manquante.** L'indice dit « Regardez bien le portrait de Clara », mais sur le dessin la boucle est entière. Le plus simple : n'y laisser que la petite cerise et la tige vide, pour que le joueur le voie tout seul.
+- [x] **Clara.** Cheveux blancs en anglaises, robe et gants noirs, cigarette, tout en noir et blanc. Elle resplendit, mais la ville l'a fatiguée.
+- [x] **L'inspecteur.** Les mèches et les lunettes rondes. Clara lui dit donc : « Le vôtre a des verres. » La cicatrice et le chapeau sont dans l'historique git (`156fda3`).
+- [x] **La perle manquante.** Sur le portrait de Clara, il ne reste que la petite perle et une tige vide. Le joueur doit le voir tout seul.
+- [ ] **Arthur, Victor, Miles et Sam.** Dessinés, à valider.
 - [ ] **L'âge du jeu.** Une strangulation, un chantage : plutôt 12 ans et plus ?
 - [ ] **Le mobile.** Miles tue pour une chanson volée. On doit le plaindre un peu. Si tu le veux plus froid, il faut changer la fin.
 - [ ] **Le nom de Clara.** Klara Belinski, arrivée sans papiers. Ça dit quelque chose de 1934, à garder si tu l'assumes.

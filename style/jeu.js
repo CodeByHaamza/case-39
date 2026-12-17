@@ -5,29 +5,26 @@ const bouton = (cl, txt, f) => { const b = h("button", cl, txt); b.type = "butto
 const calme = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const IMG = (n) => `img/${n}.webp`;
 
-/* ------------------------------------------------ les versions */
+/* ------------------------------------------------ les personnages */
 const PERSOS = {
-  i: {
-    nom: "L'inspecteur", reco: "m", d: "Tient un mensonge", v: {
-      m: ["Les mèches", "Lunettes rondes, mal rasé, il a dormi dans son manteau. Le plus proche de ta référence. Quand il tient un mensonge, ses deux verres s'allument.", "Yours has lenses."],
-      p: ["La cicatrice", "Cheveux plaqués, pas de lunettes, une balafre sur la joue. Plus dur, il a vécu. Quand il tient un mensonge, un point rouge s'allume dans ses yeux.", "Yours has a scar."],
-      h: ["Le chapeau", "Les mêmes lunettes, sous un feutre. Le plus film noir des trois, mais on lit moins ses émotions.", "Yours is the hat."],
-    },
-  },
-  c: {
-    nom: "Clara Bell", reco: "", d: "Esquive", v: {
-      "": ["", "Refaite d'après ton exemple : visage en cœur, anglaises blondes, deux cerises à l'oreille. Même encre que l'inspecteur : contour noir, aplats, trame, et le rouge gardé pour les lèvres, la boucle et la braise."],
-    },
-  },
+  i: { nom: "L'inspecteur", en: "Inspector", role: "C'est toi", rouge: "La braise de sa cigarette", d: "Tient un mensonge", fond: "g",
+    txt: "Lunettes rondes, mal rasé, il a dormi dans son manteau. La cigarette ne quitte pas sa lèvre, même quand il parle. Quand il tient un mensonge, ses deux verres s'allument." },
+  a: { nom: "Arthur Vance", en: "Arthur Vance", role: "38 ans, saxophoniste. La victime", rouge: "Un foulard, même en été", d: "Joue", fond: "g",
+    txt: "La vedette du Velours Noir. Veste blanche, moustache fine, et déjà fatigué d'être beau. On ne le croise que sur les photos et dans les souvenirs des autres." },
+  c: { nom: "Clara Bell", en: "Clara Bell", role: "31 ans, chanteuse", rouge: "Ses perles, qu'elle ne quitte jamais", d: "Esquive", fond: "r",
+    txt: "Elle brille encore, mais la ville l'a usée : paupières lourdes, cernes sous le maquillage, une mèche défaite. Elle ne sourit plus vraiment. Quand une question la gêne, elle regarde ailleurs." },
+  v: { nom: "Victor Moretti", en: "Victor Moretti", role: "54 ans, patron du club", rouge: "Un cigare, toujours le même", d: "Rit", fond: "r",
+    txt: "Col de fourrure, épingle à cravate, dent en or. La ville use tout le monde sauf lui, alors il sourit. Méfie-toi surtout quand il rit." },
+  m: { nom: "Miles K.", en: "Miles K.", role: "35 ans, pianiste et accordeur", rouge: "Un crayon derrière l'oreille", d: "Écoute", fond: "r",
+    txt: "Une veste trop grande, un diapason dans la poche, une voix douce. Sur la photo du club il est à gauche, un peu flou." },
+  s: { nom: "Sam", en: "Sam", role: "61 ans, barman", rouge: "Un nœud papillon, noué à la main", d: "S'inquiète", fond: "r",
+    txt: "Il était là avant le bar. Il essuie le même verre toute la nuit et il a vu passer tout le monde. Quand il lève les yeux du verre, c'est que la question compte." },
 };
-const CLE = "case39-persos", S = { i: "m", c: "" }, note = { i: "", c: "", r: "" }, choisi = {};
-const lire = (d) => {
-  if (!d || typeof d !== "object") return;
-  for (const q of "ic") { if (PERSOS[q].v[d.S?.[q]]) S[q] = d.S[q]; if (d.choisi?.[q]) choisi[q] = true; }
-  for (const q of "icr") if (typeof d.note?.[q] === "string") note[q] = d.note[q];
-};
+const TOUS = "iacvms", CLE = "case39-equipe", note = { r: "" };
+for (const q of TOUS) note[q] = "";
+const lire = (d) => { for (const q in note) if (typeof d?.note?.[q] === "string") note[q] = d.note[q]; };
 try { lire(JSON.parse(localStorage.getItem(CLE))); } catch { /* pas de memoire, tant pis */ }
-const garder = () => { try { localStorage.setItem(CLE, JSON.stringify({ S, note, choisi })); } catch { /* idem */ } };
+const garder = () => { try { localStorage.setItem(CLE, JSON.stringify({ note })); } catch { /* idem */ } };
 
 /* ------------------------------------------- le menage entre deux vues */
 const scene = $("#scene"), bureau = $("#bureau"), jeu = $("#jeu"), V = $("#vue"), menu = $("#menu"), hud = $("#hud"), lampe = $("#lampe"), dit = $("#dit");
@@ -128,11 +125,11 @@ if (!calme) requestAnimationFrame(tour);
 const ou = (n, x = .5, y = .5) => { const a = scene.getBoundingClientRect(), b = n.getBoundingClientRect(); return { x: (b.x + b.width * x - a.x) / a.width, y: (b.y + b.height * y - a.y) / a.height }; };
 
 /* ---------------------------------------------------- les portraits */
-const BRAISE = { i: [.783, .628], c: [.029, .536] };
+const BRAISE = { i: [.797, .633], c: [.029, .536], v: [.104, .54] };
 const portrait = (q) => {
-  const n = h("div", `por ${q === "i" ? "insp" : "clara"}`);
-  n.dataset.e = "a";
-  for (const e of "abcd") { const i = h("img"); i.src = IMG(`p-${q}${S[q]}-${e}`); i.alt = ""; n.append(i); }
+  const n = h("div", `por ${q === "i" ? "insp" : "autre"}`);
+  n.dataset.e = "a"; n.dataset.q = q;
+  for (const e of "abcd") { const i = h("img"); i.src = IMG(`p-${q}-${e}`); i.alt = ""; n.append(i); }
   let parle = false, pose = "a", m = 0;
   if (!calme) {
     tous(95, () => { if (parle) n.dataset.e = pose === "d" ? "d" : (m = (m + 1) % 5) % 2 ? "c" : "a"; });
@@ -152,12 +149,10 @@ const decouper = (txt) => {
 };
 
 /* ------------------------------------------------------ la ruelle */
-const insp = $("#sp-insp"), corps = $("i", insp), clara = $("#sp-clara");
+const insp = $("#sp-insp"), corps = $("i", insp);
 let arrive = 0;
-const habiller = () => {
-  corps.style.setProperty("--debout", `url(img/debout-i${S.i}.png)`); corps.style.setProperty("--marche", `url(img/marche-i${S.i}.png)`);
-  clara.style.backgroundImage = `url(img/debout-c${S.c}.png)`;
-};
+/** Celui qui attend sous le lampadaire. */
+const enFace = (q) => { $("#sp-clara").style.backgroundImage = `url(img/debout-${q}.png)`; };
 const placer = (x) => { insp.style.setProperty("--t", "0s"); insp.style.setProperty("--x", `${x}%`); void insp.offsetLeft; };
 const marcher = (x, puis) => {
   const la = insp.offsetLeft / jeu.clientWidth * 100, t = calme ? 0 : Math.abs(x - la) / 13;
@@ -174,30 +169,47 @@ $(".rue").addEventListener("click", (e) => {
 });
 const bPause = () => bouton("b-pause pixel", "Pause", () => aller("pause"));
 const rue = () => {
-  const p = bouton("parler", "", () => marcher(43, () => aller("dialogue")));
+  enFace("c");
+  const p = bouton("parler", "", () => marcher(43, () => { avec = "c"; aller("dialogue"); }));
   p.append(h("span", "pixel", "Talk")); p.setAttribute("aria-label", "Talk to Clara");
   hud.append(p, bPause(), h("p", "date pixel", "Sat. Nov. 17, 1934 · 11:52 PM"));
   source = () => (insp.classList.contains("marche") ? null : { ...ou(insp, .78, .23), n: 4 });
 };
 
 /* ------------------------------------------------------ le dialogue */
-const REPS = [
-  ["Where were you at eleven?", "At the bar. Ask Sam. He remembers everything I drink."],
-  ["Tell me about Arthur.", "He played with his eyes closed. I should have done the same."],
-  ["You're missing a pearl.", "…Am I. How careless of me.", true],
-];
+/* Pour chacun : sa premiere phrase, puis les questions. true : l'inspecteur tient quelque chose. "d" : l'autre change de visage. */
+const REPS = {
+  c: ["Everybody wears a mask in here, Inspector. Yours has lenses.", [
+    ["Where were you at eleven?", "At the bar. Ask Sam. He remembers everything I drink."],
+    ["Tell me about Arthur.", "He played with his eyes closed. I should have done the same."],
+    ["You're missing a pearl.", "…Am I. How careless of me.", true]]],
+  v: ["Make it quick, Inspector. In here even the silence belongs to me.", [
+    ["You owe people money.", "Investments! They take a while to grow.", "d"],
+    ["Who has a master key?", "Me. In my pocket. It stays there."],
+    ["What about Arthur's contract?", "Read it three times. It doesn't change."]]],
+  m: ["Evening, Inspector. Mind the piano, please. I just tuned it.", [
+    ["What do you do here?", "I tune the piano. I fix the speaker. Anything that makes noise."],
+    ["How long with Arthur?", "Six years. My name is on the poster too. Smaller."],
+    ["K. for what?", "Nobody ever asked.", "d"]]],
+  s: ["What'll it be, Inspector? We're all out of truth.", [
+    ["Where were you?", "Behind my bar. Ask the register, it talks better than I do."],
+    ["Did Arthur have enemies?", "He had admirers. Sometimes that's the same thing.", "d"],
+    ["Who holds the keys?", "The ledger's in the boss's office."]]],
+};
+let avec = "c";
 const dialogue = () => {
+  const L = avec; enFace(L);
   V.className = "dial";
-  const P = { c: portrait("c"), i: portrait("i") };
+  const P = { [L]: portrait(L), i: portrait("i") };
   const boite = h("div", "boite"), nom = h("strong", "nom"), txt = h("p", "txt"), reps = h("div", "reps");
-  txt.setAttribute("aria-hidden", "true"); boite.append(nom, txt); V.append(P.c.n, P.i.n, boite, reps);
+  txt.setAttribute("aria-hidden", "true"); boite.append(nom, txt); V.append(P[L].n, P.i.n, boite, reps);
   hud.append(bouton("ret-rue pixel", "Back", () => aller("rue")), bPause());
-  source = () => { const q = V.dataset.qui === "insp" ? "i" : "c", [x, y] = BRAISE[q]; return { ...ou(P[q].n, x, y), n: 11 }; };
+  source = () => { const q = V.dataset.qui === "insp" ? "i" : L; return BRAISE[q] ? { ...ou(P[q].n, ...BRAISE[q]), n: 11 } : null; };
   let saute = false;
   boite.addEventListener("click", () => { saute = true; });
   const dire = async (q, t) => {
-    const n = q === "c" ? "Clara Bell" : "Inspector";
-    V.dataset.qui = q === "i" ? "insp" : "clara"; saute = false;
+    const n = PERSOS[q].en;
+    V.dataset.qui = q === "i" ? "insp" : "autre"; saute = false;
     nom.replaceChildren(decouper(n.toUpperCase())); dit.textContent = `${n}: ${t}`; txt.textContent = "";
     P[q].parler(true);
     if (calme) txt.textContent = t;
@@ -215,25 +227,25 @@ const dialogue = () => {
   };
   const coupe = async () => {
     if (calme) return;
-    const c = h("div", "coupe"), i = h("img"); i.src = IMG(`p-i${S.i}-d`); i.alt = ""; c.append(i); V.append(c);
+    const c = h("div", "coupe"), i = h("img"); i.src = IMG("p-i-d"); i.alt = ""; c.append(i); V.append(c);
     await attendre(1250); c.remove();
   };
   const demander = () => {
     let pris = false;
-    boite.style.display = "none"; V.dataset.qui = "clara";
-    reps.replaceChildren(...REPS.map(([q, r, piege], i) => {
+    boite.style.display = "none"; V.dataset.qui = "autre";
+    reps.replaceChildren(...REPS[L][1].map(([q, r, piege], i) => {
       const b = bouton("", q, async () => {
         if (pris) return;
-        pris = true; reps.replaceChildren(); P.c.poser("a"); P.i.poser(piege ? "d" : "a");
-        if (piege) await coupe();
+        pris = true; reps.replaceChildren(); P[L].poser("a"); P.i.poser(piege === true ? "d" : "a");
+        if (piege === true) await coupe();
         boite.style.display = ""; await dire("i", q);
-        if (piege) P.c.poser("d");
-        await dire("c", r); demander();
+        if (piege) P[L].poser("d");
+        await dire(L, r); demander();
       });
       b.style.setProperty("--i", i); return b;
     }));
   };
-  void dire("c", `Everybody wears a mask in here, Inspector. ${PERSOS.i.v[S.i][2]}`).then(demander);
+  void dire(L, REPS[L][0]).then(demander);
 };
 
 /* -------------------------------------------------------- la carte */
@@ -336,7 +348,7 @@ const reglages = (retour) => {
 const LEGENDES = {
   accueil: "L'écran d'accueil. Passe sur les objets du bureau : « Continue » te fait plonger dans la photo. Dossiers, carnet et téléphone n'ont pas encore leur écran.",
   rue: "La ruelle. Clique au sol pour faire marcher l'inspecteur, « Talk » pour parler à Clara, « Pause » en haut à droite ou la touche Échap.",
-  dialogue: "Le dialogue en éclats. Essaie « You're missing a pearl. » pour voir ce qui se passe quand il tient quelque chose.",
+  dialogue: "Le dialogue en éclats. Avec Clara, essaie « You're missing a pearl. » pour voir ce qui se passe quand il tient quelque chose. Les trois autres suspects répondent aussi : bouton « Lui parler », plus bas.",
   carte: "La maquette du club. Clique sur la ruelle pour y retourner.",
   pause: "La pause. Le jeu se fige, la caméra recule, et ta partie devient une photo sur le bureau. « Resume » replonge dedans.",
   reglages: "Les réglages. Chaque cigarette est un curseur : plus elle est longue, plus c'est fort.",
@@ -358,7 +370,7 @@ const aller = async (but) => {
   if (ENJEU[but]) {
     const src = reprend && garde;
     source = null; hud.hidden = true; scene.dataset.ou = "jeu"; dernier = but;
-    if (!src) { vider(); stop(); if (but !== "rue") ENJEU[but](); else if (de === "accueil") placer(12); }
+    if (!src) { vider(); stop(); if (but !== "dialogue") enFace("c"); if (but !== "rue") ENJEU[but](); else if (de === "accueil") placer(12); }
     const apresCoup = src || source;
     source = null;
     if (surBureau) { eclairer("eteint"); await filmer("jeu", 1050); if (n !== occupe) return; }
@@ -390,49 +402,43 @@ const aller = async (but) => {
     scene.dataset.ou = "accueil"; await filmer("bureau", de === "reglages" ? 800 : 1300); if (n === occupe) objets(ACC, "");
   }
 };
-$("#vues").append(...VUES.map(([k, n]) => { const b = bouton("", n, () => aller(k)); b.dataset.v = k; return b; }));
+$("#vues").append(...VUES.map(([k, n]) => { const b = bouton("", n, () => { if (k === "dialogue") avec = "c"; aller(k); }); b.dataset.v = k; return b; }));
 addEventListener("keydown", (e) => {
   if (e.key !== "Escape" || !visible) return;
   if (ENJEU[ici]) aller("pause"); else if (ici === "pause") aller("retour"); else if (ici === "reglages") aller(depuis);
 });
 new ResizeObserver(poser).observe(scene);
 
-/* ------------------------------------------------------ les fiches */
-const HUM = [["a", "Calme"], ["c", "Parle"], ["b", "Ferme les yeux"], ["d", ""]];
-for (const q of "ic") {
-  const P = PERSOS[q], f = h("article", `fp ${q}`), tab = h("div", "tableau"), qui = h("div", "qui"), desc = h("p"), hum = h("div", "humeurs"), vs = h("div", "versions"), pied = h("div", "pied");
-  const grand = h("div", "por"), im = [..."abcd"].map(() => { const i = h("img"); i.alt = ""; return i; });
-  const co = h("img", "corps"), mi = h("div", "mini"), t = h("h3", "", P.nom);
-  grand.append(...im); tab.append(grand); pied.append(co, mi);
-  t.id = `f-${q}`; f.setAttribute("aria-labelledby", t.id);
-  let e = "a", m = 0;
-  const humeur = (x) => { e = x; grand.dataset.e = x === "c" && !calme ? "a" : x; [...hum.children].forEach((b) => b.setAttribute("aria-pressed", b.dataset.e === x)); };
-  hum.append(...HUM.map(([k, n]) => { const b = bouton("", n || P.d, () => humeur(k)); b.dataset.e = k; return b; }));
-  hum.setAttribute("role", "group"); hum.setAttribute("aria-label", "Ses humeurs");
-  if (!calme) setInterval(() => { if (e === "c" && !document.hidden) grand.dataset.e = (m = (m + 1) % 5) % 2 ? "c" : "a"; }, 95);
-  const maj = () => {
-    const v = S[q], [n, d] = P.v[v];
-    im.forEach((i, k) => { i.src = IMG(`p-${q}${v}-${"abcd"[k]}`); });
-    im[0].alt = n ? `${P.nom}, version « ${n} »` : P.nom; co.src = IMG(`corps-${q}${v}`); co.alt = `${P.nom} en pied`;
-    mi.style.backgroundImage = `url(img/${q === "i" ? "marche" : "debout"}-${q}${v}.png)`;
-    desc.textContent = d; [...vs.children].forEach((b) => b.setAttribute("aria-pressed", b.dataset.v === v));
+/* ------------------------------------------- la parade et la fiche */
+const parade = $("#parade"), F = $("#fiche"), dans = (cl) => $(cl, F);
+{
+  const G = dans(".por"), ims = [..."abcd"].map(() => { const n = h("img"); n.alt = ""; return n; });
+  const hum = dans(".humeurs"), mot = dans("textarea"), face = dans(".face"), parler = dans(".lui-parler");
+  let qui = "", e = "a", m = 0;
+  G.append(...ims);
+  const humeur = (x) => { e = x; G.dataset.e = x === "c" && !calme ? "a" : x; [...hum.children].forEach((b) => b.setAttribute("aria-pressed", b.dataset.e === x)); };
+  hum.append(...[["a", "Calme"], ["c", "Parle"], ["b", "Ferme les yeux"], ["d", ""]].map(([k, n]) => { const b = bouton("", n, () => humeur(k)); b.dataset.e = k; return b; }));
+  if (!calme) setInterval(() => { if (e === "c" && !document.hidden) G.dataset.e = (m = (m + 1) % 5) % 2 ? "c" : "a"; }, 95);
+  const montrer = (q) => {
+    const p = PERSOS[q]; qui = q;
+    for (const b of parade.querySelectorAll("button")) b.setAttribute("aria-pressed", b.dataset.q === q);
+    F.dataset.fond = p.fond;
+    ims.forEach((n, k) => { n.src = IMG(`p-${q}-${"abcd"[k]}`); }); ims[0].alt = p.nom;
+    dans("h3").textContent = p.nom; dans(".role").textContent = p.role; dans(".rouge").textContent = p.rouge; dans(".txt-f").textContent = p.txt;
+    hum.lastChild.textContent = p.d; humeur("a");
+    face.src = `img/debout-${q}.png`; face.alt = `${p.nom} en pixels`; $(".toi", F).hidden = q === "i";
+    parler.hidden = !REPS[q]; mot.value = note[q];
   };
-  vs.setAttribute("role", "group"); vs.setAttribute("aria-label", `Les versions : ${P.nom}`); vs.style.setProperty("--n", Object.keys(P.v).length);
-  vs.append(...Object.entries(P.v).map(([k, [n]]) => {
-    const b = bouton("", "", () => {
-      S[q] = k; choisi[q] = true; maj(); habiller(); garder();
-      if (ici === "dialogue") { ici = "rue"; aller("dialogue"); }
-    });
-    const c = h("span", "vig"), i = h("img"); i.src = IMG(`p-${q}${k}-a`); i.alt = ""; c.append(i);
-    b.dataset.v = k; b.append(c, h("strong", "", n));
-    if (k === P.reco) b.append(h("em", "", "Mon conseil"));
-    return b;
+  parade.append(...[...TOUS].map((q) => {
+    const b = bouton("", "", () => montrer(q)), i = h("img"); i.src = IMG(`corps-${q}`); i.alt = "";
+    b.dataset.q = q; b.append(i, h("strong", "", PERSOS[q].nom)); return b;
   }));
-  const l = h("label", "quoi", q === "i" ? "À changer chez lui" : "À changer chez elle"), ta = h("textarea");
-  ta.rows = 2; ta.maxLength = 600; ta.value = note[q]; ta.placeholder = q === "i" ? "Plus jeune, la cigarette en moins…" : "La bouche plus sérieuse, les gants plus courts…";
-  ta.addEventListener("input", () => { note[q] = ta.value; garder(); });
-  l.append(ta); qui.append(t, ...(Object.keys(P.v).length > 1 ? [vs] : []), desc, hum, pied, l); f.append(tab, qui); $("#fiches").append(f);
-  maj(); humeur("a");
+  mot.addEventListener("input", () => { note[qui] = mot.value; garder(); });
+  parler.addEventListener("click", () => {
+    avec = qui; if (ici === "dialogue") ici = "rue";
+    scene.scrollIntoView({ behavior: calme ? "auto" : "smooth", block: "start" }); void aller("dialogue");
+  });
+  montrer("c");
 }
 
 /* ---------------------------------------------------------- l'avis */
@@ -440,17 +446,13 @@ const R = $("#remarque");
 R.value = note.r;
 R.addEventListener("input", () => { note.r = R.value; garder(); });
 $("#copier").addEventListener("click", () => {
-  const t = ["Case 39, mes personnages :"];
-  for (const q of "ic") {
-    if (q === "i") t.push(`- L'inspecteur : ${PERSOS.i.v[S.i][0]}${choisi.i ? "" : " (ton conseil, je n'ai pas changé)"}`);
-    else t.push(`- Clara Bell : ${note.c.trim() ? "presque" : "je garde"}`);
-    if (note[q].trim()) t.push(`  À changer : ${note[q].trim()}`);
-  }
-  if (note.r.trim()) t.push(`Remarque : ${note.r.trim()}`);
+  const t = ["Case 39, mon avis sur les personnages :"];
+  for (const q of TOUS) t.push(`- ${PERSOS[q].nom} : ${note[q].trim() || "je garde"}`);
+  if (note.r.trim()) t.push(`Le reste : ${note.r.trim()}`);
   const c = $("#copie"), txt = t.join("\n");
   const rate = () => { R.value = txt; R.focus(); R.select(); c.textContent = "Ton navigateur refuse la copie : le texte est sélectionné au-dessus, copie-le à la main."; };
   try { navigator.clipboard.writeText(txt).then(() => { c.textContent = "Copié. Colle ça dans notre conversation."; }, rate); } catch { rate(); }
 });
 
-habiller(); placer(12); poser(); aller("accueil");
+placer(12); poser(); aller("accueil");
 }

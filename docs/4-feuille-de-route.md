@@ -10,8 +10,9 @@ Une étape ne commence que si la précédente a donné envie.
 - [x] Vérifier par programme qu'elle se résout, et d'une seule façon
 - [x] Choisir le style : décor, dialogue, carte, menus, année
 - [x] Redessiner Clara
-- [ ] **Choisir l'inspecteur** dans [style/index.html](../style/index.html), puis accorder la phrase de Clara sur les masques
-- [ ] Dessiner Arthur, Victor, Miles et Sam dans le même trait
+- [x] Choisir l'inspecteur, et accorder la phrase de Clara sur les masques
+- [x] Dessiner Arthur, Victor, Miles et Sam dans le même trait
+- [ ] **Valider ces quatre-là** dans [style/index.html](../style/index.html)
 - [ ] Traduire l'affaire en anglais, puis refaire les cartes et les fiches
 - [ ] Imprimer et découper, une fois les dessins refaits
 - [ ] La faire jouer à une première personne, puis à une deuxième
@@ -46,7 +47,7 @@ Après les soutenances (4 et 5 février 2027) et le dossier Polytech.
 
 ## 4. La finition
 
-- [ ] Les quatre humeurs par portrait
+- [x] Les quatre humeurs par portrait
 - [ ] Les voix, la musique, la pluie
 - [ ] Le trait rouge de la fin
 - [ ] Les clins d'œil

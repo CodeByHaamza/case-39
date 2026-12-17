@@ -4,7 +4,7 @@ Un jeu d'enquête en film noir. New York n'est pas loin, on est en 1934, il pleu
 
 **Où on en est, le 17 décembre 2026 :** l'affaire 1 est écrite et s'imprime. Elle se joue sur une table, avant d'écrire une ligne de code. Le jeu s'appelle maintenant **Case 39** (avant : « Dossier 34 ») et il sera **en anglais**, pour que tout le monde puisse y jouer.
 
-**Le style est choisi.** [style/index.html](style/index.html) est une maquette qui se joue : le bureau en écran d'accueil et de pause, la ruelle, un dialogue, la carte du club, les réglages. Clara est dessinée. **Ce qui attend un choix :** l'inspecteur, entre trois versions.
+**Le style est choisi.** [style/index.html](style/index.html) est une maquette qui se joue : le bureau en écran d'accueil et de pause, la ruelle, un dialogue, la carte du club, les réglages. Les six personnages sont dessinés, et les quatre suspects répondent déjà à quelques questions d'essai. **Ce qui attend un avis :** Arthur, Victor, Miles et Sam.
 
 ## Jouer ce soir
 
@@ -30,13 +30,14 @@ Si tu veux faire jouer quelqu'un, ne lui montre pas ce dossier. La solution est 
 
 ## Voir la maquette
 
-Ouvrir [style/index.html](style/index.html) dans un navigateur. Le bouton « Copier mes choix » donne un texte à coller dans la conversation.
+Ouvrir [style/index.html](style/index.html) dans un navigateur. Le bouton « Copier mon avis » donne un texte à coller dans la conversation.
 
-Les personnages sont dessinés en code dans [style/sources/encre/](style/sources/encre/) : `clara.py`, `insp.py`, et `corps.py` pour les corps entiers. Les visages des petits sprites sont posés pixel par pixel dans `pixels.py`.
+Les personnages sont dessinés en code dans [style/sources/encre/](style/sources/encre/) : un fichier par visage (`insp.py`, `arthur.py`, `clara.py`, `victor.py`, `miles.py`, `sam.py`), `corps.py` pour les corps entiers, `ville.py` pour la ville derrière eux. Les visages des petits sprites sont posés pixel par pixel dans `pixels.py`.
 
 ```sh
 pip install playwright pillow numpy
-python style/sources/encre/export.py   # refait toutes les images des personnages
+python style/sources/encre/export.py           # refait toutes les images des personnages
+python style/sources/encre/export.py sprites   # seulement les petits en pixels
 ```
 
 Les décors viennent des autres fichiers de [style/sources/](style/sources/). La première page, avec les six styles proposés, est dans l'historique git (`d931b58`).

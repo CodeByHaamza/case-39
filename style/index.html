@@ -9,7 +9,7 @@
 <main>
 <header>
   <h1>Case 39</h1>
-  <p>Tes choix sont dedans et ça se joue : clique dans la ruelle, parle à Clara, mets en pause. Plus bas, les deux personnages en grand.</p>
+  <p>Tes choix sont dedans et ça se joue : clique dans la ruelle, parle aux suspects, mets en pause. Plus bas, toute l'équipe en grand.</p>
 </header>
 <section aria-label="La maquette du jeu">
   <div class="scene" id="scene" lang="en">
@@ -34,9 +34,24 @@
 </section>
 
 <section class="persos" aria-labelledby="t-persos">
-  <h2 id="t-persos">Les deux premiers visages</h2>
-  <p class="chapo">Dessinés à l'encre en grand, posés en pixels dans le décor. Clara suit ton exemple, l'inspecteur attend ton choix entre trois versions. Les autres suspects suivront dans le même trait.</p>
-  <div id="fiches"></div>
+  <h2 id="t-persos">Qui est dans la pièce</h2>
+  <p class="chapo">Six visages, une ville qui les use. Noir, blanc, et un seul rouge chacun. Clique sur l'un d'eux pour l'amener sous la lampe.</p>
+  <div class="parade" id="parade" role="group" aria-label="Choisir un personnage">
+    <i class="toise" style="--p:.95" data-t="6'0&quot;" aria-hidden="true"></i><i class="toise" style="--p:.79" data-t="5'0&quot;" aria-hidden="true"></i><i class="toise" style="--p:.633" data-t="4'0&quot;" aria-hidden="true"></i><i class="toise" style="--p:.475" data-t="3'0&quot;" aria-hidden="true"></i>
+  </div>
+  <article class="fp" id="fiche" aria-live="polite" aria-labelledby="f-nom">
+    <div class="tableau"><div class="por" data-e="a"></div></div>
+    <div class="qui">
+      <h3 id="f-nom"></h3>
+      <p class="role"></p>
+      <p class="txt-f"></p>
+      <p class="signe"><span class="rouge"></span></p>
+      <div class="humeurs" role="group" aria-label="Ses humeurs"></div>
+      <div class="pied"><img class="toi" src="img/debout-i.png" alt=""><img class="face" alt=""></div>
+      <button class="lui-parler" type="button">Lui parler dans le jeu</button>
+      <label class="quoi">À changer<textarea rows="2" maxlength="600" placeholder="Plus vieux, un chapeau, une autre expression…"></textarea></label>
+    </div>
+  </article>
 </section>
 
 <section class="fin" aria-labelledby="t-fin">
@@ -44,7 +59,8 @@
     <h2 id="t-fin">Ce qui est décidé</h2>
     <dl>
       <div><dt>Décor</dt><dd>Pixel noir</dd></div>
-      <div><dt>Personnages</dt><dd>À l'encre en grand, en pixels dans le décor</dd></div>
+      <div><dt>Personnages</dt><dd>À l'encre, noir et blanc, un seul rouge</dd></div>
+      <div><dt>La ville</dt><dd>Sombre, corrompue, sous la pluie</dd></div>
       <div><dt>Dialogues</dt><dd>Éclats, à la Persona</dd></div>
       <div><dt>Carte</dt><dd>Maquette du club</dd></div>
       <div><dt>Accueil et pause</dt><dd>Le bureau</dd></div>
@@ -55,8 +71,8 @@
   <div>
     <label for="remarque">Une remarque sur le reste</label>
     <textarea id="remarque" rows="5" maxlength="1500" placeholder="La transition plus lente, le bureau plus sombre…"></textarea>
-    <button id="copier" type="button">Copier mes choix</button>
-    <p id="copie" role="status">Colle-les ensuite dans notre conversation.</p>
+    <button id="copier" type="button">Copier mon avis</button>
+    <p id="copie" role="status">Colle-le ensuite dans notre conversation.</p>
   </div>
 </section>
 </main>

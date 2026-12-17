@@ -14,13 +14,14 @@ Chaque affaire est un épisode. La première s'appelle *La Dernière Note*.
 ## À quoi ça ressemble
 
 - **Le décor est en pixel art**, en noir et gris, avec la pluie par-dessus. Le rouge est la seule couleur franche.
-- **Les visages sont à l'encre.** Contour noir épais, aplats, trame de points, comme un comics. En grand dans les dialogues, en petits pixels dans le décor.
+- **Les visages sont à l'encre.** Contour noir épais, aplats, trame de points, comme un comics, en noir et blanc. En grand dans les dialogues, en petits pixels dans le décor.
 - **Les dialogues sont en éclats** : un panneau rouge, une boîte noire de travers, un nom en lettres découpées, les réponses qui claquent.
 - **Le bureau de l'inspecteur est l'écran d'accueil et la pause.** Chaque objet est une entrée du menu. La partie en cours est une photo posée dessus : on plonge dedans pour jouer, la caméra recule pour faire pause.
 - **Les réglages sont des cigarettes**, plus longues ou plus courtes. La carte est une maquette du club.
 - **Un store vénitien** décide de ce qu'on voit d'un visage : toujours le regard.
-- **Un rouge par personnage.** Arthur, le foulard. Clara, les lèvres et la boucle d'oreille. Victor, le cigare. Miles, le crayon. Sam, le nœud papillon. La première planche, [imprimer/0-chara-design.pdf](../imprimer/0-chara-design.pdf), **n'est pas retenue**. Clara est refaite ; l'inspecteur attend un choix entre trois versions ; Arthur, Victor, Miles et Sam suivront dans le même trait.
-- **Quatre humeurs par portrait** : calme, parle, ferme les yeux, et une quatrième qui trahit quelque chose. Clara esquive du regard ; l'inspecteur a les verres qui s'allument quand il tient un mensonge.
+- **Un rouge par personnage.** Arthur, le foulard. Clara, les lèvres et la perle qui lui reste. Victor, le cigare. Miles, le crayon. Sam, le nœud papillon. La première planche, [imprimer/0-chara-design.pdf](../imprimer/0-chara-design.pdf), **n'est pas retenue** : les visages sont maintenant ceux de [style/index.html](../style/index.html).
+- **La ville est sombre et corrompue, et ça se voit sur les visages.** Clara brille encore mais elle est usée : jamais de vrai sourire, des cernes, une mèche défaite. L'inspecteur dort dans son manteau, Sam et Miles portent leur fatigue. Le seul qui sourit, c'est Victor : riche, en fourrure, il n'a pas les soucis des petites gens. Derrière eux, des immeubles, des fils, la pluie.
+- **Quatre humeurs par portrait** : calme, parle, ferme les yeux, et une quatrième qui trahit quelque chose. Clara esquive du regard ; l'inspecteur a les verres qui s'allument quand il tient un mensonge ; Victor rit ; Sam lève les yeux de son verre ; Miles écoute ; Arthur joue.
 - **Le rouge n'est jamais le seul signal.** Un fil validé devient aussi plus épais, pour les daltoniens.
 
 ## Ce qu'on entend
@@ -44,6 +45,6 @@ Chaque affaire est un épisode. La première s'appelle *La Dernière Note*.
 ## Les clins d'œil
 
 - **Le Rubik's Cube** dans le bureau de l'inspecteur : « Des couleurs… je comprends pas ce truc. On dirait du bruit pour les yeux. »
-- **Le masque**, si on parle à Clara avant d'avoir rien trouvé : « Tout le monde porte un masque ici, inspecteur. Le vôtre, c'est le chapeau. »
+- **Le masque**, si on parle à Clara avant d'avoir rien trouvé : « Tout le monde porte un masque ici, inspecteur. Le vôtre a des verres. »
 - **`MATCH (n) RETURN n`** dans la recherche du carnet : « Ici on résout les affaires à l'ancienne, pas en tricotant la base de données. »
 - **Cinq clics sur un objet banal**, et l'inspecteur s'agace.

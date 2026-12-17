@@ -14,6 +14,9 @@ interface Props {
   t: Textes;
   noms: Map<string, string>;
   surTableau: boolean;
+  /** Les autres cartes du tableau, pour tirer un fil sans souris. */
+  autres: { id: string; titre: string }[];
+  onRelier: (vers: string) => void;
   /** Faux si un fil part de cette carte : on ne la decroche pas. */
   detachable: boolean;
   onFermer: () => void;
@@ -29,14 +32,17 @@ export function Lecture({
   t,
   noms,
   surTableau,
+  autres,
   detachable,
   onFermer,
   onPunaiser,
   onDepunaiser,
   onTirer,
+  onRelier,
 }: Props) {
   // undefined : en chargement ; null : refusee ; sinon l'URL locale de l'image.
   const [img, setImg] = useState<string | null | undefined>(undefined);
+  const [vers, setVers] = useState("");
 
   useEffect(() => {
     if (carte.genre !== "document") return;
@@ -75,6 +81,22 @@ export function Lecture({
           // eslint-disable-next-line @next/next/no-img-element
           <img src={img} alt={carte.titre} className={styles.image} />
         ))}
+      {surTableau && autres.length > 0 && (
+        <div className={styles.relierA}>
+          <label htmlFor="relier-a">{t.relierA}</label>
+          <select id="relier-a" value={vers} onChange={(e) => setVers(e.target.value)}>
+            <option value="" />
+            {autres.map((a) => (
+              <option key={a.id} value={a.id}>
+                {a.titre}
+              </option>
+            ))}
+          </select>
+          <button disabled={!vers} onClick={() => onRelier(vers)}>
+            {t.relier}
+          </button>
+        </div>
+      )}
       <div className={styles.boutons}>
         {!surTableau && <button onClick={onPunaiser}>{t.punaiser}</button>}
         {surTableau && <button onClick={onTirer}>{t.tirer}</button>}

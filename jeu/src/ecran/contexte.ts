@@ -13,6 +13,15 @@ export interface ContexteTableau {
   /** La carte d'ou part le fil qu'on tire, s'il y en a un. */
   tirage: string | null;
   t: Textes;
+  /** Ouvre une carte : pour le clavier, puisque le clic sur un noeud ne vient que de la souris. */
+  ouvrir: (id: string) => void;
 }
 
 export const Contexte = createContext<ContexteTableau | null>(null);
+
+/** Le debut d'un texte, coupe sur un mot. */
+export function apercu(texte: string, max = 110): string {
+  if (texte.length <= max) return texte;
+  const coupe = texte.slice(0, max);
+  return `${coupe.slice(0, coupe.lastIndexOf(" "))}…`;
+}

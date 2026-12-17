@@ -140,3 +140,50 @@ test("une sauvegarde d'une autre version de l'affaire : un message, et une nouve
   await page.getByRole("button", { name: "To work" }).click();
   await expect(page.getByRole("status")).toContainText("The case file changed since your last visit.");
 });
+
+test("on tire un fil au clavier, sans souris", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "To work" }).click();
+  await expect(page.getByRole("heading", { name: "How it works" })).toHaveCount(0);
+  await page.getByRole("button", { name: "The Captain's letter" }).click();
+  await expect(page.getByRole("heading", { name: "How it works" })).toBeVisible();
+  await page.keyboard.press("Escape");
+
+  for (const id of ["D1", "D2"]) await punaiser(page, id);
+  await noeud(page, "D1").getByRole("button", { name: "Read" }).focus();
+  await page.keyboard.press("Enter");
+  await page.getByLabel("Pull a thread to…").selectOption({ label: titre(en, "D2") });
+  await page.getByRole("button", { name: "Pull", exact: true }).click();
+  await page.getByLabel("The time").check();
+  await page.getByRole("button", { name: "Pin the thread" }).click();
+  await expect(page.getByRole("heading", { name: "Threads ready: 1 / 3" })).toBeVisible();
+});
+
+test.describe("sur un telephone", () => {
+  test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+
+  test("on fouille dans un onglet, on tire un fil au doigt dans l'autre", async ({ page }) => {
+    await page.goto("/");
+    await page.getByRole("button", { name: "To work" }).tap();
+    await page.getByRole("button", { name: "Search: The main room" }).tap();
+    await expect(page.getByRole("status")).toContainText("New:");
+
+    await page.getByRole("button", { name: /^Board/ }).tap();
+    await expect(page.getByRole("button", { name: "Search: The main room" })).toBeHidden();
+    for (const id of ["T9", "D2"]) {
+      await pile(page)
+        .getByRole("button", { name: titre(en, id) })
+        .tap();
+      await page.getByRole("button", { name: "Pin to the board" }).tap();
+    }
+    await noeud(page, "T9").tap();
+    await page.getByRole("button", { name: "Pull a thread from here" }).tap();
+    await noeud(page, "D2").tap();
+    await page.getByLabel("The time").check();
+    await page.getByRole("button", { name: "Pin the thread" }).tap();
+    await expect(page.locator(".react-flow__edge")).toHaveCount(1);
+
+    await page.getByRole("button", { name: "Investigate" }).tap();
+    await expect(page.getByRole("heading", { name: "Threads ready: 1 / 3" })).toBeVisible();
+  });
+});

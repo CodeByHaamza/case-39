@@ -3,7 +3,28 @@
 .ecran {
   display: grid;
   grid-template-columns: 21rem 1fr;
+  grid-template-rows: auto 1fr;
   height: 100vh;
+  height: 100dvh;
+}
+
+.ecran > .bandeau {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.ecran > .panneau {
+  grid-column: 1;
+  grid-row: 1 / 3;
+}
+
+.ecran > .centre {
+  grid-column: 2;
+  grid-row: 2;
+}
+
+.onglets {
+  display: none;
 }
 
 .attente {
@@ -304,6 +325,34 @@
   background: #cfc6b0;
 }
 
+.apercu {
+  display: none;
+  margin-top: 0.4rem;
+  font-size: 0.72rem;
+  line-height: 1.35;
+  opacity: 0.85;
+}
+
+.carte:hover .apercu,
+.carte:focus-within .apercu {
+  display: block;
+}
+
+/* Invisible a la souris, il apparait quand on arrive au clavier. */
+.lireClavier {
+  position: absolute;
+  right: 0.3rem;
+  bottom: 0.3rem;
+  opacity: 0;
+  border: 1px solid #1c1a17;
+  background: #f4efe3;
+  font-size: 0.7rem;
+}
+
+.lireClavier:focus-visible {
+  opacity: 1;
+}
+
 .choisie {
   outline: 3px solid #c8102e;
   outline-offset: 3px;
@@ -374,6 +423,27 @@
   font-style: italic;
 }
 
+.relierA {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  margin-top: 0.8rem;
+}
+
+.relierA select {
+  font: inherit;
+  background: #0c0b0a;
+  color: #e9e6df;
+  border: 1px solid #4a433b;
+  max-width: 22rem;
+}
+
+.regles {
+  margin: 0.4rem 0 0;
+  padding-left: 1.2rem;
+  line-height: 1.5;
+}
+
 .paire {
   font-weight: bold;
 }
@@ -406,12 +476,61 @@
 @media (max-width: 800px) {
   .ecran {
     grid-template-columns: 1fr;
-    grid-template-rows: auto 70vh;
-    height: auto;
+    grid-template-rows: auto 1fr auto;
+  }
+
+  .ecran > .bandeau,
+  .ecran > .panneau,
+  .ecran > .centre {
+    grid-column: 1;
+  }
+
+  .ecran > .bandeau {
+    grid-row: 1;
+  }
+
+  .ecran > .panneau,
+  .ecran > .centre {
+    grid-row: 2;
+    min-height: 0;
+  }
+
+  .ecran[data-onglet="enquete"] > .centre,
+  .ecran[data-onglet="tableau"] > .panneau {
+    display: none;
   }
 
   .panneau {
     border-right: none;
-    border-bottom: 1px solid #2a2622;
+  }
+
+  .pile {
+    max-height: 30vh;
+  }
+
+  .onglets {
+    display: flex;
+    grid-row: 3;
+    border-top: 1px solid #2a2622;
+    background: #12100e;
+  }
+
+  .onglets button {
+    flex: 1;
+    padding: 0.9rem;
+    border: none;
+    background: none;
+    color: #a89f91;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .onglets button[aria-pressed="true"] {
+    color: #e9e6df;
+    box-shadow: inset 0 3px 0 #c8102e;
+  }
+
+  .compte {
+    color: #c8102e;
   }
 }

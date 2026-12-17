@@ -20,7 +20,8 @@ export default defineConfig({
     : {
         command: `npm run build && npx next start -p ${PORT}`,
         url: `http://localhost:${PORT}/api/sante`,
-        reuseExistingServer: !CI,
+        // Jamais un serveur deja lance : il pourrait servir un vieux build.
+    reuseExistingServer: false,
         timeout: 240_000,
         env: { CASE39_SECRET: SECRET_E2E },
       },

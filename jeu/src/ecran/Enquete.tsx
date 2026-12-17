@@ -36,6 +36,7 @@ export default function Enquete() {
   const [lettre, setLettre] = useState(false);
   const [tirage, setTirage] = useState<string | null>(null);
   const [choix, setChoix] = useState<{ de: string; vers: string } | null>(null);
+  const [onglet, setOnglet] = useState<"enquete" | "tableau">("enquete");
   const t = TEXTES[langue];
 
   // Une seule requete a la fois, et toujours avec la derniere sauvegarde : sinon une reponse
@@ -116,7 +117,7 @@ export default function Enquete() {
     [vue],
   );
   const titre = (id: string) => cartes.get(id)?.titre ?? id;
-  const contexte = useMemo<ContexteTableau>(() => ({ cartes, noms, tirage, t }), [cartes, noms, tirage, t]);
+  const contexte = useMemo<ContexteTableau>(() => ({ cartes, noms, tirage, t, ouvrir: setLecture }), [cartes, noms, tirage, t]);
 
   const aretes = useMemo<Edge[]>(() => {
     const sur = new Set(noeuds.map((n) => n.id));
@@ -227,7 +228,16 @@ export default function Enquete() {
 
   return (
     <Contexte value={contexte}>
-      <div className={styles.ecran}>
+      <div className={styles.ecran} data-onglet={onglet}>
+        <div className={styles.bandeau} role="status" aria-live="polite">
+          {tirage ? (
+            <>
+              {t.choisirCible} <button onClick={() => setTirage(null)}>{t.annuler}</button>
+            </>
+          ) : (
+            message
+          )}
+        </div>
         <Panneau
           vue={vue}
           t={t}
@@ -246,15 +256,6 @@ export default function Enquete() {
         />
 
         <main className={styles.centre}>
-          <div className={styles.bandeau} role="status" aria-live="polite">
-            {tirage ? (
-              <>
-                {t.choisirCible} <button onClick={() => setTirage(null)}>{t.annuler}</button>
-              </>
-            ) : (
-              message
-            )}
-          </div>
           <h2 className={styles.cache}>{t.tableau}</h2>
           <Tableau
             noeuds={noeuds}
@@ -283,6 +284,17 @@ export default function Enquete() {
             )}
           </section>
         </main>
+
+        {/* Sur un telephone, un onglet a la fois : l'enquete ou le tableau. */}
+        <nav className={styles.onglets} aria-label={t.onglets}>
+          <button aria-pressed={onglet === "enquete"} onClick={() => setOnglet("enquete")}>
+            {t.ongletEnquete}
+          </button>
+          <button aria-pressed={onglet === "tableau"} onClick={() => setOnglet("tableau")}>
+            {t.ongletTableau}
+            {pile.length > 0 && <span className={styles.compte}> {pile.length}</span>}
+          </button>
+        </nav>
       </div>
 
       {lue && (
@@ -294,6 +306,11 @@ export default function Enquete() {
           t={t}
           noms={noms}
           surTableau={noeuds.some((n) => n.id === lue.id)}
+          autres={noeuds.filter((n) => n.id !== lue.id).map((n) => ({ id: n.id, titre: titre(n.id) }))}
+          onRelier={(vers) => {
+            setLecture(null);
+            relier(lue.id, vers);
+          }}
           detachable={!tenueParUnFil(lue.id)}
           onFermer={() => setLecture(null)}
           onPunaiser={() => {
@@ -322,6 +339,14 @@ export default function Enquete() {
             ))}
             <p className={styles.signature}>{vue.briefing.signature}</p>
           </article>
+          <section aria-labelledby="regles">
+            <h2 id="regles">{t.regleTitre}</h2>
+            <ul className={styles.regles}>
+              {t.regles.map((r) => (
+                <li key={r}>{r}</li>
+              ))}
+            </ul>
+          </section>
           <div className={styles.boutons}>
             <button onClick={() => setLettre(false)}>{t.auTravail}</button>
           </div>

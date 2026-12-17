@@ -1,2 +1,7 @@
 __pycache__/
 atelier/_*.html
+
+# Les secrets locaux
+.env
+.env.*
+!.env.example

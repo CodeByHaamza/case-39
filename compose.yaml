@@ -1,0 +1,22 @@
+# Le jeu en local, comme en production : docker compose up --build -d
+# Le secret vient de .env (copie .env.example). Sans lui, compose refuse de demarrer.
+services:
+  jeu:
+    build:
+      context: .
+      args:
+        VERSION: ${CASE39_VERSION:-local}
+    image: case-39:local
+    ports:
+      - "${PORT:-3000}:3000"
+    environment:
+      CASE39_SECRET: ${CASE39_SECRET:?CASE39_SECRET manque, copie .env.example en .env et remplis-le}
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp
+      - /app/jeu/.next/cache:uid=1000,gid=1000
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true

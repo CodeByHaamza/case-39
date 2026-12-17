@@ -2,6 +2,8 @@ import { defineConfig, devices } from "@playwright/test";
 
 const PORT = 3939;
 const CI = Boolean(process.env.CI);
+/** Un serveur deja lance, le conteneur Docker par exemple. Sinon, le test lance le sien. */
+const DEHORS = process.env.E2E_URL;
 
 /** De bout en bout : le vrai build, un vrai serveur, un vrai navigateur. */
 export default defineConfig({
@@ -9,14 +11,16 @@ export default defineConfig({
   forbidOnly: CI,
   retries: CI ? 1 : 0,
   reporter: CI ? [["github"], ["html", { open: "never" }]] : "list",
-  use: { baseURL: `http://localhost:${PORT}`, locale: "en-US", trace: "retain-on-failure" },
+  use: { baseURL: DEHORS ?? `http://localhost:${PORT}`, locale: "en-US", trace: "retain-on-failure" },
   projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"], viewport: { width: 1400, height: 900 } } }],
-  webServer: {
-    command: `npm run build && npx next start -p ${PORT}`,
-    url: `http://localhost:${PORT}/api/sante`,
-    reuseExistingServer: !CI,
-    timeout: 240_000,
-    // Un secret pour les tests seulement : il ne signe rien d'autre que ces parties-la.
-    env: { CASE39_SECRET: "e2e-seulement-pas-un-vrai-secret-0123456789" },
-  },
+  webServer: DEHORS
+    ? undefined
+    : {
+        command: `npm run build && npx next start -p ${PORT}`,
+        url: `http://localhost:${PORT}/api/sante`,
+        reuseExistingServer: !CI,
+        timeout: 240_000,
+        // Un secret pour les tests seulement : il ne signe rien d'autre que ces parties-la.
+        env: { CASE39_SECRET: "e2e-seulement-pas-un-vrai-secret-0123456789" },
+      },
 });

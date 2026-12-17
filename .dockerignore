@@ -1,0 +1,17 @@
+# Tout est exclu, sauf ce que l'image utilise.
+*
+!jeu/
+!affaire/the-last-note.json
+!affaire/fr/la-derniere-note.json
+
+# Dans jeu/, rien de ce qui se refait ou ne sert qu'aux tests.
+jeu/node_modules
+jeu/.next
+jeu/tests
+jeu/e2e
+jeu/playwright-report
+jeu/test-results
+jeu/blob-report
+jeu/.env*
+jeu/*.tsbuildinfo
+jeu/next-env.d.ts

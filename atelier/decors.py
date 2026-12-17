@@ -156,7 +156,12 @@ def indice(k):
 
 
 # ---------------------------------------------------------- le plan
-def plan():
+# Les mots du plan, en anglais et en francais. Les noms propres ne changent pas.
+_PLAN = {"ALLEY": ('ALLEY', 'RUELLE'), "DRESSING": ('DRESSING', ''), "ROOM": ('ROOM', 'LOGE'), "CONTROL": ('CONTROL', 'RÉGIE'), "BOOTH": ('BOOTH', ''), "Storage": ('Storage', 'Réserve'), "OFFICE": ('OFFICE', 'BUREAU'), "W.C.": ('W.C.', 'W.-C.'), "hallway": ('hallway', 'couloir'), "mirror": ('mirror', 'miroir'), "STAGE": ('STAGE', 'SCÈNE'), "curtain": ('curtain', 'rideau'), "speaker": ('speaker', 'haut-parleur'), "clock": ('clock', 'horloge'), "MAIN ROOM": ('MAIN ROOM', 'SALLE'), "coat check": ('coat check', 'vestiaire'), "ENTRANCE": ('ENTRANCE', 'ENTRÉE'), "15 feet": ('15 feet', '4,5 mètres')}
+
+
+def plan(langue="en"):
+    e = lambda k: _PLAN[k][langue == "fr"]
     m = lambda d, w=1.9: f'<path d="{d}" fill="none" stroke="{N}" stroke-width="{w}" stroke-linecap="square"/>'
     t = lambda x, y, s, c=4.4, a=0: f'<text x="{x}" y="{y}" text-anchor="middle" font-family="Courier Prime" font-size="{c}" fill="{N}"{f" transform=\'rotate({a} {x} {y})\'" if a else ""}>{s}</text>'
     porte = lambda x, y, dx, dy, r: (f'<path d="M{x} {y}L{x + dx} {y + dy}" stroke="{B}" stroke-width="2.6"/><path d="M{x} {y}{r}" fill="none" stroke="{N}" stroke-width=".7"/>')
@@ -164,26 +169,26 @@ def plan():
     hach = "".join(f'<path d="M{x} 4L{x - 12} 20" stroke="{N}" stroke-width=".35"/>' for x in range(16, 186, 4))
     return f'''<svg class="plan" viewBox="0 0 180 226" xmlns="http://www.w3.org/2000/svg">
 <clipPath id="ru"><rect x="10" y="4" width="160" height="16"/></clipPath><g clip-path="url(#ru)">{hach}</g>
-<rect x="64" y="7.5" width="40" height="9" fill="{B}"/>{t(84, 13.6, "ALLEY", 5)}
+<rect x="64" y="7.5" width="40" height="9" fill="{B}"/>{t(84, 13.6, e("ALLEY"), 5)}
 <circle cx="112" cy="12" r="1.8" fill="{B}" stroke="{N}" stroke-width=".9"/><path d="M112 5.6v2.6M112 15.8v2.6M105.6 12h2.6M115.8 12h2.6" stroke="{N}" stroke-width=".7"/>
 {m("M10 20H170V216H10Z", 2.6)}
 {m("M10 64H56M66 64H88M96 64H128")}{m("M128 20V64")}{m("M142 20V34M142 44V78")}{m("M72 20V64M104 20V64", 1.5)}{m("M10 78H18M28 78H170", 1.9)}
 {m("M142 64H170", 1.2)}
 {porte(56, 64, 10, 0, "v-10a10 10 0 0 1 10 10")}{porte(88, 64, 8, 0, "v-8a8 8 0 0 1 8 8")}{porte(142, 34, 0, 10, "h10a10 10 0 0 1 -10 10")}
 <path d="M130 20H140" stroke="{N}" stroke-width="4.4"/><path d="M130 20H140" stroke="{B}" stroke-width="1"/>
-{t(40, 29.4, "DRESSING", 5.4)}{t(40, 35.4, "ROOM", 5.4)}{t(40, 41.4, "Arthur Vance", 3.8)}{t(88, 39, "CONTROL", 4.6)}{t(88, 45, "BOOTH", 4.6)}{t(116, 42, "Storage", 4)}{t(156, 53, "OFFICE", 4.8)}{t(156, 59, "V. Moretti", 3.6)}{t(156, 72.6, "W.C.", 3.6)}
-{t(74, 72.6, "hallway", 4)}{t(137, 56, "hallway", 4, -90)}
-<path d="M20 60.5H34V56H20ZM24 56V53H30V56" fill="none" stroke="{N}" stroke-width=".7"/><circle cx="27" cy="49.6" r="2" fill="none" stroke="{N}" stroke-width=".7"/><path d="M11.6 44V56" stroke="{N}" stroke-width="1.2"/>{t(15.4, 51, "mirror", 2.9, -90)}
+{t(40, 29.4, e("DRESSING"), 5.4)}{t(40, 35.4, e("ROOM"), 5.4)}{t(40, 41.4, "Arthur Vance", 3.8)}{t(88, 39, e("CONTROL"), 4.6)}{t(88, 45, e("BOOTH"), 4.6)}{t(116, 42, e("Storage"), 4)}{t(156, 53, e("OFFICE"), 4.8)}{t(156, 59, "V. Moretti", 3.6)}{t(156, 72.6, e("W.C."), 3.6)}
+{t(74, 72.6, e("hallway"), 4)}{t(137, 56, e("hallway"), 4, -90)}
+<path d="M20 60.5H34V56H20ZM24 56V53H30V56" fill="none" stroke="{N}" stroke-width=".7"/><circle cx="27" cy="49.6" r="2" fill="none" stroke="{N}" stroke-width=".7"/><path d="M11.6 44V56" stroke="{N}" stroke-width="1.2"/>{t(15.4, 51, e("mirror"), 2.9, -90)}
 {porte(18, 78, 10, 0, "v-10a10 10 0 0 1 10 10")}
-<path d="M62 78V100H152V78" fill="none" stroke="{N}" stroke-width="1.2"/><path d="M62 100H152" stroke="{N}" stroke-width="1.6" stroke-dasharray="3 1.6"/>{t(107, 91, "STAGE", 6)}{t(128, 98, "curtain", 3.4)}
-<path d="M100 103.4H114L111 108.4H103Z" fill="{N}"/>{t(107, 113, "speaker", 3.4)}
+<path d="M62 78V100H152V78" fill="none" stroke="{N}" stroke-width="1.2"/><path d="M62 100H152" stroke="{N}" stroke-width="1.6" stroke-dasharray="3 1.6"/>{t(107, 91, e("STAGE"), 6)}{t(128, 98, e("curtain"), 3.4)}
+<path d="M100 103.4H114L111 108.4H103Z" fill="{N}"/>{t(107, 113, e("speaker"), 3.4)}
 <path d="M40 100H56V108C56 114 40 114 40 108Z" fill="none" stroke="{N}" stroke-width="1"/><path d="M40 103H56" stroke="{N}" stroke-width=".6"/>{t(48, 119, "piano", 3.8)}
 <path d="M14 126H26V192H14" fill="none" stroke="{N}" stroke-width="1.3"/>{t(21.4, 159, "BAR", 5.6, -90)}{"".join(f'<circle cx="31" cy="{y}" r="1.9" fill="none" stroke="{N}" stroke-width=".7"/>' for y in range(130, 192, 8))}
-<circle cx="12.8" cy="112" r="2.6" fill="{B}" stroke="{N}" stroke-width=".8"/><path d="M12.8 110.4V112L14 112.6" stroke="{N}" stroke-width=".6" fill="none"/>{t(21.6, 113.2, "clock", 3.2)}
-{tables}{t(107, 127, "MAIN ROOM", 7)}
-{m("M10 200H48V206", 1.3)}{t(28, 209.6, "coat check", 4)}
-<path d="M80 216H100" stroke="{B}" stroke-width="3.4"/><path d="M80 216v-10a10 10 0 0 1 10 10a10 10 0 0 1 10 -10v10" fill="none" stroke="{N}" stroke-width=".7"/>{t(90, 223, "ENTRANCE", 4.6)}
-<path d="M140 222.5H162.9M140 221V224M162.9 221V224" stroke="{N}" stroke-width=".7"/>{t(151.4, 220.4, "15 feet", 3.2)}
+<circle cx="12.8" cy="112" r="2.6" fill="{B}" stroke="{N}" stroke-width=".8"/><path d="M12.8 110.4V112L14 112.6" stroke="{N}" stroke-width=".6" fill="none"/>{t(23 if langue == "fr" else 21.6, 113.2, e("clock"), 3.2)}
+{tables}{t(107, 127, e("MAIN ROOM"), 7)}
+{m("M10 200H48V206", 1.3)}{t(28, 209.6, e("coat check"), 4)}
+<path d="M80 216H100" stroke="{B}" stroke-width="3.4"/><path d="M80 216v-10a10 10 0 0 1 10 10a10 10 0 0 1 10 -10v10" fill="none" stroke="{N}" stroke-width=".7"/>{t(90, 223, e("ENTRANCE"), 4.6)}
+<path d="M140 222.5H162.9M140 221V224M162.9 221V224" stroke="{N}" stroke-width=".7"/>{t(151.4, 220.4, e("15 feet"), 3.2)}
 </svg>'''
 
 

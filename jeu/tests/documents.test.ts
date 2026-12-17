@@ -2,10 +2,9 @@ import { readdirSync, readFileSync, statSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { chargerAffaire } from "./outils";
 
-const DOSSIER = new URL("../documents/en/", import.meta.url);
-
-describe("les documents en images", () => {
-  const ids = chargerAffaire("en").documents.map((d) => d.id);
+describe.each(["en", "fr"] as const)("les documents en images, %s", (langue) => {
+  const DOSSIER = new URL(`../documents/${langue}/`, import.meta.url);
+  const ids = chargerAffaire(langue).documents.map((d) => d.id);
 
   it("existent pour les douze documents de l'affaire, et pour eux seuls", () => {
     expect(readdirSync(DOSSIER).sort()).toEqual(ids.map((id) => `${id}.jpg`).sort());

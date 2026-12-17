@@ -1,4 +1,7 @@
-import { describe, expect, it } from "vitest";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import { describe, expect, it, vi } from "vitest";
 import { nouvellePartie, rejouer, type Action } from "../src/moteur/partie";
 import { empreinte } from "../src/serveur/empreinte";
 import { lire, SauvegardeInvalide, secret, clesDeSignature, SecretManquant, signer, TAILLE_MAX } from "../src/serveur/sauvegarde";
@@ -148,8 +151,23 @@ describe("POST /api/document", () => {
     expect([...r.image!.subarray(0, 3)]).toEqual([0xff, 0xd8, 0xff]);
   });
 
+  it("donne l'image francaise en francais", () => {
+    const r = traiterDocument({ langue: "fr", sauvegarde: depart(), id: "D1" }, CLE);
+    expect(r.image).toEqual(readFileSync(new URL("../documents/fr/D1.jpg", import.meta.url)));
+    expect(r.image).not.toEqual(readFileSync(new URL("../documents/en/D1.jpg", import.meta.url)));
+  });
+
   it("donne l'image anglaise en francais, faute de mieux", () => {
-    expect(traiterDocument({ langue: "fr", sauvegarde: depart(), id: "D1" }, CLE).statut).toBe(200);
+    const dossier = mkdtempSync(path.join(tmpdir(), "case39-"));
+    try {
+      mkdirSync(path.join(dossier, "en"));
+      writeFileSync(path.join(dossier, "en", "D1.jpg"), Buffer.from([0xff, 0xd8, 0xff, 1]));
+      vi.stubEnv("CASE39_DOCUMENTS", dossier);
+      expect([...traiterDocument({ langue: "fr", sauvegarde: depart(), id: "D1" }, CLE).image!]).toEqual([0xff, 0xd8, 0xff, 1]);
+    } finally {
+      vi.unstubAllEnvs();
+      rmSync(dossier, { recursive: true });
+    }
   });
 
   it.each(["D11", "D99", "../package.json", "D1/../../package.json", 7])("ne donne rien pour %j", (id) => {

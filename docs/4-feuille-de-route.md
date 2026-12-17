@@ -8,8 +8,11 @@ Une étape ne commence que si la précédente a donné envie.
 - [x] Dessiner les cinq personnages, les lieux, les indices
 - [x] Faire les cartes, les fiches, les documents et le livret du meneur
 - [x] Vérifier par programme qu'elle se résout, et d'une seule façon
-- [ ] **Choisir le style** dans [style/index.html](../style/index.html) : décor, personnages, dialogue, carte, menu, année
-- [ ] Redessiner les cinq, traduire l'affaire en anglais, puis refaire les cartes et les fiches
+- [x] Choisir le style : décor, dialogue, carte, menus, année
+- [x] Redessiner Clara
+- [ ] **Choisir l'inspecteur** dans [style/index.html](../style/index.html), puis accorder la phrase de Clara sur les masques
+- [ ] Dessiner Arthur, Victor, Miles et Sam dans le même trait
+- [ ] Traduire l'affaire en anglais, puis refaire les cartes et les fiches
 - [ ] Imprimer et découper, une fois les dessins refaits
 - [ ] La faire jouer à une première personne, puis à une deuxième
 - [ ] Remplir la fiche de test, dernière page du livret du meneur
@@ -47,7 +50,7 @@ Après les soutenances (4 et 5 février 2027) et le dossier Polytech.
 - [ ] Les voix, la musique, la pluie
 - [ ] Le trait rouge de la fin
 - [ ] Les clins d'œil
-- [ ] La mini-démo dans le portfolio
+- [ ] Le jeu dans le portfolio, **une fois fini** et pas avant
 
 ## Pas avant longtemps
 

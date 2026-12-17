@@ -13,10 +13,14 @@ Chaque affaire est un épisode. La première s'appelle *La Dernière Note*.
 
 ## À quoi ça ressemble
 
-- **Le style est à choisir.** La page [style/index.html](../style/index.html) montre six rendus de la même scène, et les boîtes de dialogue, les cartes et les menus. Ce qui ne bouge pas : la nuit, des ombres franches, de la pluie par-dessus.
+- **Le décor est en pixel art**, en noir et gris, avec la pluie par-dessus. Le rouge est la seule couleur franche.
+- **Les visages sont à l'encre.** Contour noir épais, aplats, trame de points, comme un comics. En grand dans les dialogues, en petits pixels dans le décor.
+- **Les dialogues sont en éclats** : un panneau rouge, une boîte noire de travers, un nom en lettres découpées, les réponses qui claquent.
+- **Le bureau de l'inspecteur est l'écran d'accueil et la pause.** Chaque objet est une entrée du menu. La partie en cours est une photo posée dessus : on plonge dedans pour jouer, la caméra recule pour faire pause.
+- **Les réglages sont des cigarettes**, plus longues ou plus courtes. La carte est une maquette du club.
 - **Un store vénitien** décide de ce qu'on voit d'un visage : toujours le regard.
-- **Un rouge par personnage.** Arthur, le foulard. Clara, la perle. Victor, le cigare. Miles, le crayon. Sam, le nœud papillon. La première planche, [imprimer/0-chara-design.pdf](../imprimer/0-chara-design.pdf), **n'est pas retenue** : les personnages seront redessinés dans le style choisi.
-- **Quatre humeurs par portrait** dans le jeu : calme, en train de parler, nerveux, coincé. Pour l'instant il n'y a que « calme ».
+- **Un rouge par personnage.** Arthur, le foulard. Clara, les lèvres et la boucle d'oreille. Victor, le cigare. Miles, le crayon. Sam, le nœud papillon. La première planche, [imprimer/0-chara-design.pdf](../imprimer/0-chara-design.pdf), **n'est pas retenue**. Clara est refaite ; l'inspecteur attend un choix entre trois versions ; Arthur, Victor, Miles et Sam suivront dans le même trait.
+- **Quatre humeurs par portrait** : calme, parle, ferme les yeux, et une quatrième qui trahit quelque chose. Clara esquive du regard ; l'inspecteur a les verres qui s'allument quand il tient un mensonge.
 - **Le rouge n'est jamais le seul signal.** Un fil validé devient aussi plus épais, pour les daltoniens.
 
 ## Ce qu'on entend

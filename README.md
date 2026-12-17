@@ -4,7 +4,7 @@ Un jeu d'enquête en film noir. New York n'est pas loin, on est en 1934, il pleu
 
 **Où on en est, le 17 décembre 2026 :** l'affaire 1 est écrite et s'imprime. Elle se joue sur une table, avant d'écrire une ligne de code. Le jeu s'appelle maintenant **Case 39** (avant : « Dossier 34 ») et il sera **en anglais**, pour que tout le monde puisse y jouer.
 
-**Ce qui attend un choix :** le style. [style/index.html](style/index.html) montre six décors, six styles de personnages, cinq boîtes de dialogue, quatre cartes et quatre menus, dans une vraie scène. Rien n'est codé ni redessiné avant.
+**Le style est choisi.** [style/index.html](style/index.html) est une maquette qui se joue : le bureau en écran d'accueil et de pause, la ruelle, un dialogue, la carte du club, les réglages. Clara est dessinée. **Ce qui attend un choix :** l'inspecteur, entre trois versions.
 
 ## Jouer ce soir
 
@@ -28,9 +28,18 @@ Tout est dans [imprimer/](imprimer/), en A4.
 
 Si tu veux faire jouer quelqu'un, ne lui montre pas ce dossier. La solution est dans le livret du meneur, dans `docs/` et dans `affaire/`.
 
-## Choisir le style
+## Voir la maquette
 
-Ouvrir [style/index.html](style/index.html) dans un navigateur. Le bouton « Copier mes choix » donne un texte à coller dans la conversation. Les images sortent de [style/sources/](style/sources/) : deux décors en 3D, des portraits dessinés, et un script qui les passe en pixel, en affiche découpée, en gravure, en art déco, en dessin animé ou en deux couleurs.
+Ouvrir [style/index.html](style/index.html) dans un navigateur. Le bouton « Copier mes choix » donne un texte à coller dans la conversation.
+
+Les personnages sont dessinés en code dans [style/sources/encre/](style/sources/encre/) : `clara.py`, `insp.py`, et `corps.py` pour les corps entiers. Les visages des petits sprites sont posés pixel par pixel dans `pixels.py`.
+
+```sh
+pip install playwright pillow numpy
+python style/sources/encre/export.py   # refait toutes les images des personnages
+```
+
+Les décors viennent des autres fichiers de [style/sources/](style/sources/). La première page, avec les six styles proposés, est dans l'historique git (`d931b58`).
 
 ## Les documents
 

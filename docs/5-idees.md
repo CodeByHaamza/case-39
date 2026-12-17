@@ -20,8 +20,11 @@ Ce qui est marqué « prise » est dans l'affaire 1, mais rien n'est gravé : tu
 
 - [x] **Le nom.** Case 39, choisi le 17 décembre 2026 : « Dossier 34 » faisait penser à autre chose. Aucun jeu vidéo trouvé à ce nom, mais c'est aussi un film d'horreur de 2009 : à revérifier avant de publier quoi que ce soit.
 - [x] **La langue.** L'anglais, pour que tout le monde puisse jouer. Le kit papier est encore en français.
-- [ ] **L'année.** Rester en 1934 (39 devient le numéro du dossier, rien à réécrire) ou passer en 1939.
-- [ ] **Le style et le chara design.** Première planche pas retenue (17 décembre 2026). Les propositions sont dans [style/index.html](../style/index.html) : à choisir avant de redessiner.
+- [x] **L'année.** 1934. Le 39 est le numéro du dossier.
+- [x] **Le style.** Décor pixel, visages à l'encre, dialogues en éclats, bureau en accueil et en pause (17 décembre 2026).
+- [x] **Clara.** Blonde, anglaises, robe et gants noirs, cigarette : redessinée d'après un exemple choisi.
+- [ ] **L'inspecteur.** Les mèches, la cicatrice ou le chapeau. La phrase « Le vôtre, c'est le chapeau » change avec lui.
+- [ ] **La perle manquante.** L'indice dit « Regardez bien le portrait de Clara », mais sur le dessin la boucle est entière. Le plus simple : n'y laisser que la petite cerise et la tige vide, pour que le joueur le voie tout seul.
 - [ ] **L'âge du jeu.** Une strangulation, un chantage : plutôt 12 ans et plus ?
 - [ ] **Le mobile.** Miles tue pour une chanson volée. On doit le plaindre un peu. Si tu le veux plus froid, il faut changer la fin.
 - [ ] **Le nom de Clara.** Klara Belinski, arrivée sans papiers. Ça dit quelque chose de 1934, à garder si tu l'assumes.
@@ -33,7 +36,7 @@ Ce qui est marqué « prise » est dans l'affaire 1, mais rien n'est gravé : tu
 - **L'agent Perrin** revient à chaque affaire, et monte en grade si le joueur est bon.
 - **Un vrai paquet** : une boîte, quarante cartes, une enveloppe scellée pour la régie. Un imprimeur à la demande en fait un seul exemplaire.
 - **Le journal du lendemain**, généré d'après le rapport du joueur : juste ou à côté, c'est imprimé.
-- **Une mini-démo du tableau dans le portfolio**, sans serveur : trois cartes, une contradiction.
+- **Le jeu dans le portfolio**, quand il sera fini. Rien avant.
 
 ## Écartées
 

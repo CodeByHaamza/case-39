@@ -1,0 +1,417 @@
+/* L'ecran de l'enquete : le panneau a gauche, le liege au centre, la pile en bas. */
+
+.ecran {
+  display: grid;
+  grid-template-columns: 21rem 1fr;
+  height: 100vh;
+}
+
+.attente {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 4rem 1.5rem;
+}
+
+/* Le panneau */
+
+.panneau {
+  overflow-y: auto;
+  padding: 1rem 1.25rem 2rem;
+  border-right: 1px solid #2a2622;
+  background: #12100e;
+  font-size: 0.9rem;
+}
+
+.panneau h1 {
+  margin: 0;
+  font-size: 1.6rem;
+}
+
+.panneau h2 {
+  margin: 1.4rem 0 0.5rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #a89f91;
+}
+
+.panneau h3 {
+  margin: 0.8rem 0 0.3rem;
+  font-size: 0.8rem;
+  color: #a89f91;
+}
+
+.panneau button,
+.bandeau button,
+.boutons button {
+  border: 1px solid #4a433b;
+  background: #1d1a17;
+  color: #e9e6df;
+  padding: 0.3rem 0.6rem;
+}
+
+.panneau button:hover:not(:disabled),
+.boutons button:hover:not(:disabled) {
+  border-color: #c8102e;
+}
+
+.panneau button:disabled,
+.boutons button:disabled {
+  opacity: 0.45;
+}
+
+.sous {
+  margin: 0.2rem 0 0.6rem;
+  color: #a89f91;
+}
+
+.boutons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.8rem;
+}
+
+.liste {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.liste li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.4rem;
+  margin-bottom: 0.35rem;
+}
+
+.metier {
+  color: #a89f91;
+  font-size: 0.8rem;
+}
+
+.etiquette {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #8a8175;
+}
+
+.victime {
+  margin: 0 0 0.5rem;
+  color: #a89f91;
+  font-style: italic;
+}
+
+.tasses {
+  display: flex;
+  gap: 0.4rem;
+  margin: 0 0 0.5rem;
+}
+
+.pleine,
+.videe {
+  display: inline-block;
+  width: 1.1rem;
+  height: 1.1rem;
+  border: 2px solid #a89f91;
+  border-radius: 0 0 0.4rem 0.4rem;
+}
+
+.pleine {
+  background: #5b3a1e;
+}
+
+.indices {
+  margin: 0;
+  padding-left: 1.2rem;
+  color: #d8cfbf;
+}
+
+.indices li {
+  margin-bottom: 0.3rem;
+}
+
+.fils {
+  list-style: none;
+  margin: 0 0 0.6rem;
+  padding: 0;
+}
+
+.fils li {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.35rem 0;
+  border-bottom: 1px dashed #4a433b;
+}
+
+.fils q {
+  display: block;
+  color: #a89f91;
+  font-style: italic;
+}
+
+.proposer:not(:disabled) {
+  border-color: #c8102e !important;
+  color: #fff;
+}
+
+.discret {
+  color: #8a8175;
+}
+
+.panneau footer {
+  margin-top: 1.6rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid #2a2622;
+}
+
+/* Le centre */
+
+.centre {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.bandeau {
+  min-height: 2.6rem;
+  padding: 0.6rem 1rem;
+  background: #171411;
+  border-bottom: 1px solid #2a2622;
+}
+
+.liege {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  background: #6b4f33;
+  --xy-edge-label-background-color: #171411;
+  --xy-edge-label-color: #f0d9dc;
+  --xy-controls-button-background-color: #1d1a17;
+  --xy-controls-button-background-color-hover: #2a2622;
+  --xy-controls-button-color: #e9e6df;
+  --xy-controls-button-color-hover: #ffffff;
+  --xy-controls-button-border-color: #4a433b;
+}
+
+.vide {
+  position: absolute;
+  inset: 40% 0 auto;
+  z-index: 1;
+  margin: 0;
+  text-align: center;
+  color: #e9dcc5;
+  pointer-events: none;
+}
+
+.pile {
+  max-height: 11rem;
+  overflow-y: auto;
+  padding: 0.5rem 1rem 0.8rem;
+  border-top: 1px solid #2a2622;
+  background: #12100e;
+}
+
+.pile h2 {
+  margin: 0 0 0.4rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #a89f91;
+}
+
+.pile ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cache {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* Les cartes */
+
+.carte,
+.petite {
+  color: #1c1a17;
+  border: 1px solid #00000033;
+  box-shadow: 2px 3px 6px #00000066;
+}
+
+.carte {
+  position: relative;
+  width: 200px;
+  padding: 1rem 0.8rem 0.7rem;
+  font-size: 0.8rem;
+}
+
+.petite {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: 14rem;
+  padding: 0.35rem 0.6rem;
+  text-align: left;
+  font-size: 0.8rem;
+}
+
+.genre {
+  display: block;
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+
+.titreCarte {
+  display: block;
+  margin-top: 0.2rem;
+}
+
+.qui {
+  display: block;
+  margin-top: 0.3rem;
+  font-style: italic;
+  opacity: 0.8;
+}
+
+.indice {
+  background: #d9c79e;
+}
+
+.temoignage {
+  background: #ece6d6;
+}
+
+.confrontation {
+  background: #ecd3cd;
+  border: 2px solid #c8102e;
+}
+
+.document {
+  background: #cfc6b0;
+}
+
+.choisie {
+  outline: 3px solid #c8102e;
+  outline-offset: 3px;
+}
+
+.punaise {
+  width: 14px !important;
+  height: 14px !important;
+  border: 2px solid #5e0716 !important;
+  background: #c8102e !important;
+  top: -4px !important;
+}
+
+/* Les fils */
+
+.filValide path {
+  stroke: #c8102e !important;
+  stroke-width: 3px !important;
+}
+
+.filAttente path {
+  stroke: #e0435a !important;
+  stroke-width: 2px !important;
+  stroke-dasharray: 6 4;
+}
+
+/* Les fenetres */
+
+.fenetre {
+  max-width: min(46rem, 92vw);
+  max-height: 88vh;
+  padding: 0;
+  border: 1px solid #4a433b;
+  background: #171411;
+  color: #e9e6df;
+}
+
+.fenetre::backdrop {
+  background: #000000aa;
+}
+
+.dedans {
+  padding: 1.2rem 1.5rem;
+}
+
+.dedans h2 {
+  margin-top: 0.2rem;
+}
+
+img.document {
+  display: block;
+  max-width: 100%;
+  margin: 0.8rem 0;
+  background: none;
+}
+
+.lettre {
+  max-width: 36rem;
+  line-height: 1.5;
+}
+
+.entete {
+  color: #a89f91;
+}
+
+.signature {
+  text-align: right;
+  font-style: italic;
+}
+
+.paire {
+  font-weight: bold;
+}
+
+.raisons {
+  display: flex;
+  gap: 1rem;
+  border: 1px solid #4a433b;
+}
+
+.inspecteur {
+  font-style: italic;
+  color: #d8cfbf;
+}
+
+.note {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  margin-top: 0.8rem;
+}
+
+.note textarea {
+  font: inherit;
+  background: #0c0b0a;
+  color: #e9e6df;
+  border: 1px solid #4a433b;
+}
+
+@media (max-width: 800px) {
+  .ecran {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 70vh;
+    height: auto;
+  }
+
+  .panneau {
+    border-right: none;
+    border-bottom: 1px solid #2a2622;
+  }
+}

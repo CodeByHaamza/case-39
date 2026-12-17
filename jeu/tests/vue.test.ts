@@ -62,6 +62,14 @@ describe("la vue en cours de partie", () => {
     expect(v.cartes.find((c) => c.id === "T9")).toMatchObject({ genre: "temoignage", titre: "A hundred and twenty people", qui: "salle" });
   });
 
+  it("marque les suspects deja interroges", () => {
+    const suspect = a.personnages.find((x) => !x.victime)!.id;
+    const avant = vue(a, nouvellePartie(a));
+    expect(avant.personnages.every((x) => !x.interroge)).toBe(true);
+    const apres = vue(a, joue(a, nouvellePartie(a), { type: "interroger", qui: suspect }));
+    expect(apres.personnages.filter((x) => x.interroge).map((x) => x.id)).toEqual([suspect]);
+  });
+
   it("montre la regie ouverte et les cartes rouges apres le lien 4", () => {
     const v = vue(a, valider(a, [[1, 2, 4]]));
     expect(v.lieux.find((l) => l.id === "regie")!.etat).toBe("ouvert");

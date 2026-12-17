@@ -30,6 +30,8 @@ export interface VuePersonnage {
   ligne: string;
   connu: string[];
   signe: string;
+  /** Deja interroge : le joueur le sait, rien de cache. */
+  interroge: boolean;
 }
 
 export interface VueLieu {
@@ -86,6 +88,7 @@ export function vue(a: Affaire, p: Partie): VuePartie {
       ligne,
       connu,
       signe,
+      interroge: p.interroges.includes(id),
     })),
     lieux: a.lieux.map(({ id, nom, texte }) => ({
       id,

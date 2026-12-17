@@ -1,0 +1,310 @@
+"use client";
+/**
+ * L'ecran de l'enquete. Il ne sait rien de la solution : il montre la vue que rend le serveur,
+ * garde la sauvegarde signee, et range le tableau dans le navigateur.
+ */
+import { useEffect, useMemo, useState } from "react";
+import type { Edge, NodeChangeset } from "@xyflow/react";
+import type { Raison } from "../moteur/affaire";
+import type { Action, Fil } from "../moteur/partie";
+import type { VuePartie } from "../moteur/vue";
+import { appeler, type Reponse } from "./api";
+import { ChoixFil } from "./ChoixFil";
+import { Contexte, type ContexteTableau, type NoeudCarte } from "./contexte";
+import { attenteDepart, noeud, noeudsDepart, place } from "./depart";
+import { Fenetre } from "./Fenetre";
+import { Lecture } from "./Lecture";
+import { cleFil, memoire, type Notes } from "./memoire";
+import { messageErreur, messageRetour } from "./messages";
+import { Panneau } from "./Panneau";
+import { Tableau } from "./Tableau";
+import { TEXTES, type Langue } from "./textes";
+import styles from "./enquete.module.css";
+
+const langueDuNavigateur = (): Langue => (navigator.language.toLowerCase().startsWith("fr") ? "fr" : "en");
+
+export default function Enquete() {
+  const [langue, setLangue] = useState<Langue>("en");
+  const [vue, setVue] = useState<VuePartie | null>(null);
+  const [sauvegarde, setSauvegarde] = useState<string | null>(null);
+  const [message, setMessage] = useState("");
+  const [occupe, setOccupe] = useState(false);
+  const [noeuds, setNoeuds] = useState<NoeudCarte[]>([]);
+  const [notes, setNotes] = useState<Notes>({});
+  const [attente, setAttente] = useState<Fil[]>([]);
+  const [lecture, setLecture] = useState<string | null>(null);
+  const [lettre, setLettre] = useState(false);
+  const [tirage, setTirage] = useState<string | null>(null);
+  const [choix, setChoix] = useState<{ de: string; vers: string } | null>(null);
+  const t = TEXTES[langue];
+
+  /** Prend une reponse du serveur. Rend faux si c'est une erreur. */
+  function recevoir(r: Reponse, l: Langue): r is Extract<Reponse, { ok: true }> {
+    if (!r.ok) {
+      setMessage(messageErreur(r.erreur, TEXTES[l]));
+      return false;
+    }
+    setVue(r.vue);
+    setSauvegarde(r.sauvegarde);
+    memoire.garderSauvegarde(r.sauvegarde);
+    return true;
+  }
+
+  // Au chargement : reprendre la partie du navigateur, ou en ouvrir une.
+  useEffect(() => {
+    let annule = false;
+    (async () => {
+      const l = memoire.langue() ?? langueDuNavigateur();
+      let s = memoire.sauvegarde();
+      let r = await appeler(l, s);
+      if (!r.ok && r.erreur === "sauvegarde_invalide") {
+        memoire.effacer();
+        s = null;
+        r = await appeler(l, null);
+      }
+      if (annule) return;
+      setLangue(l);
+      if (!recevoir(r, l)) return;
+      setNoeuds(noeudsDepart(r.vue, memoire.positions()));
+      setNotes(memoire.notes());
+      setAttente(attenteDepart(r.vue, memoire.attente()));
+      setLettre(s === null);
+    })();
+    return () => {
+      annule = true;
+    };
+  }, []);
+
+  useEffect(() => {
+    document.documentElement.lang = langue;
+  }, [langue]);
+
+  // Le tableau se range dans le navigateur, une fois la carte posee.
+  useEffect(() => {
+    if (vue && !noeuds.some((n) => n.dragging)) memoire.garderPositions(Object.fromEntries(noeuds.map((n) => [n.id, n.position])));
+  }, [noeuds, vue]);
+
+  useEffect(() => {
+    if (vue) memoire.garderAttente(attente);
+  }, [attente, vue]);
+
+  const cartes = useMemo(() => new Map((vue?.cartes ?? []).map((c) => [c.id, c])), [vue]);
+  const noms = useMemo(
+    () =>
+      new Map([...(vue?.personnages ?? []).map((p) => [p.id, p.nom] as const), ...(vue?.lieux ?? []).map((l) => [l.id, l.nom] as const)]),
+    [vue],
+  );
+  const titre = (id: string) => cartes.get(id)?.titre ?? id;
+  const contexte = useMemo<ContexteTableau>(() => ({ cartes, noms, tirage, t }), [cartes, noms, tirage, t]);
+
+  const aretes = useMemo<Edge[]>(() => {
+    const sur = new Set(noeuds.map((n) => n.id));
+    const arete = (f: Fil, valide: boolean): Edge => ({
+      id: `${valide ? "v" : "a"}:${cleFil(f.de, f.vers)}`,
+      source: f.de,
+      sourceHandle: "s",
+      target: f.vers,
+      targetHandle: "c",
+      type: "straight",
+      label: t.raisons[f.raison],
+      className: valide ? styles.filValide : styles.filAttente,
+    });
+    return [...(vue?.fils ?? []).map((f) => arete(f, true)), ...attente.map((f) => arete(f, false))].filter(
+      (e) => sur.has(e.source) && sur.has(e.target),
+    );
+  }, [noeuds, vue, attente, t]);
+
+  async function agir(action: Action) {
+    if (!vue) return null;
+    setOccupe(true);
+    const r = await appeler(langue, sauvegarde, action);
+    setOccupe(false);
+    if (!r.ok && r.erreur === "sauvegarde_invalide") {
+      await repartir();
+      return null;
+    }
+    if (!recevoir(r, langue)) return null;
+    if (r.retour) setMessage(messageRetour(r.retour, r.vue, t));
+    return r;
+  }
+
+  /** Une partie neuve : la sauvegarde, le tableau et les notes s'en vont. */
+  async function repartir() {
+    memoire.effacer();
+    setNoeuds([]);
+    setAttente([]);
+    setNotes({});
+    setTirage(null);
+    setLecture(null);
+    setMessage("");
+    const r = await appeler(langue, null);
+    if (recevoir(r, langue)) setLettre(true);
+  }
+
+  async function changerLangue() {
+    const l: Langue = langue === "en" ? "fr" : "en";
+    memoire.garderLangue(l);
+    setLangue(l);
+    setMessage("");
+    setOccupe(true);
+    recevoir(await appeler(l, sauvegarde), l);
+    setOccupe(false);
+  }
+
+  function punaiser(id: string) {
+    setNoeuds((n) => (n.some((x) => x.id === id) ? n : [...n, noeud(id, place(n.length))]));
+  }
+
+  const tenueParUnFil = (id: string) => [...(vue?.fils ?? []), ...attente].some((f) => f.de === id || f.vers === id);
+
+  function relier(de: string, vers: string) {
+    setTirage(null);
+    if (!vue || de === vers) return;
+    const cle = cleFil(de, vers);
+    if (vue.fils.some((f) => cleFil(f.de, f.vers) === cle)) return setMessage(t.dejaValide);
+    if (attente.some((f) => cleFil(f.de, f.vers) === cle)) return setMessage(t.enDouble);
+    if (attente.length >= vue.tailleTrio) return setMessage(t.tropDeFils);
+    setChoix({ de, vers });
+  }
+
+  function poserFil(raison: Raison, note: string) {
+    if (!choix) return;
+    setAttente((a) => [...a, { ...choix, raison }]);
+    const cle = cleFil(choix.de, choix.vers);
+    const suite = { ...notes };
+    if (note) suite[cle] = note;
+    else delete suite[cle];
+    setNotes(suite);
+    memoire.garderNotes(suite);
+    setChoix(null);
+    setMessage("");
+  }
+
+  function cliquerCarte(id: string) {
+    if (tirage && tirage !== id) relier(tirage, id);
+    else if (tirage === id) setTirage(null);
+    else setLecture(id);
+  }
+
+  async function proposer() {
+    const r = await agir({ type: "proposer", fils: attente });
+    if (r?.retour?.type === "verdict" && r.retour.tient) setAttente([]);
+  }
+
+  if (!vue || !sauvegarde) {
+    return (
+      <main className={styles.attente}>
+        <h1>Case 39</h1>
+        <p role="status">{message || t.chargement}</p>
+      </main>
+    );
+  }
+
+  const pile = vue.cartes.filter((c) => !noeuds.some((n) => n.id === c.id));
+  const lue = lecture ? cartes.get(lecture) : undefined;
+
+  return (
+    <Contexte value={contexte}>
+      <div className={styles.ecran}>
+        <Panneau
+          vue={vue}
+          t={t}
+          occupe={occupe}
+          attente={attente}
+          notes={notes}
+          titre={titre}
+          onLettre={() => setLettre(true)}
+          onLangue={changerLangue}
+          onFouiller={(lieu) => agir({ type: "fouiller", lieu })}
+          onInterroger={(qui) => agir({ type: "interroger", qui })}
+          onBoire={() => agir({ type: "boire" })}
+          onRetirerFil={(cle) => setAttente((a) => a.filter((f) => cleFil(f.de, f.vers) !== cle))}
+          onProposer={proposer}
+          onRecommencer={() => window.confirm(t.confirmerRecommencer) && repartir()}
+        />
+
+        <main className={styles.centre}>
+          <div className={styles.bandeau} role="status" aria-live="polite">
+            {tirage ? (
+              <>
+                {t.choisirCible} <button onClick={() => setTirage(null)}>{t.annuler}</button>
+              </>
+            ) : (
+              message
+            )}
+          </div>
+          <h2 className={styles.cache}>{t.tableau}</h2>
+          <Tableau
+            noeuds={noeuds}
+            aretes={aretes}
+            vide={t.tableauVide}
+            onNoeuds={(changes: NodeChangeset<NoeudCarte>) => setNoeuds((n) => changes.applyTo(n))}
+            onCarte={cliquerCarte}
+            onRelier={relier}
+            onArete={(id) => id.startsWith("a:") && setAttente((a) => a.filter((f) => `a:${cleFil(f.de, f.vers)}` !== id))}
+          />
+          <section className={styles.pile} aria-label={t.pile}>
+            <h2>{t.pile}</h2>
+            {pile.length === 0 ? (
+              <p className={styles.discret}>{vue.cartes.length ? "" : t.pileVide}</p>
+            ) : (
+              <ul>
+                {pile.map((c) => (
+                  <li key={c.id}>
+                    <button className={`${styles.petite} ${styles[c.genre]}`} onClick={() => setLecture(c.id)}>
+                      <span className={styles.genre}>{t.genres[c.genre]}</span>
+                      {c.titre}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+        </main>
+      </div>
+
+      {lue && (
+        <Lecture
+          key={lue.id}
+          carte={lue}
+          langue={langue}
+          sauvegarde={sauvegarde}
+          t={t}
+          noms={noms}
+          surTableau={noeuds.some((n) => n.id === lue.id)}
+          detachable={!tenueParUnFil(lue.id)}
+          onFermer={() => setLecture(null)}
+          onPunaiser={() => {
+            punaiser(lue.id);
+            setLecture(null);
+          }}
+          onDepunaiser={() => {
+            setNoeuds((n) => n.filter((x) => x.id !== lue.id));
+            setLecture(null);
+          }}
+          onTirer={() => {
+            setTirage(lue.id);
+            setLecture(null);
+          }}
+        />
+      )}
+
+      {choix && <ChoixFil titres={[titre(choix.de), titre(choix.vers)]} t={t} onPoser={poserFil} onAnnuler={() => setChoix(null)} />}
+
+      {lettre && (
+        <Fenetre titre={t.lettre} onFermer={() => setLettre(false)}>
+          <article className={styles.lettre}>
+            <p className={styles.entete}>{vue.briefing.entete}</p>
+            {vue.briefing.texte.map((p, i) => (
+              <p key={i}>{p}</p>
+            ))}
+            <p className={styles.signature}>{vue.briefing.signature}</p>
+          </article>
+          <div className={styles.boutons}>
+            <button onClick={() => setLettre(false)}>{t.auTravail}</button>
+          </div>
+        </Fenetre>
+      )}
+    </Contexte>
+  );
+}

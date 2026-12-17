@@ -7,13 +7,20 @@ body {
   font-family: "Courier New", monospace;
 }
 
-main {
-  max-width: 40rem;
-  margin: 0 auto;
-  padding: 4rem 1.5rem;
+* {
+  box-sizing: border-box;
 }
 
 h1 {
   color: #c8102e;
   letter-spacing: 0.08em;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
 }

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>Case 39, choisir le style</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;600&family=Bowlby+One&family=IM+Fell+DW+Pica:ital@0;1&family=Jersey+10&family=League+Gothic&family=Limelight&family=Pixelify+Sans:wght@500;700&family=Reenie+Beanie&family=Special+Elite&display=swap" rel="stylesheet">
+<link href="style.css" rel="stylesheet">
+</head><body>
+<main>
+<header>
+  <h1>Case 39</h1>
+  <p>Choisis à quoi ressemble le jeu avant qu'on le code. Touche une option, la scène change tout de suite. Les textes du jeu sont en anglais, les explications en français.</p>
+</header>
+<div class="duo">
+  <section class="poste" aria-label="Aperçu du jeu">
+    <div class="scene" id="scene">
+      <img id="fond" alt="">
+      <canvas id="pluie" aria-hidden="true"></canvas>
+      <div id="vue" class="vue"></div>
+      <canvas id="fumee" aria-hidden="true"></canvas>
+      <div class="pellicule" aria-hidden="true"></div>
+      <button id="rejouer" class="rejouer" type="button" hidden>Rejouer</button>
+    </div>
+    <div class="vues" id="vues" role="group" aria-label="Ce que montre la scène"></div>
+    <div class="apercu"><p id="melange"></p><button class="conseils" type="button">Prendre tous tes conseils</button></div>
+  </section>
+  <div id="choix"></div>
+</div>
+<section class="bilan" id="bilan" aria-labelledby="bilan-titre">
+  <div>
+    <h2 id="bilan-titre">Tes choix</h2>
+    <dl id="liste"></dl>
+    <button class="conseils" type="button">Prendre tous tes conseils</button>
+  </div>
+  <div>
+    <label for="remarque">Une remarque, un truc à mélanger, un truc que tu détestes</label>
+    <textarea id="remarque" rows="5" maxlength="1500" placeholder="Le décor en pixel mais les visages en affiche découpée…"></textarea>
+    <button id="copier" type="button">Copier mes choix</button>
+    <p id="copie" role="status">Colle-les ensuite dans notre conversation, et je code avec ça.</p>
+  </div>
+</section>
+</main>
+<div class="barre">
+  <div class="mini" id="mini" aria-hidden="true"><i></i></div>
+  <p id="compte" role="status"></p>
+  <a href="#bilan">Voir mes choix</a>
+</div>
+<script src="jeu.js"></script>
+</body></html>

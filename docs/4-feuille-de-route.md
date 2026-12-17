@@ -8,8 +8,8 @@ Une étape ne commence que si la précédente a donné envie.
 - [x] Dessiner les cinq personnages, les lieux, les indices
 - [x] Faire les cartes, les fiches, les documents et le livret du meneur
 - [x] Vérifier par programme qu'elle se résout, et d'une seule façon
-- [ ] **Choisir le style des personnages**, pixel art ou autre ([la première planche](../imprimer/0-chara-design.pdf) n'est pas retenue)
-- [ ] Redessiner les cinq, puis refaire les cartes et les fiches
+- [ ] **Choisir le style** dans [style/index.html](../style/index.html) : décor, personnages, dialogue, carte, menu, année
+- [ ] Redessiner les cinq, traduire l'affaire en anglais, puis refaire les cartes et les fiches
 - [ ] Imprimer et découper, une fois les dessins refaits
 - [ ] La faire jouer à une première personne, puis à une deuxième
 - [ ] Remplir la fiche de test, dernière page du livret du meneur

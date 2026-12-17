@@ -88,7 +88,7 @@ def fiches():
     for p in A["personnages"]:
         elle, mort = p["id"] == "clara", p.get("victime")
         dit, prouve = ("Ce qu'on raconte", "Ce qu'on prouve") if mort else (("Ce qu'elle dit" if elle else "Ce qu'il dit"), "Ce qu'on prouve")
-        f.append(page(f'''<div class="bandeau"><b>Dossier 34</b><span>Le Velours Noir, samedi 17 novembre 1934</span><span>{"VICTIME" if mort else "SUSPECT"}</span></div>
+        f.append(page(f'''<div class="bandeau"><b>Case 39</b><span>Le Velours Noir, samedi 17 novembre 1934</span><span>{"VICTIME" if mort else "SUSPECT"}</span></div>
 <div class="fiche-haut"><div class="photo-fiche">{portrait(p["id"], "0 20 300 380")}</div><div><h1>{p["nom"]}</h1><p class="metier">{p["metier"]}, {p["age"]} ans</p><p class="une">{p["ligne"]}</p>
 <h3>Ce qu'on sait</h3><ul class="puces">{"".join(f"<li>{x}</li>" for x in p["connu"])}</ul><h3>Signe particulier</h3><p>{p["signe"]}</p></div></div>
 <h3 style="margin-top:8mm">{"Ses dernières heures" if mort else ("Où était-elle ?" if elle else "Où était-il ?")}</h3>
@@ -103,7 +103,7 @@ TASSE = '<svg viewBox="0 0 40 34" style="width:25mm"><path d="M4 8H30V20C30 28 2
 
 def enqueteurs():
     b = A["briefing"]
-    f = [page(f'''<div class="bandeau"><b>Dossier 34</b><span>Brigade criminelle du port</span><span>CONFIDENTIEL</span></div>
+    f = [page(f'''<div class="bandeau"><b>Case 39</b><span>Brigade criminelle du port</span><span>CONFIDENTIEL</span></div>
 <h1 style="font-size:46pt;margin:16mm 0 3mm">{A["titre"]}</h1><p style="font:italic 15pt 'Old Standard TT';margin-bottom:17mm">{b["entete"]}</p>
 <div class="lettre" style="width:148mm">{"".join(f"<p>{t}</p>" for t in b["texte"])}<p style="margin-top:12mm;font:28pt/1 'Homemade Apple'">Hale</p><p style="margin-top:1mm">{b["signature"]}</p></div>
 <svg viewBox="0 0 60 60" style="position:absolute;right:15mm;bottom:22mm;width:46mm;opacity:.62"><circle cx="30" cy="30" r="25" fill="none" stroke="#8a6a45" stroke-width="2.4" stroke-dasharray="118 8 24 7"/><circle cx="31" cy="30" r="23" fill="none" stroke="#8a6a45" stroke-width=".6"/></svg>''')]
@@ -125,7 +125,7 @@ def enqueteurs():
     f.append(page(f'''<h1>La soirée, minute par minute</h1><p style="margin:3mm 0 5mm">Qui était où ? Écrivez au crayon ce qu'on vous dit, et à l'encre ce que vous prouvez.</p>
 <table class="frise"><tr><th></th>{"".join(f"<th>{n}</th>" for n in ("Arthur", "Clara", "Victor", "Miles", "Sam"))}</tr>{"".join(f'<tr{" class=plein" if i % 2 == 0 else ""}><td>{h}</td>{"<td></td>" * 5}</tr>' for i, h in enumerate(minutes))}</table>'''))
     q = [("Qui", "Le nom de l'assassin.", 1), ("Comment", "Avec quoi. Et comment la salle a pu entendre Arthur jusqu'à 23 h 20.", 5), ("Pourquoi", "Ce que cette personne avait à perdre, ou à reprendre.", 5)]
-    f.append(page(f'''<div class="bandeau"><b>Dossier 34</b><span>Brigade criminelle du port</span><span>RAPPORT FINAL</span></div><div class="rapport"><h1 style="margin-bottom:3mm">Au procureur</h1><p style="margin-bottom:8mm">Dans l'affaire Arthur Vance, je soussigné, inspecteur <span style="display:inline-block;width:62mm;border-bottom:.25mm solid"></span>, conclus ce qui suit.</p>
+    f.append(page(f'''<div class="bandeau"><b>Case 39</b><span>Brigade criminelle du port</span><span>RAPPORT FINAL</span></div><div class="rapport"><h1 style="margin-bottom:3mm">Au procureur</h1><p style="margin-bottom:8mm">Dans l'affaire Arthur Vance, je soussigné, inspecteur <span style="display:inline-block;width:62mm;border-bottom:.25mm solid"></span>, conclus ce qui suit.</p>
 {"".join(f'<div class="champ"><h2>{t}</h2><p class="gris">{x}</p>{lignes(n)}</div>' for t, x, n in q)}
 <div class="deux" style="margin-top:12mm"><div><p>Heure du rapport</p><div class="ligne" style="height:11mm"></div></div><div><p>Signature</p><div class="ligne" style="height:11mm"></div></div></div></div>'''))
     return f
@@ -142,9 +142,9 @@ def ouverts(valides):
 def meneur():
     v = A["verite"]
     liens = {l["n"]: l for l in A["liens"]}
-    pied = lambda n: f'<div class="pied"><span>Dossier 34, livret du meneur</span><span>{n}</span></div>'
+    pied = lambda n: f'<div class="pied"><span>Case 39, livret du meneur</span><span>{n}</span></div>'
     depart = [x["id"] for x in A["documents"] if x["ou"] == "depart"]
-    f = [page(f'''<div style="height:100%;display:flex;flex-direction:column;justify-content:center;text-align:center"><p style="font:15pt Limelight">Dossier 34</p><h1 style="font-size:50pt;margin:4mm 0 14mm">{A["titre"]}</h1>
+    f = [page(f'''<div style="height:100%;display:flex;flex-direction:column;justify-content:center;text-align:center"><p style="font:15pt Limelight">Case 39</p><h1 style="font-size:50pt;margin:4mm 0 14mm">{A["titre"]}</h1>
 <div style="width:92mm;height:92mm;margin:0 auto 16mm;overflow:hidden;border:1mm solid #0c0b0a">{LIEUX["regie"]().replace('class="decor"', 'class="decor" style="width:100%;height:100%"')}</div>
 <div class="encart rouge" style="width:130mm;margin:0 auto;font-size:14pt"><p><b>Livret du meneur.</b></p><p>Tout est dedans : le coupable, le comment, le pourquoi. Si vous enquêtez, refermez maintenant.</p></div></div>''')]
     f.append(page(f'''<h1>Avant de jouer</h1><p style="margin:3mm 0">Un meneur, un à quatre enquêteurs, environ une heure. Le meneur tient les cartes, joue les suspects et vérifie les liens.</p>
@@ -224,7 +224,7 @@ def main(choix):
             pages = f()
             paysage = "paysage" in pages[0]
             html = ICI / f"_{nom_pdf}.html"
-            html.write_text(f'<!DOCTYPE html><html lang="fr"><meta charset="utf-8"><title>Dossier 34, {nom_pdf[2:]}</title><link rel="stylesheet" href="style.css"><style>@page{{size:{"297mm 210mm" if paysage else "210mm 297mm"};margin:0}}.sans-marge{{padding:0}}</style><body>{"".join(pages)}</body></html>', encoding="utf-8")
+            html.write_text(f'<!DOCTYPE html><html lang="fr"><meta charset="utf-8"><title>Case 39, {nom_pdf[2:]}</title><link rel="stylesheet" href="style.css"><style>@page{{size:{"297mm 210mm" if paysage else "210mm 297mm"};margin:0}}.sans-marge{{padding:0}}</style><body>{"".join(pages)}</body></html>', encoding="utf-8")
             o = nav.new_page(device_scale_factor=2.6)
             o.goto(html.as_uri())
             o.evaluate("document.fonts.ready")

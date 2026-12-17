@@ -13,9 +13,9 @@ Chaque affaire est un épisode. La première s'appelle *La Dernière Note*.
 
 ## À quoi ça ressemble
 
-- **Noir et blanc, sans gris.** Des aplats d'encre, des ombres franches, de la pluie par-dessus.
+- **Le style est à choisir.** La page [style/index.html](../style/index.html) montre six rendus de la même scène, et les boîtes de dialogue, les cartes et les menus. Ce qui ne bouge pas : la nuit, des ombres franches, de la pluie par-dessus.
 - **Un store vénitien** décide de ce qu'on voit d'un visage : toujours le regard.
-- **Un rouge par personnage.** Arthur, le foulard. Clara, la perle. Victor, le cigare. Miles, le crayon. Sam, le nœud papillon. La planche est dans [imprimer/0-chara-design.pdf](../imprimer/0-chara-design.pdf), **elle attend ta validation**.
+- **Un rouge par personnage.** Arthur, le foulard. Clara, la perle. Victor, le cigare. Miles, le crayon. Sam, le nœud papillon. La première planche, [imprimer/0-chara-design.pdf](../imprimer/0-chara-design.pdf), **n'est pas retenue** : les personnages seront redessinés dans le style choisi.
 - **Quatre humeurs par portrait** dans le jeu : calme, en train de parler, nerveux, coincé. Pour l'instant il n'y a que « calme ».
 - **Le rouge n'est jamais le seul signal.** Un fil validé devient aussi plus épais, pour les daltoniens.
 

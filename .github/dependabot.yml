@@ -8,6 +8,13 @@ updates:
     groups:
       mineures:
         update-types: [minor, patch]
+    ignore:
+      # Le jeu tourne sur Node 24 : ses types restent en 24.
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
+      # typescript-eslint (via eslint-config-next) ne suit pas encore TypeScript 7.
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: github-actions
     directory: /

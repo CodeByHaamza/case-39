@@ -1,0 +1,13 @@
+import { avecCorps, enJson, SANS_CACHE } from "../../../serveur/http";
+import { traiterDocument } from "../../../serveur/traiter";
+
+export const dynamic = "force-dynamic";
+
+/** { langue, sauvegarde, id } -> l'image du document, si le joueur le tient. */
+export function POST(requete: Request): Promise<Response> {
+  return avecCorps(requete, (corps, cle) => {
+    const r = traiterDocument(corps, cle);
+    if (!r.image) return enJson(r);
+    return new Response(new Uint8Array(r.image), { headers: { "Content-Type": "image/jpeg", ...SANS_CACHE } });
+  });
+}

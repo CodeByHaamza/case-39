@@ -1,26 +1,23 @@
-"""La planche de chara design : tout ce qui definit un personnage, d'un coup d'oeil."""
+"""La planche de chara design : les six personnages retenus, d'un coup d'oeil. Sans indice sur le coupable."""
 from documents import page
-from portraits import B, N, TOUS, portrait
+from visages import cadre, visage
 
-# L'intention, et le cadrage du detail rouge.
-INTENTIONS = {
-    "arthur": ("De profil, les yeux fermés. Le seul qui ne vous regarde pas.", "le foulard", "112 226 148 105"),
-    "clara": ("Un casque de cheveux, un port de reine. Elle soutient votre regard.", "la perle", "92 222 38 38"),
-    "victor": ("Une masse : le chapeau, les épaules, la barbe de trois jours.", "le cigare", "158 226 72 52"),
-    "miles": ("Mince et propre. On voit ses verres, jamais ses yeux.", "le crayon", "44 132 92 60"),
-    "sam": ("Tout en rond, fatigué et doux. Le seul qui a l'air de vous aimer.", "le nœud papillon", "110 266 80 56"),
+# Ce qu'on dit d'eux, leur rouge, et ce que fait leur quatrieme humeur. Les memes mots que la maquette.
+QUI = {
+    "inspecteur": ("The Inspector", "That's you.", "Round glasses, unshaven, he slept in his coat. The cigarette never leaves his lip, even when he talks. When he catches a lie, both lenses light up.", "the ember of his cigarette", "catches a lie"),
+    "arthur": ("Arthur Vance", "38, saxophone player. The victim.", "The star of the Black Velvet. White jacket, thin moustache, already tired of being handsome. You only meet him in photos, and in other people's memories.", "a scarf, even in summer", "plays"),
+    "clara": ("Clara Bell", "31, singer.", "She still shines, but the city has worn her down: heavy lids, shadows under the makeup, a loose curl. She doesn't really smile anymore. When a question bothers her, she looks away.", "her pearls, which she never takes off", "looks away"),
+    "victor": ("Victor Moretti", "54, club owner.", "Fur collar, tie pin, gold tooth. The city wears everybody down except him, so he smiles. Watch him most when he laughs.", "a cigar, always the same one", "laughs"),
+    "miles": ("Miles K.", "35, pianist and tuner.", "A jacket too big for him, a tuning fork in his pocket, a soft voice. In the club's photo he's on the left, a little blurred.", "a pencil behind his ear", "listens"),
+    "sam": ("Sam", "61, bartender.", "He was here before the bar was. He wipes the same glass all night and has seen everybody come and go. When he looks up from the glass, the question matters.", "a bow tie, tied by hand", "looks up"),
 }
 
 
-def planche(persos):
+def planche(_persos=None):
     colonnes = ""
-    for qui, (intention, rouge, cadre) in INTENTIONS.items():
-        p = persos[qui]
-        lit, sil, rge, _ = TOUS[qui]()
-        vue = lambda corps, fond, boite="0 30 300 375": f'<svg viewBox="{boite}" preserveAspectRatio="xMidYMid slice"><rect x="-50" y="-50" width="500" height="600" fill="{fond}"/>{corps}</svg>'
-        colonnes += f'''<div class="col"><div class="grand">{portrait(qui, "0 20 300 345")}</div><h2>{p["nom"]}</h2><p class="m">{p["metier"]}, {p["age"]} ans</p><p class="i">{intention}</p>
-<div class="paire"><div>{vue(sil + lit + rge, "#d9d3c6")}<span>pleine lumière</span></div><div>{vue(sil + rge, B)}<span>silhouette</span></div></div>
-<div class="yeux">{portrait(qui, "44 136 212 72")}</div>
-<div class="rouge"><div>{vue(rge, "#d9d3c6", cadre)}</div><p><b>Son rouge</b><br>{rouge}</p></div>
-<div class="avis"><p><span class="case"></span>je valide</p><p><span class="case"></span>à retoucher</p><i></i></div></div>'''
-    return [page(f'''<div class="tete"><h1>Chara design</h1><p>Encre noire, papier blanc, et <b>un seul rouge par personnage</b>. Un store vénitien décide de ce qu'on voit : <b>toujours le regard</b>.<br>Chacun doit se reconnaître à sa silhouette seule, même sur une carte de six centimètres.</p></div><div class="cols">{colonnes}</div>''', "paysage chara")]
+    for q, (nom, role, texte, rouge, quatre) in QUI.items():
+        humeurs = "".join(f'<div>{visage(q, e, cadre(q, 540, 9.6 / 11.6, -70))}<span>{e}</span></div>' for e in "abcd")
+        colonnes += f'''<div class="col"><div class="grand">{visage(q)}</div><h2>{nom}</h2><p class="m">{role}</p><p class="i">{texte}</p>
+<p class="r"><b>Red</b> {rouge}. <b>d</b> {quatre}.</p><div class="humeurs">{humeurs}</div><div class="pied-perso">{visage(q, fond="", entier=True, vue="100 0 800 1500", ajuste="meet")}</div></div>'''
+    return [page(f'''<div class="tete"><h1>Characters</h1><p>Black ink, white paper, and <b>one red each</b>. Behind them, the city: dark, crooked, always raining. It shows on their faces, and only Victor smiles.
+Four moods: <b>a</b> calm, <b>b</b> eyes closed, <b>c</b> talking, <b>d</b> their own tell. A grey city for the Inspector and the victim, a red one for the four suspects.</p></div><div class="cols">{colonnes}</div>''', "paysage chara")]

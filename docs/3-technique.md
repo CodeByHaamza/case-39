@@ -72,6 +72,6 @@ La deuxième doit rendre un seul nom. Sinon l'affaire est ratée.
 - quel que soit l'ordre des trios, on arrive au bout (59 chemins suivis) ;
 - une même paire ne sert pas à deux liens ;
 - un seul suspect n'a pas d'alibi pendant le faux solo ;
-- ce que les joueurs ont au départ ne donne pas la solution.
+- ce que les joueurs ont au départ ne donne pas la solution, en anglais comme en français.
 
 C'est lui qu'il faudra mettre dans la CI. C'est aussi la meilleure chose à raconter en entretien.

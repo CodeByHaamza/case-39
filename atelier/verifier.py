@@ -12,6 +12,11 @@ from itertools import combinations
 from pathlib import Path
 
 
+# Les mots qui donneraient la solution. "Meridian Records" est le nom d'une maison de disques : il a le droit.
+INTERDITS = {"fr": ("disque", "enregistr", "belinski", "chantage", "assassin"),
+             "en": (r"(?<!meridian )record", "belinski", "blackmail", "killer", "murderer", "turntable")}
+
+
 def pieces_visibles(a, valides):
     """Tout ce que les enqueteurs peuvent avoir, une fois ces liens valides."""
     v = {x["id"] for x in a["documents"] if x["ou"] == "depart"} | {x["id"] for x in a["temoignages"]}
@@ -82,14 +87,14 @@ def verifier(a):
 
     # Les enqueteurs ne lisent jamais la solution.
     public = json.dumps([a["briefing"], [{k: v for k, v in p.items() if k != "jeu"} for p in a["personnages"]], a["lieux"]], ensure_ascii=False).lower()
-    for mot in ("disque", "enregistr", "belinski", "chantage", "assassin"):
+    for mot in INTERDITS[a.get("langue", "fr")]:
         dire(not re.search(mot, public), f"« {mot} » est ecrit dans ce que les enqueteurs ont au depart")
     return erreurs, {"etats": len(vus), "courts": courts, "depart": sorted(trouvables(set()))}
 
 
 if __name__ == "__main__":
     bon = True
-    for f in sorted((Path(__file__).parent.parent / "affaire").glob("*.json")):
+    for f in sorted((Path(__file__).parent.parent / "affaire").rglob("*.json")):
         a = json.loads(f.read_text(encoding="utf-8"))
         erreurs, r = verifier(a)
         bon &= not erreurs

@@ -1,7 +1,13 @@
 """Les lieux, les indices, le plan du club et la photo de presse, en SVG."""
 from math import cos, pi, sin
 
-from portraits import B, G, N, R, TOUS, _plein, _trait
+from visages import visage
+
+N, B, R, G = "#0c0b0a", "#ffffff", "#b3121d", "#8c8880"
+
+
+def _trait(d, w=2.0, c=N, fill="none"):
+    return f'<path d="{d}" fill="{fill}" stroke="{c}" stroke-width="{w}" stroke-linecap="round" stroke-linejoin="round"/>'
 
 
 def _svg(corps, l, h, classe, fond=N):
@@ -80,7 +86,7 @@ def regie():
         f'<path d="M116 46H184V104H116ZM116 118H184V186H116Z" fill="none" stroke="{B}" stroke-width="1.8"/>'
         f'<circle cx="182" cy="112" r="5" fill="{B}"/><path d="M178 120H186V132H178Z" fill="{B}"/><path d="M182 122.5a1.9 1.9 0 0 1 1 3.4l.7 3.6h-3.4l.7-3.6a1.9 1.9 0 0 1 1-3.4Z" fill="{N}"/>'
         f'<circle cx="150" cy="13" r="7" fill="{R}" stroke="{B}" stroke-width="2"/><path d="M0 176H98M202 176H300" stroke="{B}" stroke-width="2"/>'
-        f'<path d="M0 20C40 24 60 60 98 62" fill="none" stroke="{B}" stroke-width="2.6"/><text x="150" y="80" text-anchor="middle" font-family="Limelight" font-size="17" fill="{B}">RÉGIE</text>',
+        f'<path d="M0 20C40 24 60 60 98 62" fill="none" stroke="{B}" stroke-width="2.6"/><text x="150" y="80" text-anchor="middle" font-family="Limelight" font-size="15" fill="{B}">BOOTH</text>',
         300, 200, "decor")
 
 
@@ -132,7 +138,7 @@ def indice(k):
                   + f'<path d="M100 18V108" stroke="{N}" stroke-width="1.2" stroke-dasharray="4 5"/>')
     if k == "I9":
         return _i(f'<path d="M30 106L42 62H158L170 106Z" fill="{N}" stroke="{B}" stroke-width="2.4"/><path d="M36 50H164V62H36Z" fill="{B}"/><path d="M54 50V8H146V50" fill="{B}"/>'
-                  f'<g font-family="Special Elite" font-size="17" fill="{N}"><text x="66" y="37">l</text><text x="77" y="32" fill="{R}">e</text><text x="90" y="37">ttr</text><text x="121" y="32" fill="{R}">e</text></g><path d="M62 39H138" stroke="{G}" stroke-width=".8"/>'
+                  f'<g font-family="Special Elite" font-size="17" fill="{N}"><text x="66" y="37">l</text><text x="76.5" y="32" fill="{R}">e</text><text x="87" y="37">tt</text><text x="107.6" y="32" fill="{R}">e</text><text x="118" y="37">r</text></g><path d="M62 39H138" stroke="{G}" stroke-width=".8"/>'
                   + "".join(f'<circle cx="{54 + i * 13 + (r % 2) * 6}" cy="{72 + r * 11}" r="4" fill="{B}"/>' for r in range(3) for i in range(7)))
     if k == "I10":
         return _i(f'<path d="M16 46H184V104H16Z" fill="{N}" stroke="{B}" stroke-width="2.6"/><ellipse cx="84" cy="62" rx="58" ry="24" fill="{B}"/><ellipse cx="84" cy="60" rx="54" ry="21" fill="{N}"/>'
@@ -141,11 +147,11 @@ def indice(k):
     if k == "I11":
         def disque(x, y, t, r=37):
             return (f'<circle cx="{x}" cy="{y}" r="{r}" fill="{N}" stroke="{B}" stroke-width="2"/>' + "".join(f'<circle cx="{x}" cy="{y}" r="{q}" fill="none" stroke="{B}" stroke-width=".7"/>' for q in (33, 29, 25, 21))
-                    + f'<circle cx="{x}" cy="{y}" r="16" fill="{B}"/><circle cx="{x}" cy="{y}" r="1.6" fill="{N}"/><text x="{x}" y="{y - 4}" text-anchor="middle" font-family="La Belle Aurore" font-size="7.2" fill="{N}">La D. N.</text><text x="{x}" y="{y + 12}" text-anchor="middle" font-family="La Belle Aurore" font-size="10" fill="{R}">{t}</text>')
+                    + f'<circle cx="{x}" cy="{y}" r="16" fill="{B}"/><circle cx="{x}" cy="{y}" r="1.6" fill="{N}"/><text x="{x}" y="{y - 4}" text-anchor="middle" font-family="La Belle Aurore" font-size="7.2" fill="{N}">The L. N.</text><text x="{x}" y="{y + 12}" text-anchor="middle" font-family="La Belle Aurore" font-size="10" fill="{R}">{t}</text>')
         return _i(disque(44, 66, "1 · 2") + disque(100, 54, "3 · 4") + disque(156, 66, "5 · 6"))
     if k == "I12":
-        return _i(f'<path d="M58 4L142 10L136 118L52 112Z" fill="{B}"/><g transform="rotate(4 98 60)" text-anchor="middle" fill="{N}"><text x="98" y="27" font-family="Limelight" font-size="8.4">Le Velours Noir</text><path d="M66 33H130" stroke="{N}" stroke-width="1"/>'
-                  f'<g font-family="Courier Prime" font-size="5.7"><text x="98" y="46">21 h 30 · Premier set</text><text x="98" y="59">22 h 30 · Entracte</text></g><text x="98" y="75" font-family="Courier Prime" font-weight="700" font-size="7.4">22 h 55</text><text x="98" y="88" font-family="Limelight" font-size="8">La Dernière Note</text><path d="M72 95H124" stroke="{R}" stroke-width="1.6"/><text x="98" y="105" font-family="Courier Prime" font-size="6">rideau fermé</text></g>')
+        return _i(f'<path d="M58 4L142 10L136 118L52 112Z" fill="{B}"/><g transform="rotate(4 98 60)" text-anchor="middle" fill="{N}"><text x="98" y="27" font-family="Limelight" font-size="8">The Black Velvet</text><path d="M66 33H130" stroke="{N}" stroke-width="1"/>'
+                  f'<g font-family="Courier Prime" font-size="5.7"><text x="98" y="46">9:30 · First set</text><text x="98" y="59">10:30 · Intermission</text></g><text x="98" y="75" font-family="Courier Prime" font-weight="700" font-size="7.4">10:55</text><text x="98" y="88" font-family="Limelight" font-size="8.4">The Last Note</text><path d="M72 95H124" stroke="{R}" stroke-width="1.6"/><text x="98" y="105" font-family="Courier Prime" font-size="6">curtain down</text></g>')
     raise KeyError(k)
 
 
@@ -158,35 +164,35 @@ def plan():
     hach = "".join(f'<path d="M{x} 4L{x - 12} 20" stroke="{N}" stroke-width=".35"/>' for x in range(16, 186, 4))
     return f'''<svg class="plan" viewBox="0 0 180 226" xmlns="http://www.w3.org/2000/svg">
 <clipPath id="ru"><rect x="10" y="4" width="160" height="16"/></clipPath><g clip-path="url(#ru)">{hach}</g>
-<rect x="64" y="7.5" width="40" height="9" fill="{B}"/>{t(84, 13.6, "RUELLE", 5)}
+<rect x="64" y="7.5" width="40" height="9" fill="{B}"/>{t(84, 13.6, "ALLEY", 5)}
 <circle cx="112" cy="12" r="1.8" fill="{B}" stroke="{N}" stroke-width=".9"/><path d="M112 5.6v2.6M112 15.8v2.6M105.6 12h2.6M115.8 12h2.6" stroke="{N}" stroke-width=".7"/>
 {m("M10 20H170V216H10Z", 2.6)}
 {m("M10 64H56M66 64H88M96 64H128")}{m("M128 20V64")}{m("M142 20V34M142 44V78")}{m("M72 20V64M104 20V64", 1.5)}{m("M10 78H18M28 78H170", 1.9)}
 {m("M142 64H170", 1.2)}
 {porte(56, 64, 10, 0, "v-10a10 10 0 0 1 10 10")}{porte(88, 64, 8, 0, "v-8a8 8 0 0 1 8 8")}{porte(142, 34, 0, 10, "h10a10 10 0 0 1 -10 10")}
 <path d="M130 20H140" stroke="{N}" stroke-width="4.4"/><path d="M130 20H140" stroke="{B}" stroke-width="1"/>
-{t(40, 38, "LOGE", 5.4)}{t(40, 45, "Arthur Vance", 3.8)}{t(88, 42, "RÉGIE", 5.4)}{t(116, 42, "Réserve", 4)}{t(156, 53, "BUREAU", 4.8)}{t(156, 59, "V. Moretti", 3.6)}{t(156, 72.6, "W.-C.", 3.6)}
-{t(74, 72.6, "couloir", 4)}{t(137, 56, "couloir", 4, -90)}
-<path d="M20 60.5H34V56H20ZM24 56V53H30V56" fill="none" stroke="{N}" stroke-width=".7"/><circle cx="27" cy="49.6" r="2" fill="none" stroke="{N}" stroke-width=".7"/><path d="M11.6 44V56" stroke="{N}" stroke-width="1.2"/>{t(15.4, 51, "miroir", 2.9, -90)}
+{t(40, 29.4, "DRESSING", 5.4)}{t(40, 35.4, "ROOM", 5.4)}{t(40, 41.4, "Arthur Vance", 3.8)}{t(88, 39, "CONTROL", 4.6)}{t(88, 45, "BOOTH", 4.6)}{t(116, 42, "Storage", 4)}{t(156, 53, "OFFICE", 4.8)}{t(156, 59, "V. Moretti", 3.6)}{t(156, 72.6, "W.C.", 3.6)}
+{t(74, 72.6, "hallway", 4)}{t(137, 56, "hallway", 4, -90)}
+<path d="M20 60.5H34V56H20ZM24 56V53H30V56" fill="none" stroke="{N}" stroke-width=".7"/><circle cx="27" cy="49.6" r="2" fill="none" stroke="{N}" stroke-width=".7"/><path d="M11.6 44V56" stroke="{N}" stroke-width="1.2"/>{t(15.4, 51, "mirror", 2.9, -90)}
 {porte(18, 78, 10, 0, "v-10a10 10 0 0 1 10 10")}
-<path d="M62 78V100H152V78" fill="none" stroke="{N}" stroke-width="1.2"/><path d="M62 100H152" stroke="{N}" stroke-width="1.6" stroke-dasharray="3 1.6"/>{t(107, 91, "SCÈNE", 6)}{t(128, 98, "rideau", 3.4)}
-<path d="M100 103.4H114L111 108.4H103Z" fill="{N}"/>{t(107, 113, "haut-parleur", 3.4)}
+<path d="M62 78V100H152V78" fill="none" stroke="{N}" stroke-width="1.2"/><path d="M62 100H152" stroke="{N}" stroke-width="1.6" stroke-dasharray="3 1.6"/>{t(107, 91, "STAGE", 6)}{t(128, 98, "curtain", 3.4)}
+<path d="M100 103.4H114L111 108.4H103Z" fill="{N}"/>{t(107, 113, "speaker", 3.4)}
 <path d="M40 100H56V108C56 114 40 114 40 108Z" fill="none" stroke="{N}" stroke-width="1"/><path d="M40 103H56" stroke="{N}" stroke-width=".6"/>{t(48, 119, "piano", 3.8)}
 <path d="M14 126H26V192H14" fill="none" stroke="{N}" stroke-width="1.3"/>{t(21.4, 159, "BAR", 5.6, -90)}{"".join(f'<circle cx="31" cy="{y}" r="1.9" fill="none" stroke="{N}" stroke-width=".7"/>' for y in range(130, 192, 8))}
-<circle cx="12.8" cy="112" r="2.6" fill="{B}" stroke="{N}" stroke-width=".8"/><path d="M12.8 110.4V112L14 112.6" stroke="{N}" stroke-width=".6" fill="none"/>{t(23, 113.2, "horloge", 3.2)}
-{tables}{t(107, 127, "SALLE", 7)}
-{m("M10 200H48V206", 1.3)}{t(28, 209.6, "vestiaire", 4)}
-<path d="M80 216H100" stroke="{B}" stroke-width="3.4"/><path d="M80 216v-10a10 10 0 0 1 10 10a10 10 0 0 1 10 -10v10" fill="none" stroke="{N}" stroke-width=".7"/>{t(90, 223, "ENTRÉE", 4.6)}
-<path d="M140 222.5H165M140 221V224M165 221V224" stroke="{N}" stroke-width=".7"/>{t(152.5, 220.4, "5 mètres", 3.2)}
+<circle cx="12.8" cy="112" r="2.6" fill="{B}" stroke="{N}" stroke-width=".8"/><path d="M12.8 110.4V112L14 112.6" stroke="{N}" stroke-width=".6" fill="none"/>{t(21.6, 113.2, "clock", 3.2)}
+{tables}{t(107, 127, "MAIN ROOM", 7)}
+{m("M10 200H48V206", 1.3)}{t(28, 209.6, "coat check", 4)}
+<path d="M80 216H100" stroke="{B}" stroke-width="3.4"/><path d="M80 216v-10a10 10 0 0 1 10 10a10 10 0 0 1 10 -10v10" fill="none" stroke="{N}" stroke-width=".7"/>{t(90, 223, "ENTRANCE", 4.6)}
+<path d="M140 222.5H162.9M140 221V224M162.9 221V224" stroke="{N}" stroke-width=".7"/>{t(151.4, 220.4, "15 feet", 3.2)}
 </svg>'''
 
 
 # --------------------------------------------------------- la photo
 def photo():
     """Le bar pendant le solo, a 23 h 10. Une photo de 1934 : pas de rouge."""
-    def perso(k, x, y, e):
-        lit, _, rouge, _b = TOUS[k]()
-        return f'<g transform="translate({x} {y}) scale({e})">{lit}{rouge.replace(R, "#3a3835" if k == "sam" else "#d8d4cb")}</g>'
+    def perso(k, x, y, e, humeur="a"):
+        corps = visage(k, humeur, fond="", gris=True).replace("<svg ", '<svg width="1000" height="1200" ', 1)
+        return f'<g transform="translate({x} {y}) scale({e})">{corps}</g>'
     bouteilles = ""
     for e, y in enumerate((118, 188)):
         for i in range(21):
@@ -203,10 +209,10 @@ def photo():
 <rect width="600" height="420" fill="url(#lampe)"/><path d="M0 118H600V124H0ZM0 188H600V194H0Z" fill="#2b2927"/>{bouteilles}
 <path d="M262 0V26" stroke="{N}" stroke-width="3"/><path d="M232 46C234 28 290 28 292 46Z" fill="{N}"/><ellipse cx="262" cy="47" rx="26" ry="5" fill="#fff"/>
 <circle cx="472" cy="62" r="38" fill="#f6f4ee" stroke="{N}" stroke-width="6"/>{heures}{aig(a_h, 15, 4.2)}{aig(a_m, 26, 2.6)}<circle cx="472" cy="62" r="3" fill="{N}"/>
-{perso("sam", 132, 74, .82)}
+{perso("sam", 54, 58, .27)}
 <path d="M0 316H600V336H0Z" fill="#e4e0d6"/><path d="M0 336H600V420H0Z" fill="#23211f"/><path d="M0 344H600" stroke="#8a867d" stroke-width="2"/>{"".join(f'<path d="M{x} 350V420" stroke="#4a4642" stroke-width="2"/>' for x in range(30, 600, 48))}
 <path d="M196 316V296H212V316ZM201 296V286H207V296Z" fill="#fff" stroke="{N}" stroke-width="1.4"/>
-{perso("clara", 334, 108, .86)}
+{perso("clara", 290, 62, .3)}
 <path d="M322 318L328 290H350L356 318Z" fill="#fff" opacity=".9" stroke="{N}" stroke-width="1.4"/><path d="M326 300H353" stroke="{N}" stroke-width="1.2"/><path d="M335 290L344 276" stroke="{N}" stroke-width="1.6"/>
 <rect width="600" height="420" fill="url(#bord)"/><rect width="600" height="420" filter="url(#grain)" opacity=".5"/></svg>'''
 
@@ -217,11 +223,11 @@ def dos():
         rayons = "".join(f'<path d="M35 49L{35 + 60 * sin(a * pi / 180):.2f} {49 - 60 * cos(a * pi / 180):.2f}" stroke="{N}" stroke-width=".32"/>' for a in range(-84, 91, 7))
         return (f'<g clip-path="url(#dc)">{rayons}</g>'
                 f'<circle cx="35" cy="49" r="17.5" fill="{B}"/>'
-                f'<text x="35" y="21" text-anchor="middle" font-family="Limelight" font-size="5.2" fill="{N}" stroke="{B}" stroke-width="2.4" paint-order="stroke">DOSSIER</text>')
+                f'<text x="35" y="21" text-anchor="middle" font-family="Limelight" font-size="5.6" fill="{N}" stroke="{B}" stroke-width="2.4" paint-order="stroke">CASE</text>')
     return f'''<svg class="dos" viewBox="0 0 70 98" xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="dc"><rect x="7" y="7" width="56" height="42"/></clipPath></defs>
 <rect width="70" height="98" fill="{B}"/>{moitie()}<g transform="rotate(180 35 49)">{moitie()}</g>
 <circle cx="35" cy="49" r="16" fill="none" stroke="{N}" stroke-width=".5"/><circle cx="35" cy="49" r="14.4" fill="none" stroke="{N}" stroke-width=".9"/>
-<text x="35" y="47.4" text-anchor="middle" font-family="Limelight" font-size="11" fill="{N}">34</text><g transform="rotate(180 35 49)"><text x="35" y="47.4" text-anchor="middle" font-family="Limelight" font-size="11" fill="{N}">34</text></g>
+<text x="35" y="47.4" text-anchor="middle" font-family="Limelight" font-size="11" fill="{N}">39</text><g transform="rotate(180 35 49)"><text x="35" y="47.4" text-anchor="middle" font-family="Limelight" font-size="11" fill="{N}">39</text></g>
 <path d="M22 49H48" stroke="{R}" stroke-width=".9"/><rect x="5" y="5" width="60" height="88" fill="none" stroke="{N}" stroke-width=".9"/><rect x="7" y="7" width="56" height="84" fill="none" stroke="{N}" stroke-width=".35"/></svg>'''
 
 

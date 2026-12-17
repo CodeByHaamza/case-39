@@ -19,13 +19,13 @@ Ce qui est marqué « prise » est dans l'affaire 1, mais rien n'est gravé : tu
 ## À décider par toi
 
 - [x] **Le nom.** Case 39, choisi le 17 décembre 2026 : « Dossier 34 » faisait penser à autre chose. Aucun jeu vidéo trouvé à ce nom, mais c'est aussi un film d'horreur de 2009 : à revérifier avant de publier quoi que ce soit.
-- [x] **La langue.** L'anglais, pour que tout le monde puisse jouer. Le kit papier est encore en français.
+- [x] **La langue.** L'anglais, pour que tout le monde puisse jouer. Le kit papier est traduit (17 décembre 2026) : *The Last Note*, au **Black Velvet**, le journal **The Beacon**, **Captain Hale**, les heures sur douze. Les grades de fin : Captain, Lieutenant, Inspector, Rookie. Le français d'origine est dans `affaire/fr/`.
 - [x] **L'année.** 1934. Le 39 est le numéro du dossier.
 - [x] **Le style.** Décor pixel, visages à l'encre, dialogues en éclats, bureau en accueil et en pause (17 décembre 2026).
 - [x] **Clara.** Cheveux blancs en anglaises, robe et gants noirs, cigarette, tout en noir et blanc. Elle resplendit, mais la ville l'a fatiguée.
 - [x] **L'inspecteur.** Les mèches et les lunettes rondes. Clara lui dit donc : « Le vôtre a des verres. » La cicatrice et le chapeau sont dans l'historique git (`156fda3`).
 - [x] **La perle manquante.** Sur le portrait de Clara, il ne reste que la petite perle et une tige vide. Le joueur doit le voir tout seul.
-- [ ] **Arthur, Victor, Miles et Sam.** Dessinés, à valider.
+- [x] **Arthur, Victor, Miles et Sam.** Validés tels quels le 17 décembre 2026, avec l'inspecteur et Clara.
 - [ ] **L'âge du jeu.** Une strangulation, un chantage : plutôt 12 ans et plus ?
 - [ ] **Le mobile.** Miles tue pour une chanson volée. On doit le plaindre un peu. Si tu le veux plus froid, il faut changer la fin.
 - [ ] **Le nom de Clara.** Klara Belinski, arrivée sans papiers. Ça dit quelque chose de 1934, à garder si tu l'assumes.
@@ -34,7 +34,7 @@ Ce qui est marqué « prise » est dans l'affaire 1, mais rien n'est gravé : tu
 
 - **Le tourne-disque utilisable** : réécouter le solo, le ralentir, trouver soi-même la seconde qui cloche.
 - **Les dettes de Victor** : Lou n'apparaît que sur un reçu. Un bon personnage pour l'affaire 2.
-- **L'agent Perrin** revient à chaque affaire, et monte en grade si le joueur est bon.
+- **L'agent Perrin** revient à chaque affaire, et monte en grade si le joueur est bon. Il n'est pas encore dessiné dans le nouveau style : sur ses deux cartes, c'est encore une casquette et une lampe.
 - **Un vrai paquet** : une boîte, quarante cartes, une enveloppe scellée pour la régie. Un imprimeur à la demande en fait un seul exemplaire.
 - **Le journal du lendemain**, généré d'après le rapport du joueur : juste ou à côté, c'est imprimé.
 - **Le jeu dans le portfolio**, quand il sera fini. Rien avant.

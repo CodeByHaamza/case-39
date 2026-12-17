@@ -1,0 +1,252 @@
+{
+  "langue": "en",
+  "titre": "The Last Note",
+  "numero": 1,
+  "date": "Saturday, November 17, 1934",
+  "club": "The Black Velvet",
+  "briefing": {
+    "entete": "Sunday, November 18, 1934, 8 in the morning",
+    "texte": [
+      "Inspector,",
+      "Arthur Vance, saxophone player, was found strangled in his dressing room at the Black Velvet last night at 11:30. A hundred and twenty people heard him play until 11:20.",
+      "The club is sealed. Officer Perrin took notes on the whole place at 11:40, and nothing has moved since.",
+      "Four people had the run of backstage: the singer, the owner, the pianist and the bartender. One of them killed Arthur Vance, and did it alone.",
+      "The D.A. wants a name tonight. You have three sips of coffee left."
+    ],
+    "signature": "Captain Hale"
+  },
+  "personnages": [
+    {
+      "id": "arthur", "nom": "Arthur Vance", "age": 38, "metier": "Saxophone player", "victime": true,
+      "ligne": "The star of the Black Velvet.",
+      "connu": [
+        "Played here for six years. The crowd came for him.",
+        "For the last three, he closed every night with “The Last Note”: alone, curtain down, in the dark.",
+        "Was due in New York on Monday, to sign with Meridian Records.",
+        "Found in his dressing room at 11:30, sitting in front of his mirror."
+      ],
+      "signe": "A red scarf, even in summer."
+    },
+    {
+      "id": "clara", "nom": "Clara Bell", "age": 31, "metier": "Singer",
+      "ligne": "She sings the first set, and the room goes quiet.",
+      "connu": [
+        "Was not on the bill after the intermission.",
+        "Lived with Arthur for two years. They split up in the spring. Still friends, they say.",
+        "Came to town four years ago. Nobody knows where from."
+      ],
+      "signe": "Never goes anywhere without her red pearls.",
+      "jeu": {
+        "voix": "Low, calm, a little wry. She takes her time before she answers.",
+        "veut": "To keep you away from her papers.",
+        "cache": "She went to see Arthur from 10:40 to 10:50. Somebody is blackmailing her: her papers are fake, and her real name is Klara Belinski.",
+        "questions": [
+          ["Did you love him?", "For two years. After that we got along. That's rarer."],
+          ["Where are you from?", "A place where nobody asks that question."],
+          ["What do you make of Miles?", "He plays so the rest of us look good. Sooner or later, that must cost a man something."],
+          ["Before the first clue is found", "Everybody wears a mask in here, Inspector. Yours has lenses."]
+        ]
+      }
+    },
+    {
+      "id": "victor", "nom": "Victor Moretti", "age": 54, "metier": "Club owner",
+      "ligne": "He owns the walls, the glasses and the debts.",
+      "connu": [
+        "Opened the Black Velvet nine years ago. Back then, the sign said “Tea Room”.",
+        "Owes money all over town.",
+        "Was losing his star on Monday."
+      ],
+      "signe": "A cigar, always the same one, never finished.",
+      "jeu": {
+        "voix": "Loud. He cuts people off, slaps the table, and laughs when he lies.",
+        "veut": "To hide that he is broke.",
+        "cache": "From 11:00 to 11:15 he was in the alley, paying Lou, his loan shark. The $200 came from Clara: he is the one blackmailing her.",
+        "questions": [
+          ["You owe people money?", "Investments. They take a while to grow."],
+          ["Who has a master key?", "Me. In my pocket. It stays there."],
+          ["What do you make of Miles?", "Who? Oh, the piano. Good boy. Never a word."],
+          ["What about Arthur's contract?", "There's a copy in my office. I read it three times. It doesn't change."]
+        ]
+      }
+    },
+    {
+      "id": "miles", "nom": "Miles K.", "age": 35, "metier": "Pianist and tuner",
+      "ligne": "He's in the picture, on the left, a little blurred.",
+      "connu": [
+        "Backed Arthur for six years. On the poster, his name is the small one.",
+        "Tunes the piano, sets the speaker, fixes anything that makes noise.",
+        "K.? Nobody ever asked for the rest."
+      ],
+      "signe": "A red pencil behind his ear.",
+      "jeu": {
+        "voix": "Soft, precise. He finishes other people's sentences. He never gets angry.",
+        "veut": "To keep everyone saying that Arthur was playing at 11:20.",
+        "cache": "Everything. He did it. He was in the control booth from 10:55 to 11:20, turning over the records.",
+        "questions": [
+          ["Who wrote “The Last Note”?", "It's on the poster, isn't it?"],
+          ["Were you jealous?", "Of the noise? No."],
+          ["Who has the key to the booth?", "I do. And Victor, with his master key."],
+          ["Did Arthur ever make a record?", "Arthur loved the sound of himself."]
+        ]
+      }
+    },
+    {
+      "id": "sam", "nom": "Sam", "age": 61, "metier": "Bartender",
+      "ligne": "He was here before the bar was.",
+      "connu": [
+        "Has poured at the same counter since opening night.",
+        "Rings up everything, even the staff's drinks.",
+        "Took Arthur a bourbon every night, ten minutes after the solo."
+      ],
+      "signe": "A red bow tie, tied by hand.",
+      "jeu": {
+        "voix": "Slow and deep. He wipes a glass while he talks.",
+        "veut": "To protect Clara, who is like a daughter to him.",
+        "cache": "Clara didn't reach the bar until 10:53, white as a sheet. He is scared for her.",
+        "questions": [
+          ["Where were you?", "Behind my bar. Ask the register, it talks better than I do."],
+          ["What do you make of Miles?", "Good fella. You have to hear him when the room's empty. That's when he really plays."],
+          ["Did Arthur have enemies?", "He had admirers. Sometimes that's the same thing."],
+          ["Who holds the keys?", "The ledger's in the boss's office."]
+        ]
+      }
+    }
+  ],
+  "lieux": [
+    { "id": "salle", "nom": "The main room", "texte": "Thirty tables, a bar, a piano. The chairs are just as the crowd left them.", "contient": ["I1", "I2", "I3", "I12", "D3", "D5", "T9"] },
+    { "id": "loge", "nom": "Arthur's dressing room", "texte": "One mirror, one bulb, one chair. The door has no lock.", "contient": ["I4", "I5", "I6"] },
+    { "id": "ruelle", "nom": "The back alley", "texte": "Behind the iron door: a streetlamp, trash cans, mud off the harbor.", "contient": ["I7", "I8"] },
+    { "id": "bureau", "nom": "Victor's office", "texte": "At the end of the hallway. A safe, a typewriter, a smell of cold cigar.", "contient": ["I9", "D6", "D7", "D8"] },
+    { "id": "regie", "nom": "The control booth", "texte": "A small door next to the dressing room. Locked.", "ferme": true, "contient": ["I10", "I11", "D11", "D12"] }
+  ],
+  "indices": [
+    { "id": "I1", "nom": "The coat check", "lieu": "salle", "texte": "Three staff coats, checked at 11:40. Victor Moretti's is soaked, with mud along the hem. Clara Bell's is dry. Miles K.'s is dry." },
+    { "id": "I2", "nom": "The speaker", "lieu": "salle", "texte": "There is only one, above the stage. Every night, the sound goes through it. Its wire runs along the wall, through the partition and into the control booth." },
+    { "id": "I3", "nom": "The tuner's kit", "lieu": "salle", "texte": "Open on the piano, where anybody could reach it. A paper sleeve: “3 steel strings, 1 mm”. There are two left." },
+    { "id": "I4", "nom": "The saxophone", "lieu": "loge", "texte": "Lying in its case, closed. The mouthpiece is cold and dry, the cap is on. It hasn't been out since the first set." },
+    { "id": "I5", "nom": "A red pearl", "lieu": "loge", "texte": "An earring, under the dressing table. The clasp is broken." },
+    { "id": "I6", "nom": "Nothing knocked over", "lieu": "loge", "texte": "The chair faces the mirror. Not one bottle has tipped. Arthur saw in the glass who was coming in, and he didn't get up." },
+    { "id": "I7", "nom": "The iron door", "lieu": "ruelle", "texte": "Solid, no window. It swings shut by itself. Outside, no awning, not one dry corner. On the ground, not one cigarette butt." },
+    { "id": "I8", "nom": "The footprints", "lieu": "ruelle", "texte": "Under the streetlamp, in the mud, two pairs of shoes, toe to toe. Two, not three." },
+    { "id": "I9", "nom": "The typewriter", "lieu": "bureau", "texte": "A tired old Remington: the “e” jumps above the line. The office locks, and Victor has the only key." },
+    { "id": "I10", "nom": "The turntable", "lieu": "regie", "texte": "A single platter, wired to the speaker and plugged into the wall. No changer: to get to the next side, it takes a hand." },
+    { "id": "I11", "nom": "Three home-cut records", "lieu": "regie", "texte": "The kind you cut yourself, the latest novelty. On the labels, in pen: “The L. N.”, 1 to 6. Four minutes a side." },
+    { "id": "I12", "nom": "The program", "lieu": "salle", "texte": "9:30, first set. 10:30, intermission. 10:55, Arthur Vance plays “The Last Note”, alone, curtain down, house lights out." }
+  ],
+  "temoignages": [
+    { "id": "T1", "qui": "sam", "sujet": "The bourbon", "texte": "Ten minutes after the solo, I take Mr. Vance his bourbon. Every night. Last night, 11:30, I knocked. He was in front of his mirror. He was looking right at me, and he wasn't seeing me." },
+    { "id": "T2", "qui": "sam", "sujet": "Miss Bell", "texte": "Miss Bell? At the bar, right from the top of the intermission. 10:30 on the dot. I served her straight away and she never left that stool. So you leave her be." },
+    { "id": "T3", "qui": "victor", "sujet": "During the solo", "texte": "During the solo? In my office, with my books, start to finish. I didn't stick my nose outside all night. I can't stand the rain." },
+    { "id": "T4", "qui": "victor", "sujet": "Arthur leaving", "texte": "Monday, Arthur was signing in New York. He was leaving me, sure. But nobody kills the golden goose two days before it flies off. You get down on your knees and beg it to stay." },
+    { "id": "T5", "qui": "clara", "sujet": "The dressing room", "texte": "His dressing room? I didn't set foot in there last night. We crossed paths on stage in the first set, that's all. Ask Sam, I was at the bar." },
+    { "id": "T6", "qui": "clara", "sujet": "The solo", "texte": "He always played “The Last Note” with the curtain down and the lights out. He said people listen better when they can't see. Three years, and nobody ever watched him play it. Nobody." },
+    { "id": "T7", "qui": "miles", "sujet": "During the solo", "texte": "I don't play on that number. At 10:50 I took my coat and went out to the alley for a smoke, until the applause. 11:20. I could hear Arthur through the door." },
+    { "id": "T8", "qui": "miles", "sujet": "What he saw", "texte": "I didn't want to say it. Around 11:10, from the alley, I saw Victor come out of Arthur's dressing room. He closed the door softly. Like when somebody's sleeping." },
+    { "id": "T9", "qui": "salle", "sujet": "A hundred and twenty people", "texte": "The whole room tells it the same way: Arthur Vance played until 11:20, and they gave him a standing ovation, in the dark. “A little sad, last night,” says table 6." }
+  ],
+  "confrontations": [
+    { "id": "X1", "qui": "sam", "sujet": "Sam sets it straight", "texte": "All right. She came in at 10:53, white as a sheet. After that she didn't move, and that I'll swear to. And Mr. Vance played funny last night. Every four minutes, a blank. And at 11:05 his sax went down, and down, like he was falling asleep on it. Then it picked up again.", "donne": [] },
+    { "id": "X2", "qui": "victor", "sujet": "Victor gets his feet wet", "texte": "The alley, fine. From 11:00 to 11:15, with a man I owe money to. Just the two of us, out in that downpour. Nobody else, believe me: in that line of business, you look around. Here, his receipt.", "donne": ["D10"] },
+    { "id": "X3", "qui": "clara", "sujet": "Clara tells it", "texte": "I was there, from 10:40 to 10:50. I had gotten this letter. I had paid. He was the only one who knew my real name, so I thought it was him. He read it, and he said: “It's not me, kid. Close the door, I'm on in five minutes.” He was alive.", "donne": ["D9"] },
+    { "id": "X4", "qui": "perrin", "sujet": "Perrin opens up", "texte": "A dead man doesn't play the saxophone, Inspector. So I followed the speaker wire. It ends in the control booth, and the door was locked. I called a locksmith. It's open.", "donne": ["regie"] },
+    { "id": "X5", "qui": "perrin", "sujet": "The power plant confirms", "texte": "I got the power plant on the line. At 11:05, three seconds of weak current, all over the neighborhood. Lamps dim, motors slow down. But a man blowing into a saxophone doesn't slow down.", "donne": [] },
+    { "id": "X6", "qui": "victor", "sujet": "Victor confesses, a little", "texte": "My typewriter, yes. My letter. I found her real papers cleaning out the safe, and I had $200 due on Saturday. I'm a blackmailer, Inspector. A louse. But with Arthur dead, I close.", "donne": [] },
+    { "id": "X7", "qui": "miles", "sujet": "Miles takes it back", "texte": "All right, I didn't go out. I was in the hallway. Alone. I didn't dare say so. But I heard Arthur like everybody else, right to the end. He was playing, Inspector. He was alive.", "donne": [] },
+    { "id": "X8", "qui": "miles", "sujet": "Miles explains himself", "texte": "You think you see things, at night. Victor has a master key, he goes anywhere he likes. All I have is the key to the booth, for the speaker. It never leaves my pocket. Never.", "donne": [] },
+    { "id": "X9", "qui": "miles", "sujet": "Miles and the sheet music", "texte": "Do you read music, Inspector? Then you know who wrote it. Three years they've been on their feet for him. On Monday, he was going to sign that I never existed.", "donne": [] }
+  ],
+  "documents": [
+    { "id": "D1", "nom": "The Beacon, Sunday edition", "ou": "depart" },
+    { "id": "D2", "nom": "The doctor's report", "ou": "depart" },
+    { "id": "D3", "nom": "The register tape", "ou": "salle" },
+    { "id": "D4", "nom": "The floor plan", "ou": "depart" },
+    { "id": "D5", "nom": "The press photo", "ou": "salle" },
+    { "id": "D6", "nom": "The Meridian contract", "ou": "bureau" },
+    { "id": "D7", "nom": "The staff memo", "ou": "bureau" },
+    { "id": "D8", "nom": "The key ledger", "ou": "bureau" },
+    { "id": "D9", "nom": "The anonymous letter", "ou": "X3" },
+    { "id": "D10", "nom": "Lou's receipt", "ou": "X2" },
+    { "id": "D11", "nom": "The sheet music", "ou": "regie" },
+    { "id": "D12", "nom": "The record cutter's invoice", "ou": "regie" }
+  ],
+  "liens": [
+    { "n": 1, "a": "T2", "b": ["D3"], "raison": "heure", "dire": "Sam says Clara was at the bar at 10:30. Her first drink was rung up at 10:53.", "donne": "X1",
+      "indices": ["Somebody is very precise about a time, and he is wrong.", "Sam talks about Clara. At the bar, what writes everything down?", "Sam's statement (T2) and the register tape (D3)."] },
+    { "n": 2, "a": "T3", "b": ["I1"], "raison": "lieu", "dire": "Victor says he never went out. His coat is soaked.", "donne": "X2",
+      "indices": ["A man swears he stayed dry.", "Victor says he never stuck his nose outside. Look near the entrance.", "Victor's statement (T3) and the coat check (I1)."] },
+    { "n": 3, "a": "T5", "b": ["I5"], "raison": "lieu", "dire": "Clara says she never went into the dressing room. Her pearl is there.", "donne": "X3",
+      "indices": ["Somebody stopped by the dressing room and isn't saying so.", "Take a good look at Clara's portrait, then under the dressing table.", "Clara's statement (T5) and the red pearl (I5)."] },
+    { "n": 4, "a": "T9", "b": ["D2", "I4"], "raison": "heure", "dire": "The room hears Arthur until 11:20. He was dead by 11:00 at the latest, and his saxophone never left its case.", "donne": "X4",
+      "indices": ["At 11:10, who was playing?", "The room heard Arthur until 11:20. Read the doctor again.", "The room (T9) and the doctor's report (D2)."] },
+    { "n": 5, "a": "X1", "b": ["D1", "I10"], "raison": "heure", "dire": "The solo sinks at 11:05, the very minute the current weakens. Whatever was playing was plugged in.", "donne": "X5",
+      "indices": ["Something went weak at 11:05. Twice.", "Sam heard the solo go down. What happened in town that very minute?", "Sam's new story (X1) and the newspaper (D1)."] },
+    { "n": 6, "a": "D9", "b": ["D7", "I9"], "raison": "objet", "dire": "The “e” jumps the same way: the anonymous letter came out of Victor's typewriter.", "donne": "X6",
+      "indices": ["Two sheets of paper came from the same place.", "Look at every “e” in the letter Clara got.", "The anonymous letter (D9) and the staff memo (D7)."] },
+    { "n": 7, "a": "T7", "b": ["I1", "X2", "I7", "I8"], "raison": "lieu", "dire": "Miles says he smoked outside until 11:20. It was pouring from 11:00 on. His coat is dry, and nobody saw him out there.", "donne": "X7",
+      "indices": ["It has been raining since 11:00.", "Miles says he was outside until 11:20. What ought to be wet?", "Miles's statement (T7) and the coat check (I1)."] },
+    { "n": 8, "a": "T8", "b": ["D4", "I7", "X2", "D10"], "raison": "lieu", "dire": "You can't see the dressing room door from the alley: the hallway turns, and the iron door is solid.", "donne": "X8",
+      "indices": ["One witness has eyes that are a little too good.", "Miles says he saw the dressing room door from the alley. Get out the floor plan.", "Miles's statement (T8) and the floor plan (D4)."] },
+    { "n": 9, "a": "D11", "b": ["D6", "D7"], "raison": "objet", "dire": "The contract names Arthur as the sole author. The sheet music is signed M. K., three years earlier.", "donne": "X9",
+      "indices": ["Whose song is this?", "Compare what the contract says with what was sleeping in the booth.", "The sheet music (D11) and the contract (D6)."] }
+  ],
+  "verite": {
+    "coupable": "miles",
+    "resume": "Miles K. wrote “The Last Note”. Arthur has been playing it for three years as if it were his, and on Monday he was to sign a contract that names him as the sole author. During the intermission, Miles strangles him in his dressing room with a piano string. Then he plays the solo from the control booth, on records cut two weeks earlier. Curtain down, lights out: a hundred and twenty people hand him an alibi.",
+    "chronologie": [
+      ["March 3, 1931", "Miles writes “The Last Note” and gives it to Arthur."],
+      ["October 30, 1934", "The Meridian contract arrives at the club. Miles reads it."],
+      ["November 2", "Miles offers to record one of Arthur's rehearsals, “so Meridian can hear it”. A record cutter comes to the club."],
+      ["November 3", "Miles picks up the three records and signs the invoice “M.”"],
+      ["November 17, 9:30", "First set. Arthur, Clara and Miles play."],
+      ["10:00", "Clara drops off the $200 the anonymous letter asked for."],
+      ["10:30", "Intermission. The saxophone goes back into its case."],
+      ["10:40", "Clara walks into the dressing room, sure that Arthur wrote the letter. She loses a pearl."],
+      ["10:50", "Clara leaves. Miles comes in. Arthur sees him in the mirror and doesn't get up."],
+      ["10:53", "Clara orders her first drink at the bar."],
+      ["10:55", "Miles starts the first side. Six sides of four minutes, with a blank at every change."],
+      ["11:00", "The rain starts. Victor meets Lou in the alley and hands him Clara's $200."],
+      ["11:05", "Lightning hits the power plant. The platter slows, the solo sinks."],
+      ["11:10", "The Beacon's photographer shoots Sam and Clara at the bar."],
+      ["11:15", "Victor comes back in, soaked."],
+      ["11:20", "End of the sixth side. The room gives a standing ovation."],
+      ["11:30", "Sam brings the bourbon and finds Arthur."],
+      ["11:40", "Officer Perrin takes his notes."]
+    ],
+    "pourquoi_pas": [
+      ["Clara", "She is at the bar from 10:53 to the end: the register and the photo prove it. She could not have turned over the records."],
+      ["Victor", "He is in the alley from 11:00 to 11:15: coat, footprints, receipt. His master key was with him."],
+      ["Sam", "He serves the whole room, with no gap on the register tape, and he is in the photo."],
+      ["Miles", "No alibi. His coat is dry, he made up what he saw, and he says himself that the key to the booth never left his pocket."]
+    ],
+    "epilogue": [
+      "Miles K. didn't run. He asked if he could close the piano.",
+      "He told it all in order, without raising his voice: the string, the door, the six sides. He counted the bars to know when to turn the record over. At 11:05, when the sound sank, he thought it was all over. Nobody said a word. The room found it sad, and beautiful.",
+      "The contract was never signed. On the sheet music, you can still read: “For Arthur, who will know how to play it.”",
+      "Nobody had ever known what the K. stood for. This time, somebody asked."
+    ],
+    "rate": "Your report goes to the D.A. The next night, somebody plays “The Last Note” again at the Black Velvet. On the piano, this time. The whole room is on its feet. He looks at his hands."
+  },
+  "bareme": [
+    ["Who", "Miles K., alone", 4],
+    ["The weapon", "a piano string", 2],
+    ["The trick", "the solo was a record, playing in the control booth", 3],
+    ["The motive", "he wrote the song, and Arthur was about to sign it as his own", 3]
+  ],
+  "rangs": [
+    [12, "Captain"],
+    [9, "Lieutenant"],
+    [6, "Inspector"],
+    [3, "Rookie"],
+    [0, "At least the coffee was good"]
+  ],
+  "faits": {
+    "changements": ["22:55", "22:59", "23:03", "23:07", "23:11", "23:15"],
+    "fin_solo": "23:20",
+    "mort": ["22:50", "22:55"],
+    "ailleurs": {
+      "clara": { "lieu": "bar", "debut": "22:53", "fin": "23:20", "preuves": ["D3", "D5", "X1"] },
+      "sam": { "lieu": "bar", "debut": "22:30", "fin": "23:29", "preuves": ["D3", "D5"] },
+      "victor": { "lieu": "ruelle", "debut": "23:00", "fin": "23:15", "preuves": ["I1", "I8", "D10", "X2"] }
+    }
+  }
+}

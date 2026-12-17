@@ -5,16 +5,16 @@ Une étape ne commence que si la précédente a donné envie.
 ## 0. Sur la table, maintenant
 
 - [x] Écrire l'affaire 1 en entier
-- [x] Dessiner les cinq personnages, les lieux, les indices
+- [x] Dessiner les personnages, les lieux, les indices
 - [x] Faire les cartes, les fiches, les documents et le livret du meneur
 - [x] Vérifier par programme qu'elle se résout, et d'une seule façon
 - [x] Choisir le style : décor, dialogue, carte, menus, année
 - [x] Redessiner Clara
 - [x] Choisir l'inspecteur, et accorder la phrase de Clara sur les masques
 - [x] Dessiner Arthur, Victor, Miles et Sam dans le même trait
-- [ ] **Valider ces quatre-là** dans [style/index.html](../style/index.html)
-- [ ] Traduire l'affaire en anglais, puis refaire les cartes et les fiches
-- [ ] Imprimer et découper, une fois les dessins refaits
+- [x] Valider ces quatre-là (17 décembre 2026 : les six sont gardés)
+- [x] Traduire l'affaire en anglais, puis refaire les cartes et les fiches avec les nouveaux visages
+- [ ] **Imprimer et découper**
 - [ ] La faire jouer à une première personne, puis à une deuxième
 - [ ] Remplir la fiche de test, dernière page du livret du meneur
 - [ ] Corriger le JSON, refaire les PDF

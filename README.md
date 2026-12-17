@@ -2,9 +2,9 @@
 
 Un jeu d'enquête en film noir. New York n'est pas loin, on est en 1934, il pleut, et cent vingt personnes ont entendu jouer un mort.
 
-**Où on en est, le 17 décembre 2026 :** l'affaire 1 est écrite et s'imprime. Elle se joue sur une table, avant d'écrire une ligne de code. Le jeu s'appelle maintenant **Case 39** (avant : « Dossier 34 ») et il sera **en anglais**, pour que tout le monde puisse y jouer.
+**Où on en est, le 17 décembre 2026 :** l'affaire 1 est écrite, traduite en anglais, et s'imprime. Elle se joue sur une table, avant d'écrire une ligne de code. Le jeu s'appelle **Case 39** (avant : « Dossier 34 ») et il est **en anglais**, pour que tout le monde puisse y jouer. Les documents pour toi restent en français.
 
-**Le style est choisi.** [style/index.html](style/index.html) est une maquette qui se joue : le bureau en écran d'accueil et de pause, la ruelle, un dialogue, la carte du club, les réglages. Les six personnages sont dessinés, et les quatre suspects répondent déjà à quelques questions d'essai. **Ce qui attend un avis :** Arthur, Victor, Miles et Sam.
+**Le style est choisi, et les six personnages sont validés.** [style/index.html](style/index.html) est une maquette qui se joue : le bureau en écran d'accueil et de pause, la ruelle, un dialogue, la carte du club, les réglages. Les cartes et les fiches à imprimer ont les mêmes visages que la maquette.
 
 ## Jouer ce soir
 
@@ -12,15 +12,15 @@ Tout est dans [imprimer/](imprimer/), en A4.
 
 | Fichier | Feuilles | Pour qui |
 |---|---|---|
-| [0-chara-design.pdf](imprimer/0-chara-design.pdf) | 1 | toi, pour valider les personnages (existe aussi en image) |
-| [1-MENEUR-ne-pas-lire-si-on-joue.pdf](imprimer/1-MENEUR-ne-pas-lire-si-on-joue.pdf) | 9 | le meneur, et lui seul : **il y a le coupable dedans** |
-| [2-enqueteurs.pdf](imprimer/2-enqueteurs.pdf) | 5 | les joueurs : la lettre, les règles, le carnet de liens, le rapport |
-| [3-fiches-personnages.pdf](imprimer/3-fiches-personnages.pdf) | 5 | les joueurs |
+| [0-characters.pdf](imprimer/0-characters.pdf) | 1 | personne en partie : la planche des six personnages (existe aussi en image) |
+| [1-GAME-MASTER-do-not-read-if-you-play.pdf](imprimer/1-GAME-MASTER-do-not-read-if-you-play.pdf) | 9 | le meneur, et lui seul : **il y a le coupable dedans** |
+| [2-investigators.pdf](imprimer/2-investigators.pdf) | 5 | les joueurs : la lettre, les règles, le carnet de liens, le rapport |
+| [3-character-sheets.pdf](imprimer/3-character-sheets.pdf) | 5 | les joueurs |
 | [4-documents.pdf](imprimer/4-documents.pdf) | 9 | le meneur, qui les donne au bon moment |
-| [5-cartes.pdf](imprimer/5-cartes.pdf) | 5 recto verso | le meneur, qui les donne au bon moment |
+| [5-cards.pdf](imprimer/5-cards.pdf) | 5 recto verso | le meneur, qui les donne au bon moment |
 
 - Imprimer en **taille réelle** (100 %), pas « ajuster à la page ».
-- Les cartes en **recto verso**, sur du papier épais si possible. Le dos est le même dans les deux sens : impossible de se tromper de bord.
+- Les cartes en **recto verso**, en couleur, sur du papier épais si possible. Les visages ont la ville en fond : ça prend de l'encre rouge. Le dos est le même dans les deux sens : impossible de se tromper de bord.
 - Découper sur les traits, dans les marges.
 - Ensuite, le livret du meneur explique tout, page 2. Compter dix minutes de préparation et une heure de jeu.
 
@@ -53,15 +53,17 @@ Les décors viennent des autres fichiers de [style/sources/](style/sources/). La
 
 ## Modifier l'affaire
 
-Tout part d'un seul fichier, [affaire/la-derniere-note.json](affaire/la-derniere-note.json). Les cartes, les livrets et la fiche de l'affaire en sont tirés.
+Tout part d'un seul fichier, [affaire/the-last-note.json](affaire/the-last-note.json). Les cartes, les livrets et la fiche de l'affaire en sont tirés. La version française d'origine est gardée dans [affaire/fr/](affaire/fr/la-derniere-note.json) : le vérificateur contrôle les deux, mais seule l'anglaise sert à imprimer.
+
+Dans la traduction, le club s'appelle **The Black Velvet** (l'enseigne « VELVET » de la ruelle), le journal **The Beacon**, le commissaire Hale devient **Captain Hale**, les heures sont sur douze (10:55, 11:20) et les dollars restent des dollars.
 
 ```sh
 pip install playwright && playwright install chromium   # une seule fois
 python atelier/verifier.py     # l'affaire se résout-elle encore ?
 python atelier/fabriquer.py    # refait les PDF et docs/2-affaire-1.md
-python atelier/fabriquer.py 5  # seulement les cartes
+python atelier/fabriquer.py cards   # seulement les cartes
 ```
 
-Quelques documents ont leur texte dans [atelier/documents.py](atelier/documents.py) : le journal, la caisse, les lettres. Les dessins sont dans `portraits.py` et `decors.py`.
+Quelques documents ont leur texte dans [atelier/documents.py](atelier/documents.py) : le journal, la caisse, les lettres. Les lieux, les indices, le plan et la photo sont dans `decors.py`. Les visages viennent de la maquette, par [atelier/visages.py](atelier/visages.py) : ce sont les mêmes dessins, en vectoriel, donc nets à l'impression.
 
-Les polices sont libres (SIL Open Font License, et Apache pour Special Elite et Homemade Apple), elles viennent de Google Fonts.
+Les polices sont libres (SIL Open Font License, et Apache pour Special Elite et Homemade Apple), elles viennent de Google Fonts. Anton sert aux noms en lettres découpées, comme dans les dialogues de la maquette.

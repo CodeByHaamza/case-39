@@ -1,129 +1,131 @@
-<!-- Fabrique par atelier/fabriquer.py depuis affaire/la-derniere-note.json : ne pas modifier a la main. -->
+<!-- Fabrique par atelier/fabriquer.py depuis affaire/the-last-note.json : ne pas modifier a la main. -->
 
-# Affaire 1 : La Dernière Note
+# Affaire 1 : The Last Note
 
 > **Attention, tout est dedans** : le coupable, le comment, le pourquoi.
+>
+> L'affaire est en anglais, comme le jeu. La version française d'origine est dans [affaire/fr/](../affaire/fr/la-derniere-note.json).
 
-Samedi 17 novembre 1934, club Le Velours Noir.
+Saturday, November 17, 1934, The Black Velvet.
 
-## La vérité
+## The truth
 
-Miles K. a composé « La Dernière Note ». Arthur la joue depuis trois ans comme si elle était à lui, et lundi il doit signer un contrat qui le dit seul auteur. Miles l'étrangle dans sa loge à l'entracte avec une corde de piano, puis passe le solo depuis la régie, sur des disques gravés deux semaines plus tôt. Rideau fermé, salle éteinte : cent vingt personnes lui donnent un alibi.
+Miles K. wrote “The Last Note”. Arthur has been playing it for three years as if it were his, and on Monday he was to sign a contract that names him as the sole author. During the intermission, Miles strangles him in his dressing room with a piano string. Then he plays the solo from the control booth, on records cut two weeks earlier. Curtain down, lights out: a hundred and twenty people hand him an alibi.
 
-| Quand | Quoi |
+| When | What |
 |---|---|
-| 3 mars 1931 | Miles écrit « La Dernière Note » et la confie à Arthur. |
-| 30 octobre 1934 | Le contrat Meridian arrive au club. Miles le lit. |
-| 2 novembre | Miles propose à Arthur d'enregistrer une répétition, « pour que Meridian l'entende ». Un graveur vient au club. |
-| 3 novembre | Miles récupère les trois disques et signe la facture « M. ». |
-| 17 novembre, 21 h 30 | Premier set. Arthur, Clara et Miles jouent. |
-| 22 h | Clara dépose les 200 dollars réclamés par la lettre anonyme. |
-| 22 h 30 | Entracte. Le saxophone retourne dans son étui. |
-| 22 h 40 | Clara entre dans la loge, sûre que la lettre vient d'Arthur. Elle perd une perle. |
-| 22 h 50 | Clara sort. Miles entre. Arthur le voit dans le miroir et ne se lève pas. |
-| 22 h 53 | Clara commande son premier verre au bar. |
-| 22 h 55 | Miles lance la première face. Six faces de quatre minutes, avec un blanc à chaque changement. |
-| 23 h | La pluie commence. Victor retrouve Lou dans la ruelle et lui rend les 200 dollars de Clara. |
-| 23 h 05 | La foudre touche la centrale. Le plateau ralentit, le solo descend. |
-| 23 h 10 | Le photographe du Fanal prend Sam et Clara au bar. |
-| 23 h 15 | Victor rentre, trempé. |
-| 23 h 20 | Fin de la sixième face. La salle applaudit debout. |
-| 23 h 30 | Sam monte le bourbon et trouve Arthur. |
-| 23 h 40 | L'agent Perrin relève l'état des lieux. |
+| March 3, 1931 | Miles writes “The Last Note” and gives it to Arthur. |
+| October 30, 1934 | The Meridian contract arrives at the club. Miles reads it. |
+| November 2 | Miles offers to record one of Arthur's rehearsals, “so Meridian can hear it”. A record cutter comes to the club. |
+| November 3 | Miles picks up the three records and signs the invoice “M.” |
+| November 17, 9:30 | First set. Arthur, Clara and Miles play. |
+| 10:00 | Clara drops off the $200 the anonymous letter asked for. |
+| 10:30 | Intermission. The saxophone goes back into its case. |
+| 10:40 | Clara walks into the dressing room, sure that Arthur wrote the letter. She loses a pearl. |
+| 10:50 | Clara leaves. Miles comes in. Arthur sees him in the mirror and doesn't get up. |
+| 10:53 | Clara orders her first drink at the bar. |
+| 10:55 | Miles starts the first side. Six sides of four minutes, with a blank at every change. |
+| 11:00 | The rain starts. Victor meets Lou in the alley and hands him Clara's $200. |
+| 11:05 | Lightning hits the power plant. The platter slows, the solo sinks. |
+| 11:10 | The Beacon's photographer shoots Sam and Clara at the bar. |
+| 11:15 | Victor comes back in, soaked. |
+| 11:20 | End of the sixth side. The room gives a standing ovation. |
+| 11:30 | Sam brings the bourbon and finds Arthur. |
+| 11:40 | Officer Perrin takes his notes. |
 
-## Les personnages
+## The characters
 
-| Qui | Âge | Métier | Ce qu'il cache | Son rouge |
+| Who | Age | Job | What they hide | Their red |
 |---|---|---|---|---|
-| **Arthur Vance** | 38 | Saxophoniste | Il est mort. | Un foulard rouge, même en été. |
-| **Clara Bell** | 31 | Chanteuse | Elle est allée voir Arthur de 22 h 40 à 22 h 50. Elle reçoit des lettres de chantage : ses papiers sont faux, elle s'appelle Klara Belinski. | Ne se sépare jamais de ses perles rouges. |
-| **Victor Moretti** | 54 | Patron du club | De 23 h à 23 h 15 il était dans la ruelle, à payer Lou, son prêteur. Les 200 dollars viennent de Clara : c'est lui qui la fait chanter. | Un cigare, toujours le même, jamais fini. |
-| **Miles K.** | 35 | Pianiste et accordeur | Tout. C'est lui. Il était dans la régie de 22 h 55 à 23 h 20, à retourner les disques. | Un crayon rouge derrière l'oreille. |
-| **Sam** | 61 | Barman | Clara n'est arrivée au bar qu'à 22 h 53, toute blanche. Il a peur pour elle. | Un nœud papillon rouge, noué à la main. |
+| **Arthur Vance** | 38 | Saxophone player | He is dead. | A red scarf, even in summer. |
+| **Clara Bell** | 31 | Singer | She went to see Arthur from 10:40 to 10:50. Somebody is blackmailing her: her papers are fake, and her real name is Klara Belinski. | Never goes anywhere without her red pearls. |
+| **Victor Moretti** | 54 | Club owner | From 11:00 to 11:15 he was in the alley, paying Lou, his loan shark. The $200 came from Clara: he is the one blackmailing her. | A cigar, always the same one, never finished. |
+| **Miles K.** | 35 | Pianist and tuner | Everything. He did it. He was in the control booth from 10:55 to 11:20, turning over the records. | A red pencil behind his ear. |
+| **Sam** | 61 | Bartender | Clara didn't reach the bar until 10:53, white as a sheet. He is scared for her. | A red bow tie, tied by hand. |
 
-## Les lieux
+## The places
 
-| Lieu | Ce qu'on y trouve |
+| Place | What you find there |
 |---|---|
-| **La salle** | I1 Le vestiaire, I2 Le haut-parleur, I3 La trousse d'accordeur, I12 Le programme, D3 La bande de caisse, D5 La photo de presse, T9 La salle, « Cent vingt personnes » |
-| **La loge d'Arthur** | I4 Le saxophone, I5 Une perle rouge, I6 Rien de renversé |
-| **La ruelle** | I7 La porte de fer, I8 Les traces |
-| **Le bureau de Victor** | I9 La machine à écrire, D6 Le contrat Meridian, D7 La note de service, D8 Le registre des clés |
-| **La régie** (fermée au départ) | I10 Le tourne-disque, I11 Trois disques gravés, D11 La partition, D12 La facture du graveur |
+| **The main room** | I1 The coat check, I2 The speaker, I3 The tuner's kit, I12 The program, D3 The register tape, D5 The press photo, T9 The room, “A hundred and twenty people” |
+| **Arthur's dressing room** | I4 The saxophone, I5 A red pearl, I6 Nothing knocked over |
+| **The back alley** | I7 The iron door, I8 The footprints |
+| **Victor's office** | I9 The typewriter, D6 The Meridian contract, D7 The staff memo, D8 The key ledger |
+| **The control booth** (locked at first) | I10 The turntable, I11 Three home-cut records, D11 The sheet music, D12 The record cutter's invoice |
 
-## Les neuf liens
+## The nine links
 
-| Lien | Pièces | Raison | Ce que ça prouve | Donne |
+| Link | Pieces | Reason | What it proves | Gives |
 |---|---|---|---|---|
-| 1 | T2 + D3 | heure | Sam dit que Clara est au bar à 22 h 30. Son premier verre est tapé à 22 h 53. | X1 |
-| 2 | T3 + I1 | lieu | Victor dit n'être pas sorti. Son manteau est trempé. | X2 |
-| 3 | T5 + I5 | lieu | Clara dit n'être pas allée dans la loge. Sa perle y est. | X3 |
-| 4 | T9 + D2 ou I4 | heure | La salle entend Arthur jusqu'à 23 h 20. Il est mort à 23 h au plus tard, et son saxophone n'a pas servi. | X4 |
-| 5 | X1 + D1 ou I10 | heure | Le solo descend à 23 h 05, à la minute où le courant faiblit. Ce qui jouait était branché. | X5 |
-| 6 | D9 + D7 ou I9 | objet | Le « e » saute de la même façon : la lettre anonyme sort de la machine de Victor. | X6 |
-| 7 | T7 + I1 ou X2 ou I7 ou I8 | lieu | Miles dit avoir fumé vingt minutes sous la pluie. Son manteau est sec, et personne ne l'a vu dehors. | X7 |
-| 8 | T8 + D4 ou I7 ou X2 ou D10 | lieu | Depuis la ruelle, on ne peut pas voir la porte de la loge : le couloir tourne, et la porte de fer est pleine. | X8 |
-| 9 | D11 + D6 ou D7 | objet | Le contrat donne Arthur pour seul auteur. La partition est signée M. K., trois ans plus tôt. | X9 |
+| 1 | T2 + D3 | time | Sam says Clara was at the bar at 10:30. Her first drink was rung up at 10:53. | X1 |
+| 2 | T3 + I1 | place | Victor says he never went out. His coat is soaked. | X2 |
+| 3 | T5 + I5 | place | Clara says she never went into the dressing room. Her pearl is there. | X3 |
+| 4 | T9 + D2 or I4 | time | The room hears Arthur until 11:20. He was dead by 11:00 at the latest, and his saxophone never left its case. | X4 |
+| 5 | X1 + D1 or I10 | time | The solo sinks at 11:05, the very minute the current weakens. Whatever was playing was plugged in. | X5 |
+| 6 | D9 + D7 or I9 | object | The “e” jumps the same way: the anonymous letter came out of Victor's typewriter. | X6 |
+| 7 | T7 + I1 or X2 or I7 or I8 | place | Miles says he smoked outside until 11:20. It was pouring from 11:00 on. His coat is dry, and nobody saw him out there. | X7 |
+| 8 | T8 + D4 or I7 or X2 or D10 | place | You can't see the dressing room door from the alley: the hallway turns, and the iron door is solid. | X8 |
+| 9 | D11 + D6 or D7 | object | The contract names Arthur as the sole author. The sheet music is signed M. K., three years earlier. | X9 |
 
-## Les indices
+## The clues
 
-- **I1, Le vestiaire.** Trois manteaux du personnel, relevés à 23 h 40. Celui de Victor Moretti est trempé, l'ourlet plein de boue. Celui de Clara Bell est sec. Celui de Miles K. est sec.
-- **I2, Le haut-parleur.** Il n'y en a qu'un, au-dessus de la scène. Tous les soirs, le son passe par lui. Son fil longe le mur, traverse la cloison et entre dans la régie.
-- **I3, La trousse d'accordeur.** Ouverte sur le piano, à portée de tout le monde. Une pochette : « 3 cordes d'acier, 1 mm ». Il en reste deux.
-- **I4, Le saxophone.** Couché dans son étui, fermé. Le bec est froid et sec, le bouchon est en place. On ne l'a pas ressorti depuis le premier set.
-- **I5, Une perle rouge.** Une boucle d'oreille, sous la coiffeuse. L'attache est cassée.
-- **I6, Rien de renversé.** La chaise fait face au miroir. Pas un flacon n'est tombé. Arthur a vu dans la glace qui entrait, et il ne s'est pas levé.
-- **I7, La porte de fer.** Pleine, sans vitre. Elle se referme toute seule. Dehors, pas d'auvent, pas un coin d'abri. Par terre, pas un mégot.
-- **I8, Les traces.** Sous le réverbère, dans la boue, deux paires de chaussures face à face. Deux, pas trois.
-- **I9, La machine à écrire.** Une Remington fatiguée : le « e » saute au-dessus de la ligne. Le bureau ferme à clé, et Victor a la seule clé.
-- **I10, Le tourne-disque.** Un seul plateau, branché sur le haut-parleur et sur le courant. Pas de changeur : pour passer à la suite, il faut une main.
-- **I11, Trois disques gravés.** Des disques qu'on grave soi-même, une nouveauté. Sur les étiquettes, à la plume : « La D. N. », de 1 à 6. Quatre minutes par face.
-- **I12, Le programme.** 21 h 30, premier set. 22 h 30, entracte. 22 h 55, Arthur Vance joue « La Dernière Note », seul, rideau fermé, salle éteinte.
+- **I1, The coat check.** Three staff coats, checked at 11:40. Victor Moretti's is soaked, with mud along the hem. Clara Bell's is dry. Miles K.'s is dry.
+- **I2, The speaker.** There is only one, above the stage. Every night, the sound goes through it. Its wire runs along the wall, through the partition and into the control booth.
+- **I3, The tuner's kit.** Open on the piano, where anybody could reach it. A paper sleeve: “3 steel strings, 1 mm”. There are two left.
+- **I4, The saxophone.** Lying in its case, closed. The mouthpiece is cold and dry, the cap is on. It hasn't been out since the first set.
+- **I5, A red pearl.** An earring, under the dressing table. The clasp is broken.
+- **I6, Nothing knocked over.** The chair faces the mirror. Not one bottle has tipped. Arthur saw in the glass who was coming in, and he didn't get up.
+- **I7, The iron door.** Solid, no window. It swings shut by itself. Outside, no awning, not one dry corner. On the ground, not one cigarette butt.
+- **I8, The footprints.** Under the streetlamp, in the mud, two pairs of shoes, toe to toe. Two, not three.
+- **I9, The typewriter.** A tired old Remington: the “e” jumps above the line. The office locks, and Victor has the only key.
+- **I10, The turntable.** A single platter, wired to the speaker and plugged into the wall. No changer: to get to the next side, it takes a hand.
+- **I11, Three home-cut records.** The kind you cut yourself, the latest novelty. On the labels, in pen: “The L. N.”, 1 to 6. Four minutes a side.
+- **I12, The program.** 9:30, first set. 10:30, intermission. 10:55, Arthur Vance plays “The Last Note”, alone, curtain down, house lights out.
 
-## Les déclarations
+## The statements
 
-- **T1, Sam, « Le bourbon ».** Dix minutes après le solo, je monte son bourbon à monsieur Vance. Tous les soirs. Hier, 23 h 30, j'ai frappé. Il était devant son miroir. Il me regardait, et il ne me voyait pas.
-- **T2, Sam, « Mademoiselle Bell ».** Mademoiselle Bell ? Au bar, dès le début de l'entracte. 22 h 30 pile. Je l'ai servie tout de suite et elle n'a plus bougé de son tabouret. Alors laissez-la tranquille.
-- **T3, Victor, « Pendant le solo ».** Pendant le solo ? Dans mon bureau, avec mes comptes, du début à la fin. Je n'ai pas mis le nez dehors de la soirée. J'ai horreur de la pluie.
-- **T4, Victor, « Le départ d'Arthur ».** Lundi, Arthur signait à New York. Il me quittait, oui. Mais on ne tue pas la poule aux œufs d'or deux jours avant son départ. On la supplie de rester.
-- **T5, Clara, « La loge ».** Sa loge ? Je n'y ai pas mis les pieds hier. On s'est croisés sur scène au premier set, c'est tout. Demandez à Sam, j'étais au bar.
-- **T6, Clara, « Le solo ».** « La Dernière Note », il la joue rideau fermé, lumières éteintes. Il dit qu'on écoute mieux quand on ne voit rien. En trois ans, personne ne l'a vu la jouer. Personne.
-- **T7, Miles, « Pendant le solo ».** Je ne joue pas sur ce morceau. À 22 h 50 j'ai pris mon manteau et je suis sorti fumer dans la ruelle, jusqu'aux applaudissements. 23 h 20. J'entendais Arthur à travers la porte.
-- **T8, Miles, « Ce qu'il a vu ».** Je ne voulais pas le dire. Vers 23 h 10, depuis la ruelle, j'ai vu Victor sortir de la loge d'Arthur. Il a refermé la porte doucement. Comme quand quelqu'un dort.
-- **T9, La salle, « Cent vingt personnes ».** Toute la salle raconte la même chose : Arthur Vance a joué jusqu'à 23 h 20, et on l'a applaudi debout, dans le noir. « Un peu triste, hier », dit la table 6.
+- **T1, Sam, “The bourbon”.** Ten minutes after the solo, I take Mr. Vance his bourbon. Every night. Last night, 11:30, I knocked. He was in front of his mirror. He was looking right at me, and he wasn't seeing me.
+- **T2, Sam, “Miss Bell”.** Miss Bell? At the bar, right from the top of the intermission. 10:30 on the dot. I served her straight away and she never left that stool. So you leave her be.
+- **T3, Victor, “During the solo”.** During the solo? In my office, with my books, start to finish. I didn't stick my nose outside all night. I can't stand the rain.
+- **T4, Victor, “Arthur leaving”.** Monday, Arthur was signing in New York. He was leaving me, sure. But nobody kills the golden goose two days before it flies off. You get down on your knees and beg it to stay.
+- **T5, Clara, “The dressing room”.** His dressing room? I didn't set foot in there last night. We crossed paths on stage in the first set, that's all. Ask Sam, I was at the bar.
+- **T6, Clara, “The solo”.** He always played “The Last Note” with the curtain down and the lights out. He said people listen better when they can't see. Three years, and nobody ever watched him play it. Nobody.
+- **T7, Miles, “During the solo”.** I don't play on that number. At 10:50 I took my coat and went out to the alley for a smoke, until the applause. 11:20. I could hear Arthur through the door.
+- **T8, Miles, “What he saw”.** I didn't want to say it. Around 11:10, from the alley, I saw Victor come out of Arthur's dressing room. He closed the door softly. Like when somebody's sleeping.
+- **T9, The room, “A hundred and twenty people”.** The whole room tells it the same way: Arthur Vance played until 11:20, and they gave him a standing ovation, in the dark. “A little sad, last night,” says table 6.
 
-## Les confrontations
+## The confrontations
 
-- **X1, Sam, « Sam rectifie ».** Bon. Elle est arrivée à 22 h 53, toute blanche. Après, elle n'a plus bougé, ça je le jure. Et puis monsieur Vance jouait drôle, hier. Toutes les quatre minutes, un blanc. Et à 23 h 05 son saxo est descendu, descendu, comme s'il s'endormait dessus. Puis c'est reparti.
-- **X2, Victor, « Victor se mouille ».** La ruelle, d'accord. De 23 h à 23 h 15, avec un homme à qui je dois de l'argent. On était deux, sous la flotte. Personne d'autre, croyez-moi : dans ces cas-là, on regarde bien. Tenez, son reçu.
-- **X3, Clara, « Clara raconte ».** J'y étais, de 22 h 40 à 22 h 50. J'avais reçu cette lettre. J'avais payé. Lui seul connaissait mon vrai nom, alors j'ai cru que c'était lui. Il l'a lue, et il a dit : « Ce n'est pas moi, petite. Ferme la porte, je joue dans cinq minutes. » Il était vivant.
-- **X4, L'agent Perrin, « L'agent Perrin ouvre ».** Un mort ne joue pas du saxophone, inspecteur. Alors j'ai suivi le fil du haut-parleur. Il finit dans la régie, et la porte était fermée à clé. J'ai appelé un serrurier. C'est ouvert.
-- **X5, L'agent Perrin, « La centrale confirme ».** J'ai eu la centrale. À 23 h 05, trois secondes de courant faible dans tout le quartier. Les lampes baissent, les moteurs ralentissent. Mais un homme qui souffle dans un saxophone, lui, ne ralentit pas.
-- **X6, Victor, « Victor avoue, un peu ».** Ma machine, oui. Ma lettre. J'ai trouvé ses vrais papiers en rangeant le coffre, et j'avais 200 dollars à rendre samedi. Je suis un maître chanteur, inspecteur. Un sale type. Mais Arthur mort, moi, je ferme.
-- **X7, Miles, « Miles se reprend ».** D'accord, je ne suis pas sorti. J'étais dans le couloir. Seul. Je n'ai pas osé le dire. Mais j'ai entendu Arthur comme tout le monde, jusqu'au bout. Il jouait, inspecteur. Il était vivant.
-- **X8, Miles, « Miles s'explique ».** On croit voir des choses, la nuit. Victor a un passe, il entre partout. Moi, je n'ai que la clé de la régie, pour le haut-parleur. Elle ne quitte jamais ma poche. Jamais.
-- **X9, Miles, « Miles et la partition ».** Vous savez lire la musique, inspecteur ? Alors vous savez qui l'a écrite. Trois ans que la salle l'applaudit debout. Lundi, il allait signer que je n'avais jamais existé.
+- **X1, Sam, “Sam sets it straight”.** All right. She came in at 10:53, white as a sheet. After that she didn't move, and that I'll swear to. And Mr. Vance played funny last night. Every four minutes, a blank. And at 11:05 his sax went down, and down, like he was falling asleep on it. Then it picked up again.
+- **X2, Victor, “Victor gets his feet wet”.** The alley, fine. From 11:00 to 11:15, with a man I owe money to. Just the two of us, out in that downpour. Nobody else, believe me: in that line of business, you look around. Here, his receipt.
+- **X3, Clara, “Clara tells it”.** I was there, from 10:40 to 10:50. I had gotten this letter. I had paid. He was the only one who knew my real name, so I thought it was him. He read it, and he said: “It's not me, kid. Close the door, I'm on in five minutes.” He was alive.
+- **X4, Officer Perrin, “Perrin opens up”.** A dead man doesn't play the saxophone, Inspector. So I followed the speaker wire. It ends in the control booth, and the door was locked. I called a locksmith. It's open.
+- **X5, Officer Perrin, “The power plant confirms”.** I got the power plant on the line. At 11:05, three seconds of weak current, all over the neighborhood. Lamps dim, motors slow down. But a man blowing into a saxophone doesn't slow down.
+- **X6, Victor, “Victor confesses, a little”.** My typewriter, yes. My letter. I found her real papers cleaning out the safe, and I had $200 due on Saturday. I'm a blackmailer, Inspector. A louse. But with Arthur dead, I close.
+- **X7, Miles, “Miles takes it back”.** All right, I didn't go out. I was in the hallway. Alone. I didn't dare say so. But I heard Arthur like everybody else, right to the end. He was playing, Inspector. He was alive.
+- **X8, Miles, “Miles explains himself”.** You think you see things, at night. Victor has a master key, he goes anywhere he likes. All I have is the key to the booth, for the speaker. It never leaves my pocket. Never.
+- **X9, Miles, “Miles and the sheet music”.** Do you read music, Inspector? Then you know who wrote it. Three years they've been on their feet for him. On Monday, he was going to sign that I never existed.
 
-## Les documents
+## The documents
 
-- **D1, Le Fanal, édition du dimanche.** Donné au départ.
-- **D2, Le rapport du médecin.** Donné au départ.
-- **D3, La bande de caisse.** Dans la salle.
-- **D4, Le plan du club.** Donné au départ.
-- **D5, La photo de presse.** Dans la salle.
-- **D6, Le contrat Meridian.** Dans le bureau.
-- **D7, La note de service.** Dans le bureau.
-- **D8, Le registre des clés.** Dans le bureau.
-- **D9, La lettre anonyme.** Avec la carte X3.
-- **D10, Le reçu de Lou.** Avec la carte X2.
-- **D11, La partition.** Dans la régie.
-- **D12, La facture du graveur.** Dans la régie.
+- **D1, The Beacon, Sunday edition.** Given at the start.
+- **D2, The doctor's report.** Given at the start.
+- **D3, The register tape.** In the main room.
+- **D4, The floor plan.** Given at the start.
+- **D5, The press photo.** In the main room.
+- **D6, The Meridian contract.** In the office.
+- **D7, The staff memo.** In the office.
+- **D8, The key ledger.** In the office.
+- **D9, The anonymous letter.** With card X3.
+- **D10, Lou's receipt.** With card X2.
+- **D11, The sheet music.** In the control booth.
+- **D12, The record cutter's invoice.** In the control booth.
 
-## Pourquoi un seul coupable
+## Why only one culprit
 
-Le faux solo demande une main toutes les quatre minutes, de 22 h 55 à 23 h 20.
+The fake solo needs a hand every four minutes, from 10:55 to 11:20.
 
-- **Clara** : Elle est au bar de 22 h 53 à la fin : la caisse et la photo le prouvent. Elle ne pouvait pas retourner les disques.
-- **Victor** : Il est dans la ruelle de 23 h à 23 h 15 : manteau, traces, reçu. Son passe était avec lui.
-- **Sam** : Il sert tout le monde, sans trou dans la caisse, et il est sur la photo.
-- **Miles** : Aucun alibi. Son manteau est sec, il a inventé ce qu'il a vu, et il dit lui-même que la clé de la régie n'a pas quitté sa poche.
+- **Clara**: She is at the bar from 10:53 to the end: the register and the photo prove it. She could not have turned over the records.
+- **Victor**: He is in the alley from 11:00 to 11:15: coat, footprints, receipt. His master key was with him.
+- **Sam**: He serves the whole room, with no gap on the register tape, and he is in the photo.
+- **Miles**: No alibi. His coat is dry, he made up what he saw, and he says himself that the key to the booth never left his pocket.

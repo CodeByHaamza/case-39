@@ -8,7 +8,9 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "dependencies": {
     "next": "16.5.3",
@@ -21,7 +23,11 @@
     "@types/react-dom": "^19",
     "eslint": "^10.17.0",
     "eslint-config-next": "16.5.3",
+    "prettier": "^3.10.3",
     "typescript": "^5",
     "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": ">=24"
   }
 }

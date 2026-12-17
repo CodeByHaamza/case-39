@@ -69,7 +69,11 @@ describe("fouiller", () => {
 
 describe("interroger", () => {
   it("donne les declarations du suspect", () => {
-    expect(jouer(a, nouvellePartie(a), { type: "interroger", qui: "sam" }).retour).toEqual({ type: "interrogatoire", qui: "sam", nouvelles: ["T1", "T2"] });
+    expect(jouer(a, nouvellePartie(a), { type: "interroger", qui: "sam" }).retour).toEqual({
+      type: "interrogatoire",
+      qui: "sam",
+      nouvelles: ["T1", "T2"],
+    });
   });
 
   it("n'interroge ni la victime, ni l'agent Perrin", () => {
@@ -114,7 +118,11 @@ describe("proposer un trio", () => {
   });
 
   it("deux fils pour le meme lien, c'est un refus ordinaire", () => {
-    expect(proposer(pret, fil("T7", "I1"), fil("T7", "I7"), fil("T2", "D3")).retour).toEqual({ type: "verdict", tient: false, gratuit: true });
+    expect(proposer(pret, fil("T7", "I1"), fil("T7", "I7"), fil("T2", "D3")).retour).toEqual({
+      type: "verdict",
+      tient: false,
+      gratuit: true,
+    });
   });
 
   it("refuse un fil dont le lien est deja valide, sans penalite", () => {
@@ -130,7 +138,11 @@ describe("proposer un trio", () => {
   it("refuse la meme carte deux fois, la meme paire deux fois, une raison inconnue", () => {
     refusee(pret, { type: "proposer", fils: [fil("T2", "T2"), fil("T3", "I1"), fil("T5", "I5")] }, "meme_carte");
     refusee(pret, { type: "proposer", fils: [fil("T2", "D3"), fil("D3", "T2"), fil("T5", "I5")] }, "fil_en_double");
-    refusee(pret, { type: "proposer", fils: [fil("T2", "D3"), fil("T3", "I1"), { de: "T5", vers: "I5", raison: "couleur" }] }, "raison_inconnue");
+    refusee(
+      pret,
+      { type: "proposer", fils: [fil("T2", "D3"), fil("T3", "I1"), { de: "T5", vers: "I5", raison: "couleur" }] },
+      "raison_inconnue",
+    );
   });
 
   it("veut trois fils tant que trois liens sont ouverts", () => {
@@ -139,7 +151,10 @@ describe("proposer un trio", () => {
   });
 
   it("prend deux fils, puis un, quand il reste moins de trois liens", () => {
-    let p = valider(a, [[1, 2, 3], [6, 7, 8]]);
+    let p = valider(a, [
+      [1, 2, 3],
+      [6, 7, 8],
+    ]);
     p = toutJouer(a, p);
     expect(tailleTrio(a, p)).toBe(2);
     expect(proposer(p, filDuLien(a, p, 4), filDuLien(a, p, 5)).retour).toMatchObject({ tient: true, liens: [4, 5] });

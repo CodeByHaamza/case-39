@@ -70,7 +70,13 @@ describe("la vue en cours de partie", () => {
   it("marque les lieux fouilles, et montre le texte des cartes trouvees", () => {
     const v = vue(a, joue(a, nouvellePartie(a), { type: "fouiller", lieu: "salle" }));
     expect(v.lieux.find((l) => l.id === "salle")!.etat).toBe("fouille");
-    expect(v.cartes.find((c) => c.id === "I1")).toEqual({ id: "I1", genre: "indice", titre: "The coat check", texte: a.indices[0].texte, lieu: "salle" });
+    expect(v.cartes.find((c) => c.id === "I1")).toEqual({
+      id: "I1",
+      genre: "indice",
+      titre: "The coat check",
+      texte: a.indices[0].texte,
+      lieu: "salle",
+    });
     expect(v.cartes.find((c) => c.id === "T9")).toMatchObject({ genre: "temoignage", titre: "A hundred and twenty people", qui: "salle" });
   });
 
@@ -108,7 +114,11 @@ describe.each(LANGUES)("rien ne fuit, en %s", (langue) => {
 
   it("ni avant, ni apres chaque gorgee", () => {
     let p = toutJouer(a, nouvellePartie(a));
-    for (const trio of [[1, 2, 3], [4, 7, 8], [5, 6, 9]]) {
+    for (const trio of [
+      [1, 2, 3],
+      [4, 7, 8],
+      [5, 6, 9],
+    ]) {
       sansFuite(a, p);
       p = jouer(a, p, { type: "boire" }).partie;
       sansFuite(a, p);

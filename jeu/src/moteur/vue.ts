@@ -87,7 +87,12 @@ export function vue(a: Affaire, p: Partie): VuePartie {
       connu,
       signe,
     })),
-    lieux: a.lieux.map(({ id, nom, texte }) => ({ id, nom, texte, etat: p.fouilles.includes(id) ? "fouille" : ouverts.has(id) ? "ouvert" : "ferme" })),
+    lieux: a.lieux.map(({ id, nom, texte }) => ({
+      id,
+      nom,
+      texte,
+      etat: p.fouilles.includes(id) ? "fouille" : ouverts.has(id) ? "ouvert" : "ferme",
+    })),
     cartes: p.cartes.map((id) => carte(a, id)),
     fils: p.fils,
     liens: { trouves: p.valides.length, total: a.liens.length },

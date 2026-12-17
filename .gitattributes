@@ -1,0 +1,8 @@
+# Des fins de ligne LF partout : la CI et Docker tournent sous Linux.
+* text=auto eol=lf
+*.pdf binary
+*.png binary
+*.jpg binary
+*.webp binary
+*.ttf binary
+*.ico binary

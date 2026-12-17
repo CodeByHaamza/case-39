@@ -19,10 +19,7 @@ export interface Fil {
 }
 
 export type Action =
-  | { type: "fouiller"; lieu: string }
-  | { type: "interroger"; qui: string }
-  | { type: "proposer"; fils: Fil[] }
-  | { type: "boire" };
+  { type: "fouiller"; lieu: string } | { type: "interroger"; qui: string } | { type: "proposer"; fils: Fil[] } | { type: "boire" };
 
 export interface Partie {
   actions: Action[];
@@ -100,7 +97,9 @@ function forme(x: unknown): Action {
     if (o.type === "boire") return { type: "boire" };
     if (o.type === "proposer" && Array.isArray(o.fils)) {
       const fils = o.fils.map((f: Record<string, unknown> | null) =>
-        typeof f === "object" && f !== null && texte(f.de) && texte(f.vers) && texte(f.raison) ? { de: f.de, vers: f.vers, raison: f.raison as Raison } : null,
+        typeof f === "object" && f !== null && texte(f.de) && texte(f.vers) && texte(f.raison)
+          ? { de: f.de, vers: f.vers, raison: f.raison as Raison }
+          : null,
       );
       if (fils.every((f) => f !== null)) return { type: "proposer", fils };
     }
@@ -117,7 +116,10 @@ function fouiller(a: Affaire, p: Partie, action: { type: "fouiller"; lieu: strin
   const retour: Retour = { type: "fouille", lieu: lieu.id, nouvelles: [] };
   if (p.fouilles.includes(lieu.id)) return { partie: p, retour };
   const nouvelles = lieu.contient.filter((c) => !p.cartes.includes(c));
-  return { partie: avec(p, action, { cartes: [...p.cartes, ...nouvelles], fouilles: [...p.fouilles, lieu.id] }), retour: { ...retour, nouvelles } };
+  return {
+    partie: avec(p, action, { cartes: [...p.cartes, ...nouvelles], fouilles: [...p.fouilles, lieu.id] }),
+    retour: { ...retour, nouvelles },
+  };
 }
 
 function interroger(a: Affaire, p: Partie, action: { type: "interroger"; qui: string }) {
@@ -125,7 +127,10 @@ function interroger(a: Affaire, p: Partie, action: { type: "interroger"; qui: st
   const retour: Retour = { type: "interrogatoire", qui: action.qui, nouvelles: [] };
   if (p.interroges.includes(action.qui)) return { partie: p, retour };
   const nouvelles = a.temoignages.filter((t) => t.qui === action.qui && !p.cartes.includes(t.id)).map((t) => t.id);
-  return { partie: avec(p, action, { cartes: [...p.cartes, ...nouvelles], interroges: [...p.interroges, action.qui] }), retour: { ...retour, nouvelles } };
+  return {
+    partie: avec(p, action, { cartes: [...p.cartes, ...nouvelles], interroges: [...p.interroges, action.qui] }),
+    retour: { ...retour, nouvelles },
+  };
 }
 
 function proposer(a: Affaire, p: Partie, action: { type: "proposer"; fils: Fil[] }) {

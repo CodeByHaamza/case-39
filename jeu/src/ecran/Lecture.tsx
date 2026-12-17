@@ -73,7 +73,7 @@ export function Lecture({
         ) : (
           // Une image locale (blob:), que next/image ne sait pas optimiser.
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={img} alt={carte.titre} className={styles.document} />
+          <img src={img} alt={carte.titre} className={styles.image} />
         ))}
       <div className={styles.boutons}>
         {!surTableau && <button onClick={onPunaiser}>{t.punaiser}</button>}

@@ -3,7 +3,7 @@
  * L'ecran de l'enquete. Il ne sait rien de la solution : il montre la vue que rend le serveur,
  * garde la sauvegarde signee, et range le tableau dans le navigateur.
  */
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { Edge, NodeChangeset } from "@xyflow/react";
 import type { Raison } from "../moteur/affaire";
 import type { Action, Fil } from "../moteur/partie";
@@ -11,7 +11,7 @@ import type { VuePartie } from "../moteur/vue";
 import { appeler, type Reponse } from "./api";
 import { ChoixFil } from "./ChoixFil";
 import { Contexte, type ContexteTableau, type NoeudCarte } from "./contexte";
-import { attenteDepart, noeud, noeudsDepart, place } from "./depart";
+import { attenteDepart, noeud, noeudsDepart, placeLibre } from "./depart";
 import { Fenetre } from "./Fenetre";
 import { Lecture } from "./Lecture";
 import { cleFil, memoire, type Notes } from "./memoire";
@@ -38,12 +38,30 @@ export default function Enquete() {
   const [choix, setChoix] = useState<{ de: string; vers: string } | null>(null);
   const t = TEXTES[langue];
 
+  // Une seule requete a la fois, et toujours avec la derniere sauvegarde : sinon une reponse
+  // en retard (un changement de langue, par exemple) ecraserait celle d'une fouille.
+  const verrou = useRef(false);
+  const derniere = useRef<string | null>(null);
+
+  async function demander(l: Langue, action?: Action): Promise<Reponse | null> {
+    if (verrou.current) return null;
+    verrou.current = true;
+    setOccupe(true);
+    try {
+      return await appeler(l, derniere.current, action);
+    } finally {
+      verrou.current = false;
+      setOccupe(false);
+    }
+  }
+
   /** Prend une reponse du serveur. Rend faux si c'est une erreur. */
   function recevoir(r: Reponse, l: Langue): r is Extract<Reponse, { ok: true }> {
     if (!r.ok) {
       setMessage(messageErreur(r.erreur, TEXTES[l]));
       return false;
     }
+    derniere.current = r.sauvegarde;
     setVue(r.vue);
     setSauvegarde(r.sauvegarde);
     memoire.garderSauvegarde(r.sauvegarde);
@@ -116,9 +134,8 @@ export default function Enquete() {
 
   async function agir(action: Action) {
     if (!vue) return null;
-    setOccupe(true);
-    const r = await appeler(langue, sauvegarde, action);
-    setOccupe(false);
+    const r = await demander(langue, action);
+    if (!r) return null;
     if (!r.ok && r.erreur === "sauvegarde_invalide") {
       await repartir();
       return null;
@@ -137,22 +154,22 @@ export default function Enquete() {
     setTirage(null);
     setLecture(null);
     setMessage("");
-    const r = await appeler(langue, null);
-    if (recevoir(r, langue)) setLettre(true);
+    derniere.current = null;
+    const r = await demander(langue);
+    if (r && recevoir(r, langue)) setLettre(true);
   }
 
   async function changerLangue() {
     const l: Langue = langue === "en" ? "fr" : "en";
+    const r = await demander(l);
+    if (!r || !recevoir(r, l)) return;
     memoire.garderLangue(l);
     setLangue(l);
     setMessage("");
-    setOccupe(true);
-    recevoir(await appeler(l, sauvegarde), l);
-    setOccupe(false);
   }
 
   function punaiser(id: string) {
-    setNoeuds((n) => (n.some((x) => x.id === id) ? n : [...n, noeud(id, place(n.length))]));
+    setNoeuds((n) => (n.some((x) => x.id === id) ? n : [...n, noeud(id, placeLibre(n))]));
   }
 
   const tenueParUnFil = (id: string) => [...(vue?.fils ?? []), ...attente].some((f) => f.de === id || f.vers === id);

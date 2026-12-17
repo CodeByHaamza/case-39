@@ -35,7 +35,7 @@ export function Panneau(p: Props) {
         </p>
         <div className={styles.boutons}>
           <button onClick={p.onLettre}>{t.lettre}</button>
-          <button onClick={p.onLangue} lang={vue.langue === "en" ? "fr" : "en"}>
+          <button onClick={p.onLangue} disabled={occupe} lang={vue.langue === "en" ? "fr" : "en"}>
             {t.autreLangue}
           </button>
         </div>
@@ -47,7 +47,7 @@ export function Panneau(p: Props) {
           {vue.lieux.map((l) => (
             <li key={l.id}>
               <button
-                aria-label={`${t.fouiller} : ${l.nom}`}
+                aria-label={t.fouiller(l.nom)}
                 title={l.texte}
                 disabled={occupe || l.etat === "ferme"}
                 onClick={() => p.onFouiller(l.id)}
@@ -72,7 +72,7 @@ export function Panneau(p: Props) {
             .filter((x) => !x.victime)
             .map((s) => (
               <li key={s.id}>
-                <button aria-label={`${t.interroger} : ${s.nom}`} title={s.ligne} disabled={occupe} onClick={() => p.onInterroger(s.id)}>
+                <button aria-label={t.interroger(s.nom)} title={s.ligne} disabled={occupe} onClick={() => p.onInterroger(s.id)}>
                   {s.nom}
                 </button>
                 <span className={styles.metier}>{s.metier}</span>
@@ -104,32 +104,34 @@ export function Panneau(p: Props) {
         )}
       </section>
 
-      <section>
-        <h2>{t.filsPrets(attente.length, vue.tailleTrio)}</h2>
-        {attente.length === 0 ? (
-          <p className={styles.discret}>{t.aucunFil}</p>
-        ) : (
-          <ul className={styles.fils}>
-            {attente.map((f) => {
-              const cle = cleFil(f.de, f.vers);
-              return (
-                <li key={cle}>
-                  <span>
-                    {p.titre(f.de)} — {p.titre(f.vers)} <em>({t.raisons[f.raison]})</em>
-                    {p.notes[cle] && <q>{p.notes[cle]}</q>}
-                  </span>
-                  <button aria-label={t.retirerFil} title={t.retirerFil} onClick={() => p.onRetirerFil(cle)}>
-                    ×
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
-        )}
-        <button className={styles.proposer} disabled={occupe || vue.fini || attente.length !== vue.tailleTrio} onClick={p.onProposer}>
-          {t.proposer}
-        </button>
-      </section>
+      {!vue.fini && (
+        <section>
+          <h2>{t.filsPrets(attente.length, vue.tailleTrio)}</h2>
+          {attente.length === 0 ? (
+            <p className={styles.discret}>{t.aucunFil}</p>
+          ) : (
+            <ul className={styles.fils}>
+              {attente.map((f) => {
+                const cle = cleFil(f.de, f.vers);
+                return (
+                  <li key={cle}>
+                    <span>
+                      {p.titre(f.de)} — {p.titre(f.vers)} <em>({t.raisons[f.raison]})</em>
+                      {p.notes[cle] && <q>{p.notes[cle]}</q>}
+                    </span>
+                    <button aria-label={t.retirerFil} title={t.retirerFil} onClick={() => p.onRetirerFil(cle)}>
+                      ×
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+          <button className={styles.proposer} disabled={occupe || vue.fini || attente.length !== vue.tailleTrio} onClick={p.onProposer}>
+            {t.proposer}
+          </button>
+        </section>
+      )}
 
       <footer>
         <p>

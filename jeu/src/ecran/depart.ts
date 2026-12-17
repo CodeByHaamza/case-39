@@ -10,10 +10,22 @@ export const place = (n: number) => ({ x: 40 + (n % 4) * 250, y: 60 + Math.floor
 
 export const noeud = (id: string, position: { x: number; y: number }): NoeudCarte => ({ id, type: "carte", position, data: {} });
 
+/** La premiere case de la grille ou aucune carte n'est posee (a 60 px pres). */
+export function placeLibre(noeuds: NoeudCarte[]): { x: number; y: number } {
+  for (let i = 0; ; i++) {
+    const p = place(i);
+    if (!noeuds.some((n) => Math.abs(n.position.x - p.x) < 60 && Math.abs(n.position.y - p.y) < 60)) return p;
+  }
+}
+
 /** Le tableau au chargement : les cartes deja placees, et celles que tient un fil valide. */
 export function noeudsDepart(v: VuePartie, positions: Positions): NoeudCarte[] {
-  const tenues = v.cartes.map((c) => c.id).filter((id) => positions[id] || v.fils.some((f) => f.de === id || f.vers === id));
-  return tenues.map((id, i) => noeud(id, positions[id] ?? place(i)));
+  const tenues = v.cartes.map((c) => c.id);
+  const placees = tenues.filter((id) => positions[id]).map((id) => noeud(id, positions[id]));
+  const filees = tenues.filter((id) => !positions[id] && v.fils.some((f) => f.de === id || f.vers === id));
+  const tout = [...placees];
+  for (const id of filees) tout.push(noeud(id, placeLibre(tout)));
+  return tout;
 }
 
 /** Les fils en attente qui tiennent encore : deux cartes tenues, une raison connue, pas deja valides. */

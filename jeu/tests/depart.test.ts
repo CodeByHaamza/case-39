@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { nouvellePartie } from "../src/moteur/partie";
 import { vue } from "../src/moteur/vue";
-import { attenteDepart, noeudsDepart } from "../src/ecran/depart";
+import { attenteDepart, noeud, noeudsDepart, place, placeLibre } from "../src/ecran/depart";
 import { fil, filDuLien, toutJouer, valider } from "./jouer";
 import { chargerAffaire } from "./outils";
 
@@ -49,5 +49,24 @@ describe("les fils en attente repris du navigateur", () => {
     expect(attenteDepart(va, [va.fils[0]])).toEqual([]);
     const beaucoup = va.cartes.slice(0, 5).map((c, i) => fil(c.id, va.cartes[i + 5].id));
     expect(attenteDepart(va, beaucoup).length).toBe(va.tailleTrio);
+  });
+});
+
+describe("la place d'une nouvelle carte", () => {
+  it("prend la premiere case libre, pas une case deja occupee", () => {
+    const n = [noeud("A", place(0)), noeud("C", place(2))];
+    expect(placeLibre(n)).toEqual(place(1));
+  });
+
+  it("tient compte d'une carte deplacee pres d'une case", () => {
+    const n = [noeud("A", { x: place(0).x + 20, y: place(0).y - 10 })];
+    expect(placeLibre(n)).toEqual(place(1));
+  });
+
+  it("repunaise les cartes d'un fil valide sans les poser sur une carte deja placee", () => {
+    const v = vue(a, valider(a, [[1, 2, 4]]));
+    const n = noeudsDepart(v, { D1: place(1) });
+    const positions = n.map((x) => `${x.position.x},${x.position.y}`);
+    expect(new Set(positions).size).toBe(positions.length);
   });
 });

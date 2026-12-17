@@ -54,11 +54,11 @@ test("une enquete, du premier trio au francais, sans rien laisser fuir", async (
   expect(d1.headers()["content-type"]).toBe("image/jpeg");
 
   for (const lieu of ["The main room", "Arthur's dressing room", "Victor's office"]) {
-    await page.getByRole("button", { name: `Search : ${lieu}` }).click();
+    await page.getByRole("button", { name: `Search: ${lieu}` }).click();
     await expect(page.getByRole("status")).toContainText("New:");
   }
   for (const qui of ["Sam", "Victor Moretti", "Clara Bell"]) {
-    await page.getByRole("button", { name: `Question : ${qui}` }).click();
+    await page.getByRole("button", { name: `Question: ${qui}` }).click();
     await expect(page.getByRole("status")).toContainText("New:");
   }
 
@@ -90,4 +90,29 @@ test("une enquete, du premier trio au francais, sans rien laisser fuir", async (
   await expect(page.locator("body")).not.toContainText(x9);
   for (const r of reponses) expect(r).not.toContain(x9);
   for (const e of envois) expect(e).not.toContain("Ma phrase");
+});
+
+test("changer de langue pendant une fouille ne perd pas la fouille", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "To work" }).click();
+
+  // La fouille met du temps a revenir, et la langue encore plus : sa reponse arrive en dernier.
+  await page.route("**/api/partie", async (route) => {
+    const corps = route.request().postDataJSON();
+    const attente = corps?.action?.type === "fouiller" ? 800 : 2000;
+    await new Promise((ok) => setTimeout(ok, attente));
+    await route.continue();
+  });
+  await page.getByRole("button", { name: "Search: The main room" }).click();
+  await page
+    .getByRole("button", { name: "Français" })
+    .click({ timeout: 1000 })
+    .catch(() => {});
+  await page.waitForTimeout(3000);
+  await page.unrouteAll();
+
+  await page.reload();
+  await expect(
+    page.getByRole("region", { name: /Your cards|Tes cartes/ }).getByRole("button", { name: /The coat check|Le vestiaire/ }),
+  ).toBeVisible();
 });

@@ -34,7 +34,11 @@ COPY --from=build /app/jeu/.next/static ./.next/static
 COPY jeu/documents ./documents
 COPY affaire/the-last-note.json /app/affaire/
 COPY affaire/fr/la-derniere-note.json /app/affaire/fr/
-RUN mkdir -p .next/cache && chown node:node .next/cache
+# npm, npx, corepack et yarn ne servent qu'a installer : ils restent dans les etapes du dessus.
+# Les retirer enleve aussi leurs failles (le tar de npm, par exemple).
+RUN rm -rf /usr/local/lib/node_modules /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack \
+      /usr/local/bin/yarn /usr/local/bin/yarnpkg /opt/yarn-* \
+ && mkdir -p .next/cache && chown node:node .next/cache
 USER node
 EXPOSE 3000
 HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --start-interval=2s --retries=3 \

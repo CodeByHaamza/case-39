@@ -23,7 +23,7 @@ Une étape ne commence que si la précédente a donné envie.
 
 ## 1. Le tableau, et rien d'autre
 
-Après les soutenances (4 et 5 février 2027) et le dossier Polytech.
+Sur le temps libre, sans date. La seule condition : le test sur papier a donné envie.
 
 - [ ] Le dépôt, avec le vérificateur dans la CI dès le premier jour
 - [ ] Le tableau en liège : poser des cartes, tirer un fil, donner une raison

@@ -1,0 +1,135 @@
+import { describe, expect, it } from "vitest";
+import { nouvellePartie, rejouer, type Action } from "../src/moteur/partie";
+import { lire, SauvegardeInvalide, secret, SecretManquant, signer, TAILLE_MAX } from "../src/serveur/sauvegarde";
+import { traiterDocument, traiterPartie } from "../src/serveur/traiter";
+import { joue, valider } from "./jouer";
+import { chargerAffaire } from "./outils";
+import { secrets } from "./secrets";
+
+const CLE = "une-cle-de-test-assez-longue-pour-signer-0123";
+const a = chargerAffaire("en");
+
+/** Le corps d'une reponse 200, type au plus simple. */
+type Corps = { vue: { titre: string; cartes: { id: string; titre: string }[] }; sauvegarde: string; retour: unknown; erreur?: string };
+const partie = (corps: unknown) => {
+  const r = traiterPartie(corps, CLE);
+  return { statut: r.statut, corps: r.corps as Corps };
+};
+
+describe("la sauvegarde signee", () => {
+  const actions: Action[] = [{ type: "fouiller", lieu: "salle" }, { type: "boire" }];
+
+  it("se relit a l'identique", () => {
+    expect(lire(signer(actions, CLE), CLE)).toEqual(actions);
+  });
+
+  it("refuse un octet change, un autre secret, un format casse, une sauvegarde trop longue", () => {
+    const s = signer(actions, CLE);
+    const [v, payload, sig] = s.split(".");
+    const change = `${v}.${payload.slice(0, -2)}${payload.at(-2) === "A" ? "B" : "A"}${payload.at(-1)}.${sig}`;
+    for (const mauvaise of [
+      change,
+      signer(actions, CLE + "x"),
+      "n'importe quoi",
+      "v1.abc",
+      "v2." + s.slice(3),
+      42,
+      "v1." + "A".repeat(TAILLE_MAX),
+    ])
+      expect(() => lire(mauvaise, CLE), String(mauvaise).slice(0, 30)).toThrow(SauvegardeInvalide);
+  });
+});
+
+describe("le secret", () => {
+  it("est obligatoire en production, et assez long", () => {
+    expect(() => secret({ NODE_ENV: "production" })).toThrow(SecretManquant);
+    expect(() => secret({ NODE_ENV: "production", CASE39_SECRET: "court" })).toThrow(SecretManquant);
+    expect(secret({ NODE_ENV: "production", CASE39_SECRET: CLE })).toBe(CLE);
+  });
+
+  it("a une valeur de developpement hors production", () => {
+    expect(secret({ NODE_ENV: "test" }).length).toBeGreaterThanOrEqual(32);
+  });
+});
+
+describe("POST /api/partie", () => {
+  it("commence une partie sans sauvegarde", () => {
+    const r = partie({ langue: "en" });
+    expect(r.statut).toBe(200);
+    expect(r.corps.vue.cartes.map((c) => c.id)).toEqual(["D1", "D2", "D4"]);
+    expect(lire(r.corps.sauvegarde, CLE)).toEqual([]);
+  });
+
+  it("joue une action et rend la partie suivante", () => {
+    const depart = partie({ langue: "en" }).corps.sauvegarde;
+    const r = partie({ langue: "en", sauvegarde: depart, action: { type: "fouiller", lieu: "salle" } });
+    expect(r.statut).toBe(200);
+    expect(r.corps.retour).toMatchObject({ type: "fouille", nouvelles: expect.arrayContaining(["I1", "D3"]) });
+    expect(lire(r.corps.sauvegarde, CLE)).toEqual([{ type: "fouiller", lieu: "salle" }]);
+  });
+
+  it("renvoie le code d'une action refusee", () => {
+    const r = partie({ langue: "en", action: { type: "fouiller", lieu: "regie" } });
+    expect(r).toEqual({ statut: 400, corps: { erreur: "lieu_ferme" } });
+  });
+
+  it.each([null, "texte", [], 3])("refuse un corps qui n'est pas un objet : %j", (corps) => {
+    expect(partie(corps)).toEqual({ statut: 400, corps: { erreur: "requete_invalide" } });
+  });
+
+  it("refuse une langue inconnue et une sauvegarde trafiquee", () => {
+    expect(partie({ langue: "de" }).corps).toEqual({ erreur: "langue_inconnue" });
+    const s = partie({ langue: "en" }).corps.sauvegarde;
+    expect(partie({ langue: "en", sauvegarde: s.replace("v1.", "v1.x") })).toEqual({
+      statut: 400,
+      corps: { erreur: "sauvegarde_invalide" },
+    });
+  });
+
+  it("refuse une sauvegarde signee qui ne tient plus avec l'affaire", () => {
+    const vieille = signer([{ type: "fouiller", lieu: "regie" }], CLE);
+    expect(partie({ langue: "en", sauvegarde: vieille }).corps).toEqual({ erreur: "sauvegarde_invalide" });
+  });
+
+  it("lit la meme sauvegarde en francais", () => {
+    const fr = chargerAffaire("fr");
+    const r = partie({ langue: "fr", sauvegarde: partie({ langue: "en" }).corps.sauvegarde });
+    expect(r.corps.vue.titre).toBe(fr.titre);
+    expect(r.corps.vue.cartes[0].titre).toBe(fr.documents[0].nom);
+  });
+
+  it("ne laisse rien fuir sur toute une partie, cafe compris", () => {
+    let p = joue(a, nouvellePartie(a), { type: "boire" });
+    p = valider(a, [[1, 2, 3], [6, 7, 8], [4, 5], [9]], joue(a, p, { type: "boire" }));
+    let sauvegarde: string | undefined;
+    p.actions.forEach((action, i) => {
+      const r = partie({ langue: "en", sauvegarde, action });
+      expect(r.statut).toBe(200);
+      sauvegarde = r.corps.sauvegarde;
+      const json = JSON.stringify(r.corps);
+      for (const s of secrets(a, rejouer(a, p.actions.slice(0, i + 1)))) expect(json.includes(s), `fuite : « ${s} »`).toBe(false);
+    });
+  });
+});
+
+describe("POST /api/document", () => {
+  const depart = () => partie({ langue: "en" }).corps.sauvegarde;
+
+  it("donne l'image d'un document que le joueur tient", () => {
+    const r = traiterDocument({ langue: "en", sauvegarde: depart(), id: "D2" }, CLE);
+    expect(r.statut).toBe(200);
+    expect([...r.image!.subarray(0, 3)]).toEqual([0xff, 0xd8, 0xff]);
+  });
+
+  it("donne l'image anglaise en francais, faute de mieux", () => {
+    expect(traiterDocument({ langue: "fr", sauvegarde: depart(), id: "D1" }, CLE).statut).toBe(200);
+  });
+
+  it.each(["D11", "D99", "../package.json", "D1/../../package.json", 7])("ne donne rien pour %j", (id) => {
+    expect(traiterDocument({ langue: "en", sauvegarde: depart(), id }, CLE)).toEqual({ statut: 404, corps: { erreur: "document_absent" } });
+  });
+
+  it("veut une sauvegarde valide", () => {
+    expect(traiterDocument({ langue: "en", id: "D1" }, CLE)).toEqual({ statut: 400, corps: { erreur: "sauvegarde_invalide" } });
+  });
+});

@@ -2,6 +2,8 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { expect, type APIResponse, type Locator, type Page } from "@playwright/test";
+import { TEXTES, type Textes } from "../src/ecran/textes";
+import { LANGUES } from "../src/moteur/langues";
 
 /** Le test connait la solution ; le navigateur, lui, ne doit jamais la voir. */
 export const lireAffaire = (fichier: string) => JSON.parse(readFileSync(path.resolve(__dirname, "../../affaire", fichier), "utf8"));
@@ -28,22 +30,34 @@ export async function cadree(page: Page, n: Locator) {
   }).toPass({ timeout: 5000 });
 }
 
-export const bureau = (page: Page) => page.getByRole("dialog", { name: /^(The desk|Le bureau)$/ });
+/** Le meme bouton dans toutes les langues du jeu : les gestes d'ici marchent quelle que soit celle de l'ecran. */
+const mot = (...choix: ((t: Textes) => string)[]) =>
+  new RegExp(`^(${choix.flatMap((c) => LANGUES.map((l) => c(TEXTES[l]).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))).join("|")})$`);
+
+export const bureau = (page: Page) => page.getByRole("dialog", { name: mot((t) => t.bureau) });
 
 /** Le bureau de l'inspecteur, ou l'on marche. */
-export const cabinet = (page: Page) => page.getByRole("region", { name: /^(My office|Mon bureau)$/ });
+export const cabinet = (page: Page) => page.getByRole("region", { name: mot((t) => t.cabinet.nom) });
 const moment = (page: Page) => page.locator("[data-moment]").getAttribute("data-moment");
 
 /** Va dans le bureau, sur la carte du club, ou devant le tableau, en passant par la ou l'on passe. Rien si l'on y est deja. */
 export async function auBureau(page: Page) {
-  if ((await moment(page)) !== "cabinet") await page.getByRole("button", { name: /^(My office|Mon bureau|Step back|Reculer)$/ }).click();
+  if ((await moment(page)) !== "cabinet")
+    await page
+      .getByRole("button", {
+        name: mot(
+          (t) => t.cabinet.nom,
+          (t) => t.reculer,
+        ),
+      })
+      .click();
   await expect(cabinet(page)).toBeVisible();
 }
 export async function auClub(page: Page) {
   if ((await moment(page)) === "club") return;
   await auBureau(page);
   await cabinet(page)
-    .getByRole("button", { name: /^(Exit|Sortie)$/ })
+    .getByRole("button", { name: mot((t) => t.sortie) })
     .click();
   await expect(page.locator("[data-moment]")).toHaveAttribute("data-moment", "club");
 }
@@ -51,7 +65,7 @@ export async function auTableau(page: Page) {
   if ((await moment(page)) === "tableau") return;
   await auBureau(page);
   await cabinet(page)
-    .getByRole("button", { name: /^(Step up to the board|Aller au tableau)/ })
+    .getByRole("button", { name: new RegExp(mot((t) => t.cabinet.gestes.liege).source.slice(0, -1)) })
     .click();
   await expect(page.locator("[data-moment]")).toHaveAttribute("data-moment", "tableau");
 }
@@ -59,13 +73,22 @@ export async function auTableau(page: Page) {
 /** Ouvre le jeu : le dossier, et la lettre du capitaine si l'enquete commence. On est dans le bureau. */
 export async function ouvrir(page: Page) {
   await bureau(page)
-    .getByRole("button", { name: /^(Open the case|Ouvrir le dossier|Continue|Continuer)$/ })
+    .getByRole("button", {
+      name: mot(
+        (t) => t.objets.dossier[0],
+        (t) => t.objets.suite[0],
+      ),
+    })
     .click();
   await expect(bureau(page)).toHaveCount(0);
   // La premiere fois, il y a le film : on le passe.
-  const passer = page.getByRole("dialog", { name: /^(The envelope|L'enveloppe)$/ }).getByRole("button", { name: /^(Skip|Passer)$/ });
-  if (await passer.isVisible()) await passer.click();
-  const auTravail = page.getByRole("button", { name: /^(To work|Au travail)$/ });
+  const passer = page.getByRole("dialog", { name: mot((t) => t.enveloppe.film) }).getByRole("button", { name: mot((t) => t.film.passer) });
+  const auTravail = page.getByRole("button", { name: mot((t) => t.auTravail) });
+  if (await passer.isVisible()) {
+    await passer.click();
+    // La lettre suit le film : sans l'attendre, le geste d'apres tomberait entre les deux.
+    await expect(auTravail).toBeVisible();
+  }
   if (await auTravail.isVisible()) await auTravail.click();
   await expect(page.getByRole("dialog")).toHaveCount(0);
 }
@@ -79,6 +102,8 @@ export async function entrer(page: Page) {
 /** S'assoit a la table de travail : les reglages, la lettre, le carnet. */
 export async function sAsseoir(page: Page) {
   await auBureau(page);
+  // La fenetre qu'on vient de fermer met un instant a quitter la page.
+  await expect(page.locator("dialog")).toHaveCount(0);
   await page.keyboard.press("Escape");
   await expect(bureau(page)).toBeVisible();
 }
@@ -137,7 +162,7 @@ export async function accuser(page: Page, nom: string, pieces: string[]) {
 
 /** Range d'un coup ce qu'on vient de trouver, si la scene s'ouvre. */
 export async function ranger(page: Page) {
-  const trouvaille = page.getByRole("dialog", { name: /^(What you found|Ce que tu as trouvé)$/ });
+  const trouvaille = page.getByRole("dialog", { name: mot((t) => t.trouvaille) });
   await expect(trouvaille).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(trouvaille).toHaveCount(0);
@@ -182,14 +207,15 @@ export async function fouiller(page: Page, lieu: string, objets = OBJETS[lieu]) 
 }
 
 /** La langue se change dans les reglages : le bureau, puis les cigarettes. */
-export async function changerLangue(page: Page, vers: "Français" | "English") {
+export async function changerLangue(page: Page, vers: string) {
   await sAsseoir(page);
-  await bureau(page)
-    .getByRole("button", { name: /^(Settings|Réglages)$/ })
-    .click();
-  const reglages = page.getByRole("dialog", { name: /^(Settings|Réglages)$/ });
-  await reglages.getByRole("button", { name: vers }).click();
-  await expect(reglages.getByRole("button", { name: vers === "English" ? "Français" : "English" })).toBeVisible();
+  const nom = mot((t) => t.objets.clope[0]);
+  await bureau(page).getByRole("button", { name: nom }).click();
+  const reglages = page.getByRole("dialog", { name: nom });
+  // Le serveur rend l'affaire dans la nouvelle langue : le cercle rouge change quand elle est la.
+  const choix = reglages.getByRole("radio", { name: vers });
+  await choix.click();
+  await expect(choix).toBeChecked();
   await page.keyboard.press("Escape");
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);

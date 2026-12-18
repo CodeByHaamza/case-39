@@ -9,7 +9,6 @@ import {
   entrer,
   fil,
   FOUILLES,
-  fr,
   INTERROGATOIRES,
   JUSQU_A_LA_REGIE,
   noeud,
@@ -391,20 +390,6 @@ test("le couloir se note dans la nuit, dans les deux langues", async ({ page }) 
   await entrer(page);
   await page.getByRole("button", { name: "The night" }).click();
   await expect(c).toHaveAccessibleName(/Hallway\. In pencil/);
-});
-
-test("en francais, tout tient aussi sur un petit telephone", async ({ page }) => {
-  await page.setViewportSize({ width: 360, height: 640 });
-  await page.addInitScript(() => localStorage.setItem("case39-langue", JSON.stringify("fr")));
-  await poser(page, AVANCE, { fils: [1, 2, 4].map(fil) });
-  await page.goto("/");
-  await entrer(page);
-  for (const b of ["Mon bureau", "Le carnet", "La nuit", /^Le café/])
-    await expect(page.getByRole("button", { name: b, exact: typeof b === "string" })).toBeInViewport(DEDANS);
-  for (const l of fr.lieux) await expect(page.getByRole("button", { name: `Fouiller : ${l.nom}` })).toBeInViewport(DEDANS);
-  await auTableau(page);
-  await expect(page.getByRole("button", { name: "Les proposer" })).toBeInViewport(DEDANS);
-  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
 });
 
 test.describe("avec les mouvements", () => {

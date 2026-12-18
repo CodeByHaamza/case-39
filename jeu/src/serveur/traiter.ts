@@ -5,10 +5,11 @@
 import "server-only";
 import { readFileSync } from "node:fs";
 import path from "node:path";
+import { estLangue, type Langue } from "../moteur/langues";
 import { ActionRefusee, jouer, rejouer, type Partie, type Retour } from "../moteur/partie";
 import { vue } from "../moteur/vue";
 import { lieuxOuverts } from "../moteur/regles";
-import { affaire, dossierDocuments, empreinteCourante, estLangue, type Langue } from "./affaires";
+import { affaire, dossierDocuments, empreinteCourante } from "./affaires";
 import { decorServi } from "./decors";
 import { lire, SauvegardeInvalide, signer } from "./sauvegarde";
 

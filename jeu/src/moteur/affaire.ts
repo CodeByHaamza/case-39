@@ -3,6 +3,8 @@
  * Le moteur lit le fichier tel quel : aucun champ n'est ajoute ici.
  */
 
+import type { Langue } from "./langues";
+
 export const RAISONS = ["heure", "lieu", "objet"] as const;
 export type Raison = (typeof RAISONS)[number];
 
@@ -112,7 +114,7 @@ export type DecorFin = "ruelle" | "couloir" | "cellule" | "cimetiere" | "scene";
 type RepliqueFin = [texte: string, humeur: string];
 
 export interface Affaire {
-  langue: "en" | "fr";
+  langue: Langue;
   titre: string;
   numero: number;
   date: string;

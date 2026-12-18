@@ -1,8 +1,7 @@
 # Tout est exclu, sauf ce que l'image utilise.
 *
 !jeu/
-!affaire/the-last-note.json
-!affaire/fr/la-derniere-note.json
+!affaire/
 
 # Dans jeu/, rien de ce qui se refait ou ne sert qu'aux tests.
 jeu/node_modules

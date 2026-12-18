@@ -1,6 +1,7 @@
 """Les lieux, les indices, le plan du club et la photo de presse, en SVG."""
 from math import cos, pi, sin
 
+from langues import mots as ailleurs
 from visages import visage
 
 N, B, R, G = "#0c0b0a", "#ffffff", "#b3121d", "#8c8880"
@@ -107,17 +108,17 @@ def _manteau(x, mouille):
     return s
 
 
-# Ce qui est ecrit sur les objets. Sur la machine, le « e » saute au-dessus de la ligne.
+# Ce qui est ecrit sur les objets. Sur la machine, le « e » saute au-dessus de la ligne. Les autres langues sont dans langues/.
 _MOTS = {
-    "en": {"frappe": ("l", "e", "tt", "e", "r"), "disque": "The L. N.",
+    "en": {"frappe": "letter", "disque": "The L. N.",
            "programme": ("The Black Velvet", "9:30 · First set", "10:30 · Intermission", "10:55", "The Last Note", "curtain down")},
-    "fr": {"frappe": ("l", "e", "tt", "r", "e"), "disque": "La D. N.",
+    "fr": {"frappe": "lettre", "disque": "La D. N.",
            "programme": ("Le Velours Noir", "21 h 30 · Premier set", "22 h 30 · Entracte", "22 h 55", "La Dernière Note", "rideau fermé")},
 }
 
 
 def indice(k, langue="en"):
-    mots = _MOTS[langue]
+    mots = _MOTS.get(langue) or ailleurs(langue)["objets"]
     if k == "I1":
         return _i(f'<path d="M10 16H190" stroke="{B}" stroke-width="3"/>' + _manteau(46, True) + _manteau(100, False) + _manteau(154, False))
     if k == "I2":
@@ -148,7 +149,7 @@ def indice(k, langue="en"):
                   + f'<path d="M100 18V108" stroke="{N}" stroke-width="1.2" stroke-dasharray="4 5"/>')
     if k == "I9":
         return _i(f'<path d="M30 106L42 62H158L170 106Z" fill="{N}" stroke="{B}" stroke-width="2.4"/><path d="M36 50H164V62H36Z" fill="{B}"/><path d="M54 50V8H146V50" fill="{B}"/>'
-                  f'<g font-family="Special Elite" font-size="17" fill="{N}">{"".join(f'<text x="{x}" y="{32 if m == "e" else 37}" fill="{R if m == "e" else N}">{m}</text>' for x, m in zip((66, 76.5, 87, 107.6, 118), mots["frappe"]))}</g><path d="M62 39H138" stroke="{G}" stroke-width=".8"/>'
+                  f'<g font-family="Special Elite" font-size="17" fill="{N}">{"".join(f'<text x="{x}" y="{32 if m == "e" else 37}" fill="{R if m == "e" else N}">{m}</text>' for x, m in ((round(97.2 + (i - len(mots["frappe"]) / 2) * 10.4, 1), m) for i, m in enumerate(mots["frappe"])))}</g><path d="M62 39H138" stroke="{G}" stroke-width=".8"/>'
                   + "".join(f'<circle cx="{54 + i * 13 + (r % 2) * 6}" cy="{72 + r * 11}" r="4" fill="{B}"/>' for r in range(3) for i in range(7)))
     if k == "I10":
         return _i(f'<path d="M16 46H184V104H16Z" fill="{N}" stroke="{B}" stroke-width="2.6"/><ellipse cx="84" cy="62" rx="58" ry="24" fill="{B}"/><ellipse cx="84" cy="60" rx="54" ry="21" fill="{N}"/>'
@@ -161,18 +162,21 @@ def indice(k, langue="en"):
         return _i(disque(44, 66, "1 · 2") + disque(100, 54, "3 · 4") + disque(156, 66, "5 · 6"))
     if k == "I12":
         titre, un, deux, heure, morceau, rideau = mots["programme"]
-        return _i(f'<path d="M58 4L142 10L136 118L52 112Z" fill="{B}"/><g transform="rotate(4 98 60)" text-anchor="middle" fill="{N}"><text x="98" y="27" font-family="Limelight" font-size="8">{titre}</text><path d="M66 33H130" stroke="{N}" stroke-width="1"/>'
-                  f'<g font-family="Courier Prime" font-size="5.7"><text x="98" y="46">{un}</text><text x="98" y="59">{deux}</text></g><text x="98" y="75" font-family="Courier Prime" font-weight="700" font-size="7.4">{heure}</text><text x="98" y="88" font-family="Limelight" font-size="8.4">{morceau}</text><path d="M72 95H124" stroke="{R}" stroke-width="1.6"/><text x="98" y="105" font-family="Courier Prime" font-size="6">{rideau}</text></g>')
+        return _i(f'<path d="M58 4L142 10L136 118L52 112Z" fill="{B}"/><g transform="rotate(4 98 60)" text-anchor="middle" fill="{N}"><text x="98" y="27" font-family="Limelight" font-size="{min(8, 128 / len(titre)):.3g}">{titre}</text><path d="M66 33H130" stroke="{N}" stroke-width="1"/>'
+                  f'<g font-family="Courier Prime" font-size="{min(5.7, 114 / max(len(un), len(deux))):.3g}"><text x="98" y="46">{un}</text><text x="98" y="59">{deux}</text></g><text x="98" y="75" font-family="Courier Prime" font-weight="700" font-size="7.4">{heure}</text><text x="98" y="88" font-family="Limelight" font-size="8.4">{morceau}</text><path d="M72 95H124" stroke="{R}" stroke-width="1.6"/><text x="98" y="105" font-family="Courier Prime" font-size="6">{rideau}</text></g>')
     raise KeyError(k)
 
 
 # ---------------------------------------------------------- le plan
-# Les mots du plan, en anglais et en francais. Les noms propres ne changent pas.
-_PLAN = {"ALLEY": ('ALLEY', 'RUELLE'), "DRESSING": ('DRESSING', ''), "ROOM": ('ROOM', 'LOGE'), "CONTROL": ('CONTROL', 'RÉGIE'), "BOOTH": ('BOOTH', ''), "Storage": ('Storage', 'Réserve'), "OFFICE": ('OFFICE', 'BUREAU'), "W.C.": ('W.C.', 'W.-C.'), "hallway": ('hallway', 'couloir'), "mirror": ('mirror', 'miroir'), "STAGE": ('STAGE', 'SCÈNE'), "curtain": ('curtain', 'rideau'), "speaker": ('speaker', 'haut-parleur'), "clock": ('clock', 'horloge'), "MAIN ROOM": ('MAIN ROOM', 'SALLE'), "coat check": ('coat check', 'vestiaire'), "ENTRANCE": ('ENTRANCE', 'ENTRÉE'), "15 feet": ('15 feet', '4,5 mètres')}
+# Les mots du plan. Les noms propres ne changent pas. Les autres langues sont dans langues/.
+_PLAN = {
+    "en": {"ALLEY": "ALLEY", "DRESSING": "DRESSING", "ROOM": "ROOM", "CONTROL": "CONTROL", "BOOTH": "BOOTH", "Storage": "Storage", "OFFICE": "OFFICE", "W.C.": "W.C.", "hallway": "hallway", "mirror": "mirror", "STAGE": "STAGE", "curtain": "curtain", "speaker": "speaker", "clock": "clock", "MAIN ROOM": "MAIN ROOM", "coat check": "coat check", "ENTRANCE": "ENTRANCE", "15 feet": "15 feet"},
+    "fr": {"ALLEY": "RUELLE", "DRESSING": "", "ROOM": "LOGE", "CONTROL": "RÉGIE", "BOOTH": "", "Storage": "Réserve", "OFFICE": "BUREAU", "W.C.": "W.-C.", "hallway": "couloir", "mirror": "miroir", "STAGE": "SCÈNE", "curtain": "rideau", "speaker": "haut-parleur", "clock": "horloge", "MAIN ROOM": "SALLE", "coat check": "vestiaire", "ENTRANCE": "ENTRÉE", "15 feet": "4,5 mètres"},
+}
 
 
 def plan(langue="en"):
-    e = lambda k: _PLAN[k][langue == "fr"]
+    e = (_PLAN.get(langue) or ailleurs(langue)["plan"]).__getitem__
     m = lambda d, w=1.9: f'<path d="{d}" fill="none" stroke="{N}" stroke-width="{w}" stroke-linecap="square"/>'
     t = lambda x, y, s, c=4.4, a=0: f'<text x="{x}" y="{y}" text-anchor="middle" font-family="Courier Prime" font-size="{c}" fill="{N}"{f" transform=\'rotate({a} {x} {y})\'" if a else ""}>{s}</text>'
     porte = lambda x, y, dx, dy, r: (f'<path d="M{x} {y}L{x + dx} {y + dy}" stroke="{B}" stroke-width="2.6"/><path d="M{x} {y}{r}" fill="none" stroke="{N}" stroke-width=".7"/>')
@@ -187,7 +191,7 @@ def plan(langue="en"):
 {m("M142 64H170", 1.2)}
 {porte(56, 64, 10, 0, "v-10a10 10 0 0 1 10 10")}{porte(88, 64, 8, 0, "v-8a8 8 0 0 1 8 8")}{porte(142, 34, 0, 10, "h10a10 10 0 0 1 -10 10")}
 <path d="M130 20H140" stroke="{N}" stroke-width="4.4"/><path d="M130 20H140" stroke="{B}" stroke-width="1"/>
-{t(40, 29.4, e("DRESSING"), 5.4)}{t(40, 35.4, e("ROOM"), 5.4)}{t(40, 41.4, "Arthur Vance", 3.8)}{t(88, 39, e("CONTROL"), 4.6)}{t(88, 45, e("BOOTH"), 4.6)}{t(116, 42, e("Storage"), 4)}{t(156, 53, e("OFFICE"), 4.8)}{t(156, 59, "V. Moretti", 3.6)}{t(156, 72.6, e("W.C."), 3.6)}
+{t(40, 29.4, e("DRESSING"), 5.4)}{t(40, 35.4, e("ROOM"), 5.4)}{t(40, 41.4, "Arthur Vance", 3.8)}{t(88, 39, e("CONTROL"), 4.6)}{t(88, 45, e("BOOTH"), 4.6)}{t(116, 42, e("Storage"), 4)}{t(156, 53, e("OFFICE"), min(4.8, 43 / len(e("OFFICE"))))}{t(156, 59, "V. Moretti", 3.6)}{t(156, 72.6, e("W.C."), 3.6)}
 {t(74, 72.6, e("hallway"), 4)}{t(137, 56, e("hallway"), 4, -90)}
 <path d="M20 60.5H34V56H20ZM24 56V53H30V56" fill="none" stroke="{N}" stroke-width=".7"/><circle cx="27" cy="49.6" r="2" fill="none" stroke="{N}" stroke-width=".7"/><path d="M11.6 44V56" stroke="{N}" stroke-width="1.2"/>{t(15.4, 51, e("mirror"), 2.9, -90)}
 {porte(18, 78, 10, 0, "v-10a10 10 0 0 1 10 10")}
@@ -195,7 +199,7 @@ def plan(langue="en"):
 <path d="M100 103.4H114L111 108.4H103Z" fill="{N}"/>{t(107, 113, e("speaker"), 3.4)}
 <path d="M40 100H56V108C56 114 40 114 40 108Z" fill="none" stroke="{N}" stroke-width="1"/><path d="M40 103H56" stroke="{N}" stroke-width=".6"/>{t(48, 119, "piano", 3.8)}
 <path d="M14 126H26V192H14" fill="none" stroke="{N}" stroke-width="1.3"/>{t(21.4, 159, "BAR", 5.6, -90)}{"".join(f'<circle cx="31" cy="{y}" r="1.9" fill="none" stroke="{N}" stroke-width=".7"/>' for y in range(130, 192, 8))}
-<circle cx="12.8" cy="112" r="2.6" fill="{B}" stroke="{N}" stroke-width=".8"/><path d="M12.8 110.4V112L14 112.6" stroke="{N}" stroke-width=".6" fill="none"/>{t(23 if langue == "fr" else 21.6, 113.2, e("clock"), 3.2)}
+<circle cx="12.8" cy="112" r="2.6" fill="{B}" stroke="{N}" stroke-width=".8"/><path d="M12.8 110.4V112L14 112.6" stroke="{N}" stroke-width=".6" fill="none"/>{t({"en": 21.6, "fr": 23}.get(langue, 16.6 + .96 * len(e("clock"))), 113.2, e("clock"), 3.2)}
 {tables}{t(107, 127, e("MAIN ROOM"), 7)}
 {m("M10 200H48V206", 1.3)}{t(28, 209.6, e("coat check"), 4)}
 <path d="M80 216H100" stroke="{B}" stroke-width="3.4"/><path d="M80 216v-10a10 10 0 0 1 10 10a10 10 0 0 1 10 -10v10" fill="none" stroke="{N}" stroke-width=".7"/>{t(90, 223, e("ENTRANCE"), 4.6)}

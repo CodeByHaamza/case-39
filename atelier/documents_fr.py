@@ -7,6 +7,7 @@ import re
 from random import Random
 
 from decors import photo, plan
+from documents import typo
 from visages import cadre, visage
 
 
@@ -19,7 +20,7 @@ def fr(s):
 
 def page(corps, classe="", ref=""):
     r = f'<span class="refp">{ref}</span>' if ref else ""
-    return f'<section class="page {classe}">{r}{fr(corps)}</section>'
+    return f'<section class="page {classe}">{r}{typo(fr(corps))}</section>'
 
 
 def lignes(n, pas=9.95, classe="trait"):

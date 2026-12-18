@@ -1,4 +1,5 @@
-import { affaire, LANGUES } from "../../../serveur/affaires";
+import { LANGUES } from "../../../moteur/langues";
+import { affaire } from "../../../serveur/affaires";
 import { json } from "../../../serveur/http";
 import { clesDeSignature, SecretManquant } from "../../../serveur/sauvegarde";
 

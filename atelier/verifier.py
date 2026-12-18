@@ -14,7 +14,11 @@ from pathlib import Path
 
 # Les mots qui donneraient la solution. "Meridian Records" est le nom d'une maison de disques : il a le droit.
 INTERDITS = {"fr": ("disque", "enregistr", "belinski", "chantage", "assassin"),
-             "en": (r"(?<!meridian )record", "belinski", "blackmail", "killer", "murderer", "turntable")}
+             "en": (r"(?<!meridian )record", "belinski", "blackmail", "killer", "murderer", "turntable"),
+             "es": ("disco", "graba", "belinski", "chantaj", "asesin"),
+             "de": ("schallplatte", "aufnahme", "aufgenommen", "belinski", "erpress", "mörder"),
+             "it": (r"\bdisc(o|hi)\b", "registra", "belinski", "ricatt", "assassin"),
+             "pt": (r"\bdiscos?\b", r"grava(?!ta)", "belinski", "chantag", "assassin")}
 
 
 # Les decors que l'ecran sait filmer a la fin (jeu/src/ecran/plans.ts).

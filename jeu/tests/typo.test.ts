@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { LANGUES } from "../src/moteur/langues";
 import { insecables, partout } from "../src/moteur/typo";
 import { affaire } from "../src/serveur/affaires";
 import { TEXTES } from "../src/ecran/textes";
@@ -22,10 +23,10 @@ describe("les espaces insecables du francais", () => {
     expect([o.e, o.f]).toEqual([null, true]);
   });
 
-  it("sont dans l'affaire francaise et les mots de l'ecran, pas dans l'anglais", () => {
+  it("sont dans l'affaire francaise et les mots de l'ecran, pas ailleurs", () => {
     const coupable = /\d h\b|« | [:;!?»]/;
     expect(JSON.stringify(affaire("fr"))).not.toMatch(coupable);
     expect(TEXTES.fr.liens(1, 9)).toBe("Liens\u00a0: 1 / 9");
-    expect(JSON.stringify(affaire("en"))).not.toContain("\u00a0");
+    for (const l of LANGUES.filter((x) => x !== "fr")) expect(JSON.stringify(affaire(l)), l).not.toContain("\u00a0");
   });
 });

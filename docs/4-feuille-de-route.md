@@ -26,7 +26,7 @@ Validé le 17 décembre 2026. Chaque lot est une branche, une PR et un jalon sur
 | 6. Les testeurs | Cinq testeurs à l'aveugle, un programme qui joue des milliers de parties, puis les corrections de l'affaire ([ce qu'ils ont montré](3-technique.md#les-testeurs-vrais-et-imaginaires)) | fait |
 | 7. Les films et le son | On commence dans son bureau, et on va au tableau à pied. Un film au début et à la fin, la ligne des suspects, le duel, sept épilogues, des bruits et des voix partout, et des dialogues réécrits | codé, **à toi de tester** |
 | 8. Les fenêtres | Chaque fenêtre devient un objet posé sur la table : la lettre et son trombone, le carnet à spirale, la feuille quadrillée, la serviette du café, les photos au liège, le télégramme, la pochette d'allumettes | codé, **à toi de tester** |
-| 9. Les langues | L'espagnol, l'allemand, l'italien et le portugais du Brésil | |
+| 9. Les langues | L'espagnol, l'allemand, l'italien et le portugais du Brésil : l'écran, l'affaire et les documents en image | codé, **à faire relire par quelqu'un dont c'est la langue** |
 | 10. Le graphe | Neo4j comme outil d'atelier, pour chercher les contradictions de l'affaire | |
 
 Les étapes ci-dessous sont le plan d'origine.
@@ -44,7 +44,7 @@ Les étapes ci-dessous sont le plan d'origine.
 
 Le but : savoir si tirer un fil à l'écran est agréable, sur la vraie affaire, avec ses vrais personnages. C'est aussi le premier test de l'affaire, puisque le papier est abandonné.
 
-Le jeu se code **en anglais et en français** dès le départ : le moteur lit les deux versions de l'affaire. Les autres langues, on verra plus tard.
+Le jeu se code **en anglais et en français** dès le départ : le moteur lit les deux versions de l'affaire. Les quatre autres langues sont arrivées au lot 9.
 
 Quatre lots, et chacun finit par quelque chose à voir ou à tester.
 
@@ -127,7 +127,8 @@ Quatre lots, et chacun finit par quelque chose à voir ou à tester.
 - [x] Trois clins d'œil : le masque de Clara, `MATCH (n) RETURN n` dans le carnet, les cinq clics sur la lampe du bureau
 - [ ] Le Rubik's Cube (**il faut le dessiner** sur le bureau)
 - [x] L'accessibilité : un fil validé plus épais et plein, les mouvements réduits, tout au clavier
-- [ ] Faire relire l'anglais par quelqu'un dont c'est la langue
+- [x] L'espagnol, l'allemand, l'italien et le portugais du Brésil
+- [ ] Faire relire chaque langue par quelqu'un dont c'est la langue
 
 ## 5. La mise en ligne
 

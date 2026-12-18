@@ -1,12 +1,13 @@
 "use client";
 /** Les reglages. Chaque cigarette est un curseur : plus elle est longue, plus c'est fort. */
 import { useId, type CSSProperties } from "react";
+import { HTML, LANGUES, type Langue } from "../moteur/langues";
 import { Frappe } from "./Boite";
 import styles from "./bureau.module.css";
 import { regler, useReglages } from "./reglages";
 import { Scene } from "./Scene";
 import { jouer } from "./son";
-import type { Textes } from "./textes";
+import { NOMS, type Textes } from "./textes";
 
 function Cigarette({ nom, valeur, onValeur }: { nom: string; valeur: number; onValeur: (v: number) => void }) {
   return (
@@ -31,14 +32,15 @@ function Cigarette({ nom, valeur, onValeur }: { nom: string; valeur: number; onV
 
 interface Props {
   t: Textes;
+  langue: Langue;
   occupe: boolean;
-  onLangue: () => void;
+  onLangue: (l: Langue) => void;
   /** Reprendre l'affaire a zero. Absent tant que rien n'est commence. */
   onRecommencer?: () => void;
   onFermer: () => void;
 }
 
-export function Cigarettes({ t, occupe, onLangue, onRecommencer, onFermer }: Props) {
+export function Cigarettes({ t, langue, occupe, onLangue, onRecommencer, onFermer }: Props) {
   const r = useReglages();
   const nom = useId();
   const choix = [
@@ -74,6 +76,15 @@ export function Cigarettes({ t, occupe, onLangue, onRecommencer, onFermer }: Pro
               </label>
             ))}
           </fieldset>
+          <fieldset>
+            <legend>{t.langue}</legend>
+            {LANGUES.map((l) => (
+              <label key={l}>
+                <input type="radio" name={`${nom}-langue`} checked={l === langue} onChange={() => onLangue(l)} />
+                <span lang={HTML[l]}>{NOMS[l]}</span>
+              </label>
+            ))}
+          </fieldset>
           <div className={styles.sortie}>
             <button
               className={styles.ecraser}
@@ -83,9 +94,6 @@ export function Cigarettes({ t, occupe, onLangue, onRecommencer, onFermer }: Pro
               }}
             >
               {t.ecraser}
-            </button>
-            <button onClick={onLangue} disabled={occupe}>
-              {t.autreLangue}
             </button>
             {onRecommencer && (
               <button onClick={onRecommencer} disabled={occupe}>

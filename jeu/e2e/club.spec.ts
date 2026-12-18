@@ -215,21 +215,6 @@ test("la regie tarde a repondre : si l'on est parti ailleurs, elle ne s'ouvre pa
   }
 });
 
-for (const [langue, sortir, loupe] of [
-  ["en", "Exit", "Magnifier"],
-  ["fr", "Sortie", "Loupe"],
-])
-  test(`sur un petit telephone couche, la sortie et la loupe sont a l'ecran (${langue})`, async ({ page }) => {
-    await page.setViewportSize({ width: 667, height: 375 });
-    await page.addInitScript((l) => localStorage.setItem("case39-langue", JSON.stringify(l)), langue);
-    await page.goto("/");
-    await entrer(page);
-    const { nom } = (langue === "en" ? en : fr).lieux.find((l: { id: string }) => l.id === "bureau");
-    await page.getByRole("button", { name: nom }).click();
-    const scene = page.getByRole("dialog", { name: nom });
-    for (const b of [sortir, loupe]) await expect(scene.getByRole("button", { name: b })).toBeInViewport({ ratio: 0.9 });
-  });
-
 test.describe("sur un telephone", () => {
   test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
 

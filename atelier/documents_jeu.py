@@ -1,25 +1,30 @@
 """Les douze documents et les douze indices en images, pour le jeu a l'ecran : une image par piece.
 
-    python atelier/documents_jeu.py
+    python atelier/documents_jeu.py          toutes les langues
+    python atelier/documents_jeu.py es de    seulement celles-la
 
-Memes pages que le kit papier (documents.tous, et documents_fr.tous pour le francais),
+Memes pages que le kit papier (documents.tous en anglais, documents_fr.tous en francais, documents_trad.tous ailleurs),
 dans le meme gabarit que fabriquer.py, sans les codes des cartes (D9, X3) qui ne servent qu'au meneur.
 Quand deux documents partagent une page, on ne garde que le bloc de chacun : D10
 n'arrive qu'avec X2, il ne doit pas se voir sur l'image de D3.
 
-Les images vont dans jeu/documents/en/ et jeu/documents/fr/, hors de jeu/public : le serveur ne les donne
+Les images vont dans jeu/documents/<langue>/, hors de jeu/public : le serveur ne les donne
 qu'au joueur qui a trouve la piece.
 """
 import re
+import sys
+from functools import partial
 from pathlib import Path
 
 import documents
 import documents_fr
+import documents_trad
+import langues
 from decors import indice
 
 ICI = Path(__file__).parent
 SORTIE = ICI.parent / "jeu" / "documents"
-LANGUES = {"en": documents.tous, "fr": documents_fr.tous}
+LANGUES = {"en": documents.tous, "fr": documents_fr.tous} | {langue: partial(documents_trad.tous, langue) for langue in langues.LANGUES}
 
 # id -> (numero de page dans tous(), selecteur dans la page, ou None pour la page entiere)
 DECOUPE = {
@@ -29,13 +34,22 @@ DECOUPE = {
 }
 
 
-def main():
+# Le journal est plein : selon la langue, son texte retrecit un peu pour tenir. Les autres pages doivent tenir telles quelles.
+TENIR = """() => {
+  const coupe = (p) => p.scrollHeight > p.clientHeight;
+  const journal = document.querySelector(".journal");
+  for (let t = 11.3; coupe(journal) && t > 9.6; t -= 0.1) journal.style.fontSize = t + "pt";
+  return [...document.querySelectorAll("section.page")].flatMap((p, n) => (coupe(p) ? [n] : []));
+}"""
+
+
+def main(*voulues):
     from playwright.sync_api import sync_playwright
     with sync_playwright() as p:
         nav = p.chromium.launch(channel="chromium")
         try:
-            for langue, tous in LANGUES.items():
-                rendre(nav, langue, tous())
+            for langue in voulues or LANGUES:
+                rendre(nav, langue, LANGUES[langue]())
         finally:
             nav.close()
 
@@ -54,6 +68,8 @@ def rendre(nav, langue, pages):
         assert not manque, f"polices introuvables : {manque}"
         codes = re.findall(r"\b[DITX]\d{1,2}\b", o.inner_text("body"))
         assert not codes, f"{langue} : des codes du kit papier se voient a l'ecran : {codes}"
+        trop = o.evaluate(TENIR)
+        assert not trop, f"{langue} : ces pages debordent, leur fin est coupee : {trop}"
         for id, (n, selecteur) in DECOUPE.items():
             page = o.locator("section.page").nth(n)
             if selecteur:
@@ -72,4 +88,4 @@ def rendre(nav, langue, pages):
 
 
 if __name__ == "__main__":
-    main()
+    main(*sys.argv[1:])

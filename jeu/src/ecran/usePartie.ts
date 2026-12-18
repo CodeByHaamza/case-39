@@ -4,14 +4,13 @@
  * Ici, rien de ce que le joueur range ou ecrit : ca, c'est l'affaire de l'ecran.
  */
 import { useEffect, useEffectEvent, useReducer, useRef, useState } from "react";
+import { langueParmi, type Langue } from "../moteur/langues";
 import type { Action } from "../moteur/partie";
 import type { VuePartie } from "../moteur/vue";
 import { appeler, type Reponse } from "./api";
 import { memoire } from "./memoire";
 import { messageErreur, messageRetour, partieIrrecuperable } from "./messages";
-import { TEXTES, type Langue } from "./textes";
-
-const langueDuNavigateur = (): Langue => (navigator.language.toLowerCase().startsWith("fr") ? "fr" : "en");
+import { TEXTES } from "./textes";
 
 type Bonne = Extract<Reponse, { ok: true }>;
 
@@ -65,7 +64,7 @@ export function usePartie({ onReprise, onNeuve }: Suites) {
   useEffect(() => {
     let annule = false;
     (async () => {
-      const l = memoire.langue() ?? langueDuNavigateur();
+      const l = memoire.langue() ?? langueParmi(navigator.languages);
       let r = await appeler(l, memoire.sauvegarde());
       let perdue = "";
       if (!r.ok && partieIrrecuperable(r.erreur)) {
@@ -109,8 +108,7 @@ export function usePartie({ onReprise, onNeuve }: Suites) {
     return r;
   }
 
-  async function changerLangue() {
-    const l: Langue = langue === "en" ? "fr" : "en";
+  async function changerLangue(l: Langue) {
     const r = await demander(l, derniere.current);
     if (!r || !recevoir(r, l)) return;
     memoire.garderLangue(l);

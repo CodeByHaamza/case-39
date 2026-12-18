@@ -1,0 +1,535 @@
+{
+  "langue": "it",
+  "titre": "L'ultima nota",
+  "numero": 1,
+  "date": "Sabato 17 novembre 1934",
+  "club": "Il Velluto Nero",
+  "briefing": {
+    "entete": "Domenica 18 novembre 1934, ore 8 del mattino",
+    "texte": [
+      "Ispettore,",
+      "Arthur Vance, sassofonista, è stato trovato strangolato nel suo camerino al Velluto Nero ieri sera, alle 23:30. Centoventi persone l'hanno sentito suonare fino alle 23:20.",
+      "Il locale è sotto sigilli. L'agente Perrin ha annotato tutto alle 23:40, e da allora non è stato spostato niente.",
+      "Quattro persone potevano girare dietro le quinte: la cantante, il proprietario, il pianista e il barista. Una di loro ha ucciso Arthur Vance, e l'ha fatto da sola.",
+      "Il procuratore vuole un nome entro stasera. Ti restano tre sorsi di caffè."
+    ],
+    "signature": "Capitano Hale"
+  },
+  "personnages": [
+    {
+      "id": "arthur", "nom": "Arthur Vance", "age": 38, "metier": "Sassofonista", "victime": true,
+      "ligne": "La stella del Velluto Nero.",
+      "connu": [
+        "Suonava qui da sei anni. La gente veniva per lui.",
+        "Da tre anni chiudeva ogni serata con «L'ultima nota»: da solo, a sipario chiuso, al buio.",
+        "Lunedì lo aspettavano a New York per firmare con la Meridian Records.",
+        "Trovato nel suo camerino alle 23:30, seduto davanti allo specchio."
+      ],
+      "signe": "Una sciarpa rossa, anche d'estate."
+    },
+    {
+      "id": "clara", "nom": "Clara Bell", "age": 31, "metier": "Cantante",
+      "ligne": "Canta nella prima parte. Anche il bar smette di parlare.",
+      "connu": [
+        "Dopo l'intervallo non era in programma.",
+        "Ha vissuto due anni con Arthur. Si sono lasciati in primavera. Sono rimasti amici, dicono.",
+        "È arrivata in città quattro anni fa. Da dove, non lo sa nessuno."
+      ],
+      "signe": "Non esce mai senza le sue perle rosse.",
+      "jeu": {
+        "voix": "Bassa, calma, un po' ironica. Si prende il suo tempo prima di rispondere.",
+        "veut": "Che nessuno guardi troppo da vicino i suoi documenti.",
+        "cache": "È andata da Arthur dalle 22:40 alle 22:50. Qualcuno la ricatta: i suoi documenti sono falsi, il suo vero nome è Klara Belinski.",
+        "accueil": "Si sieda, ispettore. E sia gentile, ho dormito due ore.",
+        "avant_indice": "Buongiorno, ispettore. Ha la faccia di uno che ha dormito quanto me.",
+        "questions": [
+          ["Lo amava?", "Per due anni, sì. Però russava, e parlava solo di sé. Dopo siamo andati molto più d'accordo."],
+          ["Da dove viene?", "Da lontano. Un paesino, non lo conosce di sicuro. E a dirla tutta, mi va bene così.", "d"],
+          ["Che cosa pensa di Victor?", "Mi paga in ritardo e mi porta i cioccolatini per farsi perdonare. Ne ho un cassetto pieno."]
+        ],
+        "presser": ["I5", "Le manca una perla.", "Accidenti. Quella l'ho cercata dappertutto."],
+        "touche": {"I5": "X3", "D3": "X3"}
+      }
+    },
+    {
+      "id": "victor", "nom": "Victor Moretti", "age": 54, "metier": "Proprietario del locale",
+      "ligne": "Il locale è suo, e stai tranquillo che te lo ricorda.",
+      "connu": [
+        "Ha aperto il Velluto Nero nove anni fa. Allora sull'insegna c'era scritto «Sala da tè».",
+        "Deve soldi a mezza città.",
+        "Lunedì perdeva la sua stella."
+      ],
+      "signe": "Un sigaro, sempre lo stesso, mai finito.",
+      "jeu": {
+        "voix": "Forte. Interrompe, batte la mano sul tavolo, ride quando mente.",
+        "veut": "Che non si sappia che è al verde.",
+        "cache": "Dalle 23:00 alle 23:15 era nel vicolo a pagare Lou, il suo strozzino. I 200 dollari venivano da Clara: è lui che la ricatta.",
+        "accueil": "Faccia in fretta, eh? Ho un locale da riaprire e un fornitore che chiama ogni dieci minuti.",
+        "questions": [
+          ["Ha dei debiti?", "Chi gliel'ha detto? No, sul serio, chi? Tutti hanno dei debiti! Perché, lei no?", "d"],
+          ["Chi ha un passe-partout?", "Io, e solo io. Ecco, guardi, sta qui, in tasca. E di lì non si muove."],
+          ["Che cosa pensa di Clara?", "La voce più bella della città! E i suoi documenti sono in regola, qualunque cosa le raccontino. Ah!"],
+          ["E il contratto di Arthur?", "Ne ho una copia in ufficio. L'ha letta mio cognato, che è quasi avvocato. Niente da fare. Arthur se ne andava."]
+        ],
+        "presser": ["I1", "Ha il cappotto fradicio, signor Moretti.", "Ah! E va bene, ho messo fuori la testa un secondo, per vedere se pioveva. Pioveva!"],
+        "touche": {"I1": "X2", "I8": "X2", "I9": "X6"}
+      }
+    },
+    {
+      "id": "miles", "nom": "Miles K.", "age": 35, "metier": "Pianista e accordatore",
+      "ligne": "Suona a sinistra del palco. Il riflettore non arriva fin lì.",
+      "connu": [
+        "Ha accompagnato Arthur per sei anni. Sul manifesto, il suo nome è quello piccolo.",
+        "Accorda il piano, regola l'altoparlante, aggiusta tutto quello che fa rumore.",
+        "K.? Il resto non gliel'ha mai chiesto nessuno."
+      ],
+      "signe": "Una matita rossa dietro l'orecchio.",
+      "jeu": {
+        "voix": "Dolce, preciso. Finisce le frasi degli altri. Non si arrabbia mai.",
+        "veut": "Che tutti continuino a dire che Arthur suonava alle 23:20.",
+        "cache": "Tutto. È stato lui. Era in cabina regia dalle 22:55 alle 23:20, a girare i dischi.",
+        "accueil": "Buongiorno, ispettore. Metta il cappello dove vuole, ma non sul pianoforte, per favore. Rovina la vernice.",
+        "questions": [
+          ["Chi ha scritto «L'ultima nota»?", "È scritto sul manifesto, ispettore. Arthur Vance."],
+          ["Che cosa farà senza di lui?", "Non lo so. Per sei anni sono entrato quando lui prendeva fiato. Adesso mi toccherà contare.", "d"],
+          ["Chi ha la chiave della cabina regia?", "Io. Anche Victor, con il suo passe-partout. Nessun altro, credo."],
+          ["Chi ce l'aveva con Arthur?", "Nessuno, che io sappia. Victor ha urlato giovedì, per via del contratto. Ma Victor urla anche quando finiscono le olive."],
+          ["K. come?", "È lungo. Sul manifesto non ci stava."]
+        ],
+        "presser": ["I7", "Neanche un mozzicone vicino alla porta di ferro.", "Li raccolgo, ispettore. Sono io che spazzo, quindi cerco di non darmi lavoro."],
+        "touche": {"I7": "X7", "I8": "X7"}
+      }
+    },
+    {
+      "id": "sam", "nom": "Sam", "age": 61, "metier": "Barista",
+      "ligne": "Dietro il banco dalla sera dell'apertura. L'ha avvitato lui al pavimento.",
+      "connu": [
+        "Serve allo stesso banco dalla sera dell'apertura.",
+        "Batte tutto in cassa, anche quello che beve il personale.",
+        "Ogni sera portava un bourbon ad Arthur, dieci minuti dopo l'assolo."
+      ],
+      "signe": "Un papillon rosso, annodato a mano.",
+      "jeu": {
+        "voix": "Lenta e profonda. Asciuga un bicchiere mentre parla.",
+        "veut": "Proteggere Clara, che per lui è come una figlia.",
+        "cache": "Clara è arrivata al banco solo alle 22:53, bianca come un lenzuolo. Ha paura per lei.",
+        "accueil": "Beve qualcosa, ispettore? C'è il caffè. È di ieri, ma è caldo.",
+        "questions": [
+          ["Lei dov'era?", "Dietro il mio banco, e dove se no? Non mi sono mosso, solo per portare su il bourbon. Guardi la cassa, è tutto battuto."],
+          ["Che cosa pensa di Miles?", "Un bravo ragazzo. Certe volte, dopo la chiusura, suona per conto suo mentre lavo i bicchieri. È bello davvero."],
+          ["Arthur aveva nemici?", "Nemici no. Gente stufa di sentirlo parlare, sì. Anch'io, certe sere.", "d"],
+          ["Chi tiene le chiavi?", "Sta nel registro, nell'ufficio del capo. Io ne ho tre, e se ne perdo una mi toglie una settimana di paga."]
+        ],
+        "presser": ["D3", "La sua cassa dice 22:53 per la signorina Bell.", "Allora avrò battuto male. Lasci in pace la ragazza, ispettore."],
+        "touche": {"D3": "X1"}
+      }
+    }
+  ],
+  "lieux": [
+    { "id": "salle", "nom": "La sala", "court": "Sala", "texte": "Trenta tavoli, un bar, un pianoforte. Le sedie sono come le ha lasciate il pubblico.", "contient": ["I1", "I2", "I3", "I12", "D3", "D5", "T9"] },
+    { "id": "loge", "nom": "Il camerino di Arthur", "court": "Camerino", "texte": "Uno specchio, una lampadina, una sedia. La porta non ha serratura.", "contient": ["I4", "I5", "I6"] },
+    { "id": "ruelle", "nom": "Il vicolo", "court": "Vicolo", "texte": "Dietro la porta di ferro: un lampione, dei bidoni, fango del porto.", "contient": ["I7", "I8"] },
+    { "id": "bureau", "nom": "L'ufficio di Victor", "court": "Ufficio", "texte": "In fondo al corridoio. Una cassaforte, una macchina da scrivere, odore di sigaro spento.", "contient": ["I9", "D6", "D7", "D8"] },
+    { "id": "regie", "nom": "La cabina regia", "court": "Regia", "texte": "Una porticina accanto al camerino. Chiusa a chiave.", "texteOuvert": "Una porticina accanto al camerino. Il fabbro è passato: è aperta.", "ferme": true, "contient": ["I10", "I11", "D11", "D12"],
+      "decor": {
+        "objets": { "pupitre": "il leggio", "fils": "lo scaffale dei cavi", "platine": "il giradischi", "disques": "i dischi", "pointe": "il foglio sullo spillone", "ampli": "l'amplificatore" },
+        "remarques": { "fils": "Cavi, fusibili, un barattolo di viti. Nessuno è nella sua scatola.", "ampli": "Ronza quando ci si avvicina. Io non ho toccato niente." },
+        "vide": "Qui non c'è più niente, a parte il ronzio."
+      } }
+  ],
+  "indices": [
+    { "id": "I1", "nom": "Il guardaroba", "lieu": "salle", "texte": "Tre cappotti del personale, annotati alle 23:40. Quello di Victor Moretti è fradicio, con il fango sull'orlo. Quello di Clara Bell è asciutto. Quello di Miles K. è asciutto." },
+    { "id": "I2", "nom": "L'altoparlante", "lieu": "salle", "texte": "Ce n'è uno solo, sopra il palco. Ogni sera il suono passa di lì. Il cavo corre lungo il muro, attraversa il tramezzo ed entra nella cabina regia." },
+    { "id": "I3", "nom": "La valigetta dell'accordatore", "lieu": "salle", "texte": "Aperta sul pianoforte, alla portata di tutti. Una bustina di carta: «3 corde d'acciaio, 1 mm». Ne restano due." },
+    { "id": "I4", "nom": "Il sassofono", "lieu": "loge", "texte": "Nella sua custodia, chiusa. Il bocchino è freddo e asciutto, con il cappuccio sopra. Non esce dalla prima parte." },
+    { "id": "I5", "nom": "Una perla rossa", "lieu": "loge", "texte": "Un orecchino, sotto il tavolo da trucco. La chiusura è rotta." },
+    { "id": "I6", "nom": "Niente in disordine", "lieu": "loge", "texte": "La sedia è rivolta verso lo specchio. Neanche una boccetta rovesciata. Arthur ha visto nel vetro chi entrava, e non si è alzato." },
+    { "id": "I7", "nom": "La porta di ferro", "lieu": "ruelle", "texte": "Piena, senza spioncino. Si chiude da sola. Fuori, nessuna tettoia, nemmeno un angolo asciutto. Per terra, neanche un mozzicone." },
+    { "id": "I8", "nom": "Le impronte", "lieu": "ruelle", "texte": "Sotto il lampione, nel fango, due paia di scarpe, punta contro punta. Due, non tre." },
+    { "id": "I9", "nom": "La macchina da scrivere", "lieu": "bureau", "texte": "Una Remington stanca: la «e» salta sopra la riga. L'ufficio si chiude a chiave, e la chiave ce l'ha solo Victor." },
+    { "id": "I10", "nom": "Il giradischi", "lieu": "regie", "texte": "Un piatto solo, collegato all'altoparlante e attaccato alla presa. Non cambia da solo: per passare alla facciata dopo ci vuole una mano." },
+    { "id": "I11", "nom": "Tre dischi fatti in casa", "lieu": "regie", "texte": "Di quelli che ci si incide da soli, l'ultima moda. Sulle etichette, a penna: «L'U. N.», da 1 a 6. Quattro minuti a facciata." },
+    { "id": "I12", "nom": "Il programma", "lieu": "salle", "texte": "Ore 21:30, prima parte. Ore 22:30, intervallo. Ore 22:55, Arthur Vance suona «L'ultima nota», da solo, a sipario chiuso, in sala buia." }
+  ],
+  "temoignages": [
+    { "id": "T1", "qui": "sam", "sujet": "Il bourbon", "texte": "Ogni sera porto al signor Vance il suo bourbon, dieci minuti dopo l'assolo, così riprende fiato. Ieri, alle 23:30, ho bussato, ho aspettato, ho spinto la porta. Era seduto davanti allo specchio. Avevo già posato il bicchiere quando ho capito." },
+    { "id": "T2", "qui": "sam", "sujet": "La signorina Bell", "texte": "La signorina Bell? Era al banco dall'inizio dell'intervallo. Alle 22:30 precise, ho guardato l'orologio. L'ho servita subito e non si è più mossa dallo sgabello. Quindi la lasci stare, d'accordo?" },
+    { "id": "T3", "qui": "victor", "sujet": "Victor durante l'assolo", "texte": "Durante l'assolo? Nel mio ufficio, a fare i conti, dall'inizio alla fine! Non ho messo fuori il naso tutta la sera. Con quella pioggia? Alla mia età? Lei scherza." },
+    { "id": "T4", "qui": "victor", "sujet": "La partenza di Arthur", "texte": "Lunedì firmava a New York, sì. Mi piantava in asso. Ma ci pensi due minuti: la sala me la riempiva lui! Io volevo che restasse. Mi sarei messo in ginocchio." },
+    { "id": "T5", "qui": "clara", "sujet": "Il camerino", "texte": "Il suo camerino? No, ieri non ci ho messo piede. L'ho visto sul palco nella prima parte, tutto qui. Chieda a Sam, ero al banco." },
+    { "id": "T6", "qui": "clara", "sujet": "L'assolo", "texte": "«L'ultima nota» la suonava sempre a sipario chiuso, luci spente. Diceva che al buio si ascolta meglio. Secondo me gli piaceva fare il misterioso. Tre anni, e nessuno l'ha mai visto suonarla. Neanch'io." },
+    { "id": "T7", "qui": "miles", "sujet": "Miles durante l'assolo", "texte": "In quel numero io non suono. Alle 22:50 ho preso il cappotto e sono andato a fumare nel vicolo. Sono rientrato con gli applausi, quindi alle 23:20. Arthur si sentiva benissimo attraverso la porta." },
+    { "id": "T8", "qui": "miles", "sujet": "Quello che ha visto", "texte": "Preferirei non raccontarglielo. Verso le 23:10, dal vicolo, ho visto Victor uscire dal camerino di Arthur. Ha chiuso la porta piano piano, come se avesse paura di svegliare qualcuno." },
+    { "id": "T9", "qui": "salle", "sujet": "Centoventi persone", "texte": "Tutta la sala dice la stessa cosa: Arthur Vance ha suonato fino alle 23:20, e l'hanno applaudito in piedi, al buio. La signora del tavolo 6 l'ha trovato «un po' triste, ieri sera»." }
+  ],
+  "confrontations": [
+    { "id": "X1", "qui": "sam", "sujet": "Sam si corregge", "texte": "E va bene. È arrivata alle 22:53, bianca come un lenzuolo. Ma da lì non si è più mossa, questo glielo giuro. E già che ci siamo: il signor Vance ieri suonava strano. Ogni quattro minuti, un buco. E alle 23:05 il sax è sceso, è sceso, e poi è risalito. Ho pensato che fosse stanco. Un uomo ha il fiato che ha.", "donne": [] },
+    { "id": "X2", "qui": "victor", "sujet": "Victor si bagna", "texte": "Il vicolo, e va bene, il vicolo! Dalle 23:00 alle 23:15, con un uomo a cui devo dei soldi. Noi due soli sotto quel diluvio, e nessun altro. Mi creda, in quei momenti uno si guarda alle spalle. Ecco la sua ricevuta. Prima delle 23:00? Nel mio ufficio, da solo. No, per quello non ho una ricevuta.", "donne": ["D10"] },
+    { "id": "X3", "qui": "clara", "sujet": "Clara racconta", "texte": "Ci sono andata, dalle 22:40 alle 22:50. Avevo ricevuto quella lettera, e avevo pagato. Era l'unico a sapere il mio vero nome, quindi ho pensato che fosse opera sua. L'ha letta, e mi ha detto: «Non sono stato io, piccola. Chiudi la porta, tocca a me fra cinque minuti». Quando sono uscita era vivo. Si stava pettinando.", "donne": ["D9"] },
+    { "id": "X4", "qui": "perrin", "sujet": "Perrin apre", "texte": "Mi sono detto: un morto non suona il sassofono, vero, ispettore? Allora ho seguito il cavo dell'altoparlante, a quattro zampe. Finisce nella cabina regia, e la porta era chiusa a chiave. Ho chiamato un fabbro. Adesso è aperta. Chiede chi lo paga.", "donne": ["regie"] },
+    { "id": "X5", "qui": "perrin", "sujet": "La centrale conferma", "texte": "Finalmente ho avuto la centrale elettrica al telefono. Alle 23:05 la corrente è calata per tre secondi in tutto il quartiere. Le lampade si abbassano, i motori rallentano. Ma un uomo che soffia in un sassofono non rallenta. Ho chiesto a mio cugino, che suona il corno.", "donne": [] },
+    { "id": "X6", "qui": "victor", "sujet": "Victor confessa, un po'", "texte": "Va bene, sì, è la mia macchina. E la lettera è mia. Ho trovato i suoi documenti veri mentre riordinavo la cassaforte, e sabato mi scadevano 200 dollari. Non ne vado fiero, sa. È una brava ragazza. Ma Arthur? Morto Arthur, io chiudo!", "donne": [] },
+    { "id": "X7", "qui": "miles", "sujet": "Miles ritratta", "texte": "E va bene. Non sono uscito, è vero. Ero nel corridoio, da solo. Avevo paura che lei la prendesse male. Ma Arthur l'ho sentito fino in fondo, come tutti. Suonava, ispettore. Era vivo.", "donne": [] },
+    { "id": "X8", "qui": "miles", "sujet": "Miles si spiega", "texte": "Allora mi sarò sbagliato. Quel corridoio è buio, e Victor ha il passe-partout, entra dove vuole. Io ho solo la chiave della cabina regia, per l'altoparlante. Non esce dalla mia tasca. Non la presto a nessuno.", "donne": [] },
+    { "id": "X9", "qui": "miles", "sujet": "Miles e lo spartito", "texte": "Lei legge la musica, ispettore? Allora ha visto di chi è quella grafia. Sono tre anni che si alzano in piedi per lui. Il contratto l'ho letto, il giorno in cui è arrivato. Lunedì avrebbe firmato che era tutto suo. Non volevo metà. Solo il mio nome, in piccolo.", "donne": [] }
+  ],
+  "documents": [
+    { "id": "D1", "nom": "Il Faro, edizione della domenica", "ou": "depart" },
+    { "id": "D2", "nom": "Il referto del medico", "ou": "depart" },
+    { "id": "D3", "nom": "Lo scontrino della cassa", "ou": "salle" },
+    { "id": "D4", "nom": "La pianta del locale", "ou": "depart" },
+    { "id": "D5", "nom": "La foto del giornale", "ou": "salle" },
+    { "id": "D6", "nom": "Il contratto Meridian", "ou": "bureau" },
+    { "id": "D7", "nom": "L'avviso al personale", "ou": "bureau" },
+    { "id": "D8", "nom": "Il registro delle chiavi", "ou": "bureau" },
+    { "id": "D9", "nom": "La lettera anonima", "ou": "X3" },
+    { "id": "D10", "nom": "La ricevuta di Lou", "ou": "X2" },
+    { "id": "D11", "nom": "Lo spartito", "ou": "regie" },
+    { "id": "D12", "nom": "La fattura dell'incisore", "ou": "regie" }
+  ],
+  "liens": [
+    { "n": 1, "a": "T2", "b": ["D3"], "aussi": [["T2", "X3"], ["T5", "D3"], ["T5", "X1"]], "raison": "heure", "dire": "Sam dice che Clara era al banco alle 22:30. Il suo primo bicchiere è battuto alle 22:53.", "donne": "X1",
+      "indices": ["Qualcuno dà un'ora molto precisa, e si sbaglia.", "Sam parla di Clara. Al bar, che cosa tiene il conto di tutto?", "La deposizione di Sam (T2) e lo scontrino della cassa (D3)."] },
+    { "n": 2, "a": "T3", "b": ["I1"], "aussi": [["T3", "X2"], ["T3", "D10"]], "raison": "lieu", "dire": "Victor dice di non essere mai uscito. Il suo cappotto è fradicio.", "donne": "X2",
+      "indices": ["Un uomo giura di essere rimasto all'asciutto.", "Victor dice di non aver messo fuori il naso. Guarda vicino all'ingresso.", "La deposizione di Victor (T3) e il guardaroba (I1)."] },
+    { "n": 3, "a": "T5", "b": ["I5"], "aussi": [["T5", "X3"]], "raison": "lieu", "dire": "Clara dice di non essere entrata nel camerino. La sua perla è lì.", "donne": "X3",
+      "indices": ["Qualcuno è passato dal camerino e non lo dice.", "Guarda bene il ritratto di Clara, e poi sotto il tavolo da trucco.", "La deposizione di Clara (T5) e la perla rossa (I5)."] },
+    { "n": 4, "a": "T9", "b": ["D2", "I4"], "aussi": [["D1", "D2"], ["D1", "I4"], ["I12", "I4"], ["T7", "D2"], ["T7", "I4"], ["T9", "I10"], ["T9", "I11"], ["T7", "I10"], ["T7", "I11"], ["X7", "D2"], ["X7", "I4"], ["X7", "I10"], ["X7", "I11"], ["X1", "D2"], ["X1", "I4"]], "raison": "heure", "dire": "La sala sente Arthur fino alle 23:20. È morto alle 23:00 al più tardi, e il suo sassofono non è uscito dalla custodia.", "donne": "X4",
+      "indices": ["Alle 23:10, chi suonava?", "La sala ha sentito Arthur fino alle 23:20. Rileggi il medico.", "La sala (T9) e il referto del medico (D2)."] },
+    { "n": 5, "a": "X1", "b": ["D1", "I10"], "aussi": [["X1", "I11"], ["X1", "D12"], ["X1", "X5"], ["X7", "X5"]], "raison": "heure", "dire": "Sam dà la colpa alla stanchezza. In quel preciso minuto la corrente calava in tutto il quartiere: quello che suonava era attaccato alla presa.", "donne": "X5",
+      "indices": ["Alle 23:05 qualcosa ha perso le forze. Due volte.", "Sam dice che era stanco. Che cosa è successo in città in quel preciso minuto?", "Quello che Sam racconta adesso (X1) e il giornale (D1)."] },
+    { "n": 6, "a": "D9", "b": ["D7", "I9"], "aussi": [["D9", "X6"]], "raison": "objet", "dire": "La lettera giura di venire da qualcuno che al locale non ci mette mai piede. La sua «e» salta proprio come quella della macchina di Victor.", "donne": "X6",
+      "indices": ["Qualcuno sostiene di non essere mai stato qui.", "Guarda ogni «e» della lettera che ha ricevuto Clara. Dove le hai già viste?", "La lettera anonima (D9) e l'avviso al personale (D7)."] },
+    { "n": 7, "a": "T7", "b": ["I1", "X2", "I7", "I8"], "aussi": [["T7", "D10"], ["T7", "D1"], ["T7", "X7"]], "raison": "lieu", "dire": "Miles dice di aver fumato fuori fino alle 23:20. Diluviava dalle 23:00. Il suo cappotto è asciutto, e là fuori non l'ha visto nessuno.", "donne": "X7",
+      "indices": ["Piove dalle 23:00.", "Miles dice di essere stato fuori fino alle 23:20. Che cosa dovrebbe essere bagnato?", "La deposizione di Miles (T7) e il guardaroba (I1)."] },
+    { "n": 8, "a": "T8", "b": ["D4", "I7", "X2", "D10"], "aussi": [["T8", "T3"], ["T8", "I8"], ["T8", "I1"], ["T8", "X7"]], "raison": "lieu", "dire": "Dal vicolo la porta del camerino non si vede: il corridoio fa gomito, e la porta di ferro è piena.", "donne": "X8",
+      "indices": ["Un testimone ha la vista un po' troppo buona.", "Miles dice di aver visto la porta del camerino dal vicolo. Tira fuori la pianta.", "La deposizione di Miles (T8) e la pianta del locale (D4)."] },
+    { "n": 9, "a": "D11", "b": ["D6", "D7"], "aussi": [["D11", "D1"], ["X9", "D6"], ["X9", "D7"]], "raison": "objet", "dire": "Il contratto indica Arthur come unico autore. Lo spartito è firmato M. K., tre anni prima.", "donne": "X9",
+      "indices": ["Di chi è questa canzone?", "Confronta quello che dice il contratto con quello che dormiva in cabina regia.", "Lo spartito (D11) e il contratto (D6)."] }
+  ],
+  "accords": [
+    ["I3", "D2"], ["D2", "I4"], ["D2", "T1"], ["D2", "I6"], ["T6", "I10"], ["T6", "I11"], ["T6", "I12"], ["I2", "I10"],
+    ["I10", "I11"], ["I11", "D12"], ["I11", "D11"], ["D11", "D12"], ["D11", "X9"], ["D12", "D1"], ["D1", "X5"], ["D1", "I1"],
+    ["T9", "I12"], ["T9", "D1"], ["T9", "X7"], ["T9", "T7"], ["D3", "X1"], ["X1", "X3"], ["T2", "T5"], ["I5", "X3"],
+    ["I5", "D5"], ["X3", "D9"], ["D9", "D10"], ["D10", "X6"], ["D7", "I9"], ["D7", "X6"], ["I9", "X6"], ["D6", "D7"],
+    ["D6", "D1"], ["T4", "D6"], ["T4", "D1"], ["T4", "D7"], ["X2", "I1"], ["X2", "I8"], ["X2", "D10"], ["I8", "D10"],
+    ["I1", "X7"], ["X8", "D8"], ["X8", "I2"], ["X8", "I10"], ["X8", "X4"], ["X4", "I2"], ["D3", "D5"]
+  ],
+  "soiree": {
+    "consigne": "Chi era dove? Scrivi a matita quello che ti raccontano, a penna quello che dimostri.",
+    "heures": ["22:30", "22:35", "22:40", "22:45", "22:50", "22:55", "23:00", "23:05", "23:10", "23:15", "23:20", "23:25", "23:30"]
+  },
+  "accusation": {
+    "rang": {
+      "clara": "Tutti e quattro in fila. Sembra un'audizione.",
+      "victor": "Ci vuole molto? Perché quel riflettore lo pago io!",
+      "miles": "Dove mi metto, ispettore? Qui va bene?",
+      "sam": "Ho lasciato accesa la luce al bar. Casomai dopo qualcuno volesse bere qualcosa."
+    },
+    "defi": [
+      "Allora ha tutto, ispettore. I suoi nove collegamenti reggono, e nel locale non c'è più niente da trovare.",
+      "Arthur era morto prima delle undici. Centoventi persone l'hanno sentito suonare fino alle undici e venti, e ne sono sicure.",
+      "Chi, con che cosa, come, e perché? Si prenda il suo tempo. Lo dirà una volta sola."
+    ],
+    "questions": {
+      "arme": "Che cosa l'ha ucciso?",
+      "ruse": "Come fa un morto a suonare fino alle 23:20?",
+      "mobile": "Perché lui, e perché adesso?"
+    }
+  },
+  "verite": {
+    "coupable": "miles",
+    "resume": "«L'ultima nota» l'ha scritta Miles K. Arthur la suona da tre anni come se fosse sua, e lunedì doveva firmare un contratto che lo indica come unico autore. Durante l'intervallo Miles lo strangola nel suo camerino con una corda di pianoforte. Poi fa suonare l'assolo dalla cabina regia, su dischi incisi due settimane prima. Sipario chiuso, luci spente: centoventi persone gli regalano un alibi.",
+    "chronologie": [
+      ["3 marzo 1931", "Miles scrive «L'ultima nota» e la regala ad Arthur."],
+      ["30 ottobre 1934", "Il contratto Meridian arriva al locale. Miles lo legge il giorno stesso."],
+      ["2 novembre", "Un incisore di dischi viene al Velluto Nero. Arthur crede che si registri una prova."],
+      ["3 novembre", "Miles ritira i tre dischi e firma la fattura «M.»"],
+      ["17 novembre, 21:30", "Prima parte. Suonano Arthur, Clara e Miles."],
+      ["22:00", "Clara lascia i 200 dollari chiesti dalla lettera anonima."],
+      ["22:30", "Intervallo. Il sassofono torna nella custodia."],
+      ["22:40", "Clara entra nel camerino, convinta che la lettera l'abbia scritta Arthur. Perde una perla."],
+      ["22:50", "Clara esce. Entra Miles. Arthur lo vede nello specchio e non si alza."],
+      ["22:53", "Clara ordina il primo bicchiere al banco."],
+      ["22:55", "Miles fa partire la prima facciata. Sei facciate da quattro minuti, con un buco a ogni cambio."],
+      ["23:00", "Comincia a piovere. Victor incontra Lou nel vicolo e gli dà i 200 dollari di Clara."],
+      ["23:05", "Un fulmine colpisce la centrale elettrica. Il piatto rallenta, l'assolo crolla."],
+      ["23:10", "Il fotografo del Faro scatta una foto a Sam e Clara al bar."],
+      ["23:15", "Victor rientra, fradicio."],
+      ["23:20", "Fine della sesta facciata. La sala applaude in piedi."],
+      ["23:30", "Sam porta il bourbon e trova Arthur."],
+      ["23:40", "L'agente Perrin prende appunti."]
+    ],
+    "pourquoi_pas": [
+      ["Clara", "È al banco dalle 22:53 fino alla fine: lo provano la cassa e la foto. Non poteva girare i dischi."],
+      ["Victor", "È nel vicolo dalle 23:00 alle 23:15: cappotto, impronte, ricevuta. Il passe-partout era con lui."],
+      ["Sam", "Serve tutta la sala, senza un buco nello scontrino, ed è nella foto."],
+      ["Miles", "Nessun alibi. Il suo cappotto è asciutto, quello che dice di aver visto è inventato, e lo dice lui stesso che la chiave della cabina regia non esce dalla sua tasca."]
+    ],
+    "epilogue": [
+      "Miles K. non ha provato a scappare. Ha chiesto se poteva chiudere il pianoforte prima di andare.",
+      "Ha raccontato tutto in ordine: la corda, la cabina regia, le sei facciate. Alle 23:05, quando la corrente è calata e il disco ha rallentato, si è creduto perduto. E alla fine tutta la sala si è alzata in piedi. Ancora non se ne capacitava.",
+      "Il contratto non è mai stato firmato. Sullo spartito si legge ancora: «Per Arthur, che saprà come suonarla».",
+      "K. sta per Kettleborough. Stavolta qualcuno gliel'ha chiesto. Tredici lettere: Victor l'aveva accorciato per farlo stare sul manifesto."
+    ],
+    "rate": "Il tuo rapporto parte per il procuratore, e qualcuno va in prigione per niente. A febbraio, al Velluto Nero, si risente «L'ultima nota», al pianoforte, senza spartito. Tutta la sala si alza in piedi.",
+    "duel": {
+      "annonce": [
+        "Mi lasci mettere via gli spartiti, per favore. Non mi piace lasciarli in giro.",
+        "a"
+      ],
+      "geste": "Solleva il sedile dello sgabello del pianoforte.",
+      "apres": {
+        "tete": "È caduto di colpo. Clara ha urlato, e poi nessuno ha detto più niente.",
+        "main": "L'ho preso alla mano. La pistola è scivolata fino al bordo del palco, e Perrin ci ha messo il piede sopra.",
+        "jambe": "L'ho preso alla gamba. È caduto su un ginocchio e ha mollato la pistola.",
+        "tard": "Ha sparato prima di me. Perrin gli è saltato addosso prima che potesse riprovarci."
+      }
+    },
+    "fins": {
+      "tete": {
+        "plans": [
+          [
+            "scene",
+            null,
+            "A nessuno è venuto in mente di spegnere il riflettore."
+          ],
+          [
+            "cimetiere",
+            null,
+            "Li hanno seppelliti lo stesso mercoledì, Arthur e lui. Pioveva ancora."
+          ]
+        ],
+        "epilogue": [
+          "Miles K. è morto sul palco poco prima di mezzanotte. Il medico è arrivato dieci minuti dopo.",
+          "Quindi niente processo. Ho battuto tre pagine per il procuratore: la corda di pianoforte, la cabina regia, le sei facciate che girava mentre la sala credeva di ascoltare Arthur. Le ha messe in un armadio.",
+          "La Meridian ha ritirato il contratto. Adesso la canzone non è di nessuno, quindi la suonano tutti. La settimana scorsa l'ho sentita in un ascensore.",
+          "Che cosa volesse dire la K. non l'ho mai saputo. Potevo chiederglielo. Ho avuto tutta la giornata."
+        ]
+      },
+      "main": {
+        "plans": [
+          [
+            "ruelle",
+            "miles",
+            "L'abbiamo fatto uscire dal retro, per via dei fotografi. Erano anche sul retro."
+          ],
+          [
+            "couloir",
+            "miles",
+            "Contava le porte sottovoce. L'abitudine, ha detto."
+          ],
+          [
+            "cellule",
+            "miles",
+            "Il medico aveva stretto troppo la fasciatura. Miles ha detto che ormai non importava."
+          ]
+        ],
+        "epilogue": [
+          "Il proiettile gli ha passato la mano destra. Il chirurgo ha salvato le dita, ma con il pianoforte è finita.",
+          "Ha raccontato tutto in ordine, e aspettava che finissi di scrivere prima di andare avanti. Arthur l'aveva visto entrare, nello specchio, e non si era mosso. Pensava che Miles venisse per l'altoparlante.",
+          "Il contratto è finito nella spazzatura. In primavera un editore ha pubblicato lo spartito con il nome giusto. Gliene ho portata una copia. Ha trovato un errore a pagina due.",
+          "K. sta per Kettleborough, comunque. Gliel'ho chiesto. Tredici lettere: Victor l'aveva accorciato per farlo stare sul manifesto."
+        ]
+      },
+      "jambe": {
+        "plans": [
+          [
+            "ruelle",
+            "miles",
+            "L'abbiamo fatto uscire dal retro, per via dei fotografi. Erano anche sul retro."
+          ],
+          [
+            "couloir",
+            "miles",
+            "Perrin gli ha dato il braccio. Lui ha detto grazie a ogni gradino."
+          ],
+          [
+            "cellule",
+            "miles",
+            "Ha chiesto se avevano un pianoforte. Ce n'è uno nella cappella, ma gli mancano dei tasti."
+          ]
+        ],
+        "epilogue": [
+          "Zoppica ancora un po'. Quella sera, prima di andare, ha voluto chiudere il pianoforte. L'abbiamo lasciato fare.",
+          "Ha raccontato tutto in ordine: la corda, la cabina regia, le sei facciate. Alle 23:05, quando la corrente è calata e il disco ha rallentato, si è creduto perduto. E alla fine tutta la sala si è alzata in piedi. Ancora non se ne capacitava.",
+          "Il contratto non è mai stato firmato. Miles ha aggiustato il pianoforte della cappella, e mi dicono che la domenica non si trova più una sedia.",
+          "K. sta per Kettleborough, comunque. Gliel'ho chiesto. Tredici lettere: Victor l'aveva accorciato per farlo stare sul manifesto."
+        ]
+      },
+      "tard": {
+        "plans": [
+          [
+            "ruelle",
+            "miles",
+            "Siamo usciti dalla stessa porta, lui in manette, io in barella."
+          ],
+          [
+            "couloir",
+            "miles",
+            "L'ha portato Perrin. Io ero in ospedale."
+          ],
+          [
+            "cellule",
+            "miles",
+            "Ha chiesto alla guardia come stavo. Due volte, mi hanno detto."
+          ]
+        ],
+        "epilogue": [
+          "Il proiettile mi ha passato la spalla. Perrin non aveva mai fatto a botte in vita sua. Dopo mi ha detto che era saltato a occhi chiusi.",
+          "Miles ha raccontato tutto lo stesso: la corda, la cabina regia, le sei facciate. Mi ha scritto una lettera per scusarsi del buco nel cappotto.",
+          "Il contratto non è mai stato firmato. La spalla mi fa male quando piove, e piove sempre.",
+          "Ha firmato la lettera con il nome intero: Miles Kettleborough. Victor l'aveva accorciato per farlo stare sul manifesto."
+        ]
+      },
+      "clara": {
+        "plans": [
+          [
+            "ruelle",
+            "clara",
+            "Si è messa il cappotto da sola. Sam voleva accompagnarla. Gli hanno detto di no."
+          ],
+          [
+            "couloir",
+            "clara",
+            "All'ingresso le hanno tolto le perle. È il regolamento."
+          ],
+          [
+            "cellule",
+            "clara",
+            "Ha chiesto un'altra coperta. Non ha chiesto nient'altro."
+          ],
+          [
+            "scene",
+            "miles",
+            "La stessa sera, al Velluto Nero. Miles mette via gli spartiti e torna a casa a piedi."
+          ]
+        ],
+        "epilogue": [
+          "Clara Bell ha preso vent'anni. Al processo ha ripetuto che alle 22:53 era al banco. L'ha giurato anche Sam. Nessuno ha creduto a loro due, e nemmeno io.",
+          "Sam le porta un pacco tutti i mercoledì. Quando entro al bar, ha sempre qualcosa da fare in cantina.",
+          "A febbraio sono tornato al locale. Miles suonava «L'ultima nota» al pianoforte, senza spartito, fino all'ultima battuta. Tutta la sala si è alzata in piedi. Io pensavo alla corda che manca nella sua valigetta, e alla chiave della cabina regia.",
+          "Era lui. Ho mandato in prigione un'innocente. La mattina dopo ho chiamato subito il procuratore. Mi ha detto che il caso era chiuso, e mi ha augurato buona giornata."
+        ]
+      },
+      "victor": {
+        "plans": [
+          [
+            "ruelle",
+            "victor",
+            "Ha detto ai giornalisti che il locale riapriva venerdì."
+          ],
+          [
+            "couloir",
+            "victor",
+            "Ha chiesto se si poteva trovare un accordo. Tre volte, a tre guardie diverse."
+          ],
+          [
+            "cellule",
+            "victor",
+            "Parla da solo, ma non forte come prima."
+          ],
+          [
+            "scene",
+            "miles",
+            "La stessa sera, al Velluto Nero. Miles mette via gli spartiti e torna a casa a piedi."
+          ]
+        ],
+        "epilogue": [
+          "Victor Moretti ha preso vent'anni. Ha urlato per tutto il processo, e non è servito a niente.",
+          "Lou, l'uomo del vicolo, poteva testimoniare per lui. Domenica mattina aveva lasciato la città con i 200 dollari. Adesso il locale lo manda avanti Clara.",
+          "A febbraio sono tornato al locale. Miles suonava «L'ultima nota» al pianoforte, senza spartito, fino all'ultima battuta. Tutta la sala si è alzata in piedi. Io pensavo alla corda che manca nella sua valigetta, e alla chiave della cabina regia.",
+          "Era lui. Ho mandato in prigione un innocente. La mattina dopo ho chiamato subito il procuratore. Mi ha detto che il caso era chiuso, e mi ha augurato buona giornata."
+        ]
+      },
+      "sam": {
+        "plans": [
+          [
+            "ruelle",
+            "sam",
+            "Ha finito di asciugare i bicchieri, poi si è messo il cappello."
+          ],
+          [
+            "couloir",
+            "sam",
+            "Due delle guardie le conosceva. Ha chiesto notizie dei bambini."
+          ],
+          [
+            "cellule",
+            "sam",
+            "Ha rifatto il letto, poi si è seduto accanto per non sgualcirlo."
+          ],
+          [
+            "scene",
+            "miles",
+            "La stessa sera, al Velluto Nero. Miles mette via gli spartiti e torna a casa a piedi."
+          ]
+        ],
+        "epilogue": [
+          "Sam ha preso vent'anni. Ne aveva sessantuno.",
+          "Adesso al banco c'è un ragazzo che mette troppo ghiaccio. Clara va a trovare Sam tutti i mercoledì. A me non dice più buongiorno.",
+          "A febbraio sono tornato al locale. Miles suonava «L'ultima nota» al pianoforte, senza spartito, fino all'ultima battuta. Tutta la sala si è alzata in piedi. Io pensavo alla corda che manca nella sua valigetta, e alla chiave della cabina regia.",
+          "Era lui. Ho mandato in prigione un innocente. La mattina dopo ho chiamato subito il procuratore. Mi ha detto che il caso era chiuso, e mi ha augurato buona giornata."
+        ]
+      }
+    },
+    "pieces": {
+      "arme": ["I3", "D2"],
+      "ruse": ["I10", "I11", "D12", "X5", "X1", "I4"],
+      "mobile": ["D11", "D6", "X9"]
+    },
+    "confrontation": {
+      "ouverture": "Lei ha ucciso Arthur Vance.",
+      "depose": {
+        "arme": "Questo è ciò che l'ha ucciso.",
+        "ruse": "Ecco come faceva a suonare ancora alle 23:20.",
+        "mobile": "E questo è il perché."
+      },
+      "coupable": {
+        "accueil": ["Io? Io mi occupo del pianoforte, ispettore. Non mi danno nemmeno un assolo.", "a"],
+        "arme": {
+          "juste": ["Un millimetro, sì. È una corda di pianoforte. Ne tengo sempre tre nella valigetta. Be'. Due.", "a"],
+          "faux": ["Con quella roba? Non credo, ispettore. Cerchi ancora.", "a"]
+        },
+        "ruse": {
+          "juste": ["Quattro minuti a facciata, e ce ne vogliono sei. Il difficile è girare il disco senza lasciare un buco. Non ci sono mai riuscito del tutto.", "b"],
+          "faux": ["Quello non suona il sassofono, ispettore. L'hanno sentito in centoventi, sa.", "a"]
+        },
+        "mobile": {
+          "juste": ["Ogni sera si alzavano in piedi per lui. Gli ho chiesto di mettere il mio nome sul contratto, e ha riso. Non l'ha fatto con cattiveria. Credeva che scherzassi.", "d"],
+          "faux": ["Per quello? Era mio amico, ispettore. Abbiamo suonato insieme per sei anni.", "a"]
+        },
+        "aveu": ["È il primo che ascolta fino in fondo.", "b"],
+        "doute": ["Le manca un pezzo, ispettore. Ma va bene. Sì. Sono stato io.", "d"]
+      },
+      "dementis": {
+        "clara": ["Alle 22:53 ero su quello sgabello. È nella cassa, è nella foto. Che cosa vuole di più?", "d"],
+        "victor": ["Ero nel vicolo con uno strozzino! Ho una ricevuta! Chi è che tiene una ricevuta per una cosa del genere? Io!", "d"],
+        "sam": ["Ho servito fino alle 23:30, ispettore, è tutto battuto. Io al signor Vance volevo bene.", "d"]
+      }
+    }
+  },
+  "bareme": [
+    ["Chi", "Miles K., da solo", 4],
+    ["L'arma", "una corda di pianoforte", 2],
+    ["Il trucco", "l'assolo era un disco, fatto suonare dalla cabina regia", 3],
+    ["Il movente", "la canzone è sua, e Arthur stava per firmarla a suo nome", 3]
+  ],
+  "rangs": [
+    [12, "Capitano"],
+    [9, "Tenente"],
+    [6, "Ispettore"],
+    [3, "Novellino"],
+    [0, "Almeno il caffè era buono"]
+  ],
+  "faits": {
+    "changements": ["22:55", "22:59", "23:03", "23:07", "23:11", "23:15"],
+    "fin_solo": "23:20",
+    "mort": ["22:50", "22:55"],
+    "ailleurs": {
+      "clara": { "lieu": "bar", "debut": "22:53", "fin": "23:20", "preuves": ["D3", "D5", "X1"] },
+      "sam": { "lieu": "bar", "debut": "22:30", "fin": "23:29", "preuves": ["D3", "D5"] },
+      "victor": { "lieu": "ruelle", "debut": "23:00", "fin": "23:15", "preuves": ["I1", "I8", "D10", "X2"] }
+    }
+  }
+}

@@ -123,10 +123,7 @@ test("changer de langue pendant qu'on ramasse un objet ne perd pas l'objet", asy
   await expect(salle).toHaveCount(0);
   await sAsseoir(page);
   await bureau(page).getByRole("button", { name: "Settings" }).click();
-  await page
-    .getByRole("button", { name: "Français" })
-    .click({ timeout: 1000 })
-    .catch(() => {});
+  await page.getByRole("radio", { name: "Français" }).click();
   await page.waitForTimeout(3000);
   await page.unrouteAll();
 

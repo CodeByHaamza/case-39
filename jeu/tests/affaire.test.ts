@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { suspects, toutesLesPieces } from "../src/moteur/affaire";
-import { chargerAffaire, LANGUES } from "./outils";
+import { chargerAffaire, LANGUES, type Langue } from "./outils";
 
 describe.each(LANGUES)("l'affaire en %s", (langue) => {
   const a = chargerAffaire(langue);
@@ -23,21 +23,21 @@ describe.each(LANGUES)("l'affaire en %s", (langue) => {
 });
 
 describe("les dialogues", () => {
-  it("troublent les memes personnes avec les memes pieces, en anglais et en francais", () => {
-    const structure = (langue: "en" | "fr") =>
+  it.each(LANGUES)("troublent les memes personnes avec les memes pieces, en %s", (l) => {
+    const structure = (langue: Langue) =>
       chargerAffaire(langue).personnages.map(({ id, jeu }) => [id, jeu?.touche, jeu?.presser[0], jeu?.questions.map((q) => q[2])]);
-    expect(structure("fr")).toEqual(structure("en"));
+    expect(structure(l)).toEqual(structure("en"));
   });
 });
 
 describe("la grille de la nuit", () => {
-  it("a les memes heures dans les deux langues, et les montre au joueur", () => {
-    const minutes = (langue: "en" | "fr") =>
+  it.each(LANGUES)("a les memes heures en %s, et les montre au joueur", (l) => {
+    const minutes = (langue: Langue) =>
       chargerAffaire(langue).soiree.heures.map((h) => {
         const [heure, minute] = h.match(/\d+/g)!.map(Number);
         return (heure % 12) * 60 + minute;
       });
     expect(minutes("en")).toHaveLength(13);
-    expect(minutes("fr")).toEqual(minutes("en"));
+    expect(minutes(l)).toEqual(minutes("en"));
   });
 });

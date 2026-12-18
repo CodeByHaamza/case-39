@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 # Case 39 : le jeu dans une image Node, sans rien d'autre.
-# Le contexte est la racine du depot : l'image a besoin de jeu/ et des deux fichiers de l'affaire.
+# Le contexte est la racine du depot : l'image a besoin de jeu/ et de l'affaire, une par langue.
 # Le secret CASE39_SECRET n'est jamais dans l'image : il arrive au demarrage.
 
 ARG NODE=24-alpine
@@ -33,8 +33,7 @@ COPY --from=build /app/jeu/.next/standalone ./
 COPY --from=build /app/jeu/.next/static ./.next/static
 COPY --from=build /app/jeu/public ./public
 COPY jeu/documents ./documents
-COPY affaire/the-last-note.json /app/affaire/
-COPY affaire/fr/la-derniere-note.json /app/affaire/fr/
+COPY affaire /app/affaire
 # npm, npx, corepack et yarn ne servent qu'a installer : ils restent dans les etapes du dessus.
 # Les retirer enleve aussi leurs failles (le tar de npm, par exemple).
 RUN rm -rf /usr/local/lib/node_modules /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack \

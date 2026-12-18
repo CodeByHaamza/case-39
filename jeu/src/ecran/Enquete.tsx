@@ -5,6 +5,7 @@
  */
 import dynamic from "next/dynamic";
 import { useEffect, useEffectEvent, useMemo, useRef, useState } from "react";
+import { HTML } from "../moteur/langues";
 import type { Accusation as Choix } from "../moteur/partie";
 import { Accusation, type Brouillon } from "./Accusation";
 import { Allumettes } from "./Allumettes";
@@ -122,7 +123,7 @@ export default function Enquete() {
   useBruit(lecture ? "papier" : null, lecture, 0.8);
 
   useEffect(() => {
-    document.documentElement.lang = langue;
+    document.documentElement.lang = HTML[langue];
     document.documentElement.dataset.calme = String(calme);
   }, [langue, calme]);
 
@@ -521,6 +522,7 @@ export default function Enquete() {
           <Cigarettes
             t={t}
             occupe={occupe}
+            langue={langue}
             onLangue={changerLangue}
             onRecommencer={commencee(vue) ? () => setFeu(true) : undefined}
             onFermer={fermer}

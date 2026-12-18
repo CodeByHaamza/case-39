@@ -11,6 +11,6 @@
 - [ ] Un test a echoue avant la correction, et passe apres
 - [ ] `make check` est vert, et `make images` si l'ecran change
 - [ ] F12 ne montre rien que le joueur n'ait pas encore trouve
-- [ ] Le texte existe en anglais et en francais
+- [ ] Le texte existe dans les six langues
 
 Closes #

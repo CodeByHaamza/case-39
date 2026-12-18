@@ -42,7 +42,7 @@ describe("la regie", () => {
     const s = sauver(ouverte);
     const statut = (corps: unknown) => traiterLieu(corps, CLE);
     expect(statut(null)).toEqual({ statut: 400, corps: { erreur: "requete_invalide" } });
-    expect(statut({ langue: "de", sauvegarde: s, lieu: "regie" })).toEqual({ statut: 400, corps: { erreur: "langue_inconnue" } });
+    expect(statut({ langue: "ja", sauvegarde: s, lieu: "regie" })).toEqual({ statut: 400, corps: { erreur: "langue_inconnue" } });
     expect(statut({ langue: "en", lieu: "regie" })).toEqual({ statut: 400, corps: { erreur: "sauvegarde_invalide" } });
     expect(statut({ langue: "en", sauvegarde: s + "x", lieu: "regie" })).toEqual({ statut: 400, corps: { erreur: "sauvegarde_invalide" } });
     // Les lieux ouverts sont deja dans le navigateur : rien a demander.

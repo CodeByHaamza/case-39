@@ -2,7 +2,7 @@
 
 Un jeu d'enquête en film noir. New York n'est pas loin, on est en 1934, il pleut, et cent vingt personnes ont entendu jouer un mort.
 
-**Où on en est, le 18 décembre 2026 :** l'affaire 1 se joue en entier à l'écran, du coup de téléphone au rapport final, en anglais et en français, sur ordinateur et sur téléphone. Seuls les tests automatiques l'ont finie pour l'instant : il manque de vrais joueurs. Le jeu n'est pas en ligne.
+**Où on en est, le 18 décembre 2026 :** l'affaire 1 se joue en entier à l'écran, du coup de téléphone au rapport final, en six langues (anglais, français, espagnol, allemand, italien, portugais du Brésil), sur ordinateur et sur téléphone. Seuls les tests automatiques l'ont finie pour l'instant : il manque de vrais joueurs. Le jeu n'est pas en ligne.
 
 **Le style est choisi, et les six personnages sont validés.** [style/index.html](style/index.html) est une maquette qui se joue : le bureau en écran d'accueil et de pause, la ruelle, un dialogue, la carte du club, les réglages. Les cartes et les fiches à imprimer ont les mêmes visages que la maquette.
 
@@ -24,7 +24,7 @@ npm install
 npm run dev       # puis ouvre http://localhost:3000
 ```
 
-Il faut Node 24. Le jeu suit la langue du navigateur, et se change dans les réglages. La partie se garde toute seule dans le navigateur.
+Il faut Node 24. Le jeu suit la langue du navigateur parmi ses six langues, et la langue se change dans les réglages. La partie se garde toute seule dans le navigateur.
 
 Pour le lancer avec Docker, comme en production : [l'infra](docs/7-infra.md).
 
@@ -117,6 +117,6 @@ python atelier/jouer.py trousse ../essai   # de quoi jouer en texte, sans voir l
 cd jeu && npm test               # le jeu suit-il toujours l'affaire ?
 ```
 
-Quelques documents ont leur texte dans [atelier/documents.py](atelier/documents.py), et en français dans [atelier/documents_fr.py](atelier/documents_fr.py) : le journal, la caisse, les lettres. Les lieux, les indices, le plan et la photo sont dans `decors.py`. Les visages viennent de la maquette, par [atelier/visages.py](atelier/visages.py) : ce sont les mêmes dessins, en vectoriel, donc nets à l'impression.
+Le journal, la caisse et les lettres ont leur texte dans [atelier/documents.py](atelier/documents.py), et en français dans [atelier/documents_fr.py](atelier/documents_fr.py). Les quatre autres langues traduisent les pages anglaises avec [atelier/langues/](atelier/langues/). Les lieux, les indices, le plan et la photo sont dans `decors.py`. Les visages viennent de la maquette, par [atelier/visages.py](atelier/visages.py) : ce sont les mêmes dessins, en vectoriel, donc nets à l'impression.
 
 Les polices sont libres (SIL Open Font License, et Apache pour Special Elite et Homemade Apple), elles viennent de Google Fonts. Anton sert aux noms en lettres découpées, comme dans les dialogues de la maquette.

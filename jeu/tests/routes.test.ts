@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { LANGUES } from "../src/moteur/langues";
 import { POST as document } from "../src/app/api/document/route";
 import { POST as partie } from "../src/app/api/partie/route";
 import { GET as sante } from "../src/app/api/sante/route";
@@ -46,9 +47,9 @@ describe("POST /api/document", () => {
 });
 
 describe("GET /api/sante", () => {
-  it("dit que le serveur va bien, et lit les deux affaires", async () => {
+  it("dit que le serveur va bien, et lit l'affaire dans toutes les langues", async () => {
     const r = await sante();
     expect(r.status).toBe(200);
-    expect(await r.json()).toMatchObject({ statut: "ok", langues: ["en", "fr"] });
+    expect(await r.json()).toMatchObject({ statut: "ok", langues: [...LANGUES] });
   });
 });

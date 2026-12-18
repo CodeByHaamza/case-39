@@ -2,7 +2,7 @@
 import type { Action, Retour } from "../moteur/partie";
 import type { VuePartie } from "../moteur/vue";
 import type { LieuServi } from "./decors";
-import type { Langue } from "./textes";
+import type { Langue } from "../moteur/langues";
 
 export type Reponse = { ok: true; vue: VuePartie; sauvegarde: string; retour: Retour | null } | { ok: false; erreur: string };
 

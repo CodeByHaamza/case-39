@@ -1,8 +1,8 @@
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { chargerAffaire } from "./outils";
+import { chargerAffaire, LANGUES } from "./outils";
 
-describe.each(["en", "fr"] as const)("les documents et les indices en images, %s", (langue) => {
+describe.each(LANGUES)("les documents et les indices en images, %s", (langue) => {
   const DOSSIER = new URL(`../documents/${langue}/`, import.meta.url);
   const a = chargerAffaire(langue);
   const ids = [...a.documents, ...a.indices].map((d) => d.id);

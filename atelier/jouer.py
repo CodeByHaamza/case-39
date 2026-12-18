@@ -41,9 +41,10 @@ def trousse(dossier):
     dossier = Path(dossier)
     dossier.mkdir(parents=True, exist_ok=True)
     shutil.copy(__file__, dossier / "jouer.py")
-    textes = (ICI.parent / "jeu/src/ecran/textes.ts").read_text(encoding="utf-8")
-    blocs = re.findall(r"\n  regles: \[(.*?)\n  \]", textes, re.S)
-    regles = dict(zip(("en", "fr"), [re.findall(r'"((?:[^"\\]|\\.)*)"', b) for b in blocs]))
+    regles = {}
+    for f in (ICI.parent / "jeu/src/ecran/textes").glob("??.ts"):
+        bloc = re.search(r"\n  regles: \[(.*?)\n  \]", f.read_text(encoding="utf-8"), re.S)
+        regles[f.stem] = re.findall(r'"((?:[^"\\]|\\.)*)"', bloc[1])
     (dossier / "regles.json").write_text(json.dumps(regles, ensure_ascii=False), encoding="utf-8")
     print(f"pret : {dossier}")
 

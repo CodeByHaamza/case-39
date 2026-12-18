@@ -6,15 +6,18 @@ import "server-only";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import type { Affaire } from "../moteur/affaire";
+import type { Langue } from "../moteur/langues";
 import { insecables, partout } from "../moteur/typo";
 import { empreinte } from "./empreinte";
 
-export const LANGUES = ["en", "fr"] as const;
-export type Langue = (typeof LANGUES)[number];
-
-const FICHIERS: Record<Langue, string> = { en: "the-last-note.json", fr: "fr/la-derniere-note.json" };
-
-export const estLangue = (x: unknown): x is Langue => (LANGUES as readonly unknown[]).includes(x);
+const FICHIERS: Record<Langue, string> = {
+  en: "the-last-note.json",
+  fr: "fr/la-derniere-note.json",
+  es: "es/la-ultima-nota.json",
+  de: "de/die-letzte-note.json",
+  it: "it/l-ultima-nota.json",
+  pt: "pt/a-ultima-nota.json",
+};
 
 /** Le dossier des affaires : CASE39_AFFAIRES, sinon affaire/ a cote de jeu/. */
 export function dossierAffaires(): string {
@@ -41,7 +44,7 @@ export function affaire(langue: Langue): Affaire {
 
 let empreinteLue: string | undefined;
 
-/** L'empreinte de l'affaire servie : la meme dans les deux langues (un test le garantit). */
+/** L'empreinte de l'affaire servie : la meme dans toutes les langues (un test le garantit). */
 export function empreinteCourante(): string {
   empreinteLue ??= empreinte(affaire("en"));
   return empreinteLue;

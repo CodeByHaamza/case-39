@@ -4,7 +4,7 @@
  */
 import type { Fil } from "../moteur/partie";
 import type { Grille } from "./grille";
-import type { Langue } from "./textes";
+import { estLangue, type Langue } from "../moteur/langues";
 
 export type Positions = Record<string, { x: number; y: number }>;
 export type Notes = Record<string, string>;
@@ -44,7 +44,7 @@ export const memoire = {
   garderSauvegarde: (s: string) => garder(CLES.sauvegarde, s),
   langue: (): Langue | null => {
     const l = lire<string | null>(CLES.langue, null);
-    return l === "en" || l === "fr" ? l : null;
+    return estLangue(l) ? l : null;
   },
   garderLangue: (l: Langue) => garder(CLES.langue, l),
   positions: () => lire<Positions>(CLES.positions, {}),

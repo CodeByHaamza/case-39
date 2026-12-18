@@ -104,13 +104,26 @@ Un clic au sol, et l'inspecteur y va. Un clic sur un objet, et il va le voir. Un
 
 Le tableau (React Flow) se charge à part, pendant que le joueur est au bureau : la première page pèse 168 Ko de JavaScript compressé au lieu de 254.
 
-Tous les mots de l'écran sont dans `textes.ts`. Le français doit avoir exactement les mêmes clés que l'anglais : le compilateur le vérifie.
+### Les six langues
+
+Anglais, français, espagnol, allemand, italien et portugais du Brésil. La liste est dans `jeu/src/moteur/langues.ts`.
+
+| Quoi | Où |
+|---|---|
+| Les mots de l'écran | `jeu/src/ecran/textes/`, un fichier par langue, avec les mêmes clés que l'anglais : le compilateur le vérifie |
+| L'affaire | `affaire/`, un fichier JSON par langue |
+| Les documents en image | `atelier/langues/`, pour les quatre langues traduites des pages anglaises. `python atelier/documents_jeu.py de` refait une seule langue |
+
+- **Une partie ne dépend pas de sa langue** : on en change en plein milieu sans rien perdre.
+- **Rien ne reste en anglais sans qu'on le veuille** : `traduction.test.ts` compare chaque texte à l'original, et `documents_trad.py` s'arrête s'il manque une phrase.
+- **Les mots longs tiennent** : `langues.spec.ts` ouvre les fenêtres sur un téléphone de 360 px dans les six langues.
+- **Pour une septième langue** : l'ajouter à `langues.ts`, puis suivre ce que le compilateur, `verifier.py` et les tests réclament.
 
 ## Les tests
 
 | Quoi | Où | Ce que ça garantit |
 |---|---|---|
-| L'affaire | `atelier/verifier.py` | elle se résout dans tous les ordres, avec un seul coupable, dans les deux langues |
+| L'affaire | `atelier/verifier.py` | elle se résout dans tous les ordres, avec un seul coupable, dans les six langues |
 | Les règles | `jeu/tests/` | le moteur et le vérificateur disent la même chose, dans toutes les parties possibles |
 | Les fuites | `jeu/tests/vue.test.ts`, `secrets.ts` | rien de pas trouvé ne sort du serveur |
 | Les joueurs | `atelier/simuler.py` | une règle du tableau n'est pas plus dure qu'on ne le croit (voir plus bas) |

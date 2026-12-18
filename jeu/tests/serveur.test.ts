@@ -97,7 +97,7 @@ describe("POST /api/partie", () => {
   });
 
   it("refuse une langue inconnue et une sauvegarde trafiquee", () => {
-    expect(partie({ langue: "de" }).corps).toEqual({ erreur: "langue_inconnue" });
+    expect(partie({ langue: "ja" }).corps).toEqual({ erreur: "langue_inconnue" });
     const s = partie({ langue: "en" }).corps.sauvegarde;
     expect(partie({ langue: "en", sauvegarde: s.replace("v1.", "v1.x") })).toEqual({
       statut: 400,

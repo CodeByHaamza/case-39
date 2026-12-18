@@ -2,7 +2,7 @@
 /** Les images que seul le serveur donne : les documents et les indices trouves. Chacune ne se demande qu'une fois. */
 import { createContext, use, useEffect, useState } from "react";
 import { image } from "./api";
-import type { Langue } from "./textes";
+import type { Langue } from "../moteur/langues";
 
 export const Images = createContext<{ langue: Langue; sauvegarde: string } | null>(null);
 

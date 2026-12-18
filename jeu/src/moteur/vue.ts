@@ -7,6 +7,7 @@ import type { Affaire, Poste } from "./affaire";
 import { GORGEES } from "./cafe";
 import { dialogue, type VueDialogue } from "./dialogue";
 import { fin, type VueFin } from "./fin";
+import { GUILLEMETS } from "./langues";
 import { penalites, tailleTrio, type Fil, type Partie } from "./partie";
 import { lieuxOuverts } from "./regles";
 
@@ -85,7 +86,7 @@ function carte(a: Affaire, id: string): Carte {
 
 /** Sur papier, les cartes ont un code : « (X1) ». A l'ecran, elles ont un titre. Celle qu'on n'a pas reste muette. */
 function sansCodes(a: Affaire, p: Partie, indice: string): string {
-  const [ouvre, ferme] = a.langue === "fr" ? ["«\u00a0", "\u00a0»"] : ["“", "”"];
+  const [ouvre, ferme] = GUILLEMETS[a.langue];
   return indice.replace(/ \(([DITX]\d+)\)/g, (_, id: string) => (p.cartes.includes(id) ? ` (${ouvre}${carte(a, id).titre}${ferme})` : ""));
 }
 

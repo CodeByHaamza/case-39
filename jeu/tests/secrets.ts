@@ -38,5 +38,7 @@ export function secrets(a: Affaire, p: Partie): string[] {
     }),
     ...[...a.indices, ...a.temoignages, ...a.confrontations].filter((c) => !tient.has(c.id)).map((c) => c.texte),
     ...a.documents.filter((d) => !tient.has(d.id)).map((d) => d.nom),
+    // Le decor d'un lieu ferme ne passe que par /api/lieu, qui regarde d'abord la porte.
+    ...a.lieux.flatMap(({ decor }) => (decor ? [decor.vide, ...Object.values(decor.remarques)] : [])),
   ];
 }

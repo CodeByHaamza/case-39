@@ -8,7 +8,8 @@
   /* Tout le decor si la place le permet. Sinon, en hauteur, on en voit un bout qui suit l'inspecteur. */
   --barre: 4.6rem;
   --h: max(min(100dvh - var(--barre), 100vw * 9 / 16), min(64dvh, 100dvh - 12rem));
-  --l: calc(var(--h) * 16 / 9);
+  /* Un lieu plus large que l'ecran defile, lui aussi : tous ont la meme hauteur. */
+  --l: calc(var(--h) * var(--largeur) / 216);
   display: flex;
   flex-direction: column;
   min-height: 100%;
@@ -28,7 +29,7 @@
   position: absolute;
   inset: 0 auto 0 0;
   width: var(--l);
-  translate: clamp(100cqw - var(--l), 50cqw - var(--camera) / 384 * var(--l), 0px);
+  translate: clamp(100cqw - var(--l), 50cqw - var(--camera) / var(--largeur) * var(--l), 0px);
   cursor: crosshair;
   user-select: none;
   touch-action: manipulation;
@@ -84,7 +85,7 @@
   --demi: min(11rem, 42cqw);
   position: absolute;
   top: calc(var(--tete) / 216 * 100%);
-  left: clamp(var(--demi), var(--x) / 384 * 100%, 100% - var(--demi));
+  left: clamp(var(--demi), var(--x) / var(--largeur) * 100%, 100% - var(--demi));
   width: calc(var(--demi) * 2);
   margin: 0;
   padding-bottom: 0.6rem;
@@ -92,17 +93,18 @@
   color: #fff6df;
   font-weight: 700;
   font-size: 1.05rem;
-  line-height: 1.3;
+  line-height: 1.6;
   text-align: center;
   text-wrap: balance;
-  text-shadow:
-    0 2px 0 #0b0a0c,
-    2px 0 0 #0b0a0c,
-    -2px 0 0 #0b0a0c,
-    0 -2px 0 #0b0a0c,
-    0 0 8px #0b0a0c,
-    0 0 8px #0b0a0c;
   pointer-events: none;
+}
+
+/* Une bande sombre sous chaque ligne : il parle parfois devant un mur blanc. */
+.bulle span {
+  padding: 0.15em 0.6em;
+  background: rgb(11 10 12 / 0.86);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
 
 .barre {
@@ -110,7 +112,7 @@
   flex: 1;
   align-items: center;
   gap: 1.4rem;
-  width: min(100vw, max(var(--l), 52rem));
+  width: min(100vw, max(var(--h) * 16 / 9, 52rem));
   min-height: var(--barre);
   margin: 0 auto;
   padding: 0.5rem 1rem;
@@ -135,10 +137,11 @@
 }
 
 .phrase {
-  flex: 1;
+  flex: 1.3;
   margin: 0;
   font-size: 1.05rem;
   text-align: center;
+  text-wrap: balance;
 }
 
 .compte {
@@ -159,6 +162,25 @@
 .barre button[data-fini="true"] {
   background: #e0142a;
   color: #fff;
+}
+
+.barre .loupe {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  touch-action: none;
+  user-select: none;
+}
+
+.loupe svg {
+  width: 1.75rem;
+  height: 1.75rem;
+}
+
+.barre .loupe[aria-pressed="true"] {
+  background: #f6efdc;
+  color: #0b0a0c;
 }
 
 .barre button:hover,
@@ -185,6 +207,7 @@
   .barre button {
     order: 2;
     flex: 1;
+    justify-content: center;
   }
 }
 

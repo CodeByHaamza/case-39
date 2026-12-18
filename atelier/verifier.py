@@ -47,6 +47,8 @@ def verifier(a):
         dire(len(l["indices"]) == 3, f"lien {l['n']} : il faut trois pistes")
     for x in a["lieux"]:
         dire(bool(x.get("ferme")) == ("texteOuvert" in x), f"{x['id']} : un lieu ferme, et lui seul, a un texte pour quand il s'ouvre")
+        # Les mots de son decor diraient ce qu'il y a derriere la porte : le serveur les garde jusque-la.
+        dire(bool(x.get("ferme")) == ("decor" in x), f"{x['id']} : les mots du decor vont dans l'affaire pour un lieu ferme, et lui seul")
     places = [c for x in a["lieux"] for c in x["contient"]]
     dire(len(places) == len(set(places)), "une piece est dans deux lieux")
     for x in a["indices"]:
@@ -130,7 +132,7 @@ def verifier(a):
     dire(all(l.get("court") for l in a["lieux"]), "lieux : il manque un nom court")
 
     # Les enqueteurs ne lisent jamais la solution.
-    public = json.dumps([a["briefing"], q.get("questions"), [{k: v for k, v in p.items() if k != "jeu"} for p in a["personnages"]], a["lieux"]], ensure_ascii=False).lower()
+    public = json.dumps([a["briefing"], q.get("questions"), [{k: v for k, v in p.items() if k != "jeu"} for p in a["personnages"]], [{k: v for k, v in x.items() if k != "decor"} for x in a["lieux"]]], ensure_ascii=False).lower()
     for mot in INTERDITS[a.get("langue", "fr")]:
         dire(not re.search(mot, public), f"« {mot} » est ecrit dans ce que les enqueteurs ont au depart")
     return erreurs, {"etats": len(vus), "courts": courts, "depart": sorted(trouvables(set()))}

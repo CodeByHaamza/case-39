@@ -130,7 +130,12 @@
     { "id": "loge", "nom": "La loge d'Arthur", "court": "Loge", "texte": "Un miroir, une ampoule, une chaise. La porte n'a pas de serrure.", "contient": ["I4", "I5", "I6"] },
     { "id": "ruelle", "nom": "La ruelle", "court": "Ruelle", "texte": "Derrière la porte de fer : un réverbère, des poubelles, la boue du port.", "contient": ["I7", "I8"] },
     { "id": "bureau", "nom": "Le bureau de Victor", "court": "Bureau", "texte": "Au bout du couloir. Un coffre, une machine à écrire, une odeur de cigare froid.", "contient": ["I9", "D6", "D7", "D8"] },
-    { "id": "regie", "nom": "La régie", "court": "Régie", "texte": "Une petite porte à côté de la loge. Fermée à clé.", "texteOuvert": "Une petite porte à côté de la loge. Le serrurier est passé : c'est ouvert.", "ferme": true, "contient": ["I10", "I11", "D11", "D12"] }
+    { "id": "regie", "nom": "La régie", "court": "Régie", "texte": "Une petite porte à côté de la loge. Fermée à clé.", "texteOuvert": "Une petite porte à côté de la loge. Le serrurier est passé : c'est ouvert.", "ferme": true, "contient": ["I10", "I11", "D11", "D12"],
+      "decor": {
+        "objets": { "pupitre": "le pupitre", "fils": "l'étagère aux fils", "platine": "le tourne-disque", "disques": "les disques", "pointe": "le papier sur la pointe", "ampli": "l'amplificateur" },
+        "remarques": { "fils": "Du fil, des fusibles, un bocal de vis. Rien n'est dans la bonne boîte.", "ampli": "Il bourdonne quand on approche. Moi aussi, certains matins." },
+        "vide": "Plus rien ici, à part le bourdonnement."
+      } }
   ],
   "indices": [
     { "id": "I1", "nom": "Le vestiaire", "lieu": "salle", "texte": "Trois manteaux du personnel, relevés à 23 h 40. Celui de Victor Moretti est trempé, l'ourlet plein de boue. Celui de Clara Bell est sec. Celui de Miles K. est sec." },

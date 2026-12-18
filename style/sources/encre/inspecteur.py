@@ -48,6 +48,10 @@ def dos(v=0):
     for p,w,c in (([(594,104),(606,150),(598,210)],11,M),([(470,78),(440,140),(440,206)],13,F),([(520,66),(528,130),(516,206)],13,F),([(566,90),(574,150),(560,220)],11,'#66616a')): g+=trait(p,w,c,2,2)
     return g
 
+def respirer(im,taille=53):
+    """Au-dessus de la ceinture, tout monte d'un pixel."""
+    a=np.asarray(im).copy(); a[0:taille-1]=a[1:taille].copy(); return Image.fromarray(a)
+
 def main():
     with sync_playwright() as p:
         b=p.chromium.launch(); page=b.new_page(viewport=dict(width=1000,height=1500))
@@ -57,9 +61,6 @@ def main():
         def monter(jambes,haut,descend):
             """Le haut du corps descend d'un pixel juste, sans que le visage se brouille."""
             im=Image.new('RGBA',jambes.size); im.alpha_composite(haut,(0,descend)); fond=jambes.copy(); fond.alpha_composite(im); im=X.contour(fond); im.paste((0,0,0,0),(0,0,im.width,1)); return im
-        def respirer(im,taille=53):
-            """Au-dessus de la ceinture, tout monte d'un pixel."""
-            a=np.asarray(im).copy(); a[0:taille-1]=a[1:taille].copy(); return Image.fromarray(a)
         PAS0=corps.PAS[0]
         face=lambda v: X.poser(rendre(corps.manteau('a',v)),'insp')
         debout=monter(rendre(corps.jambe(*PAS0[0],LOIN)+corps.jambe(*PAS0[1],F)),face(0),0)

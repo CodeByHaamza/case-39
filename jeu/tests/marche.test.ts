@@ -1,8 +1,10 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { DECORS, type Decor, type Point } from "../src/ecran/decors";
+import { DECORS, HAUTEUR, type Decor, type Mots, type Point } from "../src/ecran/decors";
 import { auSol, avancer, deDos, echelle, parcouru, PAS, pasDe } from "../src/ecran/marche";
 import { TEXTES } from "../src/ecran/textes";
 import { dans } from "../src/ecran/zones";
+import { DECORS_FERMES } from "../src/serveur/decors";
 import { chargerAffaire, LANGUES } from "./outils";
 
 const ruelle = DECORS.ruelle!;
@@ -112,19 +114,56 @@ describe("sa silhouette", () => {
   });
 });
 
-describe.each(Object.entries(DECORS) as [string, Decor][])("le decor de %s", (id, d) => {
+/** Les lieux ouverts, dans le code du navigateur ; les lieux fermes, que le serveur garde. */
+const TOUS: Record<string, Decor> = { ...DECORS, ...DECORS_FERMES };
+const mots = (langue: (typeof LANGUES)[number], id: string): Mots =>
+  id in DECORS ? TEXTES[langue].promenade.lieux[id as keyof typeof DECORS] : chargerAffaire(langue).lieux.find((l) => l.id === id)!.decor!;
+
+/** La taille d'un webp sans perte : 14 bits chacune, apres la signature. */
+function taille(url: string | URL): [number, number] {
+  const o = readFileSync(url);
+  expect(o.subarray(12, 16).toString()).toBe("VP8L");
+  const bits = o.readUInt32LE(21);
+  return [(bits & 0x3fff) + 1, ((bits >> 14) & 0x3fff) + 1];
+}
+
+describe("les decors", () => {
+  it("couvrent tous les lieux, et ceux qui sont fermes au depart ne sont pas dans le navigateur", () => {
+    const { lieux } = chargerAffaire("en");
+    expect(Object.keys(DECORS).sort()).toEqual(
+      lieux
+        .filter((l) => !l.ferme)
+        .map((l) => l.id)
+        .sort(),
+    );
+    expect(Object.keys(DECORS_FERMES)).toEqual(lieux.filter((l) => l.ferme).map((l) => l.id));
+  });
+
+  it("placent chaque suspect une fois, et jamais la victime", () => {
+    const suspects = chargerAffaire("en").personnages.filter((p) => !p.victime);
+    const places = Object.values(TOUS).flatMap((d) => d.objets.flatMap((o) => o.qui ?? []));
+    expect(places.sort()).toEqual(suspects.map((p) => p.id).sort());
+  });
+});
+
+describe.each(Object.entries(TOUS))("le decor de %s", (id, d) => {
   it.each(LANGUES)("montre chaque objet du lieu, une seule fois (%s)", (langue) => {
     const { contient } = chargerAffaire(langue).lieux.find((l) => l.id === id)!;
-    const rangs = d.objets.flatMap((o) => (o.rang === undefined ? [] : [o.rang]));
+    const rangs = d.objets.flatMap((o) => o.rang ?? []);
     expect(rangs.sort()).toEqual([...contient.keys()]);
   });
 
-  it("a un nom pour chaque objet, et une remarque pour ceux qui ne sont pas des indices", () => {
-    for (const t of [TEXTES.en, TEXTES.fr])
-      for (const o of d.objets) {
-        expect(t.promenade.objets[o.cle], o.cle).toBeTruthy();
-        expect(o.cle in t.promenade.remarques, o.cle).toBe(o.rang === undefined);
-      }
+  it.each(LANGUES)("a un nom pour chaque objet, et une remarque pour ceux qui ne sont pas des indices (%s)", (langue) => {
+    const { objets, remarques, vide } = mots(langue, id);
+    const choses = d.objets.filter((o) => !o.qui);
+    expect(Object.keys(objets).sort()).toEqual(choses.map((o) => o.cle).sort());
+    expect(Object.keys(remarques).sort()).toEqual(
+      choses
+        .filter((o) => o.rang === undefined)
+        .map((o) => o.cle)
+        .sort(),
+    );
+    for (const x of [...Object.values(objets), ...Object.values(remarques), vide]) expect(x.trim()).not.toBe("");
   });
 
   it("a un sol sans creux : en ligne droite, on n'en sort jamais", () => {
@@ -136,7 +175,7 @@ describe.each(Object.entries(DECORS) as [string, Decor][])("le decor de %s", (id
   });
 
   it("le fait s'arreter sur le sol, devant chaque objet", () => {
-    expect(auSol(d, d.arrivee)).toEqual(d.arrivee);
+    for (const p of [d.entree, d.arrivee]) expect(auSol(d, p)).toEqual(p);
     for (const o of d.objets) {
       expect(auSol(d, o.pied), o.cle).toEqual(o.pied);
       // Un indice brille, et dans sa zone : sinon, on cherche au pixel.
@@ -148,9 +187,34 @@ describe.each(Object.entries(DECORS) as [string, Decor][])("le decor de %s", (id
     }
   });
 
+  it("le fait entrer de face, sans cacher un indice des son arrivee", () => {
+    expect(deDos(d.entree, d.arrivee)).toBe(false);
+    const [x, y] = d.arrivee;
+    const e = echelle(d, y);
+    for (const { eclat, cle } of d.objets)
+      if (eclat) expect(Math.abs(eclat[0] - x) < 18 * e && eclat[1] > y - 98 * e && eclat[1] < y, cle).toBe(false);
+  });
+
+  it("ne le colle a personne quand il s'arrete", () => {
+    for (const { ou, cle } of d.objets)
+      if (ou)
+        for (const o of d.objets) expect(Math.abs(o.pied[0] - ou[0]) > 20 || o.pied[1] - ou[1] > 12, `${o.cle} cache ${cle}`).toBe(true);
+  });
+
+  it("montre la tete de chaque suspect dans sa zone, et lui laisse la place de s'approcher", () => {
+    for (const o of d.objets) {
+      expect(o.ou !== undefined, o.cle).toBe(o.qui !== undefined);
+      if (!o.ou) continue;
+      const [x, y, l, h] = o.zone;
+      const tete = o.ou[1] - 88 * echelle(d, o.ou[1]);
+      expect(o.ou[0] > x && o.ou[0] < x + l && tete > y && tete < y + h, o.cle).toBe(true);
+      expect(loin(o.ou, o.pied), o.cle).toBeGreaterThan(16);
+    }
+  });
+
   it("a des objets assez grands pour un doigt, et qui ne se chevauchent pas", () => {
     d.objets.forEach(({ cle, zone: [x, y, l, h] }, i) => {
-      expect(x >= 0 && y >= 0 && x + l <= 384 && y + h <= 216, cle).toBe(true);
+      expect(x >= 0 && y >= 0 && x + l <= d.largeur && y + h <= HAUTEUR, cle).toBe(true);
       // Sur un telephone, un pixel du decor en fait au moins 2,2 : 44 px, c'est 20.
       expect(Math.min(l, h), cle).toBeGreaterThanOrEqual(20);
       for (const {
@@ -159,5 +223,24 @@ describe.each(Object.entries(DECORS) as [string, Decor][])("le decor de %s", (id
       } of d.objets.slice(i + 1))
         expect(x < ax + al && ax < x + l && y < ay + ah && ay < y + h, `${cle} sur ${autre}`).toBe(false);
     });
+  });
+
+  it("range ses objets de gauche a droite : c'est l'ordre du clavier", () => {
+    const milieux = d.objets.map(({ zone: [x, , l] }) => x + l / 2);
+    expect(milieux).toEqual([...milieux].sort((a, b) => a - b));
+  });
+
+  it("a une image a sa taille, et la meme pour ce qui passe devant", () => {
+    const dossier = id in DECORS ? "../public" : "../documents";
+    for (const image of [d.image, ...(d.devant ? [d.devant.image] : [])])
+      expect(taille(new URL(dossier + image, import.meta.url)), image).toEqual([d.largeur, HAUTEUR]);
+    for (const {
+      zone: [x, y, l, h],
+      pied,
+    } of d.devant?.morceaux ?? []) {
+      expect(x >= 0 && y >= 0 && x + l <= d.largeur && y + h <= HAUTEUR).toBe(true);
+      // Il touche le sol la ou il finit, a un cheveu pres.
+      expect(Math.abs(pied - (y + h))).toBeLessThan(12);
+    }
   });
 });

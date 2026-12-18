@@ -9,7 +9,7 @@ Case 39 est un projet perso : il avance sur le temps libre, sans date. Une étap
 | 0. Le papier | L'affaire écrite, vérifiée, et un kit à imprimer | fait |
 | 1. Le prototype | L'affaire jouable à l'écran : les zones, les suspects, le tableau en liège | codé, **pas encore testé par quelqu'un** |
 | 2. Le serveur | Le jeu tourne avec une seule commande | fait sans Neo4j : à toi de trancher |
-| 3. Le club | Le vrai jeu : le bureau, les lieux en pixel, les dialogues | il manque les lieux en pixel, la loupe et Perrin |
+| 3. Le club | Le vrai jeu : le bureau, les lieux en pixel, les dialogues | il manque Perrin |
 | 4. La finition | Le son, la fin, les clins d'œil, l'accessibilité | il manque la musique, les voix et le tourne-disque |
 | 5. La mise en ligne | Le jeu en ligne, surveillé, puis dans le portfolio | pas commencé, c'est voulu |
 
@@ -20,8 +20,8 @@ Validé le 17 décembre 2026. Chaque lot est une branche, une PR et un jalon sur
 | Lot | Ce qu'on obtient | Où on en est |
 | --- | --- | --- |
 | 1. Ce qui se voit | Les cartes avec leur image, le glisser-déposer, les cadres, les réglages à leur place | fait |
-| 3. La ruelle jouable | On marche dans la ruelle, on ramasse les objets un par un. **On s'arrête là pour la tester** | codé, **à toi de tester** |
-| 4. Les autres lieux | Quatre lieux, les suspects dedans, la loupe | |
+| 3. La ruelle jouable | On marche dans la ruelle, on ramasse les objets un par un. On s'est arrêté là pour la tester | fait, testé |
+| 4. Les autres lieux | Quatre lieux, les suspects dedans, la loupe | codé, **à toi de tester** |
 | 5. L'écran d'enquête | En plein écran, sans la colonne de gauche, téléphone compris | |
 | 6. Les testeurs | Cinq testeurs à l'aveugle, un programme qui joue des milliers de parties, puis les corrections de l'affaire | |
 | 7. Le son et le graphe | Les pas, le papier, le déclencheur, les voix ; Neo4j comme outil d'atelier | |
@@ -102,8 +102,8 @@ Quatre lots, et chacun finit par quelque chose à voir ou à tester.
 ## 3. Le club
 
 - [x] Le bureau de l'inspecteur en écran d'accueil et de pause, avec le dossier où l'on plonge
-- [ ] Les cinq lieux en pixel, où l'on marche, avec la pluie (la ruelle est faite, **il faut dessiner les autres**)
-- [ ] La loupe : rester appuyé assombrit la pièce et fait briller ce qui compte, avec un bouton sur téléphone (après les lieux)
+- [x] Les cinq lieux en pixel, où l'on marche, avec la pluie et les suspects dedans
+- [x] La loupe : rester appuyé assombrit la pièce et fait briller ce qui compte, avec un bouton sur téléphone
 - [x] Les questions qui n'apparaissent qu'avec la bonne pièce en main
 - [x] Le carnet de liens et la soirée minute par minute, dans le jeu
 - [x] Les réglages en cigarettes

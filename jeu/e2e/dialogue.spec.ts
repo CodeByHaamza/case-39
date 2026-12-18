@@ -24,7 +24,7 @@ test("face a Clara : la perle change son visage, et donne de quoi la presser", a
 
   // Avec la perle, son visage change, et une question s'ajoute. Elle a du nouveau : la pastille le dit.
   await fouiller(page, "Arthur's dressing room");
-  await expect(page.getByRole("status")).toContainText("A red pearl");
+  await expect(page.getByRole("status")).toContainText("New:");
   await page.getByRole("button", { name: "Question: Clara Bell (has something to say)" }).click();
   await expect(visage).toHaveAttribute("data-humeur", "d");
   await clara.getByRole("button", { name: titre(en, "T5") }).click();

@@ -1,6 +1,6 @@
 /** Sans souris : au clavier, et au doigt sur un telephone. */
 import { expect, test } from "@playwright/test";
-import { bureau, cadree, en, entrer, noeud, pile, punaiser, ranger, titre } from "./outils";
+import { bureau, cadree, en, entrer, fouiller, noeud, pile, punaiser, titre } from "./outils";
 
 test("on tire un fil au clavier, sans souris", async ({ page }) => {
   await page.goto("/");
@@ -33,8 +33,7 @@ test.describe("sur un telephone", () => {
     await bureau(page).getByRole("button", { name: "Open the case" }).tap();
     await expect(page.getByText(en.briefing.entete)).toBeInViewport();
     await page.getByRole("button", { name: "To work" }).tap();
-    await page.getByRole("button", { name: "Search: The main room" }).tap();
-    await ranger(page);
+    await fouiller(page, "The main room", ["table 6"]);
     await expect(page.getByRole("status")).toContainText("New:");
 
     await page.getByRole("button", { name: /^Board/ }).tap();

@@ -1,6 +1,7 @@
 /** Les appels au serveur, depuis le navigateur. */
 import type { Action, Retour } from "../moteur/partie";
 import type { VuePartie } from "../moteur/vue";
+import type { LieuServi } from "./decors";
 import type { Langue } from "./textes";
 
 export type Reponse = { ok: true; vue: VuePartie; sauvegarde: string; retour: Retour | null } | { ok: false; erreur: string };
@@ -34,5 +35,16 @@ export async function image(langue: Langue, sauvegarde: string, id: string): Pro
     return r.ok ? URL.createObjectURL(await r.blob()) : null;
   } catch {
     return null;
+  }
+}
+
+/** Le decor d'un lieu que le navigateur n'a pas : le serveur ne le donne qu'une fois la porte ouverte. */
+export async function lieuServi(langue: Langue, sauvegarde: string, lieu: string): Promise<LieuServi | { erreur: string }> {
+  try {
+    const r = await poster("/api/lieu", { langue, sauvegarde, lieu });
+    const corps = await r.json();
+    return r.ok ? corps : { erreur: corps.erreur ?? "serveur" };
+  } catch {
+    return { erreur: "reseau" };
   }
 }

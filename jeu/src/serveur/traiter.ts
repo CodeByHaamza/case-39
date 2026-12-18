@@ -7,7 +7,9 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { ActionRefusee, jouer, rejouer, type Partie, type Retour } from "../moteur/partie";
 import { vue } from "../moteur/vue";
+import { lieuxOuverts } from "../moteur/regles";
 import { affaire, dossierDocuments, empreinteCourante, estLangue, type Langue } from "./affaires";
+import { decorServi } from "./decors";
 import { lire, SauvegardeInvalide, signer } from "./sauvegarde";
 
 export interface Reponse {
@@ -38,19 +40,27 @@ function partieDe(langue: Langue, sauvegarde: unknown, cles: Cles): Partie {
   }
 }
 
-/** POST /api/partie : { langue, sauvegarde?, action? } -> { vue, sauvegarde, retour } */
-export function traiterPartie(corps: unknown, cles: Cles): Reponse {
-  if (!estObjet(corps)) return erreur(400, "requete_invalide");
-  if (!estLangue(corps.langue)) return erreur(400, "langue_inconnue");
-  const a = affaire(corps.langue);
-  let p: Partie;
+/** Ce que toutes les requetes ont en commun : la langue, et la partie. Ou la raison du refus. */
+function ouvrir(corps: unknown, cles: Cles, neuve: boolean) {
+  if (!estObjet(corps)) return { refus: erreur(400, "requete_invalide") };
+  const { langue, sauvegarde } = corps;
+  if (!estLangue(langue)) return { refus: erreur(400, "langue_inconnue") };
+  if (!neuve && (sauvegarde === undefined || sauvegarde === null)) return { refus: erreur(400, "sauvegarde_invalide") };
   try {
-    p = partieDe(corps.langue, corps.sauvegarde, cles);
+    return { corps, langue, a: affaire(langue), p: partieDe(langue, sauvegarde, cles) };
   } catch (e) {
-    if (e instanceof SauvegardeInvalide) return erreur(400, "sauvegarde_invalide");
-    if (e instanceof AffaireChangee) return erreur(409, "affaire_changee");
+    if (e instanceof SauvegardeInvalide) return { refus: erreur(400, "sauvegarde_invalide") };
+    if (e instanceof AffaireChangee) return { refus: erreur(409, "affaire_changee") };
     throw e;
   }
+}
+
+/** POST /api/partie : { langue, sauvegarde?, action? } -> { vue, sauvegarde, retour } */
+export function traiterPartie(recu: unknown, cles: Cles): Reponse {
+  const o = ouvrir(recu, cles, true);
+  if (o.refus) return o.refus;
+  const { corps, a } = o;
+  let { p } = o;
   let retour: Retour | null = null;
   if (corps.action !== undefined) {
     try {
@@ -64,24 +74,15 @@ export function traiterPartie(corps: unknown, cles: Cles): Reponse {
 }
 
 /** POST /api/document : { langue, sauvegarde, id } -> l'image d'un document ou d'un indice, si le joueur le tient. */
-export function traiterDocument(corps: unknown, cles: Cles): Reponse & { image?: Buffer } {
-  if (!estObjet(corps)) return erreur(400, "requete_invalide");
-  if (!estLangue(corps.langue)) return erreur(400, "langue_inconnue");
-  if (corps.sauvegarde === undefined || corps.sauvegarde === null) return erreur(400, "sauvegarde_invalide");
-  let p: Partie;
-  try {
-    p = partieDe(corps.langue, corps.sauvegarde, cles);
-  } catch (e) {
-    if (e instanceof SauvegardeInvalide) return erreur(400, "sauvegarde_invalide");
-    if (e instanceof AffaireChangee) return erreur(409, "affaire_changee");
-    throw e;
-  }
-  const id = corps.id;
-  const a = affaire(corps.langue);
+export function traiterDocument(recu: unknown, cles: Cles): Reponse & { image?: Buffer } {
+  const o = ouvrir(recu, cles, false);
+  if (o.refus) return o.refus;
+  const { corps, a, p } = o;
+  const { id } = corps;
   // L'id doit etre un document ou un indice que le joueur tient : rien d'autre ne touche au disque.
   if (typeof id !== "string" || ![...a.documents, ...a.indices].some((x) => x.id === id) || !p.cartes.includes(id))
     return erreur(404, "document_absent");
-  for (const langue of [corps.langue, "en"]) {
+  for (const langue of [o.langue, "en"]) {
     try {
       return {
         statut: 200,
@@ -93,4 +94,16 @@ export function traiterDocument(corps: unknown, cles: Cles): Reponse & { image?:
     }
   }
   return erreur(404, "document_absent");
+}
+
+/** POST /api/lieu : { langue, sauvegarde, lieu } -> { decor, mots } d'un lieu ferme au depart, une fois sa porte ouverte. */
+export function traiterLieu(recu: unknown, cles: Cles): Reponse {
+  const o = ouvrir(recu, cles, false);
+  if (o.refus) return o.refus;
+  const { corps, a, p } = o;
+  const lieu = a.lieux.find((l) => l.id === corps.lieu);
+  // Fermee ou inconnue, la reponse est la meme : elle ne dit rien de plus que le plan.
+  if (!lieu?.decor || !lieuxOuverts(a, new Set(p.valides)).has(lieu.id)) return erreur(404, "lieu_absent");
+  const decor = decorServi(lieu.id);
+  return decor ? { statut: 200, corps: { decor, mots: lieu.decor } } : erreur(404, "lieu_absent");
 }

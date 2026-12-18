@@ -1,11 +1,20 @@
-import { expect, test, type Locator } from "@playwright/test";
-import { en, entrer, fouiller, noeud, pile, punaiser, titre } from "./outils";
+import { expect, test, type Locator, type Page } from "@playwright/test";
+import { aller, en, entrer, fil, FOUILLES, fouiller, INTERROGATOIRES, noeud, pile, poser, punaiser, ranger, titre } from "./outils";
 
 /** L'image est la, chargee pour de vrai, et pas un cadre vide. */
 const chargee = (image: Locator) =>
   expect(async () => {
     expect(await image.evaluate((x: HTMLImageElement) => x.naturalWidth)).toBeGreaterThan(50);
   }).toPass({ timeout: 5000 });
+
+/** Trois fils justes : quatre pieces en tombent, montrees l'une apres l'autre. */
+const TRIO = ["X1", "X2", "D10", "X4"];
+async function proposerTrio(page: Page) {
+  await poser(page, [...FOUILLES, ...INTERROGATOIRES], { fils: [1, 2, 4].map(fil) });
+  await page.goto("/");
+  await entrer(page);
+  return page.getByRole("button", { name: "Put them forward" });
+}
 
 test("au tableau, on voit le document, l'objet et le visage, pas seulement leur titre", async ({ page }) => {
   await page.goto("/");
@@ -20,6 +29,29 @@ test("au tableau, on voit le document, l'objet et le visage, pas seulement leur 
   // Le document est vu en grand : c'est lui qu'on lit, pas son etiquette.
   expect((await noeud(page, "D2").locator("img").boundingBox())!.height).toBeGreaterThan(120);
   await chargee(pile(page).locator("img").first());
+});
+
+test("la pile est a sa place des l'entree, meme si le tableau tarde a arriver", async ({ page }) => {
+  let livrer = () => {};
+  const retenu = new Promise<void>((ok) => (livrer = ok));
+  let tableaux = 0;
+  await page.route("**/_next/static/**/*.js", async (route) => {
+    const reponse = await route.fetch();
+    if ((await reponse.text()).includes("react-flow__renderer")) {
+      tableaux++;
+      await retenu;
+    }
+    await route.fulfill({ response: reponse });
+  });
+  await page.goto("/");
+  await entrer(page);
+  await expect.poll(() => tableaux).toBeGreaterThan(0);
+  await expect(page.getByTestId("tableau")).toHaveCount(0);
+  const avant = await pile(page).boundingBox();
+
+  livrer();
+  await expect(page.getByTestId("tableau")).toBeVisible();
+  expect(await pile(page).boundingBox()).toEqual(avant);
 });
 
 test("on glisse une carte de la pile au tableau : elle se punaise la ou on la lache", async ({ page }) => {
@@ -54,39 +86,41 @@ test("on glisse une carte de la pile au tableau : elle se punaise la ou on la la
   await expect(page.getByRole("dialog", { name: titre(en, "D1") })).toBeVisible();
 });
 
-test("une fouille montre ses trouvailles une par une : la photo, le texte, le trombone", async ({ page }) => {
-  await page.goto("/");
-  await entrer(page);
-  await page.getByRole("button", { name: "Search: Arthur's dressing room" }).click();
+test("un trio qui tient montre ses trouvailles une par une : la photo, le texte, le trombone", async ({ page }) => {
+  await (await proposerTrio(page)).click();
   const trouvaille = page.getByRole("dialog", { name: "What you found" });
-  const loge = en.lieux.find((l: { id: string }) => l.id === "loge").contient as string[];
-  for (const [i, id] of loge.entries()) {
+  for (const [i, id] of TRIO.entries()) {
     const fiche = trouvaille.getByRole("article");
     await expect(fiche).toContainText(titre(en, id));
-    const { texte } = en.indices.find((x: { id: string }) => x.id === id);
-    await expect(fiche).toContainText(texte);
+    const aveu = en.confrontations.find((x: { id: string }) => x.id === id);
+    if (aveu) await expect(fiche).toContainText(aveu.texte);
     await chargee(fiche.locator("img"));
     await expect(fiche.getByTestId("trombone")).toBeVisible();
-    await expect(trouvaille).toContainText(`${i + 1} / ${loge.length}`);
+    await expect(trouvaille).toContainText(`${i + 1} / ${TRIO.length}`);
     await page.keyboard.press("Enter");
   }
   await expect(trouvaille).toHaveCount(0);
-  for (const id of loge) await expect(pile(page).getByRole("button", { name: titre(en, id) })).toBeVisible();
+  for (const id of TRIO) await expect(pile(page).getByRole("button", { name: titre(en, id) })).toBeVisible();
 });
 
 test("le trombone tient la photo et le papier, meme pour un document etroit", async ({ page }) => {
   await page.goto("/");
   await entrer(page);
-  await page.getByRole("button", { name: "Search: The main room" }).click();
+  const salle = await aller(page, "The main room");
   const trouvaille = page.getByRole("dialog", { name: "What you found" });
-  for (const taille of [
-    { width: 1400, height: 900 },
-    { width: 390, height: 844 },
+  for (const [objet, id] of [
+    ["the coat check", "I1"],
+    ["the cash register", "D3"],
   ]) {
-    await page.setViewportSize(taille);
-    await expect(trouvaille.getByRole("article")).toBeVisible();
-    for (const titrePiece of taille.width > 800 ? [titre(en, "I1"), titre(en, "D3")] : [titre(en, "D3")]) {
-      while (!(await trouvaille.getByRole("article", { name: titrePiece }).count())) await page.keyboard.press("Enter");
+    const titrePiece = titre(en, id);
+    await page.setViewportSize({ width: 1400, height: 900 });
+    await salle.getByRole("button", { name: `Look at ${objet}` }).press("Enter");
+    for (const taille of [
+      { width: 1400, height: 900 },
+      { width: 390, height: 844 },
+    ]) {
+      await page.setViewportSize(taille);
+      await expect(trouvaille.getByRole("article", { name: titrePiece })).toBeVisible();
       await chargee(trouvaille.locator("article img"));
       const fil = (await trouvaille.getByTestId("trombone").boundingBox())!;
       for (const partie of ["cliche", "papier"]) {
@@ -96,6 +130,7 @@ test("le trombone tient la photo et le papier, meme pour un document etroit", as
         expect(Math.min(largeur, hauteur), `${titrePiece}, ${partie}, ${taille.width}`).toBeGreaterThan(8);
       }
     }
+    await ranger(page);
   }
 });
 
@@ -103,12 +138,9 @@ test.describe("avec les mouvements", () => {
   test.use({ contextOptions: { reducedMotion: "no-preference" } });
 
   test("une piece ramassee : le viseur, la photo, puis elle glisse dans le dossier", async ({ page }) => {
-    await page.goto("/");
-    await entrer(page);
-    await page.getByRole("button", { name: "Search: Victor's office" }).click();
+    await (await proposerTrio(page)).click();
     const trouvaille = page.getByRole("dialog", { name: "What you found" });
-    const bureau = en.lieux.find((l: { id: string }) => l.id === "bureau").contient as string[];
-    const premiere = trouvaille.getByRole("article", { name: titre(en, bureau[0]) });
+    const premiere = trouvaille.getByRole("article", { name: titre(en, TRIO[0]) });
     const opacites = () =>
       trouvaille.evaluate((d) =>
         ["viseur", "cliche"].map((id) => Number(getComputedStyle(d.querySelector(`[data-testid="${id}"]`)!).opacity)),
@@ -136,19 +168,18 @@ test.describe("avec les mouvements", () => {
       .toBeNull();
     expect(bas).toBeGreaterThan(avant.y + avant.height / 2 + 150);
     expect(bas).toBeGreaterThan(dossier.y - 60);
-    await expect(trouvaille.getByRole("article", { name: titre(en, bureau[1]) })).toBeVisible();
+    await expect(trouvaille.getByRole("article", { name: titre(en, TRIO[1]) })).toBeVisible();
   });
 
   test("qui va vite n'a pas de flash : jamais plusieurs eclairs par seconde", async ({ page }) => {
-    await page.goto("/");
-    await entrer(page);
+    const proposer = await proposerTrio(page);
     await page.evaluate(() => {
       document.documentElement.dataset.flashs = "0";
       document.addEventListener("animationstart", (e) => {
         if (e.animationName.includes("flash")) document.documentElement.dataset.flashs += "!";
       });
     });
-    await page.getByRole("button", { name: "Search: The main room" }).click();
+    await proposer.click();
     const trouvaille = page.getByRole("dialog", { name: "What you found" });
     await expect(trouvaille).toBeVisible();
     // Entree reste enfoncee : tout defile.

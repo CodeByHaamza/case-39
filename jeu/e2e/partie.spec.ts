@@ -2,7 +2,7 @@
 import { createHmac } from "node:crypto";
 import { expect, test } from "@playwright/test";
 import { SECRET_E2E } from "../playwright.config";
-import { bureau, changerLangue, en, entrer, fouiller, fr, pile, punaiser, ranger, texte, tirer, titre } from "./outils";
+import { aller, bureau, changerLangue, en, entrer, fouiller, fr, pile, punaiser, ranger, texte, tirer, titre } from "./outils";
 
 test("une enquete, du premier trio au francais, sans rien laisser fuir", async ({ page }) => {
   const reponses: string[] = [];
@@ -79,18 +79,24 @@ test("serveur injoignable au chargement : un bouton pour reessayer, et la partie
   await expect(bureau(page)).toBeVisible();
 });
 
-test("changer de langue pendant une fouille ne perd pas la fouille", async ({ page }) => {
+test("changer de langue pendant qu'on ramasse un objet ne perd pas l'objet", async ({ page }) => {
   await page.goto("/");
   await entrer(page);
 
-  // La fouille met du temps a revenir, et la langue encore plus : sa reponse arrive en dernier.
+  // L'objet met du temps a arriver, et la langue encore plus : sa reponse arrive en dernier.
   await page.route("**/api/partie", async (route) => {
     const corps = route.request().postDataJSON();
-    const attente = corps?.action?.type === "fouiller" ? 800 : 2000;
+    const attente = corps?.action?.type === "ramasser" ? 800 : 2000;
     await new Promise((ok) => setTimeout(ok, attente));
     await route.continue();
   });
-  await page.getByRole("button", { name: "Search: The main room" }).click();
+  const salle = await aller(page, "The main room");
+  // On attend que la demande parte, avant de ressortir de la salle et d'aller au bureau.
+  const partie = page.waitForRequest((r) => r.postData()?.includes('"ramasser"') ?? false);
+  await salle.getByRole("button", { name: "Look at the coat check" }).press("Enter");
+  await partie;
+  await page.keyboard.press("Escape");
+  await expect(salle).toHaveCount(0);
   await page.keyboard.press("Escape");
   await bureau(page).getByRole("button", { name: "Settings" }).click();
   await page

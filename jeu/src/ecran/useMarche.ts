@@ -1,25 +1,28 @@
 "use client";
 /** La marche : un clic donne un but, et l'inspecteur y va, image par image. Les fleches le dirigent aussi. */
 import { useEffect, useEffectEvent, useRef, type KeyboardEvent } from "react";
-import type { Decor, Objet, Point } from "./decors";
-import { dessiner, type Scene } from "./dessin";
+import { HAUTEUR, type Decor, type Objet, type Point, type Sens } from "./decors";
+import { dessiner, type Planches, type Scene } from "./dessin";
 import { auSol, avancer, deDos, echelle, parcouru, pasDe } from "./marche";
+import { voile } from "./vivant";
 
 /** Un appui sur une fleche, en pixels du decor. */
 const FLECHES: Record<string, Point> = { ArrowLeft: [-10, 0], ArrowRight: [10, 0], ArrowUp: [0, -5], ArrowDown: [0, 5] };
 
-interface Props {
+interface Props extends Pick<Scene, "restes" | "neufs"> {
   decor: Decor;
   /** Sans mouvement, il arrive d'un coup, et rien ne bouge. */
   calme: boolean;
-  eclats: readonly Point[];
+  loupe: boolean;
   onArrive: (o: Objet) => void;
 }
 
-export function useMarche({ decor, calme, eclats, onArrive }: Props) {
+const charger = (src: string) => Object.assign(new Image(), { src });
+
+export function useMarche({ decor, calme, loupe, restes, neufs, onArrive }: Props) {
   const plan = useRef<HTMLDivElement>(null);
   const toile = useRef<HTMLCanvasElement>(null);
-  const lui = useRef<{ ou: Point; sens: 1 | -1; dos: boolean; chemin: number; but: Point | null; objet: Objet | null }>({
+  const lui = useRef<{ ou: Point; sens: Sens; dos: boolean; chemin: number; but: Point | null; objet: Objet | null; ombre: number }>({
     ou: decor.entree,
     sens: 1,
     dos: false,
@@ -27,11 +30,12 @@ export function useMarche({ decor, calme, eclats, onArrive }: Props) {
     chemin: 0,
     but: decor.arrivee,
     objet: null,
+    ombre: 0,
   });
   const tenues = useRef(new Set<string>());
 
   /** Un pas, puis une image. */
-  const tour = useEffectEvent((g: CanvasRenderingContext2D, planche: HTMLImageElement, t: number, dt: number) => {
+  const tour = useEffectEvent((g: CanvasRenderingContext2D, planches: Planches, t: number, dt: number) => {
     const l = lui.current;
     if (!calme) for (const f of tenues.current) pousser(f);
     const { but } = l;
@@ -52,28 +56,35 @@ export function useMarche({ decor, calme, eclats, onArrive }: Props) {
         }
       }
     }
+    l.ombre = voile(l.ombre, loupe, calme ? Infinity : dt);
     const [x, y] = l.ou;
     const style = plan.current!.style;
     style.setProperty("--x", x.toFixed(1));
     style.setProperty("--y", y.toFixed(1));
     style.setProperty("--tete", (y - 100 * echelle(decor, y)).toFixed(1));
-    const scene: Scene = { x, y, sens: l.sens, dos: l.dos, pas: l.but && pasDe(l.chemin), eclats };
-    dessiner(g, decor, scene, planche, calme ? 0 : t);
+    const scene: Scene = { ou: l.ou, sens: l.sens, dos: l.dos, pas: l.but && pasDe(l.chemin), restes, neufs, loupe: l.ombre, fixe: calme };
+    dessiner(g, decor, scene, planches, calme ? 0 : t);
   });
 
   useEffect(() => {
     const g = toile.current!.getContext("2d")!;
-    const planche = Object.assign(new Image(), { src: "/img/inspecteur.png" });
+    const ombre = Object.assign(document.createElement("canvas"), { width: decor.largeur, height: HAUTEUR });
+    const planches: Planches = {
+      lui: charger("/img/inspecteur.png"),
+      gens: charger("/img/gens.png"),
+      devant: decor.devant ? charger(decor.devant.image) : null,
+      ombre,
+    };
     const debut = performance.now();
     let avant = debut;
     let id = requestAnimationFrame(function boucle(t) {
       // Un onglet reste derriere longtemps : il reprend ou il en etait, sans bond.
-      tour(g, planche, (t - debut) / 1000, Math.min(0.05, Math.max(0, t - avant) / 1000));
+      tour(g, planches, (t - debut) / 1000, Math.min(0.05, Math.max(0, t - avant) / 1000));
       avant = t;
       id = requestAnimationFrame(boucle);
     });
     return () => cancelAnimationFrame(id);
-  }, []);
+  }, [decor]);
 
   function pousser(fleche: string) {
     const l = lui.current;

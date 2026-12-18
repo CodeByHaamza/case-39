@@ -1,31 +1,55 @@
 /**
- * Les lieux ou l'on marche : leur image, leur sol, et ce qu'on y regarde.
- * Tout est en pixels du decor, 384 par 216. Les lieux qui n'en ont pas encore se fouillent sur le plan.
+ * Les lieux ou l'on marche : leur image, leur sol, ce qu'on y regarde, et qui s'y tient.
+ * Tout est en pixels du decor : 216 de haut, et plus large que l'ecran s'il le faut.
+ * Un lieu ferme au depart n'est pas ici : le navigateur le recevrait avant d'avoir ouvert la porte (src/serveur/decors.ts).
  */
-export const LARGEUR = 384;
+import type { MotsDecor } from "../moteur/affaire";
+
 export const HAUTEUR = 216;
 
 export type Point = readonly [number, number];
+/** x, y, largeur, hauteur. */
+export type Rectangle = readonly [number, number, number, number];
 
-/** Leurs noms et les remarques sont dans textes.ts, sous `promenade`. */
-export type CleRemarque = "poubelles" | "enseigne" | "ardoise";
-export type CleObjet = "porte" | "traces" | CleRemarque;
+/** Le nom des objets, les remarques sur ceux qui ne servent a rien, et la phrase quand il ne reste rien. */
+export type Mots = MotsDecor;
 
-/** Un indice, par sa place dans `contient` ; ou rien d'utile, et l'inspecteur fait une remarque. */
-export type Objet = Pose & ({ cle: Exclude<CleObjet, CleRemarque>; rang: number } | { cle: CleRemarque; rang?: undefined });
+/** De quel cote on regarde : 1 a droite, -1 a gauche. */
+export type Sens = 1 | -1;
 
 interface Pose {
-  /** Ou cliquer : x, y, largeur, hauteur. */
-  zone: readonly [number, number, number, number];
-  /** Ou brille l'etoile d'un indice pas encore ramasse. */
-  eclat?: Point;
-  /** Ou il s'arrete pour le regarder, et de quel cote il se tourne : 1 a droite, -1 a gauche. */
+  /** Ce qu'on voit, jamais ce qu'on y trouve : le navigateur le recoit d'avance. */
+  cle: string;
+  /** Ou cliquer. */
+  zone: Rectangle;
+  /** Ou l'inspecteur s'arrete pour le regarder, et de quel cote il se tourne. */
   pied: Point;
-  sens: 1 | -1;
+  sens: Sens;
+}
+
+/** Rien d'utile : l'inspecteur fait une remarque. */
+type Bricole = Pose & { rang?: undefined; eclat?: undefined; qui?: undefined; ou?: undefined };
+/** Un indice, par sa place dans `contient`, et ou brille son etoile. */
+type Indice = Pose & { rang: number; eclat: Point; qui?: undefined; ou?: undefined };
+/** Un suspect : ou sont ses pieds, et ou il regarde quand personne ne vient. */
+type Suspect = Pose & { qui: string; ou: Point; repos: Sens; rang?: undefined; eclat?: undefined };
+
+export type Objet = Bricole | Indice | Suspect;
+
+/** Une lumiere qui vit. `haut` l'ecrase : une flaque de lumiere est plus large que haute. */
+export interface Lueur {
+  ou: Point;
+  rayon: number;
+  haut?: number;
+  couleur: string;
+  force: number;
+  /** Un neon hoquette une fois de temps en temps. */
+  neon?: true;
 }
 
 export interface Decor {
   image: string;
+  largeur: number;
   /** La ligne de fuite, et la hauteur du sol ou le personnage fait sa vraie taille. */
   fuite: number;
   plein: number;
@@ -36,15 +60,37 @@ export interface Decor {
   arrivee: Point;
   /** De gauche a droite : c'est l'ordre du clavier. */
   objets: readonly Objet[];
+  /** Ce qui cache ceux qui passent derriere : une image de la meme taille, et ou chaque morceau touche le sol. */
+  devant?: { image: string; morceaux: readonly { zone: Rectangle; pied: number }[] };
+  lueurs?: readonly Lueur[];
+  /** La poussiere dans la lumiere. */
+  poussiere?: readonly Rectangle[];
+  /** Il pleut dans tout le decor. */
+  pluie?: true;
+  /** Il pleut derriere cette vitre. */
+  vitre?: Rectangle;
+  /** Une glace, et ou son mur touche le sol. */
+  miroir?: { zone: Rectangle; mur: number };
   /** Les deux paires de semelles, dans la boue : le decor ne les a pas. */
   semelles?: readonly Point[];
-  /** Le milieu d'une enseigne allumee. */
-  neon?: Point;
 }
 
-export const DECORS: Partial<Record<string, Decor>> = {
+/** Ce que le serveur donne d'un lieu dont la porte vient de s'ouvrir. */
+export interface LieuServi {
+  decor: Decor;
+  mots: Mots;
+}
+
+export type LieuOuvert = "salle" | "loge" | "ruelle" | "bureau";
+
+/** Une ampoule, jaune et douce. */
+const LAMPE = "255, 226, 170";
+const NEON = "255, 40, 60";
+
+export const DECORS: Record<LieuOuvert, Decor> = {
   ruelle: {
     image: "/img/ruelle.webp",
+    largeur: 384,
     fuite: 104,
     plein: 197,
     sol: [
@@ -67,6 +113,136 @@ export const DECORS: Partial<Record<string, Decor>> = {
       [193, 177],
       [209, 177],
     ],
-    neon: [278, 42],
+    // L'enseigne bave sur le mur, et dans les flaques.
+    lueurs: [
+      { ou: [278, 42], rayon: 62, couleur: NEON, force: 0.2, neon: true },
+      { ou: [278, 186], rayon: 46, haut: 0.34, couleur: NEON, force: 0.22, neon: true },
+    ],
+    pluie: true,
+  },
+
+  salle: {
+    image: "/img/lieu-salle.webp",
+    largeur: 704,
+    fuite: 92,
+    plein: 200,
+    sol: [
+      [104, 206],
+      [150, 188],
+      [232, 181],
+      [660, 183],
+      [690, 210],
+    ],
+    entree: [336, 204],
+    arrivee: [260, 198],
+    objets: [
+      { cle: "vestiaire", rang: 0, zone: [2, 98, 88, 70], eclat: [43, 112], pied: [114, 204], sens: -1 },
+      { cle: "caisse", rang: 4, zone: [92, 104, 30, 26], eclat: [110, 112], pied: [160, 189], sens: -1 },
+      { cle: "sam", qui: "sam", ou: [136, 172], repos: 1, zone: [123, 98, 28, 28], pied: [172, 189], sens: -1 },
+      { cle: "clara", qui: "clara", ou: [204, 184], repos: -1, zone: [188, 104, 30, 80], pied: [228, 186], sens: -1 },
+      { cle: "horloge", zone: [217, 58, 28, 30], pied: [254, 188], sens: -1 },
+      { cle: "boite", rang: 2, zone: [276, 110, 26, 22], eclat: [290, 119], pied: [270, 184], sens: 1 },
+      { cle: "miles", qui: "miles", ou: [318, 172], repos: -1, zone: [304, 100, 28, 72], pied: [296, 186], sens: 1 },
+      { cle: "rideau", zone: [346, 56, 56, 60], pied: [352, 186], sens: 1 },
+      { cle: "table6", rang: 6, zone: [390, 142, 56, 26], eclat: [424, 151], pied: [376, 205], sens: 1 },
+      { cle: "hautparleur", rang: 1, zone: [404, 6, 46, 34], eclat: [427, 23], pied: [400, 186], sens: 1 },
+      { cle: "photographe", rang: 5, zone: [528, 144, 60, 24], eclat: [564, 149], pied: [512, 205], sens: 1 },
+      { cle: "affiches", zone: [538, 54, 56, 34], pied: [530, 186], sens: 1 },
+      { cle: "programme", rang: 3, zone: [553, 98, 40, 44], eclat: [572, 112], pied: [606, 186], sens: -1 },
+    ],
+    devant: {
+      image: "/img/lieu-salle-devant.webp",
+      morceaux: [
+        { zone: [0, 98, 103, 107], pied: 200 },
+        { zone: [71, 106, 152, 80], pied: 185 },
+        { zone: [232, 91, 72, 79], pied: 171 },
+        { zone: [358, 135, 116, 62], pied: 200 },
+        { zone: [494, 133, 92, 60], pied: 197 },
+        { zone: [622, 140, 82, 69], pied: 214 },
+      ],
+    },
+    lueurs: [
+      { ou: [147, 64], rayon: 30, couleur: LAMPE, force: 0.12 },
+      { ou: [181, 68], rayon: 30, couleur: LAMPE, force: 0.12 },
+      { ou: [272, 76], rayon: 34, couleur: LAMPE, force: 0.14 },
+      { ou: [424, 104], rayon: 70, couleur: NEON, force: 0.1 },
+      { ou: [643, 76], rayon: 46, couleur: LAMPE, force: 0.12 },
+    ],
+    poussiere: [
+      [130, 60, 180, 120],
+      [350, 44, 160, 130],
+      [590, 50, 100, 110],
+    ],
+  },
+
+  loge: {
+    image: "/img/lieu-loge.webp",
+    largeur: 384,
+    fuite: 92,
+    plein: 200,
+    sol: [
+      [44, 208],
+      [82, 171],
+      [306, 171],
+      [322, 208],
+    ],
+    entree: [52, 202],
+    arrivee: [112, 190],
+    objets: [
+      { cle: "affiche", zone: [86, 66, 38, 50], pied: [128, 174], sens: -1 },
+      { cle: "miroir", rang: 2, zone: [140, 80, 78, 54], eclat: [146, 121], pied: [150, 176], sens: 1 },
+      { cle: "sol", rang: 1, zone: [186, 150, 24, 24], eclat: [196, 162], pied: [222, 178], sens: -1 },
+      { cle: "echarpe", zone: [228, 90, 22, 36], pied: [222, 174], sens: 1 },
+      { cle: "etui", rang: 0, zone: [250, 128, 56, 38], eclat: [278, 140], pied: [246, 180], sens: 1 },
+      { cle: "paravent", zone: [315, 103, 54, 88], pied: [304, 186], sens: 1 },
+    ],
+    devant: {
+      image: "/img/lieu-loge-devant.webp",
+      morceaux: [
+        { zone: [315, 103, 54, 89], pied: 192 },
+        { zone: [167, 130, 23, 44], pied: 172 },
+      ],
+    },
+    lueurs: [{ ou: [178, 74], rayon: 58, couleur: LAMPE, force: 0.13 }],
+    poussiere: [[110, 60, 140, 110]],
+    miroir: { zone: [154, 83, 51, 41], mur: 159 },
+  },
+
+  bureau: {
+    image: "/img/lieu-bureau.webp",
+    largeur: 384,
+    fuite: 92,
+    plein: 200,
+    sol: [
+      [24, 208],
+      [62, 171],
+      [340, 186],
+      [348, 208],
+    ],
+    entree: [30, 206],
+    arrivee: [110, 196],
+    objets: [
+      { cle: "note", rang: 2, zone: [78, 82, 30, 34], eclat: [92, 98], pied: [116, 180], sens: -1 },
+      { cle: "clefs", rang: 3, zone: [124, 86, 42, 38], eclat: [146, 100], pied: [128, 183], sens: 1 },
+      { cle: "machine", rang: 0, zone: [184, 112, 28, 30], eclat: [198, 120], pied: [176, 188], sens: 1 },
+      { cle: "victor", qui: "victor", ou: [226, 166], repos: -1, zone: [213, 98, 28, 34], pied: [214, 190], sens: 1 },
+      { cle: "papiers", rang: 1, zone: [214, 133, 44, 20], eclat: [246, 139], pied: [262, 190], sens: -1 },
+      { cle: "cigare", zone: [262, 126, 26, 22], pied: [290, 188], sens: -1 },
+      { cle: "coffre", zone: [290, 118, 40, 48], pied: [280, 190], sens: 1 },
+      { cle: "tableau", zone: [342, 78, 26, 32], pied: [330, 190], sens: 1 },
+    ],
+    devant: {
+      image: "/img/lieu-bureau-devant.webp",
+      morceaux: [
+        { zone: [181, 114, 117, 64], pied: 179 },
+        { zone: [351, 139, 33, 69], pied: 206 },
+      ],
+    },
+    lueurs: [{ ou: [261, 126], rayon: 34, couleur: LAMPE, force: 0.14 }],
+    poussiere: [[60, 70, 190, 130]],
+    vitre: [181, 65, 75, 52],
   },
 };
+
+/** Vrai si le navigateur a deja ce lieu. Sinon, c'est au serveur de le donner. */
+export const estOuvert = (id: string): id is LieuOuvert => Object.hasOwn(DECORS, id);

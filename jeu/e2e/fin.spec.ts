@@ -118,7 +118,7 @@ test("toute l'enquete a l'ecran, de la lettre au rapport, avec un refus et une g
   await expect(etat).toContainText("Now open: The control booth.");
   await ranger(page);
   await fouiller(page, "The control booth");
-  await expect(etat).toContainText(titre(en, "D11"));
+  await expect(etat).toContainText(titre(en, "D12"));
   await trio(5, 6, 9);
   await ranger(page);
 

@@ -130,7 +130,12 @@
     { "id": "loge", "nom": "Arthur's dressing room", "court": "Dressing room", "texte": "One mirror, one bulb, one chair. The door has no lock.", "contient": ["I4", "I5", "I6"] },
     { "id": "ruelle", "nom": "The back alley", "court": "Alley", "texte": "Behind the iron door: a streetlamp, trash cans, mud off the harbor.", "contient": ["I7", "I8"] },
     { "id": "bureau", "nom": "Victor's office", "court": "Office", "texte": "At the end of the hallway. A safe, a typewriter, a smell of cold cigar.", "contient": ["I9", "D6", "D7", "D8"] },
-    { "id": "regie", "nom": "The control booth", "court": "Booth", "texte": "A small door next to the dressing room. Locked.", "texteOuvert": "A small door next to the dressing room. The locksmith has been: it's open.", "ferme": true, "contient": ["I10", "I11", "D11", "D12"] }
+    { "id": "regie", "nom": "The control booth", "court": "Booth", "texte": "A small door next to the dressing room. Locked.", "texteOuvert": "A small door next to the dressing room. The locksmith has been: it's open.", "ferme": true, "contient": ["I10", "I11", "D11", "D12"],
+      "decor": {
+        "objets": { "pupitre": "the music stand", "fils": "the shelf of wire", "platine": "the turntable", "disques": "the records", "pointe": "the paper on the spike", "ampli": "the amplifier" },
+        "remarques": { "fils": "Wire, fuses, a jar of screws. Not one of them in its own box.", "ampli": "It hums when you get close. So do I, some mornings." },
+        "vide": "Nothing else here but the hum."
+      } }
   ],
   "indices": [
     { "id": "I1", "nom": "The coat check", "lieu": "salle", "texte": "Three staff coats, checked at 11:40. Victor Moretti's is soaked, with mud along the hem. Clara Bell's is dry. Miles K.'s is dry." },

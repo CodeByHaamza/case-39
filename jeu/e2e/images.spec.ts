@@ -4,7 +4,7 @@
  * conteneur de Playwright, par `make images`. Apres un changement voulu : `make images-refaire`.
  */
 import { expect, test, type Page } from "@playwright/test";
-import { bureau, en, entrer, fil, FOUILLES, INTERROGATOIRES, JUSQU_A_LA_REGIE, poser, presqueFini, titre, trio } from "./outils";
+import { aller, bureau, en, entrer, fil, FOUILLES, INTERROGATOIRES, JUSQU_A_LA_REGIE, poser, presqueFini, titre, trio } from "./outils";
 
 test.skip(!process.env.IMAGES, "dans le conteneur seulement : make images");
 // Plus petit que d'habitude : ces images vont dans git.
@@ -37,14 +37,51 @@ test("l'enquete : des cartes, des fils prets et des fils valides", async ({ page
   await comparer(page, "enquete");
 });
 
-test("une trouvaille : un objet, puis une confrontation", async ({ page }) => {
-  await poser(page, [...FOUILLES.slice(1), ...INTERROGATOIRES], { fils: [] });
+test("une trouvaille", async ({ page }) => {
   await page.goto("/");
   await entrer(page);
-  await page.getByRole("button", { name: "Search: The main room" }).click();
+  await (await aller(page, "The main room")).getByRole("button", { name: "Look at the coat check" }).press("Enter");
   // Sans animation, la phrase est deja finie : un clic ou Entree passerait a la piece d'apres.
-  await expect(page.getByText("1 / 7")).toBeVisible();
+  await expect(page.getByText("1 / 1")).toBeVisible();
   await comparer(page, "trouvaille");
+});
+
+/** Entre dans un lieu, va devant un objet qui ne sert a rien, et attend que tout soit dessine. */
+async function devant(page: Page, lieu: string, objet: string, dit: string) {
+  await page.goto("/");
+  await entrer(page);
+  const scene = await aller(page, lieu);
+  await scene.getByRole("button", { name: `Look at ${objet}` }).press("Enter");
+  await expect(scene.getByRole("status")).toContainText(dit);
+  await page.waitForLoadState("networkidle");
+  return scene;
+}
+
+test("la salle : Sam, Clara et Miles ont quelque chose a dire", async ({ page }) => {
+  await devant(page, "The main room", "the clock", "It runs right on time.");
+  await comparer(page, "salle");
+});
+
+test("la loge : l'inspecteur est dans la glace", async ({ page }) => {
+  await poser(page, [{ type: "ramasser", lieu: "loge", rang: 2 }]);
+  const scene = await devant(page, "Arthur's dressing room", "the red scarf", "His red scarf.");
+  await scene.getByRole("button", { name: "Look at the dressing table (done)" }).press("Enter");
+  await expect(page.getByRole("dialog", { name: titre(en, "I6") })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await comparer(page, "loge");
+});
+
+test("le bureau de Victor, a la loupe", async ({ page }) => {
+  const scene = await devant(page, "Victor's office", "the ashtray", "Always the same cigar.");
+  await scene.getByRole("button", { name: "Magnifier" }).press("Enter");
+  await expect(scene.getByRole("button", { name: "Magnifier" })).toHaveAttribute("aria-pressed", "true");
+  await comparer(page, "loupe");
+});
+
+test("la regie, une fois ouverte", async ({ page }) => {
+  await poser(page, [...FOUILLES, ...INTERROGATOIRES, trio(1, 2, 4)]);
+  await devant(page, "The control booth", "the amplifier", "It hums when you get close.");
+  await comparer(page, "regie");
 });
 
 /** Entre dans la ruelle, ou il reste la porte a voir. */
@@ -104,6 +141,11 @@ test.describe("sur un telephone", () => {
   test("la ruelle", async ({ page }) => {
     await ruelle(page);
     await comparer(page, "telephone-ruelle");
+  });
+
+  test("la salle", async ({ page }) => {
+    await devant(page, "The main room", "the clock", "It runs right on time.");
+    await comparer(page, "telephone-salle");
   });
 
   test("l'enquete, puis le tableau", async ({ page }) => {

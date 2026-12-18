@@ -78,17 +78,41 @@ export async function ranger(page: Page) {
   await expect(trouvaille).toHaveCount(0);
 }
 
-/** Fouille un lieu. Dans la ruelle, il faut aller chercher les objets un par un. */
-export async function fouiller(page: Page, lieu: string) {
+/** Ce qu'on regarde dans chaque lieu pour tout y trouver, dans l'ordre ou l'affaire le range. */
+const OBJETS: Record<string, string[]> = {
+  "The main room": [
+    "the coat check",
+    "the speaker",
+    "the box on the piano",
+    "the program",
+    "the cash register",
+    "the photographer's table",
+    "table 6",
+  ],
+  "Arthur's dressing room": ["the saxophone case", "the floor, under the table", "the dressing table"],
+  "The back alley": ["the iron door", "the mud under the streetlamp"],
+  "Victor's office": ["the typewriter", "the papers on the desk", "the note on the wall", "the key board"],
+  "The control booth": ["the turntable", "the records", "the music stand", "the paper on the spike"],
+};
+
+/** Ouvre un lieu, et rend sa fenetre. */
+export async function aller(page: Page, lieu: string): Promise<Locator> {
   await page.getByRole("button", { name: `Search: ${lieu}` }).click();
-  if (lieu !== "The back alley") return ranger(page);
-  const ruelle = page.getByRole("dialog", { name: lieu });
-  for (const objet of ["the mud under the streetlamp", "the iron door"]) {
-    await ruelle.getByRole("button", { name: `Look at ${objet}` }).click();
+  const scene = page.getByRole("dialog", { name: lieu });
+  await expect(scene).toBeVisible();
+  return scene;
+}
+
+/** Fouille un lieu : on va chercher ses objets un par un (tous, ou ceux-la), puis on ressort. */
+export async function fouiller(page: Page, lieu: string, objets = OBJETS[lieu]) {
+  const scene = await aller(page, lieu);
+  for (const objet of objets) {
+    // Au clavier : dans la grande salle, tout n'est pas a l'ecran en meme temps.
+    await scene.getByRole("button", { name: `Look at ${objet}` }).press("Enter");
     await ranger(page);
   }
-  await ruelle.getByRole("button", { name: "Leave" }).click();
-  await expect(ruelle).toHaveCount(0);
+  await scene.getByRole("button", { name: "Leave" }).click();
+  await expect(scene).toHaveCount(0);
 }
 
 /** La langue se change dans les reglages : le bureau, puis les cigarettes. */

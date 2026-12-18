@@ -8,7 +8,7 @@ Comment le jeu est fait, et pourquoi. Pour le lancer, le configurer ou le publie
 |---|---|---|
 | L'affaire | un fichier JSON par langue, dans `affaire/` | l'affaire 2 ne doit demander aucun code |
 | Les règles | TypeScript pur, dans `jeu/src/moteur/` | pas d'écran ni de réseau dedans : tout se teste en quelques secondes |
-| Le serveur | trois routes Next.js, dans `jeu/src/serveur/` et `jeu/src/app/api/` | lui seul lit l'affaire, donc la solution |
+| Le serveur | quatre routes Next.js, dans `jeu/src/serveur/` et `jeu/src/app/api/` | lui seul lit l'affaire, donc la solution |
 | L'écran | React et `@xyflow/react`, dans `jeu/src/ecran/` | le tableau en liège est un graphe à l'écran |
 | La partie | une sauvegarde signée, gardée par le navigateur | pas de base de données, pas de compte |
 | Le son | Web Audio API | la pluie est calculée, il n'y a aucun fichier |
@@ -25,6 +25,7 @@ Comment le jeu est fait, et pourquoi. Pour le lancer, le configurer ou le publie
 |---|---|
 | `POST /api/partie` | ouvre, reprend ou joue une partie |
 | `POST /api/document` | rend l'image d'un document, si le joueur le tient |
+| `POST /api/lieu` | rend le décor de la régie et ses mots, si la porte est ouverte |
 | `GET /api/sante` | 200 si l'affaire se lit et si le secret est là, 503 sinon |
 
 ## La sauvegarde
@@ -39,7 +40,7 @@ v1.<les actions, en base64url>.<signature HMAC-SHA256>
 
 ## Ce qu'il ne faut pas rater
 
-1. **Le navigateur ne reçoit jamais ce qui n'est pas trouvé.** Ni carte, ni lien, ni ce que cache un suspect, ni la scène de la fin avant l'accusation. Sinon, F12 donne la solution. Un test cherche ces textes dans la vue de toutes les parties possibles.
+1. **Le navigateur ne reçoit jamais ce qui n'est pas trouvé.** Ni carte, ni lien, ni ce que cache un suspect, ni la scène de la fin avant l'accusation. Sinon, F12 donne la solution. Un test cherche ces textes dans la vue de toutes les parties possibles. Un lieu fermé suit la même règle : ni son image ni ses mots ne sont dans le code du navigateur.
 2. **Un trio refusé ne dit pas quel fil est faux**, ni combien.
 3. **Une affaire est un fichier**, séparé du moteur.
 4. **On n'accuse qu'une fois.** Après, le serveur refuse toute autre action.
@@ -51,7 +52,7 @@ v1.<les actions, en base64url>.<signature HMAC-SHA256>
 | Écran | Fichiers |
 |---|---|
 | Le bureau et les réglages | `Bureau`, `Cigarettes`, `reglages`, `pluie` |
-| Un lieu où l'on marche | `Promenade`, `useMarche`, `marche`, `dessin`, `decors` |
+| Un lieu où l'on marche | `Promenade`, `Loupe`, `useMarche`, `marche`, `vivant`, `dessin`, `ambiance`, `decors` |
 | L'enquête | `Panneau`, `Club`, `Tableau`, `Pile`, `Lecture`, `ChoixFil` |
 | Une pièce trouvée | `Trouvaille`, `Fiche`, `Photo` |
 | Le face-à-face | `Dialogue`, `Boite`, `Portrait`, `useRepliques`, `replique` |
@@ -60,12 +61,17 @@ v1.<les actions, en base64url>.<signature HMAC-SHA256>
 
 ### Marcher dans un lieu
 
-Un clic au sol, et l'inspecteur y va. Un clic sur un objet, et il va le voir. Un double clic, et il y est. Au clavier, les flèches le font marcher et Tab passe d'un objet à l'autre.
+Un clic au sol, et l'inspecteur y va. Un clic sur un objet, et il va le voir. Un clic sur un suspect, et il va lui parler. Un double clic, et il y est. Au clavier, les flèches le font marcher et Tab passe d'un objet à l'autre.
 
-- **`decors.ts` décrit le lieu**, en pixels de l'image (384 sur 216) : le sol, les objets, où s'arrêter devant chacun. Un lieu sans décor se fouille encore d'un coup, sur le plan. Un test vérifie que chaque objet de l'affaire est dans le décor, sur le sol, et assez grand pour un doigt.
+- **`decors.ts` décrit les lieux**, en pixels de l'image : le sol, les objets, les suspects, où s'arrêter devant chacun. Ils font tous 216 de haut. La salle fait 704 de large, donc elle défile avec l'inspecteur. Un test vérifie que chaque objet de l'affaire est dans le décor, sur le sol, et assez grand pour un doigt.
+- **La régie reste sur le serveur.** Son décor est dans `jeu/src/serveur/decors.ts`, ses mots dans l'affaire (`lieux[].decor`), ses images dans `jeu/documents/`. Le navigateur la demande à `/api/lieu` quand le joueur y entre.
+- **Le nom d'un objet dit ce qu'on voit, pas ce qu'on y trouve.** Le navigateur reçoit « le sol, sous la table » dès le départ : l'indice, lui, n'a ni nom ni image avant d'être ramassé.
 - **Le sol n'a pas de creux**, donc une ligne droite n'en sort jamais : il n'y a pas de chemin à calculer.
 - **La profondeur :** au fond, il est plus petit et avance moins vite à l'écran. `marche.ts` fait ce calcul.
 - **Ses pieds ne glissent pas :** l'image du pas dépend de la distance parcourue, pas de l'heure. La planche (`jeu/public/img/inspecteur.png`) sort de `python style/sources/encre/inspecteur.py`.
+- **Il passe derrière les meubles.** Chaque décor a une deuxième image avec ce qui est devant (le bar, les tables, le bureau). `dessin.ts` range tout du fond vers nous, selon l'endroit où chacun touche le sol.
+- **Les suspects suivent tous la même règle :** ils tournent la tête quand il est près, et une bulle dit s'ils ont du nouveau. Rien ne met quelqu'un à part.
+- **Un indice ne luit qu'un instant, toutes les six secondes.** La loupe les montre tous : L enfoncée, ou le bouton (un appui long, ou un clic pour la laisser ouverte). Sans les mouvements, les étoiles restent allumées.
 - **Un objet est désigné par son rang dans le lieu**, jamais par sa carte : la vue dit « il y a deux choses ici, tu en tiens une », et rien sur l'autre.
 
 Le tableau (React Flow) se charge à part, pendant que le joueur est au bureau : la première page pèse 156 Ko de JavaScript compressé au lieu de 236.
@@ -79,7 +85,7 @@ Tous les mots de l'écran sont dans `textes.ts`. Le français doit avoir exactem
 | L'affaire | `atelier/verifier.py` | elle se résout dans tous les ordres, avec un seul coupable, dans les deux langues |
 | Les règles | `jeu/tests/` | le moteur et le vérificateur disent la même chose, dans toutes les parties possibles |
 | Les fuites | `jeu/tests/vue.test.ts`, `secrets.ts` | rien de pas trouvé ne sort du serveur |
-| L'allure | `jeu/e2e/images/` | onze écrans n'ont pas bougé sans qu'on le veuille |
+| L'allure | `jeu/e2e/images/` | seize écrans n'ont pas bougé sans qu'on le veuille |
 | Le jeu entier | `jeu/e2e/` | une vraie partie, dans un vrai navigateur, à la souris, au clavier et au doigt |
 
 C'est la meilleure chose à raconter en entretien : **une affaire qui ne se résout pas ne part pas en ligne.**
@@ -101,7 +107,7 @@ Le plan d'origine mettait les parties dans Neo4j, derrière une API NestJS. **Ma
 | Reprendre sur un autre appareil | oui, avec un compte | non |
 | Empêcher d'accuser deux fois | oui | non |
 
-NestJS n'apporterait rien ici : les trois routes tiennent dans Next.
+NestJS n'apporterait rien ici : les quatre routes tiennent dans Next.
 
 Là où Neo4j a du sens, c'est **pour l'affaire elle-même** : ranger qui dit être où et quand, et laisser le graphe trouver les contradictions. Ce serait un outil d'atelier, à côté de `verifier.py`, et une belle démonstration pour le portfolio. Le jeu n'en dépendrait pas.
 

@@ -41,6 +41,12 @@
   min-height: 0;
 }
 
+/* La place du tableau, le temps qu'il arrive : la couleur du liege (tableau.module.css). */
+.place {
+  flex: 1;
+  background: #6b4f33;
+}
+
 .bandeau {
   composes: sobre from "./commun.module.css";
   min-height: 2.6rem;

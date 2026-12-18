@@ -32,6 +32,15 @@ export interface Personnage {
   };
 }
 
+/** Ce qu'on dit des objets d'un lieu ou l'on marche, par leur nom dans le decor. */
+export interface MotsDecor {
+  objets: Record<string, string>;
+  /** Ce que dit l'inspecteur devant un objet qui n'est pas un indice. */
+  remarques: Record<string, string>;
+  /** Quand il ne reste rien a trouver. */
+  vide: string;
+}
+
 export interface Lieu {
   id: string;
   nom: string;
@@ -41,6 +50,8 @@ export interface Lieu {
   ferme?: boolean;
   /** Ce qu'on en dit une fois la porte ouverte. */
   texteOuvert?: string;
+  /** Les mots de son decor, pour un lieu ferme : le serveur ne les donne qu'une fois la porte ouverte. */
+  decor?: MotsDecor;
   contient: string[];
 }
 

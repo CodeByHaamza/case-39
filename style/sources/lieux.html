@@ -1,0 +1,244 @@
+<!doctype html><meta charset=utf-8><body style="margin:0;background:#000"><canvas id=c></canvas>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js"}}</script>
+<script type=module>
+// Les quatre lieux interieurs, en 3D : lieux.html#salle, #loge, #bureau, #regie. Rendus et passes en pixels par lieux.py.
+// Une seule regle de perspective : la camera est droite, a 1,89 m ; la ligne de fuite est a y=92, et un homme de 1,75 m
+// fait 100 pixels quand ses pieds sont a y=200. Ce sont `fuite` et `plein` de jeu/src/ecran/decors.ts.
+import * as T from "three";
+const lieu=location.hash.slice(1), FUITE=92, PLEIN=200, PX=100/1.75, OEIL=(PLEIN-FUITE)/PX, K=5;
+const L={salle:704}[lieu]??384, GAUCHE={salle:64}[lieu]??0, H=216, F={salle:330,loge:270,bureau:285,regie:260}[lieu]; // F : plus c'est grand, moins ca fuit
+const Z0=F/PX;                                   // a cette distance, il fait sa vraie taille
+const d=e=>Z0/e;                                 // la distance ou il fait e fois sa taille
+c.width=L*K;c.height=H*K;
+const R=new T.WebGLRenderer({canvas:c,antialias:true,preserveDrawingBuffer:true});R.setSize(L*K,H*K,false);
+R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.15;
+const S=new T.Scene();S.background=new T.Color(0x08080a);
+const LV=L-GAUCHE,cam=new T.PerspectiveCamera(2*Math.atan(H/2/F)*180/Math.PI,LV/H,.1,80);cam.position.set(0,OEIL,0);
+cam.setViewOffset(LV*K,H*K,-GAUCHE*K,(H/2-FUITE)*K,L*K,H*K);
+let seed=39;const r=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const M=(col,o={})=>new T.MeshStandardMaterial({color:col,roughness:.82,...o}), V=(col,f=1)=>new T.MeshBasicMaterial({color:new T.Color(col).multiplyScalar(f),toneMapped:false});
+// x a droite, y en haut, z : la distance devant la camera (toujours positive)
+let dans=S;const pose=(m,x,y,z)=>{m.position.set(x,y,-z);m.castShadow=m.receiveShadow=true;dans.add(m);return m};
+const boite=(l,h,p,m,x,y,z)=>pose(new T.Mesh(new T.BoxGeometry(l,h,p),m),x,y+h/2,z);
+const cyl=(a,b,h,m,x,y,z,n=24)=>pose(new T.Mesh(new T.CylinderGeometry(a,b,h,n),m),x,y+h/2,z);
+const boule=(a,m,x,y,z)=>pose(new T.Mesh(new T.SphereGeometry(a,20,14),m),x,y,z);
+/** Un fil, un tuyau : il passe par ces points. */
+const fil=(pts,m,a=.018)=>{const t=new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts.map(([x,y,z])=>new T.Vector3(x,y,-z)),false,'catmullrom',.15),80,a,6),m);t.castShadow=true;dans.add(t);return t};
+const groupe=(x,z,ry=0,f)=>{const g=new T.Group();g.position.set(x,0,-z);g.rotation.y=ry;const avant=dans;avant.add(g);dans=g;f();dans=avant;return g};
+const peint=(l,h,f)=>{const k=document.createElement('canvas');k.width=l;k.height=h;f(k.getContext('2d'),l,h);const t=new T.CanvasTexture(k);t.anisotropy=8;t.colorSpace=T.SRGBColorSpace;return t};
+const repete=(t,x,y)=>{t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(x,y);return t};
+const panneau=(l,h,t,x,y,z,o={})=>{const m=pose(new T.Mesh(new T.PlaneGeometry(l,h),new T.MeshStandardMaterial({map:t,roughness:.85,...o})),x,y+h/2,z);m.castShadow=false;return m};
+const planches=(l,h,n,v=70,e=34)=>peint(l,h,(g)=>{for(let j=0;j<n;j++){const a=v+r()*e|0;g.fillStyle=`rgb(${a},${a*.96|0},${a*.92|0})`;g.fillRect(0,j*h/n,l,h/n-2);g.fillStyle='#0d0c0c';g.fillRect(0,(j+1)*h/n-2,l,2);const x=r()*l;g.fillRect(x,j*h/n,3,h/n);g.fillStyle='rgba(0,0,0,.14)';for(let i=0;i<5;i++)g.fillRect(0,j*h/n+r()*h/n,l,1)}});
+const damier=(n,m,a,b)=>peint(n*32,m*32,g=>{for(let i=0;i<n;i++)for(let j=0;j<m;j++){g.fillStyle=(i+j)%2?a:b;g.fillRect(i*32,j*32,32,32)}});
+const rayures=(a,b,c2,n=14)=>peint(1024,512,(g,l,h)=>{g.fillStyle=a;g.fillRect(0,0,l,h);for(let i=0;i<n;i++){const x=i*l/n;g.fillStyle=b;g.fillRect(x,0,l/n*.45,h);g.fillStyle=c2;g.fillRect(x+l/n*.2,0,3,h)}});
+
+// une lampe qui eclaire vers le bas, avec son ombre
+const spot=(x,y,z,tx,ty,tz,force,angle=.7,flou=.6,col=0xfff0d4)=>{const s=new T.SpotLight(col,force,40,angle,flou,1.6);s.position.set(x,y,-z);s.target.position.set(tx,ty,-tz);s.castShadow=true;s.shadow.mapSize.set(2048,2048);s.shadow.bias=-.0006;S.add(s,s.target);return s};
+const point=(x,y,z,force,porte=9,col=0xfff0d4,ombre=false)=>{const p=new T.PointLight(col,force,porte,1.7);p.position.set(x,y,-z);p.castShadow=ombre;if(ombre){p.shadow.mapSize.set(1024,1024);p.shadow.bias=-.004}S.add(p);return p};
+const faisceau=(x,y,z,h,rayon,force=1)=>{const m=new T.ShaderMaterial({transparent:true,depthWrite:false,side:T.DoubleSide,blending:T.AdditiveBlending,vertexShader:'varying vec3 p;varying vec3 n;varying vec3 v;void main(){p=position;vec4 q=modelViewMatrix*vec4(position,1.);v=-q.xyz;n=normalMatrix*normal;gl_Position=projectionMatrix*q;}',fragmentShader:`varying vec3 p;varying vec3 n;varying vec3 v;void main(){float h=(p.y+${(h/2).toFixed(2)})/${h.toFixed(2)};float f=pow(abs(dot(normalize(n),normalize(v))),1.5);gl_FragColor=vec4(vec3(1.,.97,.88)*f*(.03+.26*h*h)*${force.toFixed(2)},1.);}`});const k=new T.Mesh(new T.ConeGeometry(rayon,h,48,1,true),m);k.position.set(x,y-h/2,-z);k.userData.cache=1;S.add(k)};
+
+/** La piece : le mur du fond a `fond`, large de `l`, les cotes, le sol et le plafond. */
+function piece({l,h,fond,mur,bas,sol,plafond=0x1c1b1e,solO={}}){
+  const z0=.9,p=fond-z0,zc=(fond+z0)/2;
+  const f=panneau(l,h,mur,0,0,fond);
+  for(const s of [-1,1]){const t=mur.clone();t.needsUpdate=true;t.repeat.set((mur.repeat.x||1)*p/l,mur.repeat.y||1);const m=pose(new T.Mesh(new T.PlaneGeometry(p,h,10,4),new T.MeshStandardMaterial({map:t,roughness:.85})),s*l/2,h/2,zc);m.rotation.y=-s*Math.PI/2;m.castShadow=false}
+  const s=pose(new T.Mesh(new T.PlaneGeometry(l,p,10,10),new T.MeshStandardMaterial({map:sol,roughness:.55,...solO})),0,0,zc);s.rotation.x=-Math.PI/2;s.castShadow=false;
+  const t=pose(new T.Mesh(new T.PlaneGeometry(l,p,10,10),M(plafond)),0,h,zc);t.rotation.x=Math.PI/2;t.castShadow=false;
+  if(bas){boite(l,bas.h,.06,bas.m,0,0,fond-.03);boite(l,.05,.1,bas.m,0,bas.h,fond-.05);for(const c2 of [-1,1]){boite(.06,bas.h,p,bas.m,c2*(l/2-.03),0,zc);boite(.1,.05,p,bas.m,c2*(l/2-.05),bas.h,zc)}}
+  boite(l,.14,.1,bas?bas.m:M(0x2c2a2b),0,h-.14,fond-.05);
+  return f;
+}
+// Ce qui peut passer devant l'inspecteur : un nom, et sa hauteur au sol. Chacun a sa passe.
+const devant={};const couche=(nom,z,f)=>{const g=new T.Group();g.userData.couche=nom;const avant=dans;avant.add(g);dans=g;f();dans=avant;devant[nom]={g,y:FUITE+OEIL*F/z}};
+const ampoule=(x,y,z,a=.05,f=1)=>{const b=boule(a,V(0xfffbe8,f),x,y,z);b.castShadow=false;return b};
+const noir=M(0x141316,{roughness:.3}),bois=M(0x5b5148),fonce=M(0x37312d),clair=M(0xd9d2c4),laiton=M(0xb3a682,{metalness:.5,roughness:.35}),fer=M(0x2a2a2e,{metalness:.4,roughness:.5}),papier=M(0xf1ebdb),rouge=M(0xc00f22,{emissive:0x4a020c}),velours=M(0x9d0d1d,{roughness:.95,emissive:0x2c0208});
+const chaise=(x,z,ry,m=bois,assise=.46)=>groupe(x,z,ry,()=>{boite(.5,.06,.46,m,0,assise-.06,0);for(const a of [-1,1])for(const b of [-1,1])boite(.055,assise-.06,.055,m,a*.21,0,b*.19);for(const a of [-1,1])boite(.055,.54,.055,m,a*.21,assise,.2);boite(.48,.13,.045,m,0,assise+.43,.2);boite(.46,.07,.04,m,0,assise+.2,.2)});
+const bouteille=(x,y,z,h=.28,m=noir,a=.04)=>{cyl(a,a,h*.62,m,x,y,z,10);cyl(a*.35,a,h*.16,m,x,y+h*.62,z,10);cyl(a*.35,a*.35,h*.22,m,x,y+h*.78,z,10)};
+
+const SCENES={
+loge(){
+  // L'envers du decor : on regarde le mur du miroir, la porte du couloir est a gauche.
+  const fond=d(.62),l=6.6,x0=-.35;
+  piece({l,h:3.05,fond,mur:repete(rayures('#59544f','#67615a','#403c3a'),1.5,1),bas:{h:.95,m:M(0x4a423c)},sol:repete(planches(1024,512,9,78,30),1,1.5)});
+  // la coiffeuse, ouverte dessous
+  const T0=fond-.36;
+  boite(2.1,.06,.62,bois,x0,.74,T0);boite(2.1,.14,.04,fonce,x0,.6,T0-.27);
+  for(const s of [-1,1]){boite(.4,.74,.55,fonce,x0+s*.84,0,T0);for(const y of [.1,.3,.5]){boite(.34,.15,.02,bois,x0+s*.84,y,T0-.28);boule(.02,laiton,x0+s*.84,y+.08,T0-.3)}}
+  // le miroir : la vraie piece, retournee, se fait a l'ecran
+  boite(1.5,1.24,.06,fonce,x0,.93,fond-.04);boite(1.4,1.14,.02,laiton,x0,.98,fond-.075);
+  panneau(1.32,1.06,peint(660,530,(g,w,h)=>{const a=g.createLinearGradient(0,0,w,h);a.addColorStop(0,'#8d8f92');a.addColorStop(.5,'#4b4c50');a.addColorStop(1,'#232327');g.fillStyle=a;g.fillRect(0,0,w,h);g.fillStyle='#16161a';g.fillRect(0,h*.82,w,h*.18);g.fillStyle='#3a3a3f';g.fillRect(w*.07,h*.2,w*.13,h*.64);g.fillStyle='rgba(255,255,255,.16)';g.beginPath();g.moveTo(w*.55,0);g.lineTo(w*.72,0);g.lineTo(w*.38,h);g.lineTo(w*.21,h);g.fill();g.beginPath();g.moveTo(w*.78,0);g.lineTo(w*.82,0);g.lineTo(w*.48,h);g.lineTo(w*.44,h);g.fill()}),x0,1.02,fond-.09,{roughness:.2,emissive:0x2a2a2e});
+  // debout, les flacons ; rien n'a verse
+  for(const [x,h,m,a] of [[-.86,.2,clair,.04],[-.72,.27,noir,.035],[-.6,.14,laiton,.05],[.62,.24,clair,.035],[.74,.3,noir,.04],[.9,.17,laiton,.05]])bouteille(x0+x,.8,T0+.06,h,m,a);
+  boite(.3,.02,.2,papier,x0-.2,.8,T0-.1).rotation.y=.2;boite(.16,.05,.07,fonce,x0+.3,.8,T0-.12).rotation.y=-.3;
+  // une seule ampoule, au-dessus du miroir
+  fil([[x0,3.05,fond-.7],[x0,2.56,fond-.7]],noir,.014);cyl(.035,.06,.12,noir,x0,2.46,fond-.7,12);{const a=pose(new T.Mesh(new T.ConeGeometry(.25,.16,28,1,true),M(0x2e2d31,{side:T.DoubleSide})),x0,2.47,fond-.7);a.castShadow=false}ampoule(x0,2.37,fond-.7,.08);
+  point(x0,2.2,fond-1.0,8.5,9,0xfff0d4,true);point(x0+.5,.7,fond-2.2,2.6,4.5);point(2.2,1.9,fond-1.8,3.4,4.5);point(1.9,1.6,d(1.12),4.2,4);
+  // la perle, sous la coiffeuse
+  boule(.04,V(0xff1a30),x0+.46,.04,T0-.2).castShadow=false;
+  // l'etui, ferme, sur son banc
+  const ex=2.18,ez=fond-.7;boite(1.3,.06,.44,bois,ex,.4,ez);for(const s of [-1,1])boite(.06,.4,.38,bois,ex+s*.54,0,ez);
+  groupe(ex,ez,-.06,()=>{const m=M(0x6e655b,{roughness:.6});const e=pose(new T.Mesh(new T.ExtrudeGeometry((()=>{const s=new T.Shape();s.moveTo(-.56,.02);s.quadraticCurveTo(-.6,.36,-.36,.38);s.lineTo(.34,.24);s.quadraticCurveTo(.56,.2,.56,.1);s.quadraticCurveTo(.56,0,.46,0);s.lineTo(-.46,0);s.quadraticCurveTo(-.56,0,-.56,.02);return s})(),{depth:.24,bevelEnabled:true,bevelSize:.02,bevelThickness:.02}),m),0,.48,0);e.position.z=-.06;boite(.07,.07,.02,laiton,-.3,.58,-.2);boite(.07,.07,.02,laiton,.24,.56,-.2);boite(.2,.03,.04,noir,0,.68,-.2)});
+  // l'echarpe rouge, a son clou
+  boule(.03,laiton,1.26,1.86,fond-.06);{const s=new T.Shape();s.moveTo(-.02,1.86);s.quadraticCurveTo(-.13,1.6,-.12,1.14);s.lineTo(0,1.12);s.lineTo(.02,1.5);s.lineTo(.04,1.0);s.lineTo(.17,1.02);s.quadraticCurveTo(.15,1.6,.04,1.86);const e=pose(new T.Mesh(new T.ExtrudeGeometry(s,{depth:.04,bevelEnabled:false}),rouge),1.26,0,fond-.08)}
+  // au mur, l'affiche de la maison ; des tringles et des costumes
+  panneau(.84,1.16,peint(420,580,(g,w,h)=>{g.fillStyle='#cfc7b6';g.fillRect(0,0,w,h);g.strokeStyle='#17140f';g.lineWidth=16;g.strokeRect(20,20,w-40,h-40);g.fillStyle='#17140f';g.font='900 74px "Limelight","Arial Black"';g.textAlign='center';g.fillText('VANCE',w/2,124);g.lineWidth=34;g.lineCap='round';g.beginPath();g.moveTo(w*.62,180);g.quadraticCurveTo(w*.56,h*.6,w*.5,h*.72);g.quadraticCurveTo(w*.36,h*.88,w*.28,h*.66);g.stroke();g.beginPath();g.ellipse(w*.27,h*.6,52,30,-.4,0,7);g.fill()}),-2.36,1.36,fond-.05);
+  boite(.94,.05,.03,fonce,-2.36,2.52,fond-.05);boite(.94,.05,.03,fonce,-2.36,1.31,fond-.05);
+  // le paravent, a droite, vers nous
+  couche('paravent',d(.93),()=>{for(const [i,a] of [[0,.5],[1,-.5],[2,.5]]){const p=groupe(2.5+i*.42,d(.93)-(i%2?.0:.0),a,()=>{boite(.5,1.62,.03,fonce,0,.06,0);panneau(.4,1.46,rayures('#8a8278','#79716a','#5c5650',6),0,.13,.02);panneau(.4,1.46,rayures('#8a8278','#79716a','#5c5650',6),0,.13,-.03).rotation.y=0})}});
+  // la porte du couloir, sans serrure
+  groupe(-l/2+.05,d(.82),Math.PI/2,()=>{boite(1.02,2.16,.06,fonce,0,0,0);boite(.86,2.04,.05,bois,0,0,.04);for(const y of [.2,1.1]){boite(.62,.72,.02,fonce,0,y,.07);boite(.54,.64,.02,bois,0,y+.04,.08)}boule(.045,laiton,.32,1.02,.12)});
+  // la chaise, face au miroir
+  couche('chaise',T0-.88,()=>chaise(x0+.04,T0-.88,Math.PI,M(0x7a6c5e)));
+  // un tapis
+  const t=pose(new T.Mesh(new T.CircleGeometry(1.25,48),new T.MeshStandardMaterial({map:peint(256,256,(g,w)=>{g.fillStyle='#57504b';g.fillRect(0,0,w,w);for(const [a,c2] of [[118,'#2f2b2a'],[104,'#857b6f'],[92,'#4a4440'],[40,'#857b6f'],[32,'#2f2b2a']]){g.fillStyle=c2;g.beginPath();g.arc(128,128,a,0,7);g.fill()}}),roughness:1})),x0,.012,T0-1.5);t.rotation.x=-Math.PI/2;t.castShadow=false;t.scale.y=.72;
+  S.add(new T.HemisphereLight(0x9aa0ad,0x1a1a1c,.34));
+},
+bureau(){
+  const fond=d(.62),l=7.4;
+  piece({l,h:3.15,fond,mur:repete(rayures('#5d5852','#67615b','#454140',10),1.4,1),bas:{h:1.02,m:M(0x3f3731)},sol:repete(planches(1024,512,9,66,24),1,1.5)});
+  // la fenetre sur la ruelle, et ses lames
+  const fx=.72,fw=2.06;
+  boite(fw+.2,1.62,.1,fonce,fx,1.12,fond-.05);panneau(fw,1.44,peint(512,400,(g,w,h)=>{const a=g.createLinearGradient(0,0,0,h);a.addColorStop(0,'#2b2c34');a.addColorStop(1,'#8d8f96');g.fillStyle=a;g.fillRect(0,0,w,h);g.fillStyle='#15151a';for(let i=0;i<7;i++){const b=40+r()*60;g.fillRect(i*76,h-120-r()*130,b,400)}g.fillStyle='#fff6da';g.beginPath();g.arc(w*.7,h*.6,34,0,7);g.fill()}),fx,1.21,fond-.11,{emissive:0xffffff,emissiveMap:null,emissiveIntensity:.18});
+  for(let i=0;i<13;i++){const b=boite(fw+.04,.055,.05,M(0x8d857a),fx,1.24+i*.108,fond-.18);b.rotation.x=.5}
+  boite(fw+.3,.1,.14,bois,fx,2.66,fond-.16);boite(fw+.3,.06,.22,bois,fx,1.06,fond-.12);fil([[fx+.8,2.6,fond-.26],[fx+.8,1.5,fond-.26]],clair,.008);
+  // la lumiere de la ruelle passe entre les lames, jusqu'au plancher
+  const rue=new T.SpotLight(0xe8ecff,170,30,.42,.25,1.2);rue.position.set(fx+1.5,3.0,-fond-2.6);rue.target.position.set(fx-1.5,0,-d(.95));S.add(rue,rue.target);
+  {const g=document.createElement('canvas');g.width=g.height=256;const x=g.getContext('2d');x.fillStyle='#000';x.fillRect(0,0,256,256);x.fillStyle='#fff';for(let i=0;i<11;i++)x.fillRect(46,30+i*19,164,9);rue.castShadow=false;const t=new T.CanvasTexture(g);t.colorSpace=T.SRGBColorSpace;rue.map=t;rue.castShadow=true;rue.shadow.camera.near=4.4;rue.shadow.mapSize.set(1024,1024)}
+  // le bureau de Victor, la lampe, la machine, le contrat
+  const bx=1.02,bz=d(.755);
+  couche('bureau',bz-.42,()=>{
+    boite(2.5,.07,.95,bois,bx,.72,bz);boite(2.4,.1,.04,fonce,bx,.62,bz-.43);for(const s of [-1,1]){boite(.56,.72,.82,fonce,bx+s*.9,0,bz);for(const y of [.08,.3,.5])boite(.46,.17,.02,bois,bx+s*.9,y,bz-.42)}boite(1.3,.56,.03,fonce,bx,.08,bz-.3);
+    groupe(bx-.86,bz-.04,.16,()=>{const m=M(0x2a292d,{roughness:.35});boite(.5,.1,.44,m,0,.79,0);boite(.44,.16,.2,m,0,.87,-.1);const k=boite(.44,.03,.22,M(0x3a393d),0,.88,.13);k.rotation.x=.3;for(let j=0;j<3;j++)for(let i=0;i<9;i++)cyl(.016,.016,.02,clair,-.18+i*.045,.9+(2-j)*.018,.07+j*.06,8);cyl(.035,.035,.56,noir,0,0,0,12).visible=false;const ro=pose(new T.Mesh(new T.CylinderGeometry(.04,.04,.58,14),M(0x55545a)),0,1.07,.12);ro.position.z=-.12;ro.rotation.z=Math.PI/2;boite(.3,.28,.012,papier,0,1.08,.14).position.z=-.14});
+    groupe(bx+.12,bz-.16,-.1,()=>{boite(.34,.012,.46,papier,0,.79,0);boite(.34,.012,.46,papier,.05,.8,.02).rotation.y=.14;boite(.22,.014,.02,noir,0,.815,-.1);boite(.22,.014,.02,noir,0,.815,-.02);boite(.05,.016,.05,rouge,.1,.815,.14)});
+    cyl(.13,.15,.04,laiton,bx+.62,.79,bz+.2);cyl(.016,.016,.34,laiton,bx+.62,.8,bz+.2,10);const ab=pose(new T.Mesh(new T.CapsuleGeometry(.075,.28,8,16),M(0x33443c,{emissive:0x0c120e,roughness:.25})),bx+.62,1.16,bz+.14);ab.rotation.z=Math.PI/2;
+    cyl(.13,.11,.05,M(0x8f9296,{roughness:.2}),bx+.92,.79,bz-.16);const ci=pose(new T.Mesh(new T.CylinderGeometry(.026,.02,.2,10),M(0x4d3a2c)),bx+.98,.86,bz-.18);ci.rotation.z=1.2;boule(.026,V(0xff2a38),bx+.88,.895,bz-.18).castShadow=false;
+  });
+  spot(bx+.62,1.12,bz+.05,bx+.5,.7,bz-.12,11,1.2,.9);point(bx+.5,1.35,bz-.3,2.2,4);point(bx-.1,1.1,d(1.02),3.6,4.2);point(2.9,1.9,d(.86),3.4,3.6);
+  // le coffre
+  const cx=2.96,cz=fond-.5;boite(.98,1.2,.8,M(0x4d4e54,{metalness:.55,roughness:.4}),cx,0,cz);boite(.82,1.02,.03,M(0x6a6b72,{metalness:.55,roughness:.35}),cx,.09,cz-.41);const ro2=pose(new T.Mesh(new T.CylinderGeometry(.12,.12,.05,24),laiton),cx-.08,.72,cz-.45);ro2.rotation.x=Math.PI/2;for(let i=0;i<3;i++){const b=boite(.34,.03,.03,laiton,cx+.2,.5,cz-.47);b.position.y=.6;b.rotation.z=i*Math.PI/3}boite(.6,.05,.4,papier,cx,1.2,cz).rotation.y=.1;
+  // au mur : la note de service, et les clefs
+  const mx=-2.78;boite(.66,.86,.03,M(0x8a6f52),mx,1.26,fond-.06);panneau(.46,.62,peint(230,310,(g,w,h)=>{g.fillStyle='#f3eddd';g.fillRect(0,0,w,h);g.fillStyle='#1a1714';g.fillRect(34,34,160,16);for(let i=0;i<8;i++)g.fillRect(34,78+i*25,120+r()*50,7)}),mx,1.38,fond-.09);boule(.025,V(0xe0142a),mx,1.95,fond-.1).castShadow=false;
+  // les clefs, et le registre dessous
+  groupe(-1.3,fond-.06,0,()=>{boite(1.0,.6,.05,M(0x6d6055),0,1.36,0);boite(1.08,.05,.09,fonce,0,1.94,-.01);for(let i=0;i<6;i++){const x=-.4+i*.16;boule(.02,noir,x,1.76,-.05);if(i!==2){boite(.022,.2,.02,laiton,x,1.5,-.05);const a=pose(new T.Mesh(new T.TorusGeometry(.04,.014,6,14),laiton),x,1.71,-.05)}}boite(.8,.05,.34,fonce,0,1.04,-.16);const g=boite(.44,.04,.28,papier,0,1.13,-.16);g.rotation.x=.45;boite(.48,.02,.32,M(0x8f1220),0,1.1,-.16).rotation.x=.45});
+  // la porte
+  groupe(-l/2+.05,d(.96),Math.PI/2,()=>{boite(1.06,2.2,.06,fonce,0,0,0);boite(.9,2.06,.05,bois,0,0,.04);const v=panneau(.64,.8,peint(128,160,(g,w,h)=>{g.fillStyle='#b9b6ad';g.fillRect(0,0,w,h);g.fillStyle='#8e8b84';for(let i=0;i<200;i++)g.fillRect(r()*w,r()*h,3,3)}),0,1.08,-.08);v.position.z=.075;boule(.045,laiton,.34,1.0,.1)});
+  // un tableau de cheval, de travers
+  groupe(l/2-.05,d(.78),-Math.PI/2,()=>{const a=boite(.9,.66,.05,laiton,0,1.5,0);a.rotation.z=.05;const p=panneau(.76,.52,peint(380,260,(g,w,h)=>{g.fillStyle='#77746e';g.fillRect(0,0,w,h);g.fillStyle='#2b2a2c';g.beginPath();g.ellipse(190,130,86,34,0,0,7);g.fill();g.fillRect(118,140,14,74);g.fillRect(144,140,14,76);g.fillRect(224,140,14,74);g.fillRect(250,140,14,76);g.beginPath();g.moveTo(250,120);g.lineTo(300,62);g.lineTo(326,86);g.lineTo(276,140);g.fill()}),0,1.57,0);p.position.z=.04;p.rotation.z=.05});
+  // un fauteuil club, de dos, au premier plan
+  couche('fauteuil',d(1.06),()=>groupe(3.28,d(1.04),-.5,()=>{const m=M(0x6a5144,{roughness:.45});boite(.9,.46,.8,m,0,.06,0);boite(.9,.94,.2,m,0,.06,.36);for(const s of [-1,1]){boite(.2,.64,.84,m,s*.42,.06,0);const b=pose(new T.Mesh(new T.CylinderGeometry(.11,.11,.84,16),m),s*.42,.7,0);b.rotation.x=Math.PI/2}const b=pose(new T.Mesh(new T.CylinderGeometry(.11,.11,.9,16),m),0,1.0,0);b.position.z=.36;b.rotation.z=Math.PI/2}));
+  const t=pose(new T.Mesh(new T.PlaneGeometry(4.2,2.1),new T.MeshStandardMaterial({map:peint(512,256,(g,w,h)=>{g.fillStyle='#2d2a2c';g.fillRect(0,0,w,h);g.strokeStyle='#8a8076';g.lineWidth=10;g.strokeRect(18,18,w-36,h-36);g.lineWidth=3;g.strokeRect(38,38,w-76,h-76);for(let i=0;i<9;i++){g.beginPath();g.moveTo(70+i*46,128);g.lineTo(93+i*46,90);g.lineTo(116+i*46,128);g.lineTo(93+i*46,166);g.closePath();g.stroke()}}),roughness:1})),.5,.012,d(.9));t.rotation.x=-Math.PI/2;t.castShadow=false;
+  point(-2.1,2.2,d(.8),4.2,6);point(3.0,2.2,d(1.16),5,4);S.add(new T.HemisphereLight(0x9aa0ad,0x1a1a1c,.42));
+},
+regie(){
+  // Un placard, derriere la scene. On le voit depuis la porte.
+  const fond=d(.64),l=5.0;
+  piece({l,h:2.7,fond,mur:repete(planches(1024,512,12,74,20),1,1),sol:repete(planches(1024,512,8,60,20),1,1.5),plafond:0x141316});
+  const tz=fond-.42;
+  // l'etabli
+  boite(3.5,.07,.8,bois,-.1,.78,tz);for(const x of [-1.7,1.5])for(const z of [-.3,.3])boite(.09,.78,.09,fonce,x,0,tz+z);boite(3.3,.05,.6,fonce,-.1,.22,tz);
+  for(const [x,w,h] of [[-1.35,.4,.3],[-.85,.34,.24],[.2,.5,.34],[.8,.36,.26]])boite(w,h,.4,M(0x6a5f52),x,.27,tz);
+  // le tourne-disque : un coffre, un plateau, un bras
+  groupe(-.42,tz-.1,0,()=>{dans.scale.set(1.36,1.3,1.2);dans.position.y=.88;dans.rotation.x=.34;const dd=new T.Group();dd.position.y=-.85;dans.add(dd);dans=dd;boite(.98,.2,.64,M(0x3a302a),0,.85,0);boite(1.02,.03,.68,M(0x9a8a78),0,1.04,0);const p=cyl(.29,.29,.035,M(0x0c0b0d,{roughness:.4}),-.12,1.07,0,48);for(const a of [.24,.19,.14]){const t=pose(new T.Mesh(new T.TorusGeometry(a,.004,4,48),M(0x8b8880)),-.12,1.107,0);t.position.z=0;t.rotation.x=Math.PI/2}cyl(.1,.1,.01,V(0xf1ebdb,.95),-.12,1.105,0,32);cyl(.012,.012,.05,laiton,-.12,1.1,0,8);
+    cyl(.06,.07,.1,laiton,.36,1.07,-.2,16);const b=fil([[.36,1.18,.2],[.3,1.24,.1],[.06,1.16,-.04]].map(([x,y,z])=>[x,y,z]),laiton,.022);boite(.07,.05,.1,laiton,.06,1.11,.04);boule(.024,V(0xff2438),.4,.95,.33).position.z=.33;cyl(.03,.03,.02,laiton,.24,.94,.33,14).rotation.x=Math.PI/2});
+  spot(-.3,2.12,tz-.5,-.3,0,tz-.6,24,1.1,.9);point(-.3,1.95,tz-.9,3.6,7);point(-1.6,1.9,tz-1.6,1.3,4);point(.4,1.7,d(1.15),2.4,5);
+  // l'ampoule nue
+  fil([[-.3,2.7,tz-.5],[-.3,2.3,tz-.5]],noir,.01);cyl(.17,.06,.02,fer,-.3,2.3,tz-.5);const ab=pose(new T.Mesh(new T.ConeGeometry(.24,.16,28,1,true),M(0x2e2d31,{side:T.DoubleSide})),-.3,2.24,tz-.5);ampoule(-.3,2.14,tz-.5,.06);
+  // trois disques, hors de leur pochette, contre le mur
+  for(const [i,x] of [[0,.66],[1,1.06],[2,1.46]]){const e=groupe(x,fond-.2,0,()=>{const k=pose(new T.Mesh(new T.CylinderGeometry(.22,.22,.014,48),M(0x0e0d0f,{roughness:.25})),0,1.07,0);k.rotation.x=Math.PI/2-.12;for(const a of [.17,.135]){const t=pose(new T.Mesh(new T.TorusGeometry(a,.004,4,40),M(0x97938a)),0,1.07,0);t.position.z=.014;t.rotation.x=-.12}const m=pose(new T.Mesh(new T.CircleGeometry(.085,28),V(0xf1ebdb,.9)),0,1.07,0);m.position.z=.016;m.rotation.x=-.12;boite(.06,.014,.004,noir,0,1.075,0).position.z=.022;boite(.05,.014,.004,rouge,0,1.03,0).position.z=.022})}
+  // la facture, piquee sur sa pointe
+  cyl(.06,.07,.02,fer,1.12,.85,tz-.22);cyl(.006,.006,.2,fer,1.12,.86,tz-.22,6);groupe(1.12,tz-.22,.3,()=>{const p=boite(.3,.006,.22,M(0xf6efcf,{emissive:0x3a3526}),0,.9,0);p.rotation.z=.08;p.rotation.x=.5;boite(.2,.008,.02,noir,0,.912,-.03).rotation.x=.5});
+  // la partition, sur un pupitre
+  groupe(-1.98,tz-.4,.42,()=>{cyl(.02,.02,1.0,fer,0,.04,0,8);for(let i=0;i<3;i++){const b=boite(.3,.025,.03,fer,0,.02,0);b.rotation.y=i*2.09;b.position.set(Math.cos(i*2.09)*.14,.03,-Math.sin(i*2.09)*.14)}const t=new T.Group();t.position.set(0,1.1,0);t.rotation.x=-.28;dans.add(t);const av=dans;dans=t;boite(.62,.44,.015,fer,0,-.04,0);const p=pose(new T.Mesh(new T.PlaneGeometry(.54,.4),new T.MeshStandardMaterial({map:peint(270,200,(g,w,h)=>{g.fillStyle='#f6f0df';g.fillRect(0,0,w,h);g.fillStyle='#8d887c';g.fillRect(w/2-1,0,2,h);for(let k=0;k<4;k++)for(let i=0;i<5;i++){g.fillStyle='#4a463f';g.fillRect(12,18+k*46+i*6,w/2-24,1.4);g.fillRect(w/2+12,18+k*46+i*6,w/2-24,1.4)}g.fillStyle='#15120f';for(let i=0;i<34;i++){const x=18+r()*(w-36),y=16+(i%4)*46+r()*26;g.beginPath();g.ellipse(x,y,4,3,-.3,0,7);g.fill();g.fillRect(x+3,y-16,1.6,16)}}),roughness:.9,color:0xa9a498})),0,.18,0);p.position.z=.012;dans=av});
+  // l'ampli et ses lampes, a droite
+  groupe(2.04,tz-.02,-.28,()=>{boite(.62,1.7,.5,M(0x3b3a3f,{metalness:.3,roughness:.5}),0,0,0);boite(.54,.4,.02,M(0x18171a),0,1.2,.26);for(let i=0;i<4;i++){const b=cyl(.04,.045,.17,V(0xfff0c8,.95),-.18+i*.12,1.28,.29,12);b.castShadow=false}for(let j=0;j<2;j++)for(let i=0;i<3;i++){const k=cyl(.045,.045,.03,clair,-.17+i*.17,.86+j*.15,.26,16);k.rotation.x=Math.PI/2}const v=panneau(.24,.16,peint(120,80,g=>{g.fillStyle='#f3ecd9';g.fillRect(0,0,120,80);g.strokeStyle='#17140f';g.lineWidth=5;g.beginPath();g.arc(60,78,50,3.5,5.9);g.stroke();g.strokeStyle='#d8142b';g.beginPath();g.moveTo(60,78);g.lineTo(36,34);g.stroke()}),0,.56,0);v.position.z=.265});
+  point(2.0,1.4,tz-.9,.7,3);
+  // les fils : de l'ampli au mur, et vers la salle
+  for(const [a,b,h] of [[1.8,1.5,2.5],[1.74,1.1,2.38],[1.7,.2,2.44]])fil([[2.0,1.7,tz+.1],[a,2.05,fond-.1],[b,h,fond-.04],[-1.2,h+.02,fond-.04],[-2.46,h-.06,fond-.04]],noir,.016);
+  groupe(-1.34,fond-.06,0,()=>{for(const [x,a] of [[0,.16],[.42,.13]]){boule(.02,laiton,x,2.02,.02);for(let i=0;i<4;i++){const t=pose(new T.Mesh(new T.TorusGeometry(a-i*.012,.012,6,30),i%2?noir:M(0x3d3b40)),x,1.86,.03+i*.02);t.position.z=.03+i*.02}}});
+  boite(1.2,.04,.24,bois,-1.2,1.5,fond-.14);for(let i=0;i<6;i++)boite(.13,.14+(i%3)*.03,.14,[clair,fonce,M(0x8b8174)][i%3],-1.68+i*.18,1.54,fond-.14);
+  // le tabouret
+  couche('tabouret',tz-1.0,()=>{cyl(.2,.2,.05,bois,.5,.56,tz-1.0);for(let i=0;i<4;i++){const a=i*Math.PI/2+.5;const p=cyl(.018,.022,.58,fonce,.5+Math.cos(a)*.15,0,tz-1.0+Math.sin(a)*.15,8)}const t=pose(new T.Mesh(new T.TorusGeometry(.15,.012,6,24),fer),.5,.22,tz-1.0);t.rotation.x=Math.PI/2});
+  // des cartons, au premier plan
+  couche('cartons',d(.99),()=>{groupe(-2.02,d(.95),.2,()=>{boite(.8,.5,.6,M(0x76695a),0,0,0);boite(.8,.03,.12,M(0x9a8d7a),0,.5,0);boite(.56,.36,.44,M(0x5f5549),.06,.5,.02).rotation.y=.2})});
+  S.add(new T.HemisphereLight(0x9aa0ad,0x1a1a1c,.55));
+},
+salle(){
+  // Vue de l'entree : le bar a gauche, la scene au fond, le piano entre les deux. Comme sur le plan de Perrin.
+  const fond=d(.58),l=13.4,h=4.1;
+  piece({l,h,fond,mur:repete(rayures('#504c49','#5b5652','#3b3837',18),1.3,1),bas:{h:1.1,m:M(0x3a332e)},sol:repete(damier(26,16,'#8e897f','#37353a'),1,1),solO:{roughness:.62}});
+  // la scene et son rideau
+  const sx=1.1,sl=5.5,sz=d(.645);
+  boite(sl,.5,fond-sz,fonce,sx,0,(fond+sz)/2);boite(sl+.12,.07,fond-sz+.06,bois,sx,.5,(fond+sz)/2);for(let i=0;i<11;i++)boite(.4,.34,.02,M(0x4a4039),sx-sl/2+.27+i*.497,.08,sz-.01);
+  {const n=240,g=new T.PlaneGeometry(sl-.1,3.0,n,12);const p=g.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i);p.setZ(i,Math.sin(x*9)*.17+Math.sin(x*21+1)*.05*(1-y/3));}g.computeVertexNormals();const m=pose(new T.Mesh(g,velours),sx,.57+1.5,sz+.32);m.material.side=T.DoubleSide}
+  boite(.36,3.5,.5,fonce,sx-sl/2-.1,.0,sz+.16);boite(.36,3.5,.5,fonce,sx+sl/2+.1,.0,sz+.16);boite(sl+.6,.62,.5,fonce,sx,3.48,sz+.14);boite(sl+.7,.08,.56,laiton,sx,3.44,sz+.12);
+  for(let i=0;i<13;i++){const x=sx-sl/2+.2+i*.425;const g=new T.Mesh(new T.CylinderGeometry(.22,.22,.36,20,1,true,0,Math.PI),velours);g.rotation.x=0;g.rotation.y=Math.PI/2;pose(g,x,3.28,sz-.02).rotation.set(0,Math.PI/2,0);g.scale.z=.5}
+  // la rampe : des coquilles de lumiere au bord de la scene
+  for(let i=0;i<7;i++){const x=sx-2.2+i*.73;const k=pose(new T.Mesh(new T.SphereGeometry(.1,14,8,0,Math.PI),laiton),x,.62,sz+.06);ampoule(x,.63,sz+.12,.035)}
+  for(const x of [-1.5,0,1.5])point(sx+x,.8,sz-.2,1.1,3);
+  // le haut-parleur, au-dessus, et son fil : le long du mur, puis dans la cloison
+  groupe(sx,sz-.3,0,()=>{const m=M(0x857a6c,{roughness:.55});boite(1.06,.7,.4,m,0,3.3,0);boite(1.12,.05,.46,laiton,0,3.27,0);boite(1.12,.05,.46,laiton,0,3.98,0);for(const x of [-.4,.4])boite(.03,.2,.03,noir,x,4.0,0);const k=pose(new T.Mesh(new T.CircleGeometry(.24,40),M(0xe8e1cf,{emissive:0x55503f})),0,3.65,0);k.position.z=.215;for(const [a,c2] of [[.17,0x2a282b],[.115,0xd8d1c0],[.06,0x161518]]){const q=pose(new T.Mesh(new T.CircleGeometry(a,32),V(c2)),0,3.65,0);q.position.z=.22+(.2-a)*.05}});
+  fil([[sx-.5,3.42,sz-.3],[sx-.9,3.3,sz-.3],[sx-2.0,3.52,sz-.16],[sx-sl/2-.34,3.5,sz-.12],[-2.2,3.3,fond-.07],[-3.2,3.22,fond-.06],[-3.46,2.9,fond-.06],[-3.46,1.5,fond-.06]],V(0xd9d2c4,.9),.022);boite(.16,.2,.05,laiton,-3.46,1.36,fond-.05);
+  // deux projecteurs
+  spot(sx-2.6,3.9,d(.86),sx-1.0,1.5,sz+.2,40,.4,.9);spot(sx+2.8,3.9,d(.86),sx+1.3,1.5,sz+.2,34,.4,.9);
+  // le piano, sur le sol, a gauche de la scene
+  const px=-2.86,pz=d(.685);
+  couche('piano',pz-.5,()=>groupe(px,pz,0,()=>{const m=M(0x17161a,{roughness:.18});const s=new T.Shape();s.moveTo(-.78,-.5);s.lineTo(.78,-.5);s.lineTo(.78,.1);s.bezierCurveTo(.78,.5,.34,.5,.2,.86);s.bezierCurveTo(.06,1.2,-.78,1.2,-.78,.6);s.lineTo(-.78,-.5);
+    const q=pose(new T.Mesh(new T.ExtrudeGeometry(s,{depth:.26,bevelEnabled:false}),m),0,.72,0);q.rotation.x=-Math.PI/2;q.position.y=.7;
+    const co=pose(new T.Mesh(new T.ExtrudeGeometry(s,{depth:.03,bevelEnabled:false}),M(0x211f24,{roughness:.12})),0,0,0);co.rotation.set(-Math.PI/2+.0,-.0,0);const gr=new T.Group();gr.position.set(-.78,.98,0);gr.rotation.z=.62;dans.add(gr);gr.add(co);co.position.set(.78,0,0);
+    boite(1.4,.05,.2,m,0,.74,0).position.z=.62;boite(1.28,.035,.13,papier,0,.79,0).position.z=.63;for(let i=0;i<17;i++)if(i%7!==2&&i%7!==6)boite(.035,.03,.08,noir,-.58+i*.072,.82,0).position.z=.6;
+    for(const [x,z] of [[-.66,.4],[.66,.4],[-.3,-.8]]){const j=cyl(.05,.035,.7,m,x,0,0,12);j.position.z=z}
+    // la trousse de l'accordeur, ouverte sur le piano
+    const t=new T.Group();t.position.set(.5,.97,.2);dans.add(t);const av=dans;dans=t;boite(.4,.1,.24,M(0x8a7a66),0,0,0);boite(.36,.02,.2,M(0x211c19),0,.09,0);const v=boite(.4,.24,.03,M(0x8a7a66),0,.1,.13);v.rotation.x=-.25;for(const x of [-.1,.06]){const a=pose(new T.Mesh(new T.TorusGeometry(.05,.01,6,18),clair),x,.13,0);a.rotation.x=1.2}dans=av}));
+  boite(.7,.07,.34,noir,px+.02,.46,pz-.98);for(const a of [-.28,.28])boite(.05,.46,.26,noir,px+.02+a,0,pz-.98);
+  // une lampe de piano
+  point(px+.1,1.9,pz-.5,5.2,4.4);fil([[px+.1,h,pz-.3],[px+.1,2.5,pz-.3]],noir,.012);{const a=pose(new T.Mesh(new T.ConeGeometry(.26,.2,28,1,true),M(0x2e2d31,{side:T.DoubleSide})),px+.1,2.42,pz-.3);ampoule(px+.1,2.34,pz-.3,.07)}
+  // le bar, le long du mur de gauche, et son retour vers nous
+  const bz0=d(.64),bz1=d(.86),bx=-l/2+1.62;
+  couche('bar',bz1-.04,()=>{const dessus=M(0x8c7f70,{roughness:.25});
+    boite(.5,1.04,bz0-bz1,fonce,bx,0,(bz0+bz1)/2);boite(.72,.07,bz0-bz1+.1,dessus,bx,1.04,(bz0+bz1)/2);
+    const re=1.36;boite(re,1.04,.5,fonce,bx-re/2+.25,0,bz1+.2);boite(re+.1,.07,.72,dessus,bx-re/2+.25,1.04,bz1+.18);for(let i=0;i<4;i++)boite(.26,.74,.02,bois,bx-re+.43+i*.31,.14,bz1-.06);for(let i=0;i<7;i++){const b=boite(.02,.74,.3,bois,bx+.255,.14,bz1+.5+i*.42)}
+    cyl(.02,.02,.01,laiton,0,0,0).visible=false;const bar=pose(new T.Mesh(new T.CylinderGeometry(.022,.022,re,10),laiton),bx-re/2+.25,.16,bz1-.16);bar.rotation.z=Math.PI/2;
+    // la caisse, et sa bande qui pend
+    groupe(bx-.62,bz1+.16,.1,()=>{const m=M(0xa39a86,{metalness:.5,roughness:.35});boite(.42,.2,.36,m,0,1.11,0);const k=boite(.4,.2,.2,m,0,1.28,0);k.rotation.x=-.4;boite(.34,.13,.05,M(0x17161a),0,1.46,0).position.z=-.04;for(let j=0;j<3;j++)for(let i=0;i<5;i++){const t=cyl(.018,.018,.03,noir,-.14+i*.07,1.28+j*.05,0,8);t.position.z=.17-j*.05;t.rotation.x=1.1}const p=boite(.1,.34,.008,M(0xfffbe8,{emissive:0x6a6656}),.26,.98,0);p.position.z=.2;p.rotation.z=.06});
+    for(const [x,z] of [[.02,bz1+.9],[.05,bz1+1.5],[-.02,bz1+2.1]]){cyl(.045,.035,.12,M(0xdfe2e4,{roughness:.1}),bx+x,1.11,z,14)}});
+  // derriere le bar : les bouteilles et la glace
+  {const x=-l/2+.16,zm=(bz0+bz1)/2,p=bz0-bz1+.2;boite(.06,1.3,p,M(0x9a978f,{roughness:.15,metalness:.3}),x-.08,1.3,zm);for(const y of [1.28,1.78,2.28]){boite(.3,.05,p,bois,x+.06,y,zm);for(let i=0;i<14;i++)bouteille(x+.08,y+.05,bz1+.02+i*(p/14),.24+(i*7%5)*.035,[noir,clair,M(0x6f6a62),laiton][(i*3+(y*10|0))%4],.045)}
+    point(x+.9,2.2,zm,3.2,4.2);point(x+1.0,1.9,bz1+.4,1.6,2.6);}
+  for(const z of [bz1+.5,bz1+1.7]){fil([[bx-.1,h,z],[bx-.1,2.75,z]],noir,.012);const a=pose(new T.Mesh(new T.ConeGeometry(.24,.17,28,1,true),M(0x2e2d31,{side:T.DoubleSide})),bx-.1,2.68,z);ampoule(bx-.1,2.6,z,.065);point(bx-.1,2.45,z,3.6,3.6)}
+  // les tabourets
+  for(const [i,e] of [[0,.7],[1,.76]]){const z=d(e),x=bx+.66;cyl(.17,.17,.06,M(0x8f1220,{roughness:.6}),x,.7,z);cyl(.025,.025,.7,laiton,x,0,z,10);cyl(.16,.18,.03,laiton,x,0,z)}
+  // l'horloge
+  groupe(-4.62,fond-.05,0,()=>{const k=pose(new T.Mesh(new T.CylinderGeometry(.38,.38,.08,40),noir),0,2.5,0);k.rotation.x=Math.PI/2;const f=pose(new T.Mesh(new T.CircleGeometry(.31,36),V(0xf1ebdb,.95)),0,2.5,0);f.position.z=.05;for(let i=0;i<12;i++){const b=boite(.035,.06,.01,V(0x0c0b10),0,0,0);b.position.set(Math.sin(i*.5236)*.25,2.5+Math.cos(i*.5236)*.25,.06);b.rotation.z=-i*.5236}for(const [a,n,w] of [[-1.3,.15,.07],[.55,.23,.05]]){const b=boite(w,n,.01,V(0x0c0b10),0,0,0);b.position.set(Math.sin(a)*n/2,2.5+Math.cos(a)*n/2,.07);b.rotation.z=-a}});
+  // le vestiaire : trois manteaux, a l'entree
+  couche('vestiaire',d(1.0),()=>{const z=d(1.0),x=-5.88;for(const s of [-1,1])boite(.05,1.78,.05,laiton,x+s*.72,0,z);for(const s of [-1,1])boite(.06,.04,.5,laiton,x+s*.72,0,z);const b=pose(new T.Mesh(new T.CylinderGeometry(.022,.022,1.5,10),laiton),x,1.76,z);b.rotation.z=Math.PI/2;
+    const man=(dx,col,trempe)=>groupe(x+dx,z,.0,()=>{const m=M(col,{roughness:.9});const s=new T.Shape();s.moveTo(-.07,1.62);s.lineTo(-.2,1.5);s.lineTo(-.22,.62);s.lineTo(.22,.62);s.lineTo(.2,1.5);s.lineTo(.07,1.62);const e=pose(new T.Mesh(new T.ExtrudeGeometry(s,{depth:.1,bevelEnabled:true,bevelSize:.02,bevelThickness:.03}),m),0,0,0);e.position.z=-.05;boite(.02,.86,.01,noir,0,.66,0).position.z=.085;const c1=boite(.06,.3,.01,M(0x1c1b1e),-.05,1.3,0);c1.position.z=.085;c1.rotation.z=-.22;const c2=boite(.06,.3,.01,M(0x1c1b1e),.05,1.3,0);c2.position.z=.085;c2.rotation.z=.22;cyl(.008,.008,.12,laiton,0,1.64,0,6);if(trempe){const bb=boite(.46,.2,.14,M(0x120f10,{roughness:.1}),0,.6,0);bb.position.z=.02}});
+    man(-.46,0x4a484d,true);man(0,0x8b8378,false);man(.46,0x6a6570,false)});
+  point(-5.3,2.1,d(1.2),5,4);
+  // le programme, sur son chevalet
+  groupe(4.72,d(.69),-.16,()=>{for(const s of [-1,1]){const b=boite(.05,1.7,.05,bois,s*.26,0,0);b.rotation.z=-s*.06}boite(.8,.05,.1,bois,0,.62,0).position.z=.05;const p=panneau(.74,1.0,peint(370,500,(g,w,h)=>{g.fillStyle='#f4eedd';g.fillRect(0,0,w,h);g.fillStyle='#17140f';g.textAlign='center';g.font='900 46px "Limelight","Arial Black"';g.fillText('The Black',w/2,74);g.fillText('Velvet',w/2,122);g.fillRect(50,146,w-100,5);g.font='700 34px "Courier New"';g.fillText('9:30',w/2,206);g.fillText('10:30',w/2,258);g.font='900 62px "Limelight","Arial Black"';g.fillText('10:55',w/2,346);g.fillStyle='#d8142b';g.fillRect(60,376,w-120,12);g.fillStyle='#17140f';g.fillRect(90,420,w-180,8)}),0,.68,0,{emissive:0x35322a});p.position.z=.08});
+  spot(4.5,3.8,d(.82),4.72,1.2,d(.69),46,.2,.6);
+  for(const [x,n] of [[5.0,'SWING'],[5.92,'BLUES']]){boite(.74,1.04,.04,fonce,x,2.0,fond-.04);panneau(.64,.94,peint(128,188,(g,w,h)=>{g.fillStyle='#b9b1a1';g.fillRect(0,0,w,h);g.fillStyle='#17140f';g.font='900 30px "Limelight","Arial Black"';g.textAlign='center';g.fillText(n,w/2,40);g.beginPath();g.arc(w/2,112,38,0,7);g.fill();g.fillStyle='#b9b1a1';g.beginPath();g.arc(w/2+(n==='SWING'?14:-14),104,28,0,7);g.fill()}),x,2.05,fond-.07)}
+  for(const e of [.68,.9]){const z=d(e);ampoule(l/2-.16,2.1,z,.07);cyl(.12,.05,.16,laiton,l/2-.16,2.14,z,16);point(l/2-.5,2.1,z,4.2,4.4)}point(4.4,3.0,fond-1.3,4.2,4.5);
+  // les tables : trente, on en voit dix. Les chaises sont comme le public les a laissees.
+  const nappe=M(0xcfc8ba),lampe=V(0xfff2cf,.96);
+  const table=(x,z,i,quoi)=>{cyl(.46,.46,.04,nappe,x,.72,z,32);cyl(.465,.5,.16,nappe,x,.57,z,32);cyl(.04,.04,.6,noir,x,0,z,10);cyl(.22,.24,.03,noir,x,0,z,20);if(quoi!=='nu'){cyl(.05,.06,.03,laiton,x,.76,z,14);cyl(.045,.07,.11,lampe,x,.79,z,14).castShadow=false;point(x,1.02,z-.06,1.5,.95)}if(i%2)cyl(.03,.025,.11,M(0xdfe2e4,{roughness:.1}),x+.22,.76,z-.1,12);if(i%3===0)cyl(.07,.06,.02,M(0x9a978f),x-.22,.76,z-.08,14)};
+  for(const [i,[x,e,a,b]] of [[2.1,.71,1.9,-1.4],[3.55,.725,2.6,-2.1],[.55,.73,1.5,-1.2],[5.5,.76,1.4,-2.5]].entries()){const z=d(e);table(x,z,i);chaise(x+Math.sin(a)*.68,z+Math.cos(a)*.6,a,bois);chaise(x+Math.sin(b)*.68,z+Math.cos(b)*.6,b,bois)}
+  // devant : la table 6 (les depositions), celle du photographe, et une autre
+  couche('table6',d(.93)-.46,()=>{const z=d(.93),x=.62;table(x,z,1,'nu');boite(.5,.012,.46,M(0x4a3a30),x-.08,.758,z-.03);for(let i=0;i<4;i++)boite(.24,.014,.32,papier,x-.1+i*.012,.765+i*.013,z-.04+i*.01).rotation.y=i*.09-.1;boite(.15,.016,.02,noir,x-.07,.826,z-.1);boite(.15,.016,.02,noir,x-.07,.826,z-.04);boite(.02,.02,.2,rouge,x+.16,.77,z-.1).rotation.y=.5;cyl(.025,.025,.16,laiton,x+.28,.76,z+.1,8);const n=boite(.14,.12,.012,M(0xfffbe8,{emissive:0x6a6656}),x+.28,.92,z+.1);const p=panneau(.1,.1,peint(64,64,g=>{g.fillStyle='#fffbe8';g.fillRect(0,0,64,64);g.fillStyle='#17140f';g.font='900 60px Georgia';g.textAlign='center';g.fillText('6',32,54)}),x+.28,.93,z+.092);chaise(x-.82,z+.12,-1.2,bois);chaise(x+.84,z+.2,1.5,bois)});
+  point(.62,1.9,d(.93)-.3,3.2,3.2);
+  couche('photographe',d(.9)-.46,()=>{const z=d(.9),x=3.34;table(x,z,2,'nu');boite(.22,.16,.16,noir,x+.16,.76,z+.02);const o=pose(new T.Mesh(new T.CylinderGeometry(.05,.06,.1,18),M(0x55545a)),x+.16,.85,z-.1);o.rotation.x=Math.PI/2;cyl(.012,.012,.16,laiton,x+.3,.8,z,8);const f=pose(new T.Mesh(new T.SphereGeometry(.1,20,12,0,Math.PI*2,0,1.3),M(0xe9eef0,{metalness:.6,roughness:.1,side:T.DoubleSide})),x+.3,.98,z-.03);f.rotation.x=-1.5;const p=boite(.3,.012,.22,M(0x1f1e22),x-.16,.765,z-.1);p.rotation.y=.2;const q=boite(.27,.014,.17,M(0xd9d2c4),x-.16,.768,z-.1);q.rotation.y=.2;chaise(x-.8,z+.2,-1.5,bois);chaise(x+.5,z+.72,2.7,bois)});
+  point(3.3,1.9,d(.9)-.3,3.2,3.2);
+  couche('table',d(1.04)-.46,()=>{const z=d(1.04),x=5.3;table(x,z,3);chaise(x-.8,z+.1,-1.4,bois)});
+  point(sx,3.4,sz-1.5,5.5,4.5);
+  S.add(new T.HemisphereLight(0x9aa0ad,0x1a1a1c,.36));
+}};
+await Promise.all([document.fonts.load('60px Limelight'),document.fonts.load('60px "Special Elite"')]).catch(()=>{});
+SCENES[lieu]();
+R.render(S,cam);const passes={scene:c.toDataURL()};
+// une passe par couche : elle seule en blanc, et ce qui la cache en noir
+const vide=new T.MeshBasicMaterial({color:0}),plein=new T.MeshBasicMaterial({color:0xffffff,side:T.DoubleSide}),double=new T.MeshBasicMaterial({color:0,side:T.DoubleSide});S.background=new T.Color(0);R.toneMapping=T.NoToneMapping;
+const maille=[];S.traverse(o=>{if(o.isMesh){let p=o,n=null;while(p){if(p.userData.couche)n=p.userData.couche;p=p.parent}if(o.userData.cache)o.visible=false;maille.push([o,n])}});
+const couches={};
+for(const n in devant){for(const [o,m] of maille)o.material=m===n?plein:m?vide:vide;for(const [o,m] of maille)if(m!==n&&m)o.visible=false;R.render(S,cam);for(const [o,m] of maille)if(m!==n&&m)o.visible=!o.userData.cache;passes['c-'+n]=c.toDataURL();couches[n]=Math.round(devant[n].y)}
+window.passes=passes;window.zones={couches,fuite:FUITE,plein:PLEIN};document.title='pret';
+</script><link href="https://fonts.googleapis.com/css2?family=Limelight&family=Special+Elite&display=swap" rel=stylesheet>

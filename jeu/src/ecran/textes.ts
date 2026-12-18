@@ -1,7 +1,7 @@
 /** Les mots de l'ecran, en anglais et en francais. Les deux langues ont exactement les memes cles. */
 import type { Poste, Raison } from "../moteur/affaire";
 import { insecables, partout } from "../moteur/typo";
-import type { CleObjet, CleRemarque } from "./decors";
+import type { LieuOuvert, Mots } from "./decors";
 
 export type Langue = "en" | "fr";
 
@@ -82,20 +82,80 @@ const en = {
   promenade: {
     aide: "Pick a spot to walk to, or something to look at.",
     regarder: (quoi: string) => `Look at ${quoi}`,
+    parler: (qui: string) => `Talk to ${qui}`,
+    loupe: "Magnifier",
+    loupeAide: "Shows what you haven't found yet (hold L)",
     trouves: (n: number, total: number) => `${n} / ${total} found`,
-    vide: "Nothing else here but the rain.",
-    objets: {
-      porte: "the iron door",
-      traces: "the mud under the streetlamp",
-      poubelles: "the trash cans",
-      enseigne: "the neon sign",
-      ardoise: "the chalkboard",
-    } satisfies Record<CleObjet, string>,
-    remarques: {
-      poubelles: "Somebody threw out a whole fish. The fish looks let down, too.",
-      enseigne: "Red light. It makes everybody look guilty. Even me.",
-      ardoise: "The rain washed off the menu. One word left: “Tonight.”",
-    } satisfies Record<CleRemarque, string>,
+    lieux: {
+      ruelle: {
+        vide: "Nothing else here but the rain.",
+        objets: {
+          porte: "the iron door",
+          traces: "the mud under the streetlamp",
+          poubelles: "the trash cans",
+          enseigne: "the neon sign",
+          ardoise: "the chalkboard",
+        },
+        remarques: {
+          poubelles: "Somebody threw out a whole fish. The fish looks let down, too.",
+          enseigne: "Red light. It makes everybody look guilty. Even me.",
+          ardoise: "The rain washed off the menu. One word left: “Tonight.”",
+        },
+      },
+      salle: {
+        vide: "Nothing else here but empty chairs.",
+        objets: {
+          vestiaire: "the coat check",
+          caisse: "the cash register",
+          horloge: "the clock",
+          boite: "the box on the piano",
+          rideau: "the curtain",
+          hautparleur: "the speaker",
+          table6: "table 6",
+          affiches: "the posters",
+          programme: "the program",
+          photographe: "the photographer's table",
+        },
+        remarques: {
+          horloge: "It runs right on time. In this place, somebody had to.",
+          rideau: "Red velvet, patched in nine places. One for each year, I suppose.",
+          affiches: "Swing and blues, side by side. Depends how your night went.",
+        },
+      },
+      loge: {
+        vide: "Nothing else here but the mirror. And me in it.",
+        objets: {
+          affiche: "the poster",
+          miroir: "the dressing table",
+          sol: "the floor, under the table",
+          echarpe: "the red scarf",
+          etui: "the saxophone case",
+          paravent: "the folding screen",
+        },
+        remarques: {
+          affiche: "One name, all the way across. He knew how to fill a wall.",
+          echarpe: "His red scarf. It's still waiting for him to go back on.",
+          paravent: "Nobody behind it. I always check. One day I'll be right.",
+        },
+      },
+      bureau: {
+        vide: "Nothing else here but the smell of cigar.",
+        objets: {
+          note: "the note on the wall",
+          clefs: "the key board",
+          machine: "the typewriter",
+          papiers: "the papers on the desk",
+          cigare: "the ashtray",
+          coffre: "the safe",
+          tableau: "the painting",
+        },
+        remarques: {
+          cigare: "Always the same cigar. It's older than the carpet.",
+          coffre: "Big enough for a fortune. I'd bet on a sandwich.",
+          tableau: "A racehorse. It looks like it still owes Victor money.",
+        },
+      },
+    } satisfies Record<LieuOuvert, Mots>,
   },
   inspecteur: "Inspector",
   partir: "Leave",
@@ -241,19 +301,79 @@ const fr: Textes = {
   promenade: {
     aide: "Choisis où marcher, ou quoi regarder.",
     regarder: (quoi: string) => `Regarder ${quoi}`,
+    parler: (qui: string) => `Parler à ${qui}`,
+    loupe: "Loupe",
+    loupeAide: "Montre ce qu'il te reste à trouver (garde L appuyé)",
     trouves: (n: number, total: number) => `${n} / ${total} trouvé${n > 1 ? "s" : ""}`,
-    vide: "Plus rien ici, à part la pluie.",
-    objets: {
-      porte: "la porte de fer",
-      traces: "la boue, sous le réverbère",
-      poubelles: "les poubelles",
-      enseigne: "l'enseigne au néon",
-      ardoise: "l'ardoise",
-    },
-    remarques: {
-      poubelles: "Quelqu'un a jeté un poisson entier. Le poisson a l'air déçu, lui aussi.",
-      enseigne: "Une lumière rouge. Elle donne l'air coupable à tout le monde. Même à moi.",
-      ardoise: "La pluie a lavé le menu. Il reste deux mots : « Ce soir ».",
+    lieux: {
+      ruelle: {
+        vide: "Plus rien ici, à part la pluie.",
+        objets: {
+          porte: "la porte de fer",
+          traces: "la boue, sous le réverbère",
+          poubelles: "les poubelles",
+          enseigne: "l'enseigne au néon",
+          ardoise: "l'ardoise",
+        },
+        remarques: {
+          poubelles: "Quelqu'un a jeté un poisson entier. Le poisson a l'air déçu, lui aussi.",
+          enseigne: "Une lumière rouge. Elle donne l'air coupable à tout le monde. Même à moi.",
+          ardoise: "La pluie a lavé le menu. Il reste deux mots : « Ce soir ».",
+        },
+      },
+      salle: {
+        vide: "Plus rien ici, à part des chaises vides.",
+        objets: {
+          vestiaire: "le vestiaire",
+          caisse: "la caisse",
+          horloge: "l'horloge",
+          boite: "la boîte sur le piano",
+          rideau: "le rideau",
+          hautparleur: "le haut-parleur",
+          table6: "la table 6",
+          affiches: "les affiches",
+          programme: "le programme",
+          photographe: "la table du photographe",
+        },
+        remarques: {
+          horloge: "Elle est à l'heure. Ici, il fallait bien que quelqu'un le soit.",
+          rideau: "Du velours rouge, rapiécé neuf fois. Une par année, j'imagine.",
+          affiches: "Le swing et le blues, côte à côte. Tout dépend de la nuit qu'on a passée.",
+        },
+      },
+      loge: {
+        vide: "Plus rien ici, à part le miroir. Et moi dedans.",
+        objets: {
+          affiche: "l'affiche",
+          miroir: "la coiffeuse",
+          sol: "le sol, sous la table",
+          echarpe: "l'écharpe rouge",
+          etui: "l'étui du saxophone",
+          paravent: "le paravent",
+        },
+        remarques: {
+          affiche: "Un seul nom, sur toute la largeur. Il savait remplir un mur.",
+          echarpe: "Son écharpe rouge. Elle attend encore qu'il remonte sur scène.",
+          paravent: "Personne derrière. Je vérifie toujours. Un jour, j'aurai raison.",
+        },
+      },
+      bureau: {
+        vide: "Plus rien ici, à part l'odeur du cigare.",
+        objets: {
+          note: "la note au mur",
+          clefs: "le tableau des clés",
+          machine: "la machine à écrire",
+          papiers: "les papiers sur le bureau",
+          cigare: "le cendrier",
+          coffre: "le coffre",
+          tableau: "le tableau",
+        },
+        remarques: {
+          cigare: "Toujours le même cigare. Il est plus vieux que le tapis.",
+          coffre: "Assez grand pour une fortune. Je parie sur un sandwich.",
+          tableau: "Un cheval de course. Il a l'air de devoir encore de l'argent à Victor.",
+        },
+      },
     },
   },
   inspecteur: "Inspecteur",

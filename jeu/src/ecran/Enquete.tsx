@@ -7,13 +7,14 @@ import dynamic from "next/dynamic";
 import { useEffect, useEffectEvent, useMemo, useState } from "react";
 import type { Accusation as Choix } from "../moteur/partie";
 import { Accusation, type Brouillon } from "./Accusation";
+import { lieuServi } from "./api";
 import { Bureau } from "./Bureau";
 import { Carnet } from "./Carnet";
 import { ChoixFil } from "./ChoixFil";
 import { Cigarettes } from "./Cigarettes";
 import commun from "./commun.module.css";
 import { Contexte, type ContexteTableau } from "./contexte";
-import { DECORS } from "./decors";
+import { DECORS, estOuvert, type LieuServi } from "./decors";
 import { Defi } from "./Defi";
 import { commencee, visagesFin } from "./depart";
 import { Dialogue } from "./Dialogue";
@@ -22,13 +23,14 @@ import { Images } from "./images";
 import { Lecture } from "./Lecture";
 import { Lettre } from "./Lettre";
 import { memoire } from "./memoire";
+import { messageErreur } from "./messages";
 import { Nuit } from "./Nuit";
 import { Panneau } from "./Panneau";
 import { Pile } from "./Pile";
 import { usePluie } from "./pluie";
 import { Promenade } from "./Promenade";
 import { useReglages } from "./reglages";
-import { sujets } from "./replique";
+import { aDuNouveau, sujets } from "./replique";
 import { TEXTES } from "./textes";
 import { Trouvaille } from "./Trouvaille";
 import { usePartie } from "./usePartie";
@@ -37,7 +39,11 @@ import styles from "./enquete.module.css";
 
 // Le tableau porte React Flow, le plus gros morceau du jeu : il arrive a part, pendant qu'on est encore au bureau.
 const chargerTableau = () => import("./Tableau");
-const Tableau = dynamic(() => chargerTableau().then((m) => m.Tableau), { ssr: false });
+const Tableau = dynamic(() => chargerTableau().then((m) => m.Tableau), {
+  ssr: false,
+  // Sa place est tenue : sinon la pile s'affiche tout en haut, puis saute en bas.
+  loading: () => <div className={styles.place} />,
+});
 
 /** Ce qui s'ouvre par-dessus l'enquete ou le bureau, une chose a la fois. */
 type Ouvert = "lettre" | "carnet" | "nuit" | "reglages" | "defi" | "accusation";
@@ -67,8 +73,8 @@ export default function Enquete() {
   const [lecture, setLecture] = useState<string | null>(null);
   const [dits, setDits] = useState<string[]>([]);
   const [face, setFace] = useState<string | null>(null);
-  // Le lieu ou l'on marche.
-  const [promenade, setPromenade] = useState<string | null>(null);
+  // Le lieu ou l'on marche, avec son decor et ses mots.
+  const [promenade, setPromenade] = useState<(LieuServi & { id: string }) | null>(null);
   // Ce qu'on vient de trouver, montre piece par piece.
   const [trouvees, setTrouvees] = useState<string[]>([]);
   // Le jeu s'ouvre sur le bureau, et la pause y ramene.
@@ -117,10 +123,12 @@ export default function Enquete() {
     else setLecture(id);
   }
 
-  /** S'asseoir en face d'un suspect. La premiere fois, ses declarations entrent dans les cartes. */
+  /** S'asseoir en face d'un suspect. La premiere fois, ses declarations entrent dans les cartes. Rend faux s'il n'a pas pu repondre. */
   async function parler(qui: string) {
     const deja = vue?.personnages.find((p) => p.id === qui)?.interroge;
-    if (deja || (await agir({ type: "interroger", qui }))) setFace(qui);
+    if (!deja && !(await agir({ type: "interroger", qui }))) return false;
+    setFace(qui);
+    return true;
   }
 
   function entendre(cle: string) {
@@ -130,11 +138,13 @@ export default function Enquete() {
     memoire.garderDits(suite);
   }
 
-  /** Entrer dans un lieu. Ceux qui n'ont pas encore de decor se fouillent d'un coup. */
-  async function fouiller(lieu: string) {
-    if (DECORS[lieu]) return setPromenade(lieu);
-    const r = await agir({ type: "fouiller", lieu });
-    if (r?.retour?.type === "fouille") setTrouvees(r.retour.nouvelles);
+  /** Entrer dans un lieu. Le serveur garde le decor de ceux qui etaient fermes. */
+  async function entrer(id: string) {
+    if (estOuvert(id)) return setPromenade({ id, decor: DECORS[id], mots: t.promenade.lieux[id] });
+    const r = await lieuServi(langue, sauvegarde!, id);
+    if ("erreur" in r) return setMessage(messageErreur(r.erreur, t));
+    setMessage("");
+    setPromenade({ id, ...r });
   }
 
   async function ramasser(lieu: string, rang: number) {
@@ -181,8 +191,7 @@ export default function Enquete() {
   };
   const pile = vue.cartes.filter((c) => !tableau.surLeTableau(c.id));
   const enFace = face ? vue.personnages.find((p) => p.id === face) : undefined;
-  const ici = vue.lieux.find((l) => l.id === promenade);
-  const decor = ici && DECORS[ici.id];
+  const ici = vue.lieux.find((l) => l.id === promenade?.id);
   const lue = lecture ? cartes.get(lecture) : undefined;
 
   return (
@@ -209,7 +218,7 @@ export default function Enquete() {
             onBureau={() => setBureau("pause")}
             onCarnet={() => setOuvert("carnet")}
             onNuit={() => setOuvert("nuit")}
-            onFouiller={fouiller}
+            onFouiller={entrer}
             onInterroger={parler}
             onBoire={() => agir({ type: "boire", tendus: attente.map(({ de, vers }) => ({ de, vers })) })}
             onRetirerFil={tableau.retirerFil}
@@ -250,13 +259,18 @@ export default function Enquete() {
           </nav>
         </div>
 
-        {ici && decor && (
+        {ici && promenade && (
           <Promenade
             lieu={ici}
-            decor={decor}
+            decor={promenade.decor}
+            mots={promenade.mots}
+            noms={noms}
+            // Jamais interroge, ou quelque chose a ajouter. Plus rien a entendre quand l'affaire est close.
+            neufs={vue.personnages.filter((p) => !vue.fin && !p.victime && (!p.interroge || aDuNouveau(vue, p.id, dits))).map((p) => p.id)}
             t={t}
             message={message}
             onRamasser={(rang) => ramasser(ici.id, rang)}
+            onParler={parler}
             onRelire={setLecture}
             onFermer={() => setPromenade(null)}
           />

@@ -5,6 +5,7 @@ import { describe, expect, it, vi } from "vitest";
 import { nouvellePartie, rejouer, type Action } from "../src/moteur/partie";
 import { empreinte } from "../src/serveur/empreinte";
 import { lire, SauvegardeInvalide, secret, clesDeSignature, SecretManquant, signer, TAILLE_MAX } from "../src/serveur/sauvegarde";
+import type { VuePartie } from "../src/moteur/vue";
 import { traiterDocument, traiterPartie } from "../src/serveur/traiter";
 import { joue, valider } from "./jouer";
 import { chargerAffaire } from "./outils";
@@ -14,7 +15,7 @@ const CLE = "une-cle-de-test-assez-longue-pour-signer-0123";
 const a = chargerAffaire("en");
 
 /** Le corps d'une reponse 200, type au plus simple. */
-type Corps = { vue: { titre: string; cartes: { id: string; titre: string }[] }; sauvegarde: string; retour: unknown; erreur?: string };
+type Corps = { vue: VuePartie; sauvegarde: string; retour: unknown; erreur?: string };
 const partie = (corps: unknown) => {
   const r = traiterPartie(corps, CLE);
   return { statut: r.statut, corps: r.corps as Corps };

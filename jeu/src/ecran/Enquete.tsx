@@ -142,6 +142,8 @@ export default function Enquete() {
     const cle = cleFil(de, vers);
     if (vue.fils.some((f) => cleFil(f.de, f.vers) === cle)) return setMessage(t.dejaValide);
     if (attente.some((f) => cleFil(f.de, f.vers) === cle)) return setMessage(t.enDouble);
+    // Tout est prouve, ou l'affaire est close : il n'y a plus de fil a poser.
+    if (vue.tailleTrio === 0) return setMessage(vue.fin ? t.affaireClose : t.fini);
     if (attente.length >= vue.tailleTrio) return setMessage(t.tropDeFils);
     setChoix({ de, vers });
   }
@@ -199,6 +201,7 @@ export default function Enquete() {
       <main className={styles.attente}>
         <h1>Case 39</h1>
         <p role="status">{message || t.chargement}</p>
+        {message && <button onClick={() => window.location.reload()}>{t.reessayer}</button>}
       </main>
     );
   }

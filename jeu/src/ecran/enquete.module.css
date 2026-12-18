@@ -62,6 +62,7 @@
   color: #a89f91;
 }
 
+.attente button,
 .panneau button,
 .bandeau button,
 .boutons button {
@@ -71,6 +72,7 @@
   padding: 0.3rem 0.6rem;
 }
 
+.attente button:hover,
 .panneau button:hover:not(:disabled),
 .boutons button:hover:not(:disabled) {
   border-color: #c8102e;

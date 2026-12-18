@@ -127,6 +127,15 @@ test("une enquete, du premier trio au francais, sans rien laisser fuir", async (
   expect(erreurs).toEqual([]);
 });
 
+test("serveur injoignable au chargement : un bouton pour reessayer, et la partie revient", async ({ page }) => {
+  await page.route("**/api/partie", (r) => r.abort());
+  await page.goto("/");
+  await expect(page.getByRole("status")).toHaveText("The line is dead. Try again.");
+  await page.unroute("**/api/partie");
+  await page.getByRole("button", { name: "Try again" }).click();
+  await expect(bureau(page)).toBeVisible();
+});
+
 test("changer de langue pendant une fouille ne perd pas la fouille", async ({ page }) => {
   await page.goto("/");
   await entrer(page);
@@ -327,6 +336,81 @@ test("la fin : le defi, la confrontation piece par piece, la note, et le trait r
   await expect(page.getByRole("button", { name: "Take a sip" })).toHaveCount(0);
   await page.getByRole("button", { name: "Read the report" }).click();
   await expect(fin).toContainText("12 / 12");
+});
+
+test("toute l'enquete a l'ecran, de la lettre au rapport, avec un refus et une gorgee de cafe", async ({ page }) => {
+  test.setTimeout(90_000);
+  const etat = page.getByRole("status");
+  const raisons = { heure: "The time", lieu: "The place", objet: "The object" };
+
+  /** Tend un fil depuis la lecture d'une carte, comme au clavier : ou qu'elle soit sur le tableau. */
+  const tendre = async (de: string, vers: string, raison: keyof typeof raisons) => {
+    for (const id of [de, vers]) if ((await noeud(page, id).count()) === 0) await punaiser(page, id);
+    await noeud(page, de).getByRole("button", { name: "Read" }).focus();
+    await page.keyboard.press("Enter");
+    await page.getByLabel("Pull a thread to…").selectOption(vers);
+    await page.getByRole("button", { name: "Pull", exact: true }).click();
+    await page.getByLabel(raisons[raison]).check();
+    await page.getByRole("button", { name: "Pin the thread" }).click();
+  };
+  const trio = async (...numeros: number[]) => {
+    for (const n of numeros) {
+      const l = en.liens.find((x: { n: number }) => x.n === n);
+      await tendre(l.a, l.b[0], l.raison);
+    }
+    await page.getByRole("button", { name: "Put them forward" }).click();
+  };
+
+  await page.goto("/");
+  await entrer(page);
+  for (const lieu of ["The main room", "Arthur's dressing room", "The back alley", "Victor's office"]) {
+    await page.getByRole("button", { name: `Search: ${lieu}` }).click();
+    await expect(page.getByRole("button", { name: `Search: ${lieu} (done)` })).toBeAttached();
+  }
+  for (const qui of ["Sam", "Victor Moretti", "Clara Bell", "Miles K."]) {
+    await page.getByRole("button", { name: `Question: ${qui}` }).click();
+    await page.getByRole("dialog", { name: qui }).getByRole("button", { name: "Leave" }).click();
+  }
+
+  // Un trio dont un fil est faux : le premier refus est offert, et les fils restent.
+  await tendre("D1", "D2", "lieu");
+  await trio(1, 2);
+  await expect(etat).toContainText("The first one's on the house.");
+  await page.getByRole("button", { name: "Remove this thread" }).first().click();
+  await tendre(en.liens[2].a, en.liens[2].b[0], en.liens[2].raison);
+  await page.getByRole("button", { name: "Put them forward" }).click();
+  await expect(etat).toContainText("All three hold.");
+  await page.getByRole("button", { name: "Take a sip" }).click();
+  await expect(page.getByText("Penalties: 1")).toBeVisible();
+
+  // Le deuxieme trio ouvre la regie ; sans elle, pas de fin.
+  await expect(page.getByRole("button", { name: "Search: The control booth (locked)" })).toBeAttached();
+  await trio(4, 7, 8);
+  await expect(etat).toContainText("Now open: The control booth.");
+  await page.getByRole("button", { name: "Search: The control booth" }).click();
+  await expect(etat).toContainText(titre(en, "D11"));
+  await trio(5, 6, 9);
+
+  // Les neuf liens sont au mur : un fil de plus n'est pas « un fil de trop », il n'y a plus rien a prouver.
+  await expect(page.getByRole("dialog", { name: "One more thing" })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await noeud(page, "D1").getByRole("button", { name: "Read" }).focus();
+  await page.keyboard.press("Enter");
+  await page.getByLabel("Pull a thread to…").selectOption("D2");
+  await page.getByRole("button", { name: "Pull", exact: true }).click();
+  await expect(etat).toHaveText("It's all on the board. Now, who?");
+
+  await page.getByRole("button", { name: "Name the killer" }).click();
+  await accuser(page, "Miles K.", ["D2", "X5", "X9"]);
+
+  const fin = page.getByRole("dialog", { name: "The end" });
+  while (!(await fin.getByRole("button", { name: "The report" }).isVisible())) {
+    await page.keyboard.press("Enter");
+    await page.waitForTimeout(30);
+  }
+  await fin.getByRole("button", { name: "The report" }).click();
+  await expect(fin).toContainText("11 / 12");
 });
 
 test("accuser la mauvaise personne : un dementi, et la fin ratee", async ({ page }) => {

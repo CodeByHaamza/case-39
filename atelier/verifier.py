@@ -114,6 +114,13 @@ def verifier(a):
     q = a.get("accusation", {})
     dire(all(q.get("questions", {}).get(k) for k in postes) and q.get("defi"), "accusation : il faut le defi et trois questions")
 
+    # Un fil, une accusation, le carnet ne montrent que le titre : deux cartes du meme nom y sont impossibles a distinguer.
+    titres = {}
+    for c in a["indices"] + a["temoignages"] + a["confrontations"] + a["documents"]:
+        titres.setdefault((c.get("nom") or c["sujet"]).casefold(), []).append(c["id"])
+    for titre, ids in titres.items():
+        dire(len(ids) == 1, f"{', '.join(ids)} : le meme titre, « {titre} »")
+
     # La grille de la soiree : une ligne toutes les cinq minutes, et un nom court par lieu pour ses cases.
     heures = a.get("soiree", {}).get("heures", [])
     minute = lambda h: (lambda n: n[0] * 60 + n[1])([int(x) for x in re.findall(r"\d+", h)])

@@ -149,11 +149,11 @@
   "temoignages": [
     { "id": "T1", "qui": "sam", "sujet": "The bourbon", "texte": "Ten minutes after the solo, I take Mr. Vance his bourbon. Every night. Last night, 11:30, I knocked. He was in front of his mirror. He was looking right at me, and he wasn't seeing me." },
     { "id": "T2", "qui": "sam", "sujet": "Miss Bell", "texte": "Miss Bell? At the bar, right from the top of the intermission. 10:30 on the dot. I served her straight away and she never left that stool. So you leave her be." },
-    { "id": "T3", "qui": "victor", "sujet": "During the solo", "texte": "During the solo? In my office, with my books, start to finish. I didn't stick my nose outside all night. I can't stand the rain." },
+    { "id": "T3", "qui": "victor", "sujet": "Victor during the solo", "texte": "During the solo? In my office, with my books, start to finish. I didn't stick my nose outside all night. I can't stand the rain." },
     { "id": "T4", "qui": "victor", "sujet": "Arthur leaving", "texte": "Monday, Arthur was signing in New York. He was leaving me, sure. But nobody kills the golden goose two days before it flies off. You get down on your knees and beg it to stay." },
     { "id": "T5", "qui": "clara", "sujet": "The dressing room", "texte": "His dressing room? I didn't set foot in there last night. We crossed paths on stage in the first set, that's all. Ask Sam, I was at the bar." },
     { "id": "T6", "qui": "clara", "sujet": "The solo", "texte": "He always played “The Last Note” with the curtain down and the lights out. He said people listen better when they can't see. Three years, and nobody ever watched him play it. Nobody." },
-    { "id": "T7", "qui": "miles", "sujet": "During the solo", "texte": "I don't play on that number. At 10:50 I took my coat and went out to the alley for a smoke, until the applause. 11:20. I could hear Arthur through the door." },
+    { "id": "T7", "qui": "miles", "sujet": "Miles during the solo", "texte": "I don't play on that number. At 10:50 I took my coat and went out to the alley for a smoke, until the applause. 11:20. I could hear Arthur through the door." },
     { "id": "T8", "qui": "miles", "sujet": "What he saw", "texte": "I didn't want to say it. Around 11:10, from the alley, I saw Victor come out of Arthur's dressing room. He closed the door softly. Like when somebody's sleeping." },
     { "id": "T9", "qui": "salle", "sujet": "A hundred and twenty people", "texte": "The whole room tells it the same way: Arthur Vance played until 11:20, and they gave him a standing ovation, in the dark. “A little sad, last night,” says table 6." }
   ],

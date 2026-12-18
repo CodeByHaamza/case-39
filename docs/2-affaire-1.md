@@ -86,11 +86,11 @@ Miles K. wrote “The Last Note”. Arthur has been playing it for three years a
 
 - **T1, Sam, “The bourbon”.** Ten minutes after the solo, I take Mr. Vance his bourbon. Every night. Last night, 11:30, I knocked. He was in front of his mirror. He was looking right at me, and he wasn't seeing me.
 - **T2, Sam, “Miss Bell”.** Miss Bell? At the bar, right from the top of the intermission. 10:30 on the dot. I served her straight away and she never left that stool. So you leave her be.
-- **T3, Victor, “During the solo”.** During the solo? In my office, with my books, start to finish. I didn't stick my nose outside all night. I can't stand the rain.
+- **T3, Victor, “Victor during the solo”.** During the solo? In my office, with my books, start to finish. I didn't stick my nose outside all night. I can't stand the rain.
 - **T4, Victor, “Arthur leaving”.** Monday, Arthur was signing in New York. He was leaving me, sure. But nobody kills the golden goose two days before it flies off. You get down on your knees and beg it to stay.
 - **T5, Clara, “The dressing room”.** His dressing room? I didn't set foot in there last night. We crossed paths on stage in the first set, that's all. Ask Sam, I was at the bar.
 - **T6, Clara, “The solo”.** He always played “The Last Note” with the curtain down and the lights out. He said people listen better when they can't see. Three years, and nobody ever watched him play it. Nobody.
-- **T7, Miles, “During the solo”.** I don't play on that number. At 10:50 I took my coat and went out to the alley for a smoke, until the applause. 11:20. I could hear Arthur through the door.
+- **T7, Miles, “Miles during the solo”.** I don't play on that number. At 10:50 I took my coat and went out to the alley for a smoke, until the applause. 11:20. I could hear Arthur through the door.
 - **T8, Miles, “What he saw”.** I didn't want to say it. Around 11:10, from the alley, I saw Victor come out of Arthur's dressing room. He closed the door softly. Like when somebody's sleeping.
 - **T9, The room, “A hundred and twenty people”.** The whole room tells it the same way: Arthur Vance played until 11:20, and they gave him a standing ovation, in the dark. “A little sad, last night,” says table 6.
 

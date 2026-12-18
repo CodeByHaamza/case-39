@@ -149,11 +149,11 @@
   "temoignages": [
     { "id": "T1", "qui": "sam", "sujet": "Le bourbon", "texte": "Dix minutes après le solo, je monte son bourbon à monsieur Vance. Tous les soirs. Hier, 23 h 30, j'ai frappé. Il était devant son miroir. Il me regardait, et il ne me voyait pas." },
     { "id": "T2", "qui": "sam", "sujet": "Mademoiselle Bell", "texte": "Mademoiselle Bell ? Au bar, dès le début de l'entracte. 22 h 30 pile. Je l'ai servie tout de suite et elle n'a plus bougé de son tabouret. Alors laissez-la tranquille." },
-    { "id": "T3", "qui": "victor", "sujet": "Pendant le solo", "texte": "Pendant le solo ? Dans mon bureau, avec mes comptes, du début à la fin. Je n'ai pas mis le nez dehors de la soirée. J'ai horreur de la pluie." },
+    { "id": "T3", "qui": "victor", "sujet": "Victor pendant le solo", "texte": "Pendant le solo ? Dans mon bureau, avec mes comptes, du début à la fin. Je n'ai pas mis le nez dehors de la soirée. J'ai horreur de la pluie." },
     { "id": "T4", "qui": "victor", "sujet": "Le départ d'Arthur", "texte": "Lundi, Arthur signait à New York. Il me quittait, oui. Mais on ne tue pas la poule aux œufs d'or deux jours avant son départ. On la supplie de rester." },
     { "id": "T5", "qui": "clara", "sujet": "La loge", "texte": "Sa loge ? Je n'y ai pas mis les pieds hier. On s'est croisés sur scène au premier set, c'est tout. Demandez à Sam, j'étais au bar." },
     { "id": "T6", "qui": "clara", "sujet": "Le solo", "texte": "« La Dernière Note », il la joue rideau fermé, lumières éteintes. Il dit qu'on écoute mieux quand on ne voit rien. En trois ans, personne ne l'a vu la jouer. Personne." },
-    { "id": "T7", "qui": "miles", "sujet": "Pendant le solo", "texte": "Je ne joue pas sur ce morceau. À 22 h 50 j'ai pris mon manteau et je suis sorti fumer dans la ruelle, jusqu'aux applaudissements. 23 h 20. J'entendais Arthur à travers la porte." },
+    { "id": "T7", "qui": "miles", "sujet": "Miles pendant le solo", "texte": "Je ne joue pas sur ce morceau. À 22 h 50 j'ai pris mon manteau et je suis sorti fumer dans la ruelle, jusqu'aux applaudissements. 23 h 20. J'entendais Arthur à travers la porte." },
     { "id": "T8", "qui": "miles", "sujet": "Ce qu'il a vu", "texte": "Je ne voulais pas le dire. Vers 23 h 10, depuis la ruelle, j'ai vu Victor sortir de la loge d'Arthur. Il a refermé la porte doucement. Comme quand quelqu'un dort." },
     { "id": "T9", "qui": "salle", "sujet": "Cent vingt personnes", "texte": "Toute la salle raconte la même chose : Arthur Vance a joué jusqu'à 23 h 20, et on l'a applaudi debout, dans le noir. « Un peu triste, hier », dit la table 6." }
   ],

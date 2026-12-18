@@ -1,16 +1,15 @@
 "use client";
 /** Une carte lue en entier. Un document arrive en image, et seulement si le joueur le tient. */
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import type { Carte } from "../moteur/vue";
-import { image } from "./api";
 import { Fenetre } from "./Fenetre";
 import styles from "./enquete.module.css";
-import type { Langue, Textes } from "./textes";
+import { useImage } from "./images";
+import { Photo } from "./Photo";
+import type { Textes } from "./textes";
 
 interface Props {
   carte: Carte;
-  langue: Langue;
-  sauvegarde: string;
   t: Textes;
   noms: Map<string, string>;
   surTableau: boolean;
@@ -25,42 +24,9 @@ interface Props {
   onTirer: () => void;
 }
 
-export function Lecture({
-  carte,
-  langue,
-  sauvegarde,
-  t,
-  noms,
-  surTableau,
-  autres,
-  detachable,
-  onFermer,
-  onPunaiser,
-  onDepunaiser,
-  onTirer,
-  onRelier,
-}: Props) {
-  // undefined : en chargement ; null : refusee ; sinon l'URL locale de l'image.
-  const [img, setImg] = useState<string | null | undefined>(undefined);
+export function Lecture({ carte, t, noms, surTableau, autres, detachable, onFermer, onPunaiser, onDepunaiser, onTirer, onRelier }: Props) {
+  const img = useImage(carte.genre === "document" ? carte.id : null);
   const [vers, setVers] = useState("");
-
-  useEffect(() => {
-    if (carte.genre !== "document") return;
-    let annule = false;
-    let url: string | null = null;
-    image(langue, sauvegarde, carte.id).then((u) => {
-      if (annule) {
-        if (u) URL.revokeObjectURL(u);
-        return;
-      }
-      url = u;
-      setImg(u);
-    });
-    return () => {
-      annule = true;
-      if (url) URL.revokeObjectURL(url);
-    };
-  }, [carte, langue, sauvegarde]);
 
   const origine = carte.qui ?? carte.lieu;
   return (
@@ -68,6 +34,7 @@ export function Lecture({
       <p className={styles.genre}>{t.genres[carte.genre]}</p>
       <h2>{carte.titre}</h2>
       {origine && <p className={styles.qui}>{noms.get(origine)}</p>}
+      {carte.genre !== "document" && <Photo carte={carte} className={styles.grandCliche} />}
       {carte.texte?.split("\n").map((ligne, i) => (
         <p key={i}>{ligne}</p>
       ))}

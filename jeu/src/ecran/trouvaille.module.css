@@ -1,0 +1,65 @@
+/* Par-dessus l'enquete, dans le noir, avec un rond de lumiere. */
+
+.scene {
+  background: radial-gradient(circle at 50% 42%, #2a2622f2, #0b0a0cf7 62%);
+}
+
+.scene::backdrop {
+  background: none;
+}
+
+.plateau {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2.4rem;
+  min-height: 100%;
+  padding: 2.5rem 0 1.5rem;
+  overflow: clip;
+  cursor: pointer;
+}
+
+/* Le flash du photographe. */
+.eclair {
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  opacity: 0;
+  pointer-events: none;
+  animation: flash 0.35s ease-out;
+}
+
+@keyframes flash {
+  from {
+    opacity: 0.75;
+  }
+}
+
+.plateau footer {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  color: #a89f91;
+}
+
+.plateau footer button {
+  padding: 0.5rem 1.4rem;
+  border: 0;
+  background: #e0142a;
+  color: #fff;
+  font: 400 1.1rem var(--titre);
+  clip-path: polygon(0 8%, 100% 0, 97% 100%, 3% 94%);
+}
+
+.plateau footer button:focus-visible {
+  outline: none;
+  background: #fff;
+  color: #0b0a0c;
+}
+
+.plateau footer .tout {
+  background: none;
+  color: #a89f91;
+}

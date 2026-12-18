@@ -77,7 +77,7 @@ function carte(a: Affaire, id: string): Carte {
   const c = a.confrontations.find((x) => x.id === id);
   if (c) return { id, genre: "confrontation", titre: c.sujet, texte: c.texte, qui: c.qui };
   const d = a.documents.find((x) => x.id === id);
-  if (d) return { id, genre: "document", titre: d.nom };
+  if (d) return { id, genre: "document", titre: d.nom, lieu: a.lieux.find((l) => l.contient.includes(id))?.id };
   throw new Error(`carte inconnue : ${id}`);
 }
 

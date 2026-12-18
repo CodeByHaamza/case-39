@@ -1,8 +1,8 @@
 "use client";
 /** Le tableau en liege : les cartes punaisees, et les fils rouges entre elles. */
 import "@xyflow/react/dist/style.css";
-import { useEffect, useRef, useState } from "react";
-import { ConnectionMode, Controls, ReactFlow, useViewport, type Edge, type OnNodesChange } from "@xyflow/react";
+import { useEffect, useImperativeHandle, useRef, useState, type Ref } from "react";
+import { ConnectionMode, Controls, ReactFlow, useViewport, type Edge, type OnNodesChange, type ReactFlowInstance } from "@xyflow/react";
 import CarteNoeud from "./CarteNoeud";
 import type { NoeudCarte, NoeudVisage } from "./contexte";
 import styles from "./enquete.module.css";
@@ -21,7 +21,14 @@ function Grain() {
 
 export type NoeudTableau = NoeudCarte | NoeudVisage;
 
+/** Ce que le tableau dit a qui lache une carte dessus. */
+export interface PriseTableau {
+  /** Le point du liege sous ce point de l'ecran, ou null si c'est a cote. */
+  sous: (x: number, y: number) => { x: number; y: number } | null;
+}
+
 interface Props {
+  ref?: Ref<PriseTableau>;
   noeuds: NoeudTableau[];
   aretes: Edge[];
   vide: string;
@@ -31,7 +38,7 @@ interface Props {
   onArete: (id: string) => void;
 }
 
-export function Tableau({ noeuds, aretes, vide, onNoeuds, onCarte, onRelier, onArete }: Props) {
+export function Tableau({ ref, noeuds, aretes, vide, onNoeuds, onCarte, onRelier, onArete }: Props) {
   // Cadrer une seule fois, et seulement si le tableau a deja des cartes au chargement :
   // sinon la vue sauterait a chaque carte punaisee.
   const [cadrer] = useState(noeuds.length > 0);
@@ -39,6 +46,14 @@ export function Tableau({ noeuds, aretes, vide, onNoeuds, onCarte, onRelier, onA
   // nulle donnerait n'importe quoi. On attend donc de le voir une premiere fois.
   const cadre = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
+  const flux = useRef<ReactFlowInstance<NoeudTableau, Edge> | null>(null);
+  useImperativeHandle(ref, () => ({
+    sous(x, y) {
+      const c = cadre.current!.getBoundingClientRect();
+      const dedans = x >= c.left && x <= c.right && y >= c.top && y <= c.bottom;
+      return dedans && flux.current ? flux.current.screenToFlowPosition({ x, y }) : null;
+    },
+  }));
   useEffect(() => {
     const o = new ResizeObserver(([e]) => {
       if (e.contentRect.width > 0 && e.contentRect.height > 0) setVisible(true);
@@ -55,6 +70,9 @@ export function Tableau({ noeuds, aretes, vide, onNoeuds, onCarte, onRelier, onA
           nodes={noeuds}
           edges={aretes}
           nodeTypes={TYPES}
+          onInit={(f) => {
+            flux.current = f;
+          }}
           onNodesChange={onNoeuds}
           onNodeClick={(_, n) => n.type === "carte" && onCarte(n.id)}
           onEdgeClick={(_, e) => onArete(e.id)}

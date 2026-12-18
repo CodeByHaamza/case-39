@@ -121,12 +121,6 @@
   background: #000;
 }
 
-.suspects img {
-  display: block;
-  width: 130%;
-  margin: 0 -15%;
-}
-
 /* Il reste quelque chose a entendre. */
 .neuf {
   position: absolute;
@@ -270,7 +264,7 @@
 }
 
 .pile {
-  max-height: 11rem;
+  max-height: 12rem;
   overflow-y: auto;
   padding: 0.5rem 1rem 0.8rem;
   border-top: 1px solid #2a2622;
@@ -311,21 +305,98 @@
   box-shadow: 2px 3px 6px #00000066;
 }
 
+/* Sa largeur est aussi dans depart.ts : LARGEUR_CARTE. */
 .carte {
   position: relative;
   width: 200px;
-  padding: 1rem 0.8rem 0.7rem;
+  padding: 10px 10px 0.7rem;
   font-size: 0.8rem;
+}
+
+.legende {
+  display: block;
+  padding: 0.5rem 0.1rem 0;
+}
+
+.carte[data-genre="indice"] .cliche {
+  height: 108px;
+}
+
+/* Un document, c'est le papier lui-meme : il prend toute la carte. */
+.carte[data-genre="document"] .cliche {
+  height: 220px;
+}
+
+.carte:is([data-genre="temoignage"], [data-genre="confrontation"]) {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.carte:is([data-genre="temoignage"], [data-genre="confrontation"]) .cliche {
+  flex: none;
+  width: 62px;
+  height: 62px;
+}
+
+.carte:is([data-genre="temoignage"], [data-genre="confrontation"]) .legende {
+  padding-top: 0.2rem;
+}
+
+/* Dans la lecture d'une carte. */
+.grandCliche {
+  float: right;
+  width: min(15rem, 45%);
+  margin: 0 0 0.8rem 1.2rem;
+  border: 8px solid #f6f1e6;
+  box-shadow: 0 4px 14px #00000066;
+  rotate: 2deg;
 }
 
 .petite {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  max-width: 14rem;
-  padding: 0.35rem 0.6rem;
+  align-items: center;
+  gap: 0.5rem;
+  max-width: 15rem;
+  padding: 0.25rem 0.6rem 0.25rem 0.25rem;
   text-align: left;
   font-size: 0.8rem;
+  cursor: grab;
+  user-select: none;
+}
+
+.petite[data-prise="true"] {
+  opacity: 0.35;
+}
+
+.mini {
+  flex: none;
+  width: 2.9rem;
+  height: 2.4rem;
+  aspect-ratio: auto;
+}
+
+/* La carte qu'on tient, sous le doigt. */
+.tenue {
+  position: fixed;
+  z-index: 50;
+  width: 9rem;
+  padding: 0.4rem 0.4rem 0.6rem;
+  color: #1c1a17;
+  font-size: 0.75rem;
+  box-shadow: 0 1rem 2rem #000000a0;
+  translate: -50% -0.8rem;
+  rotate: 4deg;
+  pointer-events: none;
+}
+
+.tenue .cliche {
+  height: 5.4rem;
+  margin-bottom: 0.4rem;
+}
+
+.centre:has(.pile[data-tenue="true"]) .liege {
+  outline: 3px solid #c8102e;
+  outline-offset: -3px;
 }
 
 .genre {
@@ -376,6 +447,15 @@
 .carte:hover .apercu,
 .carte:focus-within .apercu {
   display: block;
+}
+
+.carte:is([data-genre="temoignage"], [data-genre="confrontation"]) {
+  flex-wrap: wrap;
+}
+
+.carte:is([data-genre="temoignage"], [data-genre="confrontation"]) .legende {
+  flex: 1;
+  min-width: 0;
 }
 
 /* Invisible a la souris, il apparait quand on arrive au clavier. */
@@ -443,14 +523,6 @@
   background: #000;
   border: 7px solid #ece6d6;
   box-shadow: 4px 8px 22px #000000aa;
-}
-
-.visage img {
-  display: block;
-  width: 100%;
-  height: 180px;
-  object-fit: cover;
-  object-position: top;
 }
 
 .clou {
@@ -612,8 +684,19 @@
     border-right: none;
   }
 
-  .pile {
-    max-height: 30vh;
+  /* Une main de cartes : on la fait defiler de cote, et on tire une carte vers le haut. */
+  .pile ul {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 0.4rem;
+  }
+
+  .pile li {
+    flex: none;
+  }
+
+  .petite {
+    touch-action: pan-x;
   }
 
   .onglets {

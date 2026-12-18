@@ -4,18 +4,22 @@ import { memo, use } from "react";
 import { Handle, Position, type NodeProps } from "@xyflow/react";
 import { apercu, Contexte, type NoeudCarte } from "./contexte";
 import styles from "./enquete.module.css";
+import { Photo } from "./Photo";
 
 function CarteNoeud({ id }: NodeProps<NoeudCarte>) {
   const { cartes, noms, tirage, t, ouvrir } = use(Contexte)!;
   const c = cartes.get(id);
   if (!c) return null;
   return (
-    <div className={`${styles.carte} ${styles[c.genre]} ${tirage === id ? styles.choisie : ""}`}>
+    <div className={`${styles.carte} ${styles[c.genre]} ${tirage === id ? styles.choisie : ""}`} data-genre={c.genre}>
       <Handle type="target" id="c" position={Position.Top} className={styles.punaise} />
       <Handle type="source" id="s" position={Position.Top} className={styles.punaise} />
-      <span className={styles.genre}>{t.genres[c.genre]}</span>
-      <strong className={styles.titreCarte}>{c.titre}</strong>
-      {c.qui && <span className={styles.qui}>{noms.get(c.qui)}</span>}
+      <Photo carte={c} className={styles.cliche} />
+      <span className={styles.legende}>
+        <span className={styles.genre}>{t.genres[c.genre]}</span>
+        <strong className={styles.titreCarte}>{c.titre}</strong>
+        {c.qui && <span className={styles.qui}>{noms.get(c.qui)}</span>}
+      </span>
       {c.texte && <span className={styles.apercu}>{apercu(c.texte)}</span>}
       <button
         className={`${styles.lireClavier} nodrag`}

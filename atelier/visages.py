@@ -51,3 +51,14 @@ def cadre(qui, largeur, rapport, dy=0):
     x, y = TETE[qui]
     h = largeur / rapport
     return f"{x - largeur / 2:.0f} {y + dy - h / 2:.0f} {largeur:.0f} {h:.0f}"
+
+
+def temoin(qui):
+    """Ceux qui parlent sans avoir de portrait : la salle, et l'agent Perrin."""
+    if qui == "salle":
+        # Cent vingt personnes dans le noir : des tetes, et une lampe.
+        tetes = "".join(f'<circle cx="{(i * 23) % 206 + (i // 9) * 7}" cy="{30 + (i // 9) * 16}" r="{6 + i // 9}" fill="{"#fff" if i % 5 else "#b3121d" if i == 20 else "#8c8880"}" stroke="#0c0b0a" stroke-width="1.6"/>' for i in range(36))
+        return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 206 76" preserveAspectRatio="xMidYMid slice"><rect width="206" height="76" fill="#0c0b0a"/>{tetes}</svg>'
+    # L'agent Perrin : une casquette et une lampe torche.
+    return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 206 76" preserveAspectRatio="xMidYMid slice"><rect width="206" height="76" fill="#0c0b0a"/><path d="M118 46L206 8V84Z" fill="#fff"/>'
+            '<path d="M96 40H118V52H96Z" fill="#8c8880"/><path d="M34 34C34 12 82 12 82 34L92 38V42H30V38Z" fill="#fff"/><circle cx="58" cy="26" r="4.6" fill="#b3121d"/><path d="M38 44H80C80 62 70 72 59 72S38 62 38 44Z" fill="#fff"/><path d="M60 44H80C80 62 70 72 59 72C68 64 66 54 60 44Z" fill="#0c0b0a"/><path d="M42 50H54" stroke="#0c0b0a" stroke-width="2.4"/></svg>')

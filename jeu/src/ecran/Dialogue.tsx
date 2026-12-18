@@ -1,8 +1,10 @@
 "use client";
 /** Face a un suspect : ce qu'il a declare, les questions, et de quoi le presser si on tient la bonne piece. */
+import { useState } from "react";
 import type { Carte, VuePersonnage } from "../moteur/vue";
 import type { VueQuestion } from "../moteur/dialogue";
 import { Boite } from "./Boite";
+import { Fiche } from "./Fiche";
 import { Portrait, visage } from "./Portrait";
 import { useReglages } from "./reglages";
 import { cleQuestion, clePresse } from "./replique";
@@ -28,13 +30,17 @@ export function Dialogue({ suspect, sujets, dits, onDit, t, onFermer }: Props) {
   const r = useRepliques<Ligne>([{ qui: "lui", ...accueil }]);
   const { ligne } = r;
   const moi = ligne.qui === "moi";
+  // Une declaration entendue pour la premiere fois : elle se note sur une fiche, une fois dite.
+  const [notee, setNotee] = useState<Carte | null>(null);
 
   function raconter(c: Carte) {
+    setNotee(dits.includes(c.id) ? null : c);
     onDit(c.id);
     r.dire([{ qui: "lui", texte: c.texte!, humeur: c.genre === "confrontation" ? "d" : accueil.humeur }]);
   }
 
   function demander(q: VueQuestion, cle: string) {
+    setNotee(null);
     onDit(cle);
     r.dire([
       { qui: "moi", texte: q.question, humeur: q.presse ? "d" : "a", eclat: q.presse },
@@ -67,6 +73,12 @@ export function Dialogue({ suspect, sujets, dits, onDit, t, onFermer }: Props) {
           <div key={r.cle} className={styles.eclat} aria-hidden="true">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={visage("inspecteur", "d")} alt="" />
+          </div>
+        )}
+
+        {notee && r.termine && (
+          <div className={styles.note}>
+            <Fiche carte={notee} t={t} origine={suspect.nom} humeur={notee.genre === "confrontation" ? "d" : accueil.humeur} petite />
           </div>
         )}
 

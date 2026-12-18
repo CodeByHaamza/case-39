@@ -1,0 +1,30 @@
+.vignette {
+  position: relative;
+  display: block;
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: #000;
+}
+
+.vignette img {
+  position: absolute;
+  max-width: none;
+}
+
+.photo {
+  display: block;
+  overflow: hidden;
+  background: #0c0b0a;
+}
+
+.photo[data-genre="document"] {
+  background: #fff;
+}
+
+.photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}

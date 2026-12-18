@@ -16,28 +16,32 @@
   position: relative;
   width: 100%;
   height: 100%;
-  overflow: hidden;
+  overflow: clip;
 }
 
 /* La ville en rouge, derriere celui qui parle. */
 .fond {
   position: absolute;
   inset: 0 0 0 auto;
-  width: 54vw;
+  width: 60vw;
   background: url(/img/ville-r.webp) 50% 18% / cover;
   clip-path: polygon(38% 0, 100% 0, 100% 100%, 0 100%, 24% 55%, 12% 48%);
   transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .plateau[data-parle="moi"] .fond {
-  transform: translateX(-46vw) scaleX(-1);
+  transform: translateX(-40vw) scaleX(-1);
 }
 
+/* Les yeux tombent toujours au meme endroit, et le buste touche toujours le bas : voir cadres.ts. */
 .portrait {
+  --cote: min(97dvh, 66vw);
+  --sol: 0px;
   position: absolute;
-  bottom: 0;
-  height: min(97dvh, 66vw);
-  aspect-ratio: 5 / 6;
+  width: var(--cote);
+  height: var(--cote);
+  left: calc(var(--regard) - var(--x) * var(--cote));
+  bottom: calc(var(--sol) - var(--descend) * var(--cote));
   pointer-events: none;
   transition:
     opacity 0.3s,
@@ -57,15 +61,11 @@
 }
 
 .portrait.lui {
-  right: -2vw;
-}
-
-.portrait.lui[data-qui="victor"] {
-  right: -6vw;
+  --regard: 71vw;
 }
 
 .portrait.moi {
-  left: -1vw;
+  --regard: 29vw;
 }
 
 .plateau[data-parle="lui"] .moi {
@@ -76,6 +76,13 @@
 .plateau[data-parle="moi"] .lui {
   transform: translateX(112%);
   opacity: 0;
+}
+
+/* Ce qu'il vient de dire, note, dans le noir a sa gauche. */
+.note {
+  position: absolute;
+  top: 9dvh;
+  left: 3vw;
 }
 
 /* Le menu au-dessus, la replique en dessous. Dans le document, la replique vient d'abord : on l'entend avant de choisir. */
@@ -95,7 +102,7 @@
   /* Son fond reste a elle : sinon il passe derriere la ville. */
   isolation: isolate;
   flex: none;
-  width: min(62vw, 58rem);
+  width: min(50vw, 52rem);
   padding: 1.7rem 3.2rem 1.9rem 3.4rem;
   border: 0;
   background: none;
@@ -335,24 +342,35 @@
   }
 }
 
+/* Pas la place : le menu monterait dessus. */
+@media (max-height: 780px) {
+  .note {
+    scale: 0.75;
+    transform-origin: top left;
+    top: 7dvh;
+  }
+}
+
+@media (max-height: 620px) {
+  .note {
+    display: none;
+  }
+}
+
 @media (max-width: 800px) {
   .fond {
     width: 92vw;
   }
 
   .portrait {
-    height: 62dvh;
-    bottom: 26dvh;
+    --cote: 62dvh;
+    --sol: 26dvh;
     mask-image: linear-gradient(#000 82%, transparent);
   }
 
   .portrait.lui,
-  .portrait.lui[data-qui="victor"] {
-    right: -16vw;
-  }
-
   .portrait.moi {
-    left: -16vw;
+    --regard: 50vw;
   }
 
   .texte {

@@ -1,66 +1,23 @@
 import { createHmac } from "node:crypto";
-import { readFileSync } from "node:fs";
-import path from "node:path";
-import { expect, test, type Locator, type Page } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 import { SECRET_E2E } from "../playwright.config";
-
-/** Le test connait la solution ; le navigateur, lui, ne doit jamais la voir. */
-const lireAffaire = (fichier: string) => JSON.parse(readFileSync(path.resolve(__dirname, "../../affaire", fichier), "utf8"));
-const en = lireAffaire("the-last-note.json");
-const fr = lireAffaire("fr/la-derniere-note.json");
-
-type Paquet = { id: string; nom?: string; sujet?: string; texte?: string };
-function titre(affaire: typeof en, id: string): string {
-  const toutes: Paquet[] = [...affaire.indices, ...affaire.temoignages, ...affaire.confrontations, ...affaire.documents];
-  const c = toutes.find((x) => x.id === id)!;
-  return (c.nom ?? c.sujet)!;
-}
-const texte = (affaire: typeof en, id: string) => affaire.confrontations.find((c: Paquet) => c.id === id).texte as string;
-
-/** La carte tient entiere dans le tableau, avec un peu de marge, et reste lisible : pas reduite dans un coin. */
-async function cadree(page: Page, n: Locator) {
-  await expect(async () => {
-    const [c, t] = [(await n.boundingBox())!, (await page.getByTestId("tableau").boundingBox())!];
-    expect(c.x).toBeGreaterThanOrEqual(t.x + 8);
-    expect(c.y).toBeGreaterThanOrEqual(t.y + 8);
-    expect(c.x + c.width).toBeLessThanOrEqual(t.x + t.width - 8);
-    expect(c.y + c.height).toBeLessThanOrEqual(t.y + t.height - 8);
-    expect(c.width).toBeGreaterThan(70);
-  }).toPass({ timeout: 5000 });
-}
-
-const bureau = (page: Page) => page.getByRole("dialog", { name: /^(The desk|Le bureau)$/ });
-
-/** Ouvre le jeu : le bureau, le dossier, et la lettre du capitaine si l'enquete commence. */
-async function entrer(page: Page) {
-  await bureau(page)
-    .getByRole("button", { name: /^(Open the case|Continue|Continuer)$/ })
-    .click();
-  await expect(bureau(page)).toHaveCount(0);
-  const auTravail = page.getByRole("button", { name: "To work" });
-  if (await auTravail.isVisible()) await auTravail.click();
-  await expect(page.getByRole("dialog")).toHaveCount(0);
-}
-
-const pile = (page: Page) => page.getByRole("region", { name: "Your cards" });
-const noeud = (page: Page, id: string) => page.locator(`.react-flow__node[data-id="${id}"]`);
-
-async function punaiser(page: Page, id: string) {
-  await pile(page)
-    .getByRole("button", { name: titre(en, id) })
-    .click();
-  await page.getByRole("button", { name: "Pin to the board" }).click();
-  await expect(noeud(page, id)).toBeVisible();
-}
-
-async function tirer(page: Page, de: string, vers: string, raison: "The time" | "The place") {
-  await noeud(page, de).click();
-  await page.getByRole("button", { name: "Pull a thread from here" }).click();
-  await noeud(page, vers).click();
-  await page.getByLabel(raison).check();
-  await page.getByLabel("In one sentence, for you alone:").fill("Ma phrase, qui ne part jamais au serveur.");
-  await page.getByRole("button", { name: "Pin the thread" }).click();
-}
+import {
+  accuser,
+  bureau,
+  cadree,
+  changerLangue,
+  en,
+  entrer,
+  fouiller,
+  fr,
+  noeud,
+  pile,
+  punaiser,
+  ranger,
+  texte,
+  tirer,
+  titre,
+} from "./outils";
 
 test("une enquete, du premier trio au francais, sans rien laisser fuir", async ({ page }) => {
   const reponses: string[] = [];
@@ -86,7 +43,7 @@ test("une enquete, du premier trio au francais, sans rien laisser fuir", async (
   expect(d1.headers()["content-type"]).toBe("image/jpeg");
 
   for (const lieu of ["The main room", "Arthur's dressing room", "Victor's office"]) {
-    await page.getByRole("button", { name: `Search: ${lieu}` }).click();
+    await fouiller(page, lieu);
     await expect(page.getByRole("status")).toContainText("New:");
   }
   for (const qui of ["Sam", "Victor Moretti", "Clara Bell"]) {
@@ -103,6 +60,7 @@ test("une enquete, du premier trio au francais, sans rien laisser fuir", async (
 
   await page.getByRole("button", { name: "Put them forward" }).click();
   await expect(page.getByRole("status")).toContainText("All three hold.");
+  await ranger(page);
   await expect(pile(page).getByRole("button", { name: titre(en, "X1") })).toBeVisible();
   await expect(page.getByText("Links: 3 / 9")).toBeVisible();
 
@@ -114,7 +72,7 @@ test("une enquete, du premier trio au francais, sans rien laisser fuir", async (
   await expect(page.getByRole("dialog")).toHaveCount(0);
 
   // En francais, les titres changent et la partie reste.
-  await page.getByRole("button", { name: "Français" }).click();
+  await changerLangue(page, "Français");
   await expect(page.getByText("Liens : 3 / 9")).toBeVisible();
   await expect(page.getByRole("region", { name: "Tes cartes" }).getByRole("button", { name: titre(fr, "X1") })).toBeVisible();
   await expect(page.locator("html")).toHaveAttribute("lang", "fr");
@@ -148,6 +106,8 @@ test("changer de langue pendant une fouille ne perd pas la fouille", async ({ pa
     await route.continue();
   });
   await page.getByRole("button", { name: "Search: The main room" }).click();
+  await page.keyboard.press("Escape");
+  await bureau(page).getByRole("button", { name: "Settings" }).click();
   await page
     .getByRole("button", { name: "Français" })
     .click({ timeout: 1000 })
@@ -199,7 +159,7 @@ test("face a Clara : la perle change son visage, et donne de quoi la presser", a
   await expect(page.getByText("A small door next to the dressing room.")).toBeVisible();
 
   // Avec la perle, son visage change, et une question s'ajoute. Elle a du nouveau : la pastille le dit.
-  await page.getByRole("button", { name: "Search: Arthur's dressing room" }).click();
+  await fouiller(page, "Arthur's dressing room");
   await expect(page.getByRole("status")).toContainText("A red pearl");
   await page.getByRole("button", { name: "Question: Clara Bell (has something to say)" }).click();
   await expect(visage).toHaveAttribute("data-humeur", "d");
@@ -272,15 +232,6 @@ async function avancer(page: Page) {
   await page.keyboard.press("Enter");
 }
 
-/** Choisit les quatre reponses, et accuse. */
-async function accuser(page: Page, nom: string, pieces: string[]) {
-  const scene = page.getByRole("dialog", { name: "Name the killer" });
-  await scene.getByRole("button", { name: new RegExp(`^${nom}`) }).click();
-  for (const id of pieces) await scene.getByRole("button", { name: titre(en, id), exact: true }).click();
-  await expect(scene.getByText("You only get to say it once.")).toBeVisible();
-  await scene.getByRole("button", { name: `It was ${nom}` }).click();
-}
-
 test("la fin : le defi, la confrontation piece par piece, la note, et le trait rouge", async ({ page }) => {
   const reponses: string[] = [];
   page.on("response", async (r) => {
@@ -290,6 +241,7 @@ test("la fin : le defi, la confrontation piece par piece, la note, et le trait r
   await page.goto("/");
   await entrer(page);
   await page.getByRole("button", { name: "Put them forward" }).click();
+  await ranger(page);
 
   // Tout est trouve : le defi au lecteur. Toujours rien de la solution dans ce que le navigateur a recu.
   const defi = page.getByRole("dialog", { name: "One more thing" });
@@ -364,7 +316,7 @@ test("toute l'enquete a l'ecran, de la lettre au rapport, avec un refus et une g
   await page.goto("/");
   await entrer(page);
   for (const lieu of ["The main room", "Arthur's dressing room", "The back alley", "Victor's office"]) {
-    await page.getByRole("button", { name: `Search: ${lieu}` }).click();
+    await fouiller(page, lieu);
     await expect(page.getByRole("button", { name: `Search: ${lieu} (done)` })).toBeAttached();
   }
   for (const qui of ["Sam", "Victor Moretti", "Clara Bell", "Miles K."]) {
@@ -380,6 +332,7 @@ test("toute l'enquete a l'ecran, de la lettre au rapport, avec un refus et une g
   await tendre(en.liens[2].a, en.liens[2].b[0], en.liens[2].raison);
   await page.getByRole("button", { name: "Put them forward" }).click();
   await expect(etat).toContainText("All three hold.");
+  await ranger(page);
   await page.getByRole("button", { name: "Take a sip" }).click();
   await expect(page.getByText("Penalties: 1")).toBeVisible();
 
@@ -387,9 +340,11 @@ test("toute l'enquete a l'ecran, de la lettre au rapport, avec un refus et une g
   await expect(page.getByRole("button", { name: "Search: The control booth (locked)" })).toBeAttached();
   await trio(4, 7, 8);
   await expect(etat).toContainText("Now open: The control booth.");
-  await page.getByRole("button", { name: "Search: The control booth" }).click();
+  await ranger(page);
+  await fouiller(page, "The control booth");
   await expect(etat).toContainText(titre(en, "D11"));
   await trio(5, 6, 9);
+  await ranger(page);
 
   // Les neuf liens sont au mur : un fil de plus n'est pas « un fil de trop », il n'y a plus rien a prouver.
   await expect(page.getByRole("dialog", { name: "One more thing" })).toBeVisible();
@@ -453,7 +408,7 @@ test("le bureau : on y entre, on y revient avec Echap, et ses reglages tiennent"
   await bureau(page).getByTestId("lampe").click();
   await expect(bureau(page)).toContainText("It's a lamp.");
   await entrer(page);
-  await page.getByRole("button", { name: "Search: The main room" }).click();
+  await fouiller(page, "The main room");
   await expect(page.getByRole("status")).toContainText("New:");
   expect(await sons()).toEqual([]);
 
@@ -533,7 +488,7 @@ test("le carnet et la nuit se remplissent, se gardent, et ne partent jamais au s
   for (const e of envois) expect(e).not.toMatch(/Sam ment|sam@/);
 
   // Recommencer pendant une coupure ne perd rien.
-  await page.getByRole("button", { name: "Search: The back alley" }).click();
+  await fouiller(page, "The back alley");
   await expect(page.getByRole("status")).toContainText("New:");
   page.on("dialog", (d) => d.accept());
   await page.route("**/api/partie", (r) => r.abort());
@@ -584,6 +539,7 @@ test.describe("sur un telephone", () => {
     await expect(page.getByText(en.briefing.entete)).toBeInViewport();
     await page.getByRole("button", { name: "To work" }).tap();
     await page.getByRole("button", { name: "Search: The main room" }).tap();
+    await ranger(page);
     await expect(page.getByRole("status")).toContainText("New:");
 
     await page.getByRole("button", { name: /^Board/ }).tap();

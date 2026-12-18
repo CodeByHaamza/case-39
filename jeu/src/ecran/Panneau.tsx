@@ -4,10 +4,10 @@ import type { Fil } from "../moteur/partie";
 import type { VuePartie } from "../moteur/vue";
 import { Club } from "./Club";
 import { cleFil, type Notes } from "./memoire";
-import { visage } from "./Portrait";
 import { aDuNouveau } from "./replique";
 import styles from "./enquete.module.css";
 import type { Textes } from "./textes";
+import { Vignette } from "./Vignette";
 
 interface Props {
   vue: VuePartie;
@@ -21,7 +21,6 @@ interface Props {
   onBureau: () => void;
   onCarnet: () => void;
   onNuit: () => void;
-  onLangue: () => void;
   onFouiller: (lieu: string) => void;
   onInterroger: (qui: string) => void;
   onBoire: () => void;
@@ -46,9 +45,6 @@ export function Panneau(p: Props) {
           <button onClick={p.onBureau}>{t.bureau}</button>
           <button onClick={p.onCarnet}>{t.objets.carnet[0]}</button>
           <button onClick={p.onNuit}>{t.objets.plan[0]}</button>
-          <button onClick={p.onLangue} disabled={occupe} lang={vue.langue === "en" ? "fr" : "en"}>
-            {t.autreLangue}
-          </button>
         </div>
       </header>
 
@@ -77,8 +73,7 @@ export function Panneau(p: Props) {
                     disabled={occupe}
                     onClick={() => p.onInterroger(s.id)}
                   >
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={visage(s.id, s.interroge ? s.dialogue!.accueil.humeur : "a")} alt="" />
+                    <Vignette qui={s.id} humeur={s.interroge ? s.dialogue!.accueil.humeur : "a"} />
                     {neuf && <span className={styles.neuf} aria-hidden="true" />}
                   </button>
                   <strong>{s.nom}</strong>

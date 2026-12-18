@@ -5,8 +5,11 @@ import type { VuePartie } from "../moteur/vue";
 import type { NoeudCarte, NoeudVisage } from "./contexte";
 import { cleFil, type Positions } from "./memoire";
 
+/** En accord avec .carte, dans enquete.module.css. */
+export const LARGEUR_CARTE = 200;
+
 /** Ou poser la n-ieme carte punaisee, faute de mieux. */
-export const place = (n: number) => ({ x: 40 + (n % 4) * 250, y: 60 + Math.floor(n / 4) * 170 });
+export const place = (n: number) => ({ x: 40 + (n % 4) * 250, y: 60 + Math.floor(n / 4) * 310 });
 
 export const noeud = (id: string, position: { x: number; y: number }): NoeudCarte => ({ id, type: "carte", position, data: {} });
 

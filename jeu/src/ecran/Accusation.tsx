@@ -7,10 +7,10 @@ import type { Genre, VuePartie } from "../moteur/vue";
 import { Decoupe } from "./Boite";
 import { apercu } from "./contexte";
 import styles from "./fin.module.css";
-import { visage } from "./Portrait";
 import { Scene } from "./Scene";
 import scene from "./scene.module.css";
 import type { Textes } from "./textes";
+import { Vignette } from "./Vignette";
 
 export type Brouillon = Partial<Choix>;
 type Etape = "qui" | Poste;
@@ -91,8 +91,7 @@ export function Accusation({ vue, t, occupe, brouillon, onBrouillon, onAccuser, 
                 {suspects.map((s) => (
                   <li key={s.id}>
                     <button aria-pressed={brouillon.qui === s.id} onClick={() => choisir("qui", s.id)}>
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={visage(s.id, "a")} alt="" />
+                      <Vignette qui={s.id} />
                       <strong>{s.nom}</strong>
                       <span>{s.metier}</span>
                     </button>

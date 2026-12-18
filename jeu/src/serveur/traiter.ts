@@ -63,7 +63,7 @@ export function traiterPartie(corps: unknown, cles: Cles): Reponse {
   return { statut: 200, corps: { vue: vue(a, p), sauvegarde: signer(p.actions, courante(cles), empreinteCourante()), retour } };
 }
 
-/** POST /api/document : { langue, sauvegarde, id } -> l'image, si le joueur tient ce document. */
+/** POST /api/document : { langue, sauvegarde, id } -> l'image d'un document ou d'un indice, si le joueur le tient. */
 export function traiterDocument(corps: unknown, cles: Cles): Reponse & { image?: Buffer } {
   if (!estObjet(corps)) return erreur(400, "requete_invalide");
   if (!estLangue(corps.langue)) return erreur(400, "langue_inconnue");
@@ -77,8 +77,9 @@ export function traiterDocument(corps: unknown, cles: Cles): Reponse & { image?:
     throw e;
   }
   const id = corps.id;
-  // L'id doit etre un document que le joueur tient : rien d'autre ne touche au disque.
-  if (typeof id !== "string" || !affaire(corps.langue).documents.some((d) => d.id === id) || !p.cartes.includes(id))
+  const a = affaire(corps.langue);
+  // L'id doit etre un document ou un indice que le joueur tient : rien d'autre ne touche au disque.
+  if (typeof id !== "string" || ![...a.documents, ...a.indices].some((x) => x.id === id) || !p.cartes.includes(id))
     return erreur(404, "document_absent");
   for (const langue of [corps.langue, "en"]) {
     try {

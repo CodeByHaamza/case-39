@@ -162,6 +162,15 @@ describe("accuser par l'API", () => {
 describe("POST /api/document", () => {
   const depart = () => partie({ langue: "en" }).corps.sauvegarde;
 
+  it("donne la photo d'un indice a celui qui l'a trouve, et a lui seul", () => {
+    expect(traiterDocument({ langue: "fr", sauvegarde: depart(), id: "I5" }, CLE).statut).toBe(404);
+    const sauvegarde = signer([{ type: "fouiller", lieu: "loge" }], CLE);
+    const r = traiterDocument({ langue: "fr", sauvegarde, id: "I5" }, CLE);
+    expect(r.statut).toBe(200);
+    expect(r.image).toEqual(readFileSync(new URL("../documents/fr/I5.jpg", import.meta.url)));
+    expect(traiterDocument({ langue: "fr", sauvegarde, id: "I10" }, CLE).statut).toBe(404);
+  });
+
   it("donne l'image d'un document que le joueur tient", () => {
     const r = traiterDocument({ langue: "en", sauvegarde: depart(), id: "D2" }, CLE);
     expect(r.statut).toBe(200);

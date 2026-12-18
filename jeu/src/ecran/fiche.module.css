@@ -1,0 +1,187 @@
+/* La fiche : un cliche et un papier, tenus par un trombone. */
+
+.fiche {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  align-items: center;
+  width: min(60rem, 92vw);
+  color: #1c1a17;
+  text-align: left;
+}
+
+.cliche {
+  position: relative;
+  z-index: 1;
+  padding: 0.9rem 0.9rem 2.6rem;
+  background: #f6f1e6;
+  box-shadow: 0 1.2rem 3rem #000000b0;
+  rotate: -3deg;
+  animation: poser 0.5s cubic-bezier(0.2, 1.3, 0.4, 1) both;
+}
+
+.image {
+  aspect-ratio: 5 / 3;
+}
+
+.fiche[data-genre="temoignage"] .image,
+.fiche[data-genre="confrontation"] .image {
+  aspect-ratio: 5 / 4;
+}
+
+/* Un document, c'est le papier lui-meme : la fiche se serre autour, en haut. */
+.fiche[data-genre="document"] {
+  grid-template-columns: auto minmax(0, 24rem);
+  align-items: start;
+  justify-content: center;
+}
+
+.fiche[data-genre="document"] .cliche {
+  padding: 0.4rem;
+}
+
+.fiche[data-genre="document"] .papier {
+  margin-top: 1.4rem;
+}
+
+.fiche[data-genre="document"] .image {
+  width: auto;
+  height: min(74dvh, 40rem);
+  aspect-ratio: auto;
+}
+
+.fiche[data-genre="document"] .image img {
+  width: auto;
+  max-width: min(34rem, 88vw);
+  object-fit: contain;
+}
+
+.papier {
+  min-height: 13rem;
+  margin-left: -1.6rem;
+  padding: 2.6rem 1.8rem 1.6rem 3.4rem;
+  background:
+    linear-gradient(90deg, transparent 2.4rem, #c8102e66 2.4rem calc(2.4rem + 1px), transparent calc(2.4rem + 1px)),
+    repeating-linear-gradient(transparent 0 calc(1.7rem - 1px), #00000018 calc(1.7rem - 1px) 1.7rem), #e6dcc3;
+  box-shadow: 0 1rem 2.4rem #00000090;
+  line-height: 1.7rem;
+  rotate: 1.5deg;
+  animation: glisser 0.5s 0.18s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.papier small {
+  display: block;
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+
+.papier h2 {
+  margin: 0;
+  font: 400 1.7rem / 1.7rem var(--titre);
+}
+
+.papier p {
+  margin: 1.7rem 0 0;
+}
+
+.fiche[data-genre="confrontation"] .papier {
+  background-color: #ecd3cd;
+  outline: 3px solid #c8102e;
+  outline-offset: -9px;
+}
+
+/* Il arrive en dernier, et il tient les deux : accroche a la photo, la ou le papier passe dessous. */
+.trombone {
+  position: absolute;
+  top: -0.5rem;
+  right: -0.6rem;
+  width: 2.4rem;
+  fill: none;
+  stroke-linecap: round;
+  rotate: 8deg;
+  filter: drop-shadow(1px 3px 2px #00000066);
+  animation: pincer 0.3s 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) both;
+}
+
+/* En petit, dans le noir a gauche du suspect. */
+.fiche[data-petite="true"] {
+  width: min(26rem, 40vw);
+  font-size: 0.8rem;
+  pointer-events: none;
+}
+
+.fiche[data-petite="true"] .cliche {
+  padding: 0.5rem 0.5rem 1.4rem;
+}
+
+.fiche[data-petite="true"] .papier {
+  min-height: 0;
+  padding: 1.5rem 1rem 1rem 2.6rem;
+  line-height: 1.5rem;
+}
+
+.fiche[data-petite="true"] .papier h2 {
+  font-size: 1.2rem;
+  line-height: 1.5rem;
+}
+
+.fiche[data-petite="true"] .trombone {
+  width: 1.6rem;
+}
+
+@keyframes poser {
+  from {
+    opacity: 0;
+    transform: translateY(-3rem) scale(1.35) rotate(9deg);
+  }
+}
+
+@keyframes glisser {
+  from {
+    opacity: 0;
+    transform: translateX(-35%);
+  }
+}
+
+@keyframes pincer {
+  from {
+    opacity: 0;
+    transform: translateY(-2.6rem);
+  }
+}
+
+@media (max-width: 800px) {
+  .fiche:not([data-petite="true"]) {
+    grid-template-columns: minmax(0, 1fr);
+    width: 86vw;
+  }
+
+  .fiche:not([data-petite="true"]) .papier {
+    min-height: 0;
+    margin: -1.4rem 0 0;
+    padding: 2.6rem 1.2rem 1.4rem 3rem;
+  }
+
+  .fiche[data-genre="document"]:not([data-petite="true"]) .cliche {
+    justify-self: center;
+  }
+
+  .fiche[data-genre="document"]:not([data-petite="true"]) .image {
+    height: 52dvh;
+  }
+
+  /* Le papier est dessous : le trombone se couche sur le bord, a cheval sur les deux. */
+  .fiche:not([data-petite="true"]) .trombone {
+    top: auto;
+    right: auto;
+    bottom: -2.6rem;
+    left: 0.8rem;
+    rotate: -84deg;
+  }
+
+  .fiche[data-petite="true"] {
+    width: 74vw;
+  }
+}

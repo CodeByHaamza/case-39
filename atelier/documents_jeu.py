@@ -1,4 +1,4 @@
-"""Les douze documents en images, pour le jeu a l'ecran : une image par document.
+"""Les douze documents et les douze indices en images, pour le jeu a l'ecran : une image par piece.
 
     python atelier/documents_jeu.py
 
@@ -8,12 +8,13 @@ Quand deux documents partagent une page, on ne garde que le bloc de chacun : D10
 n'arrive qu'avec X2, il ne doit pas se voir sur l'image de D3.
 
 Les images vont dans jeu/documents/en/ et jeu/documents/fr/, hors de jeu/public : le serveur ne les donne
-qu'au joueur qui a trouve le document.
+qu'au joueur qui a trouve la piece.
 """
 from pathlib import Path
 
 import documents
 import documents_fr
+from decors import indice
 
 ICI = Path(__file__).parent
 SORTIE = ICI.parent / "jeu" / "documents"
@@ -43,7 +44,7 @@ def rendre(nav, langue, pages):
     sortie.mkdir(parents=True, exist_ok=True)
     html = ICI / f"_documents_jeu_{langue}.html"
     html.write_text(f'<!DOCTYPE html><html lang="{langue}"><meta charset="utf-8"><title>Case 39, documents</title><link rel="stylesheet" href="style.css">'
-                    f'<style>@page{{size:210mm 297mm;margin:0}}.sans-marge{{padding:0}}</style><body>{"".join(pages)}</body></html>', encoding="utf-8")
+                    f'<style>@page{{size:210mm 297mm;margin:0}}.sans-marge{{padding:0}}.decoupe{{border-color:transparent}}.decoupe::before{{content:none}}</style><body>{"".join(pages)}</body></html>', encoding="utf-8")
     try:
         o = nav.new_page(device_scale_factor=1.6)
         o.goto(html.as_uri())
@@ -56,6 +57,11 @@ def rendre(nav, langue, pages):
                 assert page.locator(selecteur).count() == 1, f"{langue} {id} : il faut un seul bloc {selecteur}"
             cible = page.locator(selecteur) if selecteur else page
             cible.screenshot(path=str(sortie / f"{id}.jpg"), type="jpeg", quality=82, animations="disabled")
+            print(f"{langue}/{id}.jpg, {(sortie / f'{id}.jpg').stat().st_size // 1024} Ko")
+        for id in (f"I{n}" for n in range(1, 13)):
+            o.evaluate("svg => document.body.innerHTML = svg", f'<div style="width:500px">{indice(id, langue)}</div>')
+            o.evaluate("document.fonts.ready")
+            o.locator("svg").screenshot(path=str(sortie / f"{id}.jpg"), type="jpeg", quality=85)
             print(f"{langue}/{id}.jpg, {(sortie / f'{id}.jpg').stat().st_size // 1024} Ko")
         o.close()
     finally:

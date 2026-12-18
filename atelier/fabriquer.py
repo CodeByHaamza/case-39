@@ -14,7 +14,7 @@ from pathlib import Path
 from decors import LIEUX, dos, indice
 from documents import lignes, page, tous
 from planche import planche
-from visages import cadre, visage
+from visages import cadre, temoin, visage
 
 ICI = Path(__file__).parent
 RACINE = ICI.parent
@@ -62,13 +62,7 @@ def regard(qui, code):
     """Une bande du visage, des yeux a la bouche."""
     if qui in PERSOS:
         return visage(qui, HUMEUR.get(code, "c"), cadre(qui, 800, 62 / 32))
-    if qui == "salle":
-        # Cent vingt personnes dans le noir : des tetes, et une lampe.
-        tetes = "".join(f'<circle cx="{(i * 23) % 206 + (i // 9) * 7}" cy="{30 + (i // 9) * 16}" r="{6 + i // 9}" fill="{"#fff" if i % 5 else "#b3121d" if i == 20 else "#8c8880"}" stroke="#0c0b0a" stroke-width="1.6"/>' for i in range(36))
-        return f'<svg viewBox="0 0 206 76" preserveAspectRatio="xMidYMid slice"><rect width="206" height="76" fill="#0c0b0a"/>{tetes}</svg>'
-    # L'agent Perrin : une casquette et une lampe torche.
-    return ('<svg viewBox="0 0 206 76" preserveAspectRatio="xMidYMid slice"><rect width="206" height="76" fill="#0c0b0a"/><path d="M118 46L206 8V84Z" fill="#fff"/>'
-            '<path d="M96 40H118V52H96Z" fill="#8c8880"/><path d="M34 34C34 12 82 12 82 34L92 38V42H30V38Z" fill="#fff"/><circle cx="58" cy="26" r="4.6" fill="#b3121d"/><path d="M38 44H80C80 62 70 72 59 72S38 62 38 44Z" fill="#fff"/><path d="M60 44H80C80 62 70 72 59 72C68 64 66 54 60 44Z" fill="#0c0b0a"/><path d="M42 50H54" stroke="#0c0b0a" stroke-width="2.4"/></svg>')
+    return temoin(qui)
 
 
 def cartes():

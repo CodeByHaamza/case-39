@@ -55,6 +55,12 @@ describe("la vue en cours de partie", () => {
     expect(v.lieux.map((l) => l.court)).toEqual(a.lieux.map((l) => l.court));
   });
 
+  it("dit ou un document a ete trouve, et rien pour ceux du depart", () => {
+    const v = vue(a, joue(a, nouvellePartie(a), { type: "fouiller", lieu: "salle" }));
+    expect(v.cartes.find((c) => c.id === "D3")!.lieu).toBe("salle");
+    expect(v.cartes.find((c) => c.id === "D1")!.lieu).toBeUndefined();
+  });
+
   it("marque les lieux fouilles, et montre le texte des cartes trouvees", () => {
     const v = vue(a, joue(a, nouvellePartie(a), { type: "fouiller", lieu: "salle" }));
     expect(v.lieux.find((l) => l.id === "salle")!.etat).toBe("fouille");

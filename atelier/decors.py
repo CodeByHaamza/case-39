@@ -107,7 +107,17 @@ def _manteau(x, mouille):
     return s
 
 
-def indice(k):
+# Ce qui est ecrit sur les objets. Sur la machine, le « e » saute au-dessus de la ligne.
+_MOTS = {
+    "en": {"frappe": ("l", "e", "tt", "e", "r"), "disque": "The L. N.",
+           "programme": ("The Black Velvet", "9:30 · First set", "10:30 · Intermission", "10:55", "The Last Note", "curtain down")},
+    "fr": {"frappe": ("l", "e", "tt", "r", "e"), "disque": "La D. N.",
+           "programme": ("Le Velours Noir", "21 h 30 · Premier set", "22 h 30 · Entracte", "22 h 55", "La Dernière Note", "rideau fermé")},
+}
+
+
+def indice(k, langue="en"):
+    mots = _MOTS[langue]
     if k == "I1":
         return _i(f'<path d="M10 16H190" stroke="{B}" stroke-width="3"/>' + _manteau(46, True) + _manteau(100, False) + _manteau(154, False))
     if k == "I2":
@@ -138,7 +148,7 @@ def indice(k):
                   + f'<path d="M100 18V108" stroke="{N}" stroke-width="1.2" stroke-dasharray="4 5"/>')
     if k == "I9":
         return _i(f'<path d="M30 106L42 62H158L170 106Z" fill="{N}" stroke="{B}" stroke-width="2.4"/><path d="M36 50H164V62H36Z" fill="{B}"/><path d="M54 50V8H146V50" fill="{B}"/>'
-                  f'<g font-family="Special Elite" font-size="17" fill="{N}"><text x="66" y="37">l</text><text x="76.5" y="32" fill="{R}">e</text><text x="87" y="37">tt</text><text x="107.6" y="32" fill="{R}">e</text><text x="118" y="37">r</text></g><path d="M62 39H138" stroke="{G}" stroke-width=".8"/>'
+                  f'<g font-family="Special Elite" font-size="17" fill="{N}">{"".join(f'<text x="{x}" y="{32 if m == "e" else 37}" fill="{R if m == "e" else N}">{m}</text>' for x, m in zip((66, 76.5, 87, 107.6, 118), mots["frappe"]))}</g><path d="M62 39H138" stroke="{G}" stroke-width=".8"/>'
                   + "".join(f'<circle cx="{54 + i * 13 + (r % 2) * 6}" cy="{72 + r * 11}" r="4" fill="{B}"/>' for r in range(3) for i in range(7)))
     if k == "I10":
         return _i(f'<path d="M16 46H184V104H16Z" fill="{N}" stroke="{B}" stroke-width="2.6"/><ellipse cx="84" cy="62" rx="58" ry="24" fill="{B}"/><ellipse cx="84" cy="60" rx="54" ry="21" fill="{N}"/>'
@@ -147,11 +157,12 @@ def indice(k):
     if k == "I11":
         def disque(x, y, t, r=37):
             return (f'<circle cx="{x}" cy="{y}" r="{r}" fill="{N}" stroke="{B}" stroke-width="2"/>' + "".join(f'<circle cx="{x}" cy="{y}" r="{q}" fill="none" stroke="{B}" stroke-width=".7"/>' for q in (33, 29, 25, 21))
-                    + f'<circle cx="{x}" cy="{y}" r="16" fill="{B}"/><circle cx="{x}" cy="{y}" r="1.6" fill="{N}"/><text x="{x}" y="{y - 4}" text-anchor="middle" font-family="La Belle Aurore" font-size="7.2" fill="{N}">The L. N.</text><text x="{x}" y="{y + 12}" text-anchor="middle" font-family="La Belle Aurore" font-size="10" fill="{R}">{t}</text>')
+                    + f'<circle cx="{x}" cy="{y}" r="16" fill="{B}"/><circle cx="{x}" cy="{y}" r="1.6" fill="{N}"/><text x="{x}" y="{y - 4}" text-anchor="middle" font-family="La Belle Aurore" font-size="7.2" fill="{N}">{mots["disque"]}</text><text x="{x}" y="{y + 12}" text-anchor="middle" font-family="La Belle Aurore" font-size="10" fill="{R}">{t}</text>')
         return _i(disque(44, 66, "1 · 2") + disque(100, 54, "3 · 4") + disque(156, 66, "5 · 6"))
     if k == "I12":
-        return _i(f'<path d="M58 4L142 10L136 118L52 112Z" fill="{B}"/><g transform="rotate(4 98 60)" text-anchor="middle" fill="{N}"><text x="98" y="27" font-family="Limelight" font-size="8">The Black Velvet</text><path d="M66 33H130" stroke="{N}" stroke-width="1"/>'
-                  f'<g font-family="Courier Prime" font-size="5.7"><text x="98" y="46">9:30 · First set</text><text x="98" y="59">10:30 · Intermission</text></g><text x="98" y="75" font-family="Courier Prime" font-weight="700" font-size="7.4">10:55</text><text x="98" y="88" font-family="Limelight" font-size="8.4">The Last Note</text><path d="M72 95H124" stroke="{R}" stroke-width="1.6"/><text x="98" y="105" font-family="Courier Prime" font-size="6">curtain down</text></g>')
+        titre, un, deux, heure, morceau, rideau = mots["programme"]
+        return _i(f'<path d="M58 4L142 10L136 118L52 112Z" fill="{B}"/><g transform="rotate(4 98 60)" text-anchor="middle" fill="{N}"><text x="98" y="27" font-family="Limelight" font-size="8">{titre}</text><path d="M66 33H130" stroke="{N}" stroke-width="1"/>'
+                  f'<g font-family="Courier Prime" font-size="5.7"><text x="98" y="46">{un}</text><text x="98" y="59">{deux}</text></g><text x="98" y="75" font-family="Courier Prime" font-weight="700" font-size="7.4">{heure}</text><text x="98" y="88" font-family="Limelight" font-size="8.4">{morceau}</text><path d="M72 95H124" stroke="{R}" stroke-width="1.6"/><text x="98" y="105" font-family="Courier Prime" font-size="6">{rideau}</text></g>')
     raise KeyError(k)
 
 

@@ -84,27 +84,27 @@ Miles K. wrote “The Last Note”. Arthur has been playing it for three years a
 
 ## The statements
 
-- **T1, Sam, “The bourbon”.** Ten minutes after the solo, I take Mr. Vance his bourbon. Every night. Last night, 11:30, I knocked. He was in front of his mirror. He was looking right at me, and he wasn't seeing me.
-- **T2, Sam, “Miss Bell”.** Miss Bell? At the bar, right from the top of the intermission. 10:30 on the dot. I served her straight away and she never left that stool. So you leave her be.
-- **T3, Victor, “Victor during the solo”.** During the solo? In my office, with my books, start to finish. I didn't stick my nose outside all night. I can't stand the rain.
-- **T4, Victor, “Arthur leaving”.** Monday, Arthur was signing in New York. He was leaving me, sure. But nobody kills the golden goose two days before it flies off. You get down on your knees and beg it to stay.
-- **T5, Clara, “The dressing room”.** His dressing room? I didn't set foot in there last night. We crossed paths on stage in the first set, that's all. Ask Sam, I was at the bar.
-- **T6, Clara, “The solo”.** He always played “The Last Note” with the curtain down and the lights out. He said people listen better when they can't see. Three years, and nobody ever watched him play it. Nobody.
-- **T7, Miles, “Miles during the solo”.** I don't play on that number. At 10:50 I took my coat and went out to the alley for a smoke, until the applause. 11:20. I could hear Arthur through the door.
-- **T8, Miles, “What he saw”.** I didn't want to say it. Around 11:10, from the alley, I saw Victor come out of Arthur's dressing room. He closed the door softly. Like when somebody's sleeping.
-- **T9, The room, “A hundred and twenty people”.** The whole room tells it the same way: Arthur Vance played until 11:20, and they gave him a standing ovation, in the dark. “A little sad, last night,” says table 6.
+- **T1, Sam, “The bourbon”.** Every night I take Mr. Vance his bourbon, ten minutes after the solo, so he can catch his breath. Last night, 11:30, I knocked, I waited, and I pushed the door. He was sitting there in front of his mirror. I'd put the glass down before I understood.
+- **T2, Sam, “Miss Bell”.** Miss Bell? She was at the bar, right from the start of the intermission. 10:30 on the dot, I looked at the clock. I served her straight away, and she never left that stool. So you leave her be, all right?
+- **T3, Victor, “Victor during the solo”.** During the solo? In my office, with my books, start to finish! I didn't stick my nose outside all night. In that rain? At my age? You're kidding.
+- **T4, Victor, “Arthur leaving”.** Monday he was signing in New York, fine. He was walking out on me. But think about it for two minutes: he's the one who filled the place! I wanted him to stay. I'd have got down on my knees.
+- **T5, Clara, “The dressing room”.** His dressing room? No, I didn't set foot in there last night. I saw him on stage in the first set, and that's all. Ask Sam, I was at the bar.
+- **T6, Clara, “The solo”.** He always played “The Last Note” with the curtain down and the lights out. He said people listen better in the dark. If you ask me, he just liked the mystery. Three years, and nobody ever saw him play it. Not even me.
+- **T7, Miles, “Miles during the solo”.** I don't play on that number. At 10:50 I took my coat and went out to the alley for a smoke. I came back in on the applause, so that's 11:20. I could hear Arthur very well through the door.
+- **T8, Miles, “What he saw”.** I'd rather not be telling you this. Around 11:10, from the alley, I saw Victor come out of Arthur's dressing room. He pulled the door shut very softly, like he was afraid of waking somebody.
+- **T9, The room, “A hundred and twenty people”.** The whole room tells it the same way: Arthur Vance played until 11:20, and they gave him a standing ovation, in the dark. The lady at table 6 found him “a little sad, last night.”
 
 ## The confrontations
 
-- **X1, Sam, “Sam sets it straight”.** All right. She came in at 10:53, white as a sheet. After that she didn't move, and that I'll swear to. And Mr. Vance played funny last night. Every four minutes, a blank. And at 11:05 his sax went down, and down, and then it picked up again. He was tired, Inspector. There was nothing in there but a man's breath.
-- **X2, Victor, “Victor gets his feet wet”.** The alley, fine. From 11:00 to 11:15, with a man I owe money to. Just the two of us, out in that downpour. Nobody else, believe me: in that line of business, you look around. Here, his receipt. Before 11:00? Alone in my office. For that, I don't have a receipt.
-- **X3, Clara, “Clara tells it”.** I was there, from 10:40 to 10:50. I had gotten this letter. I had paid. He was the only one who knew my real name, so I thought it was him. He read it, and he said: “It's not me, kid. Close the door, I'm on in five minutes.” He was alive.
-- **X4, Officer Perrin, “Perrin opens up”.** A dead man doesn't play the saxophone, Inspector. So I followed the speaker wire. It ends in the control booth, and the door was locked. I called a locksmith. It's open.
-- **X5, Officer Perrin, “The power plant confirms”.** I got the power plant on the line. At 11:05, three seconds of weak current, all over the neighborhood. Lamps dim, motors slow down. But a man blowing into a saxophone doesn't slow down.
-- **X6, Victor, “Victor confesses, a little”.** My typewriter, yes. My letter. I found her real papers cleaning out the safe, and I had $200 due on Saturday. I'm a blackmailer, Inspector. A louse. But with Arthur dead, I close.
-- **X7, Miles, “Miles takes it back”.** All right, I didn't go out. I was in the hallway. Alone. I didn't dare say so. But I heard Arthur like everybody else, right to the end. He was playing, Inspector. He was alive.
-- **X8, Miles, “Miles explains himself”.** You think you see things, at night. Victor has a master key, he goes anywhere he likes. All I have is the key to the booth, for the speaker. It never leaves my pocket. Never.
-- **X9, Miles, “Miles and the sheet music”.** Do you read music, Inspector? Then you know who wrote it. Three years they've been on their feet for him. I read that contract the day it came in. On Monday, he was going to sign that I never existed.
+- **X1, Sam, “Sam sets it straight”.** All right. She came in at 10:53, white as a sheet. But after that she didn't budge, that I'll swear to. And while I'm at it: Mr. Vance played funny last night. Every four minutes, a blank. And at 11:05 his sax went down, and down, and then it picked up again. I figured he was tired. A man's only got so much breath.
+- **X2, Victor, “Victor gets his feet wet”.** The alley, fine, the alley! From 11:00 to 11:15, with a man I owe money to. Just the two of us in that downpour, and nobody else. Believe me, times like that, you look over your shoulder. Here, his receipt. Before 11:00? In my office, by myself. Well, no, I don't have a receipt for that.
+- **X3, Clara, “Clara tells it”.** I was there, from 10:40 to 10:50. I'd gotten this letter, and I'd paid. He was the only one who knew my real name, so I thought it came from him. He read it, and he said: “It's not me, kid. Close the door, I'm on in five minutes.” When I walked out he was alive. He was combing his hair.
+- **X4, Officer Perrin, “Perrin opens up”.** I figured, a dead man doesn't play the saxophone, right, Inspector? So I followed the speaker wire, on my hands and knees. It ends in the control booth, and the door was locked. I called a locksmith. It's open. He wants to know who's paying him.
+- **X5, Officer Perrin, “The power plant confirms”.** I finally got the power plant on the phone. At 11:05 the current dropped for three seconds, all over the neighborhood. Lamps go dim, motors slow down. But a man blowing into a saxophone doesn't slow down. I asked my cousin, he plays the horn.
+- **X6, Victor, “Victor confesses, a little”.** All right, yes, it's my typewriter. And it's my letter. I came across her real papers cleaning out the safe, and I had $200 due on Saturday. I'm not proud of it, you know. She's a nice girl. But Arthur? With Arthur dead, I close!
+- **X7, Miles, “Miles takes it back”.** All right. I didn't go out, that's true. I was in the hallway, by myself. I was afraid you'd take it badly. But I heard Arthur right to the end, like everybody else. He was playing, Inspector. He was alive.
+- **X8, Miles, “Miles explains himself”.** Then I must have been mistaken. It's dark in that hallway, and Victor has a master key, he goes anywhere he likes. All I have is the key to the booth, for the speaker. It never leaves my pocket. I don't lend it to anybody.
+- **X9, Miles, “Miles and the sheet music”.** You read music, Inspector? Then you've seen whose handwriting that is. Three years they've been on their feet for him. I read that contract the day it came in. Monday, he was going to sign that all of it was his. I wasn't asking for half. Just my name, in small print.
 
 ## The documents
 

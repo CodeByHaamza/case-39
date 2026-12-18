@@ -1,8 +1,8 @@
 /**
- * La fin de l'affaire : la confrontation, la note, et la verite. Tout part d'un coup, et seulement
- * apres l'accusation : la partie est close, il n'y a plus rien a deviner.
+ * La fin de l'affaire : la confrontation, le duel, la derniere scene, la note et la verite. Tout part
+ * apres l'accusation : la partie est close, il n'y a plus rien a deviner. Sauf la suite du duel, qui attend le tir.
  */
-import { POSTES, type Affaire } from "./affaire";
+import { POSTES, type Affaire, type Cible, type DecorFin } from "./affaire";
 import type { Humeur, Replique } from "./dialogue";
 import { penalites, type Partie } from "./partie";
 
@@ -17,7 +17,11 @@ export interface VueFin {
   accuse: string;
   juste: boolean;
   scene: LigneScene[];
-  /** L'epilogue, ou la fin ratee. */
+  /** Le bon accuse degaine. Sans `cible`, le joueur n'a pas encore tire. */
+  duel?: { geste: string; cible?: Cible; apres?: string };
+  /** La derniere scene, plan par plan. Vide tant que le duel n'est pas joue. */
+  plans: { decor: DecorFin; qui: string | null; texte: string }[];
+  /** L'epilogue de cette fin-la. Vide tant que le duel n'est pas joue. */
   conclusion: string[];
   postes: { titre: string; attendu: string; juste: boolean; points: number; max: number }[];
   penalites: number;
@@ -43,8 +47,12 @@ export function fin(a: Affaire, p: Partie): VueFin | undefined {
         lui(coupable.accueil),
         ...POSTES.flatMap((k, i) => [moi(depose[k], accusation[k]), lui(coupable[k][bonnes[i] ? "juste" : "faux"])]),
         lui(bonnes.every(Boolean) ? coupable.aveu : coupable.doute),
+        lui(verite.duel.annonce),
       ]
     : [moi(ouverture), lui(dementis[accusation.qui])];
+
+  const issue = juste ? p.duel : accusation.qui;
+  const suite = issue ? verite.fins[issue] : undefined;
 
   // Le bareme suit toujours le meme ordre : qui, l'arme, le trucage, le mobile.
   const postes = a.bareme.map(([titre, attendu, max], i) => {
@@ -57,7 +65,9 @@ export function fin(a: Affaire, p: Partie): VueFin | undefined {
     accuse: accusation.qui,
     juste,
     scene,
-    conclusion: juste ? verite.epilogue : [verite.rate],
+    ...(juste && { duel: { geste: verite.duel.geste, ...(p.duel && { cible: p.duel, apres: verite.duel.apres[p.duel] }) } }),
+    plans: (suite?.plans ?? []).map(([decor, qui, texte]) => ({ decor, qui, texte })),
+    conclusion: suite?.epilogue ?? [],
     postes,
     penalites: perdus,
     total,

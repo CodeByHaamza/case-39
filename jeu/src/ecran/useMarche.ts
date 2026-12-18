@@ -4,6 +4,7 @@ import { useEffect, useEffectEvent, useRef, type KeyboardEvent } from "react";
 import { HAUTEUR, type Decor, type Objet, type Point, type Sens } from "./decors";
 import { dessiner, type Planches, type Scene } from "./dessin";
 import { auSol, avancer, deDos, echelle, parcouru, pasDe } from "./marche";
+import { jouer } from "./son";
 import { voile } from "./vivant";
 
 /** Un appui sur une fleche, en pixels du decor. */
@@ -14,21 +15,23 @@ interface Props extends Pick<Scene, "restes" | "neufs"> {
   /** Sans mouvement, il arrive d'un coup, et rien ne bouge. */
   calme: boolean;
   loupe: boolean;
+  /** L'objet ou il se tient deja. Sans lui, il entre. */
+  depuis?: Objet;
   onArrive: (o: Objet) => void;
 }
 
 const charger = (src: string) => Object.assign(new Image(), { src });
 
-export function useMarche({ decor, calme, loupe, restes, neufs, onArrive }: Props) {
+export function useMarche({ decor, calme, loupe, restes, neufs, depuis, onArrive }: Props) {
   const plan = useRef<HTMLDivElement>(null);
   const toile = useRef<HTMLCanvasElement>(null);
   const lui = useRef<{ ou: Point; sens: Sens; dos: boolean; chemin: number; but: Point | null; objet: Objet | null; ombre: number }>({
-    ou: decor.entree,
-    sens: 1,
-    dos: false,
+    ou: depuis?.pied ?? decor.entree,
+    sens: depuis?.sens ?? 1,
+    dos: depuis?.dos ?? false,
     // Ce que ses pieds ont fait depuis qu'il est parti : le pas en depend, pas l'horloge.
     chemin: 0,
-    but: decor.arrivee,
+    but: depuis ? null : decor.arrivee,
     objet: null,
     ombre: 0,
   });
@@ -43,22 +46,33 @@ export function useMarche({ decor, calme, loupe, restes, neufs, onArrive }: Prop
       if (Math.abs(but[0] - l.ou[0]) > 0.5) l.sens = but[0] > l.ou[0] ? 1 : -1;
       l.dos = deDos(l.ou, but);
       const avant = l.ou;
+      const pas = pasDe(l.chemin);
       l.ou = calme ? but : avancer(decor, avant, but, dt);
       l.chemin += parcouru(decor, avant, l.ou);
+      // Un pied se pose toutes les quatre images. On l'entend du cote ou il marche.
+      const pose = pasDe(l.chemin);
+      if (!calme && pose !== pas && pose % 4 === 0)
+        jouer(decor.pluie ? "pasMouille" : decor.dalles ? "pasDur" : "pasBois", {
+          force: 0.35 * echelle(decor, l.ou[1]),
+          vite: 0.94 + 0.12 * Math.random(),
+          cote: (l.ou[0] / decor.largeur - 0.5) * 0.8,
+        });
       if (l.ou[0] === but[0] && l.ou[1] === but[1]) {
         const { objet } = l;
         l.but = l.objet = null;
         l.chemin = 0;
         if (objet) {
           l.sens = objet.sens;
-          l.dos = false;
+          l.dos = objet.dos ?? false;
           onArrive(objet);
         }
       }
     }
     l.ombre = voile(l.ombre, loupe, calme ? Infinity : dt);
     const [x, y] = l.ou;
-    const style = plan.current!.style;
+    // On change de piece : le plan est deja parti, et cette image etait encore dans la file.
+    if (!plan.current) return;
+    const { style } = plan.current;
     style.setProperty("--x", x.toFixed(1));
     style.setProperty("--y", y.toFixed(1));
     style.setProperty("--tete", (y - 100 * echelle(decor, y)).toFixed(1));

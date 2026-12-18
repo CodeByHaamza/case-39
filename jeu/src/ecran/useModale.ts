@@ -11,6 +11,8 @@ export function useModale(onFermer: () => void) {
       d.showModal();
       // Le navigateur vise le premier bouton, et fait defiler jusqu'a lui : on remet le debut sous les yeux.
       d.scrollTop = 0;
+      // Sauf si la fenetre a mieux a viser : l'inspecteur, par exemple, avant le panneau de la sortie.
+      d.querySelector<HTMLElement>("[data-premier]")?.focus({ preventScroll: true });
     }
     return () => d?.close();
   }, []);

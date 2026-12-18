@@ -5,6 +5,7 @@ import { Decoupe } from "./Boite";
 import styles from "./bureau.module.css";
 import { PATIENCE } from "./clins";
 import { Scene } from "./Scene";
+import { jouer } from "./son";
 import type { Textes } from "./textes";
 
 type Objet = "dossier" | "plan" | "carnet" | "telephone" | "clope" | "cafe";
@@ -56,7 +57,15 @@ export function Bureau({ t, calme, accueil, commencee, close, onEntrer, onObjet 
         <div className={styles.table} style={{ "--x": `${x}%`, "--y": `${y}%` } as CSSProperties}>
           {close && <span className={styles.clos} data-testid="clos" aria-hidden="true" />}
           {/* Rien qu'un clin d'oeil, pour la souris : la lampe s'eteint, se rallume, et lasse l'inspecteur. */}
-          <span className={styles.lampe} data-testid="lampe" aria-hidden="true" onClick={() => setClics(clics + 1)} />
+          <span
+            className={styles.lampe}
+            data-testid="lampe"
+            aria-hidden="true"
+            onClick={() => {
+              jouer("clic");
+              setClics(clics + 1);
+            }}
+          />
           <span className={styles.fumee} aria-hidden="true">
             {[0, 1, 2, 3, 4, 5].map((n) => (
               <i key={n} style={{ animationDelay: `${n * 0.9}s`, "--d": `${[40, -30, 70, 10, -50, 25][n]}%` } as CSSProperties} />

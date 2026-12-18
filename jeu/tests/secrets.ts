@@ -26,6 +26,11 @@ export function secrets(a: Affaire, p: Partie): string[] {
     a.verite.resume,
     a.verite.rate,
     ...a.verite.epilogue,
+    // Le duel et les fins diraient qui degaine, et qui est innocent.
+    a.verite.duel.annonce[0],
+    a.verite.duel.geste,
+    ...Object.values(a.verite.duel.apres),
+    ...Object.values(a.verite.fins).flatMap((f) => [...f.epilogue, ...f.plans.map(([, , t]) => t)]),
     ...a.verite.pourquoi_pas.map(([, x]) => x),
     ...a.verite.chronologie.map(([, x]) => x),
     ...a.bareme.map(([, x]) => x),

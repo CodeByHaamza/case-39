@@ -101,6 +101,13 @@ export interface Lien {
 export const POSTES = ["arme", "ruse", "mobile"] as const;
 export type Poste = (typeof POSTES)[number];
 
+/** Ce que le joueur vise quand l'accuse degaine. « tard » : il n'a pas tire a temps. */
+export const CIBLES = ["tete", "main", "jambe", "tard"] as const;
+export type Cible = (typeof CIBLES)[number];
+
+/** Les decors que l'ecran sait filmer a la fin. La meme liste est dans atelier/verifier.py. */
+export type DecorFin = "ruelle" | "couloir" | "cellule" | "cimetiere" | "scene";
+
 /** Une replique de la fin, et le visage : "a" calme, "b" les yeux fermes, "d" il change de visage. */
 type RepliqueFin = [texte: string, humeur: string];
 
@@ -135,9 +142,18 @@ export interface Affaire {
       coupable: Record<Poste, { juste: RepliqueFin; faux: RepliqueFin }> & { accueil: RepliqueFin; aveu: RepliqueFin; doute: RepliqueFin };
       dementis: Record<string, RepliqueFin>;
     };
+    /** Le bon accuse degaine : sa derniere phrase, son geste, et ce qui suit chaque tir. */
+    duel: { annonce: RepliqueFin; geste: string; apres: Record<Cible, string> };
+    /** Les plans de la derniere scene et l'epilogue : un par issue du duel, un par innocent accuse. */
+    fins: Record<string, { plans: [decor: DecorFin, qui: string | null, texte: string][]; epilogue: string[] }>;
   };
   /** Ce que l'ecran montre pour accuser. Rien de secret, sauf le defi, qui attend que tout soit trouve. */
-  accusation: { defi: string[]; questions: Record<Poste, string> };
+  accusation: {
+    defi: string[];
+    questions: Record<Poste, string>;
+    /** Ce que chacun dit quand on les reunit tous. Personne ne s'y trahit. */
+    rang: Record<string, string>;
+  };
   /** La grille de la nuit, que le joueur remplit lui-meme. */
   soiree: { consigne: string; heures: string[] };
   bareme: [string, string, number][];

@@ -1,7 +1,7 @@
 "use client";
 /** Le bouton de la loupe. Un appui long l'ouvre le temps de l'appui ; un appui court la laisse ouverte. */
 import { useRef } from "react";
-import styles from "./promenade.module.css";
+import styles from "./plateau.module.css";
 import type { Textes } from "./textes";
 
 interface Props {

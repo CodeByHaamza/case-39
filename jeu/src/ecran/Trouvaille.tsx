@@ -7,6 +7,7 @@ import { Fiche } from "./Fiche";
 import { Photo } from "./Photo";
 import { useReglages } from "./reglages";
 import { Scene } from "./Scene";
+import { jouer, useBruit } from "./son";
 import type { Textes } from "./textes";
 import styles from "./trouvaille.module.css";
 
@@ -31,13 +32,19 @@ export function Trouvaille({ cartes, t, noms, onFin }: Props) {
   const origine = carte.qui ?? carte.lieu;
   const humeur = carte.genre === "confrontation" ? "d" : "a";
 
+  useBruit("photo", rang, 0.9, calme ? 0 : VISEE / 1000);
+
   const classee = (quoi: "une" | "tout") => {
     if (quoi === "tout" || derniere) return onFin();
     setRange(null);
     setEtat({ rang: rang + 1, fini: false });
   };
   // Sans mouvement, ou si on insiste, elle est deja dans le dossier.
-  const ranger = (quoi: "une" | "tout") => (calme || range ? classee(range ?? quoi) : setRange(quoi));
+  function ranger(quoi: "une" | "tout") {
+    jouer("papier");
+    if (calme || range) classee(range ?? quoi);
+    else setRange(quoi);
+  }
 
   // Un clic finit la phrase, le suivant range la piece et passe a celle d'apres.
   const suite = () => (fini || !carte.texte ? ranger("une") : setEtat({ rang, fini: true }));
@@ -65,6 +72,7 @@ export function Trouvaille({ cartes, t, noms, onFin }: Props) {
                 ms={Math.min(ms, 22)}
                 attente={VISEE + 550}
                 fini={fini}
+                voix="machine"
                 onFini={() => setEtat({ rang, fini: true })}
               />
             )}

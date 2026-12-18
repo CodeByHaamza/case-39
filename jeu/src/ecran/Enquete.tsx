@@ -1,6 +1,6 @@
 "use client";
 /**
- * L'ecran de l'enquete, un endroit a la fois : le club, ou le tableau. Il assemble la vue que rend le serveur (usePartie), ce que le joueur range
+ * L'ecran de l'enquete, un endroit a la fois : le bureau de l'inspecteur, le club, ou le tableau. Il assemble la vue que rend le serveur (usePartie), ce que le joueur range
  * (useTableau), et la fenetre ouverte. Il ne sait rien de la solution.
  */
 import dynamic from "next/dynamic";
@@ -10,7 +10,9 @@ import { Accusation, type Brouillon } from "./Accusation";
 import { Annonce } from "./Annonce";
 import { lieuServi } from "./api";
 import { Barre, type Moment } from "./Barre";
+import type { Bruit } from "./bruits";
 import { Bureau } from "./Bureau";
+import { Cabinet } from "./Cabinet";
 import { Cafe } from "./Cafe";
 import { Carnet } from "./Carnet";
 import { ChoixFil } from "./ChoixFil";
@@ -22,18 +24,20 @@ import { Defi } from "./Defi";
 import { commencee, visagesFin } from "./depart";
 import { Dialogue } from "./Dialogue";
 import { Fils } from "./Fils";
-import { Finale, type Acte } from "./Finale";
+import { duelEnAttente, Finale, type Acte } from "./Finale";
 import { Images } from "./images";
 import { Lecture } from "./Lecture";
 import { Lettre } from "./Lettre";
 import { cleFil, memoire } from "./memoire";
 import { messageErreur } from "./messages";
 import { Nuit } from "./Nuit";
+import { Ouverture } from "./Ouverture";
 import { Pile } from "./Pile";
-import { usePluie } from "./pluie";
+import { useSon } from "./pluie";
 import { Promenade } from "./Promenade";
 import { useReglages } from "./reglages";
 import { aDuNouveau, peutPresser, sujets } from "./replique";
+import { jouer, useBruit } from "./son";
 import { TEXTES } from "./textes";
 import { Trouvaille } from "./Trouvaille";
 import { usePartie } from "./usePartie";
@@ -50,7 +54,16 @@ const Tableau = dynamic(() => chargerTableau().then((m) => m.Tableau), {
 });
 
 /** Ce qui s'ouvre par-dessus l'enquete ou le bureau, une chose a la fois. */
-type Ouvert = "lettre" | "carnet" | "nuit" | "cafe" | "reglages" | "accusation";
+type Ouvert = "film" | "lettre" | "carnet" | "nuit" | "cafe" | "reglages" | "accusation";
+/** Et le bruit que ca fait. */
+const OUVRIR: Partial<Record<Ouvert, Bruit>> = {
+  lettre: "papier",
+  carnet: "papier",
+  nuit: "papier",
+  cafe: "tasse",
+  reglages: "briquet",
+  accusation: "papier",
+};
 
 export default function Enquete() {
   const { langue, vue, sauvegarde, message, setMessage, occupe, agir, repartir, changerLangue } = usePartie({
@@ -70,7 +83,8 @@ export default function Enquete() {
       setActe(null);
       setVerdict(null);
       setDefi(false);
-      setMoment("club");
+      setMoment("cabinet");
+      setDepuis("table");
       setBureau(null);
       setOuvert("lettre");
     },
@@ -89,7 +103,9 @@ export default function Enquete() {
   const [ouvert, setOuvert] = useState<Ouvert | null>(null);
   const [brouillon, setBrouillon] = useState<Brouillon>({});
   const [acte, setActe] = useState<Acte | null>(null);
-  const [moment, setMoment] = useState<Moment>("club");
+  const [moment, setMoment] = useState<Moment>("cabinet");
+  /** D'ou il revient quand il rentre chez lui : il se tient encore la. */
+  const [depuis, setDepuis] = useState("table");
   const [baissee, setBaissee] = useState(false);
   /** La reponse a un trio, le temps qu'elle claque a l'ecran. Ce qu'elle rapporte attend derriere. */
   const [verdict, setVerdict] = useState<{ tient: boolean; n: number } | null>(null);
@@ -97,34 +113,34 @@ export default function Enquete() {
   const [defi, setDefi] = useState(false);
   /** Le numero du dernier endroit ou l'on a voulu aller : une reponse en retard ne nous y ramene pas. */
   const voulu = useRef(0);
-  const { calme, pluie } = useReglages();
-  usePluie(pluie);
+  const { calme, pluie, sons } = useReglages();
+  useSon(pluie, sons);
+  useBruit(ouvert && OUVRIR[ouvert]);
+  useBruit(lecture ? "papier" : null, lecture, 0.8);
 
   useEffect(() => {
     document.documentElement.lang = langue;
     document.documentElement.dataset.calme = String(calme);
   }, [langue, calme]);
 
-  /** Tourner la tete : le club, ou le tableau. */
+  /** Changer d'endroit. On passe toujours par le bureau : la porte mene au club, et le tableau est a son mur. */
   function regarder(m: Moment) {
     if (m === moment) return;
     voulu.current++;
+    if (m === "cabinet") setDepuis(moment === "tableau" ? "liege" : "porte");
     setMoment(m);
     tableau.setTirage(null);
     setMessage("");
   }
 
-  // 1 et 2 changent d'endroit. Echap lache le fil qu'on tient, ou recule jusqu'au bureau.
+  // Echap lache le fil qu'on tient, ou recule d'un cran : le tableau, le bureau, puis la table.
   // Une fenetre ouverte passe avant : elle garde ses touches, et se ferme seule.
   const toucher = useEffectEvent((e: KeyboardEvent) => {
-    if (!vue || e.ctrlKey || e.metaKey || e.altKey || document.querySelector("dialog[open]")) return;
-    // La place de la touche, pas ce qu'elle ecrit : sur un clavier AZERTY, le 1 et le 2 demandent la majuscule.
-    if (e.key === "1" || e.code === "Digit1") return regarder("club");
-    if (e.key === "2" || e.code === "Digit2") return regarder("tableau");
-    if (e.key !== "Escape") return;
+    if (!vue || e.key !== "Escape" || document.querySelector("dialog[open]")) return;
     // Sinon le navigateur finit son Echap sur le bureau qui vient de s'ouvrir, et le referme.
     e.preventDefault();
     if (tableau.tirage) tableau.setTirage(null);
+    else if (moment !== "cabinet") regarder("cabinet");
     else setBureau("pause");
   });
   useEffect(() => {
@@ -191,6 +207,7 @@ export default function Enquete() {
     // Ce fil-la ne servira plus : le bandeau dit lequel, et sa place se libere.
     if (r?.retour?.type === "conseil" && r.retour.quoi === "deja") tableau.retirerFil(cleFil(r.retour.fil.de, r.retour.fil.vers));
     if (r?.retour?.type !== "verdict") return;
+    jouer(r.retour.tient ? "accord" : "casse", { dans: 0.15 });
     // Sans mouvements, le bandeau suffit : rien ne claque, et rien n'attend.
     if (!calme) setVerdict({ tient: r.retour.tient, n: attente.length });
     if (!r.retour.tient) return;
@@ -202,6 +219,7 @@ export default function Enquete() {
   async function accuser(choix: Choix) {
     const r = await agir({ type: "accuser", ...choix });
     if (!r?.vue.fin) return;
+    jouer("tampon");
     setOuvert(null);
     tableau.viderAttente();
     tableau.setTirage(null);
@@ -236,21 +254,37 @@ export default function Enquete() {
   /** Une fenetre cache l'ecran de l'enquete. */
   const couvert = !!(bureau || ouvert || promenade || lue || tableau.choix || enFace || acte || trouvaille);
 
+  const ailleurs = moment !== "cabinet";
   return (
     <Images value={images}>
       <Contexte value={contexte}>
-        <div className={styles.ecran}>
-          <Barre
-            moment={moment}
-            enMain={pile.length}
-            cafe={vue.fin ? undefined : vue.cafe.reste}
-            t={t}
-            onMoment={regarder}
-            onBureau={() => setBureau("pause")}
-            onCarnet={() => setOuvert("carnet")}
-            onNuit={() => setOuvert("nuit")}
-            onCafe={() => setOuvert("cafe")}
-          />
+        <div className={styles.ecran} data-moment={moment}>
+          {!ailleurs && (
+            <section className={styles.cabinet} aria-label={t.cabinet.nom}>
+              <Cabinet
+                key={depuis}
+                t={t}
+                enMain={vue.fin ? 0 : pile.length}
+                cafe={vue.fin ? "froid" : commencee(vue) ? "chaud" : "trop tot"}
+                depuis={depuis}
+                onSortir={() => regarder("club")}
+                onTableau={() => regarder("tableau")}
+                onTable={() => setBureau("pause")}
+                onCafe={() => setOuvert("cafe")}
+              />
+            </section>
+          )}
+          {ailleurs && (
+            <Barre
+              moment={moment}
+              cafe={vue.fin ? undefined : vue.cafe.reste}
+              t={t}
+              onReculer={() => regarder("cabinet")}
+              onCarnet={() => setOuvert("carnet")}
+              onNuit={() => setOuvert("nuit")}
+              onCafe={() => setOuvert("cafe")}
+            />
+          )}
           <p role="status" aria-live="polite" className={styles.annonce}>
             {tirage ? (
               <span className={styles.consigne}>
@@ -313,7 +347,8 @@ export default function Enquete() {
                   onRetirer={tableau.retirerFil}
                   onProposer={proposer}
                   onAccuser={() => setOuvert("accusation")}
-                  onRapport={() => setActe("rapport")}
+                  // Parti avant la fin du duel : c'est la qu'il revient.
+                  onRapport={() => setActe(vue.fin && duelEnAttente(vue.fin) ? "scene" : "rapport")}
                 />
               </div>
             </section>
@@ -351,6 +386,7 @@ export default function Enquete() {
             detachable={!tableau.tenueParUnFil(lue.id)}
             onFermer={() => setLecture(null)}
             onPunaiser={() => {
+              jouer("punaise");
               tableau.punaiser(lue.id);
               setLecture(null);
             }}
@@ -376,7 +412,7 @@ export default function Enquete() {
             onPoser={(raison, note) => {
               tableau.poserFil(raison, note);
               // Du club, on ne voit pas le fil : on dit combien sont prets.
-              setMessage(moment === "club" ? t.filsPrets(attente.length + 1, vue.tailleTrio) : "");
+              setMessage(moment === "tableau" ? "" : t.filsPrets(attente.length + 1, vue.tailleTrio));
               setLecture(null);
             }}
             onAnnuler={tableau.annulerChoix}
@@ -414,6 +450,8 @@ export default function Enquete() {
             vue={{ ...vue, fin: vue.fin }}
             t={t}
             depart={acte}
+            message={message.texte}
+            onTirer={async (cible) => (await agir({ type: "degainer", cible })) !== null}
             onFermer={() => {
               setActe(null);
               regarder("tableau");
@@ -431,7 +469,7 @@ export default function Enquete() {
             close={vue.fin !== undefined}
             onEntrer={() => {
               setBureau(null);
-              if (bureau === "accueil" && !commencee(vue)) setOuvert("lettre");
+              if (bureau === "accueil" && !commencee(vue)) setOuvert(memoire.ouverture() ? "lettre" : "film");
             }}
             onObjet={(o) =>
               setOuvert(({ plan: "nuit", carnet: "carnet", telephone: "lettre", clope: "reglages", cafe: "cafe" } as const)[o])
@@ -450,6 +488,15 @@ export default function Enquete() {
         )}
 
         {/* Apres le bureau dans la page, pour s'ouvrir par-dessus. */}
+        {ouvert === "film" && (
+          <Ouverture
+            t={t}
+            onFin={() => {
+              memoire.garderOuverture();
+              setOuvert("lettre");
+            }}
+          />
+        )}
         {ouvert === "lettre" && <Lettre briefing={vue.briefing} t={t} onFermer={fermer} />}
         {ouvert === "carnet" && <Carnet t={t} fils={vue.fils} phrases={tableau.notes} titre={titre} onFermer={fermer} />}
         {ouvert === "nuit" && <Nuit vue={vue} t={t} onFermer={fermer} />}
@@ -459,7 +506,11 @@ export default function Enquete() {
             t={t}
             occupe={occupe}
             message={message.texte}
-            onBoire={async () => (await agir({ type: "boire", tendus: attente.map(({ de, vers }) => ({ de, vers })) })) !== null}
+            onBoire={async () => {
+              const bue = (await agir({ type: "boire", tendus: attente.map(({ de, vers }) => ({ de, vers })) })) !== null;
+              if (bue) jouer("tasse", { vite: 0.85 });
+              return bue;
+            }}
             onFermer={fermer}
           />
         )}

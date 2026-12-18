@@ -50,7 +50,7 @@ export function lumiere(g: CanvasRenderingContext2D, { ou: [x, y], rayon, haut =
   g.restore();
 }
 
-export function pluie(g: CanvasRenderingContext2D, d: Decor, t: number) {
+export function pluie(g: CanvasRenderingContext2D, d: Pick<Decor, "sol" | "largeur">, t: number) {
   g.fillStyle = "rgba(211, 203, 185, 0.46)";
   for (let i = 0; i < 170; i++) {
     const z = 0.6 + 0.8 * sort(i);

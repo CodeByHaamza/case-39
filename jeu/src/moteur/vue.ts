@@ -66,7 +66,7 @@ export interface VuePartie {
   /** La grille de la nuit : les heures, jamais les reponses. */
   soiree: Affaire["soiree"];
   /** De quoi accuser : les trois questions, et le defi au lecteur quand tout est trouve. */
-  accusation: { questions: Record<Poste, string>; defi?: string[] };
+  accusation: { questions: Record<Poste, string>; rang: Record<string, string>; defi?: string[] };
   /** Apres l'accusation seulement : la scene, la note, la verite. */
   fin?: VueFin;
 }
@@ -132,7 +132,7 @@ export function vue(a: Affaire, p: Partie): VuePartie {
     penalites: penalites(p),
     fini: taille === 0,
     soiree: a.soiree,
-    accusation: { questions: a.accusation.questions, ...(taille === 0 && { defi: a.accusation.defi }) },
+    accusation: { questions: a.accusation.questions, rang: a.accusation.rang, ...(taille === 0 && { defi: a.accusation.defi }) },
     fin: fin(a, p),
   };
 }

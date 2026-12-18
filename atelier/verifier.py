@@ -17,6 +17,10 @@ INTERDITS = {"fr": ("disque", "enregistr", "belinski", "chantage", "assassin"),
              "en": (r"(?<!meridian )record", "belinski", "blackmail", "killer", "murderer", "turntable")}
 
 
+# Les decors que l'ecran sait filmer a la fin (jeu/src/ecran/plans.ts).
+DECORS_FIN = {"ruelle", "couloir", "cellule", "cimetiere", "scene"}
+
+
 def pieces_visibles(a, valides):
     """Tout ce que les enqueteurs peuvent avoir, une fois ces liens valides."""
     v = {x["id"] for x in a["documents"] if x["ou"] == "depart"} | {x["id"] for x in a["temoignages"]}
@@ -125,6 +129,16 @@ def verifier(a):
     dire(set(fin.get("dementis", {})) == suspects - {coupable} and all(replique(r) for r in fin.get("dementis", {}).values()), "confrontation : un dementi par suspect innocent")
     q = a.get("accusation", {})
     dire(all(q.get("questions", {}).get(k) for k in postes) and q.get("defi"), "accusation : il faut le defi et trois questions")
+    dire(set(q.get("rang", {})) == suspects and all(q["rang"].values()), "accusation.rang : une phrase par suspect, quand on les reunit")
+
+    # La fin a l'ecran : le duel, puis des plans et un epilogue pour chaque issue. Un innocent accuse est une issue.
+    duel, fins = a["verite"].get("duel", {}), a["verite"].get("fins", {})
+    cibles = {"tete", "main", "jambe", "tard"}
+    dire(replique(duel.get("annonce")) and duel.get("geste") and set(duel.get("apres", {})) == cibles, "duel : il faut l'annonce, le geste, et une phrase par issue")
+    dire(set(fins) == cibles | (suspects - {coupable}), "fins : une par issue du duel, et une par innocent")
+    for nom, f in fins.items():
+        dire(len(f["epilogue"]) >= 3 and all(f["epilogue"]), f"fins.{nom} : un epilogue d'au moins trois paragraphes")
+        dire(len(f["plans"]) >= 2 and all(d in DECORS_FIN and (qui is None or qui in suspects) and t for d, qui, t in f["plans"]), f"fins.{nom} : un plan attend [decor, qui, texte]")
 
     # Un fil, une accusation, le carnet ne montrent que le titre : deux cartes du meme nom y sont impossibles a distinguer.
     titres = {}

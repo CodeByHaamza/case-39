@@ -1,0 +1,145 @@
+/* Le duel : ou viser, combien de temps il reste, et le feu qui sort du canon. */
+
+.duel {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  height: 100%;
+  background: #050406;
+}
+
+.champ {
+  position: absolute;
+  inset: 0;
+  touch-action: manipulation;
+}
+
+.duel[data-temps="vise"] .champ {
+  cursor: crosshair;
+}
+
+/* Quatre coins rouges autour de ce qu'on peut toucher. */
+.cible {
+  --coin: linear-gradient(#e0142a, #e0142a);
+  background:
+    var(--coin) 0 0 / 28% 6%,
+    var(--coin) 0 0 / 6% 28%,
+    var(--coin) 100% 0 / 28% 6%,
+    var(--coin) 100% 0 / 6% 28%,
+    var(--coin) 0 100% / 28% 6%,
+    var(--coin) 0 100% / 6% 28%,
+    var(--coin) 100% 100% / 28% 6%,
+    var(--coin) 100% 100% / 6% 28%;
+  background-repeat: no-repeat;
+  cursor: crosshair;
+  animation: serrer 0.3s 0.25s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+
+@keyframes serrer {
+  from {
+    opacity: 0;
+    scale: 1.8;
+  }
+}
+
+/* La camera agrandit tout : les mots sont ecrits plus petits d'autant. */
+.cible span {
+  position: absolute;
+  left: calc(100% + 0.15rem);
+  top: 50%;
+  padding: 0.05rem 0.3rem 0.1rem;
+  background: #0a090bdd;
+  color: #fbf8f2;
+  font: 400 clamp(0.52rem, 0.78vw, 0.75rem) / 1.2 var(--titre);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  translate: 0 -50%;
+}
+
+.cible:nth-of-type(2) span {
+  left: 50%;
+  top: calc(100% + 0.5rem);
+  translate: -50% -50%;
+}
+
+.cible:is(:hover, :focus-visible) {
+  background-color: #e0142a40;
+  outline: none;
+}
+
+.impact {
+  position: absolute;
+  width: 0.35rem;
+  height: 0.35rem;
+  border: 1px solid #66616a;
+  border-radius: 50%;
+  background: #0a090b;
+  translate: -50% -50%;
+  pointer-events: none;
+}
+
+.fil {
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 6px;
+  background: #e0142a;
+  box-shadow: 0 0 12px #e0142a;
+  transform-origin: 0 50%;
+  animation: bruler linear both;
+}
+
+@keyframes bruler {
+  to {
+    transform: scaleX(0);
+  }
+}
+
+/* Un seul flash, et il s'eteint en douceur. */
+.flash {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  background: #fff6dc;
+  opacity: 0;
+  pointer-events: none;
+  animation: flasher 0.6s ease-out;
+}
+
+.flash[data-lui="true"] {
+  background: radial-gradient(#e0142a00 20%, #8f0c1e 100%), #fff6dc;
+  animation-duration: 1.4s;
+}
+
+@keyframes flasher {
+  from {
+    opacity: 0.9;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+.feu {
+  position: absolute;
+  width: 7%;
+  aspect-ratio: 1.6;
+  background: #fff3c8;
+  clip-path: polygon(0 50%, 30% 30%, 24% 0, 56% 26%, 100% 50%, 56% 74%, 24% 100%, 30% 70%);
+  translate: 0 -50%;
+  pointer-events: none;
+  animation: flasher 0.28s ease-out both;
+}
+
+.feu[data-lui="true"] {
+  translate: -100% -50%;
+  scale: -1 1;
+}
+
+.duel [data-vite="true"] {
+  color: #ff5563;
+  font-family: var(--titre);
+  font-size: clamp(1.6rem, 3.4vw, 2.8rem);
+}

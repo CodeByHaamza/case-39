@@ -22,6 +22,7 @@ export const DECORS_FERMES: Readonly<Record<string, Decor>> = {
     ],
     entree: [112, 203],
     arrivee: [140, 194],
+    sortie: [106, 205],
     objets: [
       { cle: "pupitre", rang: 2, zone: [96, 106, 28, 24], eclat: [110, 117], pied: [134, 182], sens: -1 },
       { cle: "fils", zone: [124, 86, 44, 20], pied: [136, 178], sens: 1 },

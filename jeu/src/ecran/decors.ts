@@ -25,6 +25,10 @@ interface Pose {
   /** Ou l'inspecteur s'arrete pour le regarder, et de quel cote il se tourne. */
   pied: Point;
   sens: Sens;
+  /** Il nous tourne le dos pour le regarder : c'est au mur, droit devant lui. */
+  dos?: true;
+  /** Une vraie porte : elle mene dehors, comme le panneau de la sortie. */
+  mene?: true;
 }
 
 /** Rien d'utile : l'inspecteur fait une remarque. */
@@ -58,6 +62,8 @@ export interface Decor {
   /** Il entre par `entree`, et s'arrete a `arrivee`. */
   entree: Point;
   arrivee: Point;
+  /** Par ou l'on s'en va : toujours a gauche. */
+  sortie: Point;
   /** De gauche a droite : c'est l'ordre du clavier. */
   objets: readonly Objet[];
   /** Ce qui cache ceux qui passent derriere : une image de la meme taille, et ou chaque morceau touche le sol. */
@@ -65,6 +71,8 @@ export interface Decor {
   lueurs?: readonly Lueur[];
   /** La poussiere dans la lumiere. */
   poussiere?: readonly Rectangle[];
+  /** Ce qu'on entend sous ses pas. Sans rien : du parquet. Sous la pluie, une flaque. */
+  dalles?: true;
   /** Il pleut dans tout le decor. */
   pluie?: true;
   /** Il pleut derriere cette vitre. */
@@ -102,6 +110,7 @@ export const DECORS: Record<LieuOuvert, Decor> = {
     ],
     entree: [108, 203],
     arrivee: [146, 194],
+    sortie: [107, 205],
     objets: [
       { cle: "ardoise", zone: [38, 170, 50, 30], pied: [112, 198], sens: -1 },
       { cle: "poubelles", zone: [72, 134, 48, 34], pied: [132, 170], sens: -1 },
@@ -135,6 +144,8 @@ export const DECORS: Record<LieuOuvert, Decor> = {
     ],
     entree: [336, 204],
     arrivee: [260, 198],
+    sortie: [106, 206],
+    dalles: true,
     objets: [
       { cle: "vestiaire", rang: 0, zone: [2, 98, 88, 70], eclat: [43, 112], pied: [114, 204], sens: -1 },
       { cle: "caisse", rang: 4, zone: [92, 104, 30, 26], eclat: [110, 112], pied: [160, 189], sens: -1 },
@@ -188,6 +199,7 @@ export const DECORS: Record<LieuOuvert, Decor> = {
     ],
     entree: [52, 202],
     arrivee: [112, 190],
+    sortie: [46, 207],
     objets: [
       { cle: "affiche", zone: [86, 66, 38, 50], pied: [128, 174], sens: -1 },
       { cle: "miroir", rang: 2, zone: [140, 80, 78, 54], eclat: [146, 121], pied: [150, 176], sens: 1 },
@@ -221,6 +233,7 @@ export const DECORS: Record<LieuOuvert, Decor> = {
     ],
     entree: [30, 206],
     arrivee: [110, 196],
+    sortie: [26, 207],
     objets: [
       { cle: "note", rang: 2, zone: [78, 82, 30, 34], eclat: [92, 98], pied: [116, 180], sens: -1 },
       { cle: "clefs", rang: 3, zone: [124, 86, 42, 38], eclat: [146, 100], pied: [128, 183], sens: 1 },
@@ -242,6 +255,48 @@ export const DECORS: Record<LieuOuvert, Decor> = {
     poussiere: [[60, 70, 190, 130]],
     vitre: [181, 65, 75, 52],
   },
+};
+
+/** Chez l'inspecteur. Ce n'est pas un lieu de l'affaire : on n'y trouve rien, mais tout y commence et tout y revient. */
+export const CABINET: Decor = {
+  image: "/img/lieu-cabinet.webp",
+  largeur: 384,
+  fuite: 92,
+  plein: 200,
+  sol: [
+    [30, 208],
+    [60, 168],
+    [206, 168],
+    [344, 196],
+    [352, 208],
+  ],
+  entree: [80, 170],
+  arrivee: [118, 190],
+  sortie: [78, 170],
+  objets: [
+    { cle: "porte", zone: [52, 78, 38, 80], pied: [80, 170], sens: -1, mene: true },
+    { cle: "manteau", zone: [91, 86, 20, 64], pied: [114, 172], sens: -1 },
+    { cle: "liege", zone: [121, 69, 91, 55], pied: [160, 173], sens: 1, dos: true },
+    { cle: "fenetre", zone: [221, 64, 66, 56], pied: [206, 176], sens: 1 },
+    { cle: "table", zone: [224, 122, 82, 60], pied: [258, 192], sens: 1, dos: true },
+    { cle: "cafetiere", zone: [302, 92, 34, 21], pied: [312, 194], sens: 1 },
+    { cle: "classeur", zone: [308, 114, 32, 30], pied: [318, 194], sens: 1 },
+    { cle: "corbeille", zone: [338, 158, 38, 34], pied: [326, 202], sens: 1 },
+  ],
+  devant: {
+    image: "/img/lieu-cabinet-devant.webp",
+    morceaux: [
+      { zone: [224, 120, 112, 63], pied: 183 },
+      { zone: [338, 160, 38, 32], pied: 189 },
+    ],
+  },
+  lueurs: [
+    { ou: [166, 74], rayon: 40, couleur: LAMPE, force: 0.12 },
+    { ou: [299, 126], rayon: 34, couleur: LAMPE, force: 0.14 },
+    { ou: [269, 92], rayon: 24, couleur: NEON, force: 0.2, neon: true },
+  ],
+  poussiere: [[90, 60, 200, 120]],
+  vitre: [223, 66, 62, 47],
 };
 
 /** Vrai si le navigateur a deja ce lieu. Sinon, c'est au serveur de le donner. */

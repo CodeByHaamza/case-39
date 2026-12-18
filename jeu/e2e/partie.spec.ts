@@ -15,10 +15,12 @@ import {
   fr,
   INTERROGATOIRES,
   interroger,
+  ouvrir,
   pile,
   poser,
   punaiser,
   ranger,
+  sAsseoir,
   texte,
   tirer,
   titre,
@@ -79,6 +81,7 @@ test("une enquete, du premier trio au francais, sans rien laisser fuir", async (
 
   // En francais, les titres changent et la partie reste.
   await changerLangue(page, "Français");
+  await auTableau(page);
   await expect(page.getByText("Liens : 3 / 9")).toBeVisible();
   await expect(page.getByRole("region", { name: "Tes cartes" }).getByRole("button", { name: titre(fr, "X1") })).toBeVisible();
   await expect(page.locator("html")).toHaveAttribute("lang", "fr");
@@ -118,7 +121,7 @@ test("changer de langue pendant qu'on ramasse un objet ne perd pas l'objet", asy
   await partie;
   await page.keyboard.press("Escape");
   await expect(salle).toHaveCount(0);
-  await page.keyboard.press("Escape");
+  await sAsseoir(page);
   await bureau(page).getByRole("button", { name: "Settings" }).click();
   await page
     .getByRole("button", { name: "Français" })
@@ -147,8 +150,8 @@ test("une sauvegarde d'une autre version de l'affaire : un message, et une nouve
   }, signee);
   await page.goto("/");
   await expect(page.getByRole("dialog")).toBeVisible();
-  await entrer(page);
-  await expect(page.getByRole("status")).toContainText("The case file changed since your last visit.");
+  await ouvrir(page);
+  await expect(page.getByRole("status").filter({ hasText: "The case file changed since your last visit." })).toBeVisible();
 });
 
 test("un fil qui repete un lien prouve : le jeu le montre, libere sa place, et ne compte rien", async ({ page }) => {

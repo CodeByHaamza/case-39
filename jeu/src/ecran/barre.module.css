@@ -1,73 +1,41 @@
-/* La barre du haut. Sur un telephone, les deux moments descendent sous le pouce. */
+/* La barre du haut : a gauche, par ou l'on recule ; a droite, ce que l'inspecteur a dans les poches. */
 
 .barre {
   position: relative;
   z-index: 4;
   grid-area: barre;
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 1rem;
   padding: 0 0.9rem;
   border-bottom: 1px solid #26222b;
   background: #0c0b10;
 }
 
-.barre button {
+.outils {
+  display: flex;
+  align-items: center;
+}
+
+.outils button {
   min-height: 2.75rem;
   padding: 0 0.9rem;
   border: 0;
   background: none;
   color: #c9c0b1;
-  font: 400 1.05rem / 1 var(--titre);
+  font: 400 1.1rem / 1 var(--titre);
   letter-spacing: 0.03em;
   white-space: nowrap;
 }
 
-.barre button:is(:hover, :focus-visible) {
+.outils button:is(:hover, :focus-visible) {
   color: #fff;
 }
 
-.barre button:focus-visible {
+.outils button:focus-visible {
   outline: 2px solid #f0e7d3;
   outline-offset: -4px;
-}
-
-.outils {
-  display: flex;
-  margin-left: -0.6rem;
-}
-
-.moments {
-  display: flex;
-  gap: 0.3rem;
-}
-
-.moments button {
-  min-width: 9.5rem;
-  font-size: 1.25rem;
-}
-
-/* Un papier rouge, coupe aux ciseaux. */
-.moments button[aria-pressed="true"] {
-  background: #e0142a;
-  color: #fff;
-  clip-path: polygon(0 12%, 100% 4%, 97% 92%, 3% 98%);
-}
-
-.compte {
-  display: inline-block;
-  min-width: 1.5em;
-  margin-left: 0.5rem;
-  padding: 0.12em 0.35em;
-  background: #f0e7d3;
-  color: #0c0b10;
-  font-size: 0.85rem;
-  rotate: -3deg;
-}
-
-.cafe {
-  justify-self: end;
 }
 
 .cafe svg {
@@ -75,60 +43,23 @@
   width: 2.2rem;
 }
 
-@media (max-width: 800px) and (min-height: 481px) {
+@media (max-width: 800px) {
   .barre {
-    grid-template-columns: 1fr auto;
     gap: 0;
-    padding: 0 0.3rem;
+    padding: 0 0.2rem 0 0.4rem;
   }
 
-  .barre button {
-    padding: 0 0.6rem;
-  }
-
-  .outils {
-    margin-left: 0;
-  }
-
-  .moments {
-    position: fixed;
-    inset: auto 0 0;
-    gap: 0;
-    height: var(--pied);
-    padding: 0 0.6rem;
-    border-top: 1px solid #26222b;
-    background: #0c0b10;
-  }
-
-  .moments button {
-    flex: 1;
-    min-width: 0;
-    height: 100%;
+  .outils button {
+    padding: 0 0.45rem;
+    font-size: 1rem;
   }
 }
 
-/* Un petit telephone couche : tout reste sur une ligne, en plus serre. */
-@media (max-width: 800px) and (max-height: 480px) {
-  .barre {
-    grid-template-columns: auto minmax(0, 1fr) auto;
-    gap: 0.3rem;
-    padding: 0 0.5rem;
-  }
-
+/* Un petit telephone : la tasse garde sa place, au bord. */
+@media (max-width: 380px) {
   .barre button {
-    padding: 0 0.5rem;
-  }
-
-  .outils {
-    margin-left: 0;
-  }
-
-  .moments {
-    justify-content: center;
-  }
-
-  .moments button {
-    min-width: 0;
-    padding: 0 0.9rem;
+    padding: 0 0.35rem;
+    font-size: 0.95rem;
+    letter-spacing: 0;
   }
 }

@@ -29,7 +29,7 @@
     },
     {
       "id": "clara", "nom": "Clara Bell", "age": 31, "metier": "Chanteuse",
-      "ligne": "Elle chante au premier set, et on se tait.",
+      "ligne": "Elle chante au premier set. Même le bar se tait.",
       "connu": [
         "N'était plus au programme après l'entracte.",
         "A vécu deux ans avec Arthur. Séparés au printemps, restés amis, disent-ils.",
@@ -40,20 +40,20 @@
         "voix": "Basse, calme, un peu ironique. Elle prend son temps avant de répondre.",
         "veut": "Qu'on ne regarde pas ses papiers.",
         "cache": "Elle est allée voir Arthur de 22 h 40 à 22 h 50. Elle reçoit des lettres de chantage : ses papiers sont faux, elle s'appelle Klara Belinski.",
-        "accueil": "Demandez, inspecteur. J'ai chanté devant des salles plus dures.",
-        "avant_indice": "Tout le monde porte un masque ici, inspecteur. Le vôtre est très réussi.",
+        "accueil": "Asseyez-vous, inspecteur. Et soyez gentil, j'ai dormi deux heures.",
+        "avant_indice": "Bonjour, inspecteur. Vous avez l'air d'avoir dormi autant que moi.",
         "questions": [
-          ["Vous l'aimiez ?", "Deux ans. Après, on s'est bien entendus. C'est plus rare."],
-          ["D'où venez-vous ?", "D'un endroit où on ne pose pas la question.", "d"],
-          ["Que pensez-vous de Victor ?", "Il compte tout. Surtout ce qu'on ne lui montre pas."]
+          ["Vous l'aimiez ?", "Deux ans, oui. Et puis il ronflait, et il ne parlait que de lui. On s'entendait beaucoup mieux depuis."],
+          ["D'où venez-vous ?", "De loin. Un village, vous ne connaissez pas. Et franchement, j'aime autant.", "d"],
+          ["Que pensez-vous de Victor ?", "Il me paie en retard, et il m'apporte des chocolats pour s'excuser. J'ai un tiroir plein de chocolats."]
         ],
-        "presser": ["I5", "Il vous manque une perle.", "… Tiens. Que je suis distraite."],
+        "presser": ["I5", "Il vous manque une perle.", "Ah, zut. Je l'ai cherchée partout, celle-là."],
         "touche": {"I5": "X3", "D3": "X3"}
       }
     },
     {
       "id": "victor", "nom": "Victor Moretti", "age": 54, "metier": "Patron du club",
-      "ligne": "Il possède les murs, les verres et les dettes.",
+      "ligne": "C'est son club, et il le dit à tout le monde.",
       "connu": [
         "A ouvert le Velours Noir il y a neuf ans. À l'époque, l'enseigne disait « salon de thé ».",
         "Doit de l'argent un peu partout.",
@@ -64,20 +64,20 @@
         "voix": "Forte. Il coupe la parole, il tape sur la table, il rit quand il ment.",
         "veut": "Qu'on ne sache pas qu'il est ruiné.",
         "cache": "De 23 h à 23 h 15 il était dans la ruelle, à payer Lou, son prêteur. Les 200 dollars viennent de Clara : c'est lui qui la fait chanter.",
-        "accueil": "Faites vite, inspecteur. Ici, même le silence m'appartient.",
+        "accueil": "Faites vite, hein ? J'ai un club à rouvrir, et un traiteur qui m'appelle toutes les dix minutes.",
         "questions": [
-          ["Vos dettes ?", "Des investissements. Ils mettent du temps à pousser.", "d"],
-          ["Qui a un passe ?", "Moi. Dans ma poche. Il n'en sort pas."],
-          ["Que pensez-vous de Clara ?", "Une voix. Et des papiers en règle, paraît-il. Ha !"],
-          ["Le contrat d'Arthur ?", "Une copie est dans mon bureau. Je l'ai lue trois fois. Elle ne change pas."]
+          ["Vos dettes ?", "Qui vous a dit ça ? Non, mais qui ? Tout le monde a des dettes ! Vous n'en avez pas, vous ?", "d"],
+          ["Qui a un passe ?", "Moi, et moi tout seul. Tenez, il est là, dans ma poche. Il n'en sort pas."],
+          ["Que pensez-vous de Clara ?", "La meilleure voix de la ville ! Et ses papiers sont en règle, hein, quoi qu'on vous raconte. Ha !"],
+          ["Le contrat d'Arthur ?", "J'en ai une copie au bureau. Je l'ai fait lire à mon beau-frère, il est presque avocat. Rien à faire, Arthur partait."]
         ],
-        "presser": ["I1", "Votre manteau est trempé, monsieur Moretti.", "Ha ! J'ai passé la tête dehors pour voir la pluie. Une fois. Ha !"],
+        "presser": ["I1", "Votre manteau est trempé, monsieur Moretti.", "Ha ! Oui, bon, j'ai passé la tête dehors une seconde, pour voir s'il pleuvait. Eh ben, il pleuvait !"],
         "touche": {"I1": "X2", "I8": "X2", "I9": "X6"}
       }
     },
     {
       "id": "miles", "nom": "Miles K.", "age": 35, "metier": "Pianiste et accordeur",
-      "ligne": "Il joue à gauche de la scène, là où la lumière s'arrête.",
+      "ligne": "Il joue à gauche de la scène. Le projecteur ne va pas jusque-là.",
       "connu": [
         "Accompagne Arthur depuis six ans. Sur l'affiche, son nom est en petit.",
         "Accorde le piano, règle le haut-parleur, répare tout ce qui fait du bruit.",
@@ -88,21 +88,21 @@
         "voix": "Douce, précise. Il finit les phrases des autres. Il ne s'énerve jamais.",
         "veut": "Que tout le monde continue de dire qu'Arthur jouait à 23 h 20.",
         "cache": "Tout. C'est lui. Il était dans la régie de 22 h 55 à 23 h 20, à retourner les disques.",
-        "accueil": "Bonjour, inspecteur. Attention au piano, s'il vous plaît. Il n'a pas dormi non plus.",
+        "accueil": "Bonjour, inspecteur. Posez votre chapeau où vous voulez, mais pas sur le piano, s'il vous plaît. Ça abîme le vernis.",
         "questions": [
-          ["Qui a écrit « La Dernière Note » ?", "Arthur Vance. C'est écrit en grand sur l'affiche."],
-          ["Qu'allez-vous faire sans lui ?", "Six ans à côté de lui. Je n'ai pas encore appris à jouer seul.", "d"],
-          ["Qui a la clé de la régie ?", "Moi. Et Victor, avec son passe."],
-          ["Qui en voulait à Arthur ?", "Personne, j'espère. Victor criait fort, jeudi. Mais Victor crie toujours."],
-          ["K., pour quoi ?", "Pour gagner de la place sur l'affiche."]
+          ["Qui a écrit « La Dernière Note » ?", "C'est marqué sur l'affiche, inspecteur. Arthur Vance."],
+          ["Qu'allez-vous faire sans lui ?", "Je ne sais pas. Ça fait six ans que je pars quand il respire. Il va falloir que je compte tout seul.", "d"],
+          ["Qui a la clé de la régie ?", "Moi. Victor aussi, avec son passe. C'est tout, je crois."],
+          ["Qui en voulait à Arthur ?", "Je ne vois pas. Victor a crié, jeudi, à cause du contrat. Mais Victor crie aussi quand il n'y a plus d'olives."],
+          ["K., pour quoi ?", "C'est un nom à rallonge. Ça ne tenait pas sur l'affiche."]
         ],
-        "presser": ["I7", "Pas un mégot devant la porte de fer.", "Je les mets dans ma poche, inspecteur. C'est moi qui balaie."],
+        "presser": ["I7", "Pas un mégot devant la porte de fer.", "Je les ramasse, inspecteur. C'est moi qui balaie, alors j'évite de m'en rajouter."],
         "touche": {"I7": "X7", "I8": "X7"}
       }
     },
     {
       "id": "sam", "nom": "Sam", "age": 61, "metier": "Barman",
-      "ligne": "Il était là avant le bar.",
+      "ligne": "Au bar depuis l'ouverture. Il a vissé le comptoir lui-même.",
       "connu": [
         "Sert au même comptoir depuis l'ouverture.",
         "Note tout sur sa caisse, même les verres du personnel.",
@@ -113,14 +113,14 @@
         "voix": "Lente et grave. Il essuie un verre pendant qu'il parle.",
         "veut": "Protéger Clara, qu'il prend pour sa fille.",
         "cache": "Clara n'est arrivée au bar qu'à 22 h 53, toute blanche. Il a peur pour elle.",
-        "accueil": "Qu'est-ce que je vous sers, inspecteur ? La vérité, on n'en a plus.",
+        "accueil": "Vous prendrez bien quelque chose, inspecteur ? J'ai du café. Il est d'hier, mais il est chaud.",
         "questions": [
-          ["Où étiez-vous ?", "Derrière mon bar. Demandez à ma caisse, elle parle mieux que moi."],
-          ["Que pensez-vous de Miles ?", "Un bon gars. Il faut l'écouter quand la salle est vide. C'est là qu'il joue."],
-          ["Arthur avait des ennemis ?", "Il avait des admirateurs. Des fois c'est pareil.", "d"],
-          ["Qui a les clés ?", "Le registre est chez le patron."]
+          ["Où étiez-vous ?", "Derrière mon bar, tiens. J'ai pas bougé, sauf pour monter le bourbon. Regardez la caisse, tout est tapé."],
+          ["Que pensez-vous de Miles ?", "Un gentil gars. Des fois, après la fermeture, il joue pour lui pendant que je fais les verres. C'est drôlement beau."],
+          ["Arthur avait des ennemis ?", "Des ennemis, non. Des gens fatigués de l'entendre parler, ça oui. Moi, certains soirs.", "d"],
+          ["Qui a les clés ?", "C'est marqué dans le registre, au bureau du patron. Moi j'en ai trois, et si j'en perds une, il me prend une semaine de paie."]
         ],
-        "presser": ["D3", "Votre caisse dit 22 h 53 pour Mlle Bell.", "Alors ma caisse aussi a eu une longue nuit. Laissez-la tranquille, inspecteur."],
+        "presser": ["D3", "Votre caisse dit 22 h 53 pour Mlle Bell.", "Bah, j'aurai mal tapé. Fichez-lui la paix, à la petite, inspecteur."],
         "touche": {"D3": "X1"}
       }
     }
@@ -133,7 +133,7 @@
     { "id": "regie", "nom": "La régie", "court": "Régie", "texte": "Une petite porte à côté de la loge. Fermée à clé.", "texteOuvert": "Une petite porte à côté de la loge. Le serrurier est passé : c'est ouvert.", "ferme": true, "contient": ["I10", "I11", "D11", "D12"],
       "decor": {
         "objets": { "pupitre": "le pupitre", "fils": "l'étagère aux fils", "platine": "le tourne-disque", "disques": "les disques", "pointe": "le papier sur la pointe", "ampli": "l'amplificateur" },
-        "remarques": { "fils": "Du fil, des fusibles, un bocal de vis. Rien n'est dans la bonne boîte.", "ampli": "Il bourdonne quand on approche. Moi aussi, certains matins." },
+        "remarques": { "fils": "Du fil, des fusibles, un bocal de vis. Rien n'est dans la bonne boîte.", "ampli": "Il bourdonne quand on s'approche. Je n'ai touché à rien." },
         "vide": "Plus rien ici, à part le bourdonnement."
       } }
   ],
@@ -152,26 +152,26 @@
     { "id": "I12", "nom": "Le programme", "lieu": "salle", "texte": "21 h 30, premier set. 22 h 30, entracte. 22 h 55, Arthur Vance joue « La Dernière Note », seul, rideau fermé, salle éteinte." }
   ],
   "temoignages": [
-    { "id": "T1", "qui": "sam", "sujet": "Le bourbon", "texte": "Dix minutes après le solo, je monte son bourbon à monsieur Vance. Tous les soirs. Hier, 23 h 30, j'ai frappé. Il était devant son miroir. Il me regardait, et il ne me voyait pas." },
-    { "id": "T2", "qui": "sam", "sujet": "Mademoiselle Bell", "texte": "Mademoiselle Bell ? Au bar, dès le début de l'entracte. 22 h 30 pile. Je l'ai servie tout de suite et elle n'a plus bougé de son tabouret. Alors laissez-la tranquille." },
-    { "id": "T3", "qui": "victor", "sujet": "Victor pendant le solo", "texte": "Pendant le solo ? Dans mon bureau, avec mes comptes, du début à la fin. Je n'ai pas mis le nez dehors de la soirée. J'ai horreur de la pluie." },
-    { "id": "T4", "qui": "victor", "sujet": "Le départ d'Arthur", "texte": "Lundi, Arthur signait à New York. Il me quittait, oui. Mais on ne tue pas la poule aux œufs d'or deux jours avant son départ. On la supplie de rester." },
-    { "id": "T5", "qui": "clara", "sujet": "La loge", "texte": "Sa loge ? Je n'y ai pas mis les pieds hier. On s'est croisés sur scène au premier set, c'est tout. Demandez à Sam, j'étais au bar." },
-    { "id": "T6", "qui": "clara", "sujet": "Le solo", "texte": "« La Dernière Note », il la joue rideau fermé, lumières éteintes. Il dit qu'on écoute mieux quand on ne voit rien. En trois ans, personne ne l'a vu la jouer. Personne." },
-    { "id": "T7", "qui": "miles", "sujet": "Miles pendant le solo", "texte": "Je ne joue pas sur ce morceau. À 22 h 50 j'ai pris mon manteau et je suis sorti fumer dans la ruelle, jusqu'aux applaudissements. 23 h 20. J'entendais Arthur à travers la porte." },
-    { "id": "T8", "qui": "miles", "sujet": "Ce qu'il a vu", "texte": "Je ne voulais pas le dire. Vers 23 h 10, depuis la ruelle, j'ai vu Victor sortir de la loge d'Arthur. Il a refermé la porte doucement. Comme quand quelqu'un dort." },
-    { "id": "T9", "qui": "salle", "sujet": "Cent vingt personnes", "texte": "Toute la salle raconte la même chose : Arthur Vance a joué jusqu'à 23 h 20, et on l'a applaudi debout, dans le noir. « Un peu triste, hier », dit la table 6." }
+    { "id": "T1", "qui": "sam", "sujet": "Le bourbon", "texte": "Tous les soirs, je monte son bourbon à monsieur Vance, dix minutes après le solo, le temps qu'il souffle. Hier, 23 h 30, j'ai frappé, j'ai attendu, et puis j'ai poussé la porte. Il était assis devant son miroir. J'ai posé le verre avant de comprendre." },
+    { "id": "T2", "qui": "sam", "sujet": "Mademoiselle Bell", "texte": "Mademoiselle Bell ? Elle était au bar, dès le début de l'entracte. 22 h 30 pile, j'ai regardé l'heure. Je l'ai servie tout de suite, et elle a plus bougé de son tabouret. Alors vous la laissez tranquille, hein." },
+    { "id": "T3", "qui": "victor", "sujet": "Victor pendant le solo", "texte": "Pendant le solo ? Dans mon bureau, avec mes comptes, du début à la fin ! Je n'ai pas mis le nez dehors de la soirée. Avec cette pluie ? À mon âge ? Vous plaisantez." },
+    { "id": "T4", "qui": "victor", "sujet": "Le départ d'Arthur", "texte": "Lundi, il signait à New York, d'accord. Il me plantait là. Mais réfléchissez deux minutes : c'est lui qui la remplissait, ma salle ! Moi, je voulais qu'il reste. Je me serais mis à genoux." },
+    { "id": "T5", "qui": "clara", "sujet": "La loge", "texte": "Sa loge ? Non, je n'y ai pas mis les pieds hier. On s'est vus sur scène au premier set, et c'est tout. Demandez à Sam, j'étais au bar." },
+    { "id": "T6", "qui": "clara", "sujet": "Le solo", "texte": "« La Dernière Note », il la jouait toujours rideau fermé, tout éteint. Il disait que les gens écoutent mieux dans le noir. Moi, je crois surtout qu'il aimait le mystère. En trois ans, personne ne l'a vu la jouer. Même pas moi." },
+    { "id": "T7", "qui": "miles", "sujet": "Miles pendant le solo", "texte": "Je ne joue pas sur ce morceau-là. À 22 h 50, j'ai pris mon manteau et je suis allé fumer dans la ruelle. Je suis rentré aux applaudissements, donc à 23 h 20. J'entendais très bien Arthur à travers la porte." },
+    { "id": "T8", "qui": "miles", "sujet": "Ce qu'il a vu", "texte": "Ça m'embête de vous le dire. Vers 23 h 10, depuis la ruelle, j'ai vu Victor sortir de la loge d'Arthur. Il a tiré la porte tout doucement, comme s'il avait peur de réveiller quelqu'un." },
+    { "id": "T9", "qui": "salle", "sujet": "Cent vingt personnes", "texte": "Toute la salle raconte la même chose : Arthur Vance a joué jusqu'à 23 h 20, et on l'a applaudi debout, dans le noir. La dame de la table 6 l'a trouvé « un peu triste, hier »." }
   ],
   "confrontations": [
-    { "id": "X1", "qui": "sam", "sujet": "Sam rectifie", "texte": "Bon. Elle est arrivée à 22 h 53, toute blanche. Après, elle n'a plus bougé, ça je le jure. Et puis monsieur Vance jouait drôle, hier. Toutes les quatre minutes, un blanc. Et à 23 h 05 son saxo est descendu, descendu, et c'est reparti. La fatigue, inspecteur. Il n'y avait que son souffle, là-dedans.", "donne": [] },
-    { "id": "X2", "qui": "victor", "sujet": "Victor se mouille", "texte": "La ruelle, d'accord. De 23 h à 23 h 15, avec un homme à qui je dois de l'argent. On était deux, sous la flotte. Personne d'autre, croyez-moi : dans ces cas-là, on regarde bien. Tenez, son reçu. Avant 23 h ? Seul dans mon bureau. Pour ça, je n'ai pas de reçu.", "donne": ["D10"] },
-    { "id": "X3", "qui": "clara", "sujet": "Clara raconte", "texte": "J'y étais, de 22 h 40 à 22 h 50. J'avais reçu cette lettre. J'avais payé. Lui seul connaissait mon vrai nom, alors j'ai cru que c'était lui. Il l'a lue, et il a dit : « Ce n'est pas moi, petite. Ferme la porte, je joue dans cinq minutes. » Il était vivant.", "donne": ["D9"] },
-    { "id": "X4", "qui": "perrin", "sujet": "L'agent Perrin ouvre", "texte": "Un mort ne joue pas du saxophone, inspecteur. Alors j'ai suivi le fil du haut-parleur. Il finit dans la régie, et la porte était fermée à clé. J'ai appelé un serrurier. C'est ouvert.", "donne": ["regie"] },
-    { "id": "X5", "qui": "perrin", "sujet": "La centrale confirme", "texte": "J'ai eu la centrale. À 23 h 05, trois secondes de courant faible dans tout le quartier. Les lampes baissent, les moteurs ralentissent. Mais un homme qui souffle dans un saxophone, lui, ne ralentit pas.", "donne": [] },
-    { "id": "X6", "qui": "victor", "sujet": "Victor avoue, un peu", "texte": "Ma machine, oui. Ma lettre. J'ai trouvé ses vrais papiers en rangeant le coffre, et j'avais 200 dollars à rendre samedi. Je suis un maître chanteur, inspecteur. Un sale type. Mais Arthur mort, moi, je ferme.", "donne": [] },
-    { "id": "X7", "qui": "miles", "sujet": "Miles se reprend", "texte": "D'accord, je ne suis pas sorti. J'étais dans le couloir. Seul. Je n'ai pas osé le dire. Mais j'ai entendu Arthur comme tout le monde, jusqu'au bout. Il jouait, inspecteur. Il était vivant.", "donne": [] },
-    { "id": "X8", "qui": "miles", "sujet": "Miles s'explique", "texte": "On croit voir des choses, la nuit. Victor a un passe, il entre partout. Moi, je n'ai que la clé de la régie, pour le haut-parleur. Elle ne quitte jamais ma poche. Jamais.", "donne": [] },
-    { "id": "X9", "qui": "miles", "sujet": "Miles et la partition", "texte": "Vous savez lire la musique, inspecteur ? Alors vous savez qui l'a écrite. Trois ans que la salle l'applaudit debout. Le contrat, je l'ai lu le jour où il est arrivé. Lundi, il allait signer que je n'avais jamais existé.", "donne": [] }
+    { "id": "X1", "qui": "sam", "sujet": "Sam rectifie", "texte": "Bon. Elle est arrivée à 22 h 53, toute blanche. Mais après elle a plus bougé, ça je le jure. Et puis, tant que j'y suis : monsieur Vance, il jouait drôle, hier. Toutes les quatre minutes, un blanc. Et à 23 h 05 son saxo est descendu, descendu, et c'est reparti. Je me suis dit qu'il était fatigué. On n'a que son souffle, là-dedans.", "donne": [] },
+    { "id": "X2", "qui": "victor", "sujet": "Victor se mouille", "texte": "La ruelle, d'accord, la ruelle ! De 23 h à 23 h 15, avec un homme à qui je dois de l'argent. On était deux, sous la flotte, et personne d'autre. Vous pouvez me croire : dans ces cas-là, on regarde derrière soi. Tenez, son reçu. Avant 23 h ? Dans mon bureau, tout seul. Ah ben non, pour ça, je n'ai pas de reçu.", "donne": ["D10"] },
+    { "id": "X3", "qui": "clara", "sujet": "Clara raconte", "texte": "J'y étais, de 22 h 40 à 22 h 50. J'avais reçu cette lettre, et j'avais payé. Lui seul connaissait mon vrai nom, alors j'ai cru que ça venait de lui. Il l'a lue, et il m'a dit : « C'est pas moi, petite. Ferme la porte, je joue dans cinq minutes. » Quand je suis sortie, il était vivant. Il se recoiffait.", "donne": ["D9"] },
+    { "id": "X4", "qui": "perrin", "sujet": "L'agent Perrin ouvre", "texte": "Je me suis dit : un mort, ça ne joue pas du saxophone, hein, inspecteur. Alors j'ai suivi le fil du haut-parleur, à quatre pattes. Il finit dans la régie, et la porte était fermée à clé. J'ai appelé un serrurier. C'est ouvert. Il demande qui le paie.", "donne": ["regie"] },
+    { "id": "X5", "qui": "perrin", "sujet": "La centrale confirme", "texte": "J'ai fini par avoir la centrale au téléphone. À 23 h 05, le courant a baissé pendant trois secondes, dans tout le quartier. Les lampes faiblissent, les moteurs ralentissent. Mais un homme qui souffle dans un saxophone, il ne ralentit pas. J'ai demandé à mon cousin, il joue du cor.", "donne": [] },
+    { "id": "X6", "qui": "victor", "sujet": "Victor avoue, un peu", "texte": "Bon, oui, c'est ma machine. Et c'est ma lettre. Je suis tombé sur ses vrais papiers en rangeant le coffre, et j'avais 200 dollars à rendre samedi. Je n'en suis pas fier, vous savez. C'est une gentille fille. Mais Arthur ? Arthur mort, moi, je ferme !", "donne": [] },
+    { "id": "X7", "qui": "miles", "sujet": "Miles se reprend", "texte": "Bon. Je ne suis pas sorti, c'est vrai. J'étais dans le couloir, tout seul. J'avais peur que vous le preniez mal. Mais j'ai entendu Arthur jusqu'au bout, comme tout le monde. Il jouait, inspecteur. Il était vivant.", "donne": [] },
+    { "id": "X8", "qui": "miles", "sujet": "Miles s'explique", "texte": "J'ai dû me tromper, alors. Il fait sombre, dans ce couloir, et Victor a un passe, il entre partout. Moi, je n'ai que la clé de la régie, pour le haut-parleur. Elle ne quitte jamais ma poche. Je ne la prête à personne.", "donne": [] },
+    { "id": "X9", "qui": "miles", "sujet": "Miles et la partition", "texte": "Vous lisez la musique, inspecteur ? Alors vous avez vu de qui c'est, l'écriture. Trois ans qu'on l'applaudit debout, lui. Le contrat, je l'ai lu le jour où il est arrivé. Lundi, il allait signer que tout était de lui. Je ne demandais pas la moitié. Juste mon nom, en petit.", "donne": [] }
   ],
   "documents": [
     { "id": "D1", "nom": "Le Fanal, édition du dimanche", "ou": "depart" },
@@ -220,9 +220,15 @@
     "heures": ["22 h 30", "22 h 35", "22 h 40", "22 h 45", "22 h 50", "22 h 55", "23 h 00", "23 h 05", "23 h 10", "23 h 15", "23 h 20", "23 h 25", "23 h 30"]
   },
   "accusation": {
+    "rang": {
+      "clara": "Tous les quatre en rang. On se croirait à une audition.",
+      "victor": "On en a pour longtemps ? Non, parce que le projecteur, c'est moi qui paie l'électricité !",
+      "miles": "Je me mets où, inspecteur ? Ici, ça va ?",
+      "sam": "J'ai laissé allumé, au bar. Si quelqu'un veut un verre après."
+    },
     "defi": [
-      "Vous avez tout en main, inspecteur. Neuf liens, et tous les mensonges de la maison punaisés à votre tableau. Plus rien d'important ne traîne dans un tiroir.",
-      "Un homme est mort avant 23 h. Il joue jusqu'à 23 h 20. Cent vingt personnes le jureraient.",
+      "Voilà, vous avez tout, inspecteur. Vos neuf liens tiennent, et il n'y a plus rien à trouver au club.",
+      "Arthur était mort avant 23 h. Cent vingt personnes l'ont entendu jouer jusqu'à 23 h 20, et elles en sont sûres.",
       "Qui, avec quoi, comment, et pourquoi ? Prenez votre temps. Vous ne le direz qu'une fois."
     ],
     "questions": {
@@ -261,45 +267,245 @@
       ["Miles", "Aucun alibi. Son manteau est sec, il a inventé ce qu'il a vu, et il dit lui-même que la clé de la régie n'a pas quitté sa poche."]
     ],
     "epilogue": [
-      "Miles K. n'a pas couru. Il a demandé s'il pouvait fermer le piano.",
-      "Il a tout raconté dans l'ordre, sans hausser la voix : la corde, la porte, les six faces. Il comptait les mesures pour savoir quand retourner le disque. À 23 h 05, quand le son est descendu, il a cru que tout était perdu. Personne n'a rien dit. La salle a trouvé ça triste, et beau.",
-      "Le contrat n'a jamais été signé. Sur la partition, on lit encore : « À Arthur, qui saura la jouer. »",
-      "On n'a jamais su ce que voulait dire K. Cette fois, quelqu'un a demandé."
+      "Miles K. n'a pas essayé de se sauver. Il a demandé s'il pouvait fermer le piano avant de partir.",
+      "Il a tout raconté dans l'ordre : la corde, la régie, les six faces. À 23 h 05, quand le courant a baissé et que le disque a ralenti, il a cru que c'était fichu. Et à la fin, toute la salle s'est levée. Il n'en revenait toujours pas.",
+      "Le contrat n'a jamais été signé. Sur la partition, on lit toujours : « À Arthur, qui saura la jouer. »",
+      "Le K., c'est pour Kettleborough. On le lui a demandé, cette fois. Treize lettres : Victor avait coupé pour que ça tienne sur l'affiche."
     ],
-    "rate": "Ton rapport part chez le procureur. Le lendemain, quelqu'un rejoue « La Dernière Note » au Velours Noir. Au piano, cette fois. La salle est debout. Lui regarde ses mains.",
+    "rate": "Ton rapport part chez le procureur, et quelqu'un part en prison pour rien. En février, au Velours Noir, on rejoue « La Dernière Note », au piano et sans partition. Toute la salle se lève.",
+    "duel": {
+      "annonce": [
+        "Laissez-moi juste ranger mes partitions, s'il vous plaît. Je n'aime pas les laisser traîner.",
+        "a"
+      ],
+      "geste": "Il soulève le couvercle du tabouret.",
+      "apres": {
+        "tete": "Il est tombé d'un coup. Clara a crié, et puis plus personne n'a rien dit.",
+        "main": "Touché à la main. Le revolver a glissé jusqu'au bord de la scène, et Perrin a mis le pied dessus.",
+        "jambe": "Touché à la jambe. Il a mis un genou à terre et il a lâché le revolver.",
+        "tard": "Il a tiré avant moi. Perrin lui a sauté dessus avant le deuxième coup."
+      }
+    },
+    "fins": {
+      "tete": {
+        "plans": [
+          [
+            "scene",
+            null,
+            "Personne n'a pensé à éteindre le projecteur."
+          ],
+          [
+            "cimetiere",
+            null,
+            "On les a enterrés le même mercredi, Arthur et lui. Il pleuvait encore."
+          ]
+        ],
+        "epilogue": [
+          "Miles K. est mort sur la scène un peu avant minuit. Le médecin est arrivé dix minutes après.",
+          "Du coup, pas de procès. J'ai tapé trois pages pour le procureur : la corde de piano, la régie, les six faces qu'il retournait pendant que la salle croyait écouter Arthur. Il les a rangées dans une armoire.",
+          "Meridian a repris son contrat. La chanson n'est plus à personne, alors tout le monde la joue. Je l'ai entendue la semaine dernière dans un ascenseur.",
+          "Je n'ai jamais su pour le K. J'aurais pu lui demander, j'avais eu toute la journée."
+        ]
+      },
+      "main": {
+        "plans": [
+          [
+            "ruelle",
+            "miles",
+            "On l'a sorti par derrière, à cause des photographes. Il y en avait aussi derrière."
+          ],
+          [
+            "couloir",
+            "miles",
+            "Il comptait les portes à voix basse. Par habitude, il m'a dit."
+          ],
+          [
+            "cellule",
+            "miles",
+            "Le médecin avait trop serré le bandage. Miles a dit que ça n'avait plus d'importance."
+          ]
+        ],
+        "epilogue": [
+          "La balle a traversé la main droite. Le chirurgien a sauvé les doigts, mais pour le piano, c'est fini.",
+          "Il a tout raconté dans l'ordre, et il attendait que j'aie fini d'écrire avant de continuer. Arthur l'avait vu entrer, dans le miroir, et il n'avait pas bougé. Il pensait que Miles venait pour le haut-parleur.",
+          "Le contrat a fini à la poubelle. Au printemps, un éditeur a sorti la partition avec le bon nom dessus. Je lui en ai porté un exemplaire. Il a trouvé une faute à la deuxième page.",
+          "Au fait, le K., c'est pour Kettleborough. Je lui ai demandé. Treize lettres : Victor avait coupé pour que ça tienne sur l'affiche."
+        ]
+      },
+      "jambe": {
+        "plans": [
+          [
+            "ruelle",
+            "miles",
+            "On l'a sorti par derrière, à cause des photographes. Il y en avait aussi derrière."
+          ],
+          [
+            "couloir",
+            "miles",
+            "Perrin lui a prêté son bras. Il a dit merci à chaque marche."
+          ],
+          [
+            "cellule",
+            "miles",
+            "Il a demandé s'il y avait un piano. Il y en a un à la chapelle, mais il lui manque des touches."
+          ]
+        ],
+        "epilogue": [
+          "Il boite encore un peu. Ce soir-là, avant de partir, il a voulu fermer le piano. On l'a laissé faire.",
+          "Il a tout raconté dans l'ordre : la corde, la régie, les six faces. À 23 h 05, quand le courant a baissé et que le disque a ralenti, il a cru que c'était fichu. Et à la fin, toute la salle s'est levée. Il n'en revenait toujours pas.",
+          "Le contrat n'a jamais été signé. Miles a réparé le piano de la chapelle, et il paraît que le dimanche il n'y a plus une chaise de libre.",
+          "Au fait, le K., c'est pour Kettleborough. Je lui ai demandé. Treize lettres : Victor avait coupé pour que ça tienne sur l'affiche."
+        ]
+      },
+      "tard": {
+        "plans": [
+          [
+            "ruelle",
+            "miles",
+            "On est sortis par la même porte, lui avec les menottes, moi sur une civière."
+          ],
+          [
+            "couloir",
+            "miles",
+            "C'est Perrin qui l'a conduit jusqu'en bas. Moi, j'étais à l'hôpital."
+          ],
+          [
+            "cellule",
+            "miles",
+            "Il a demandé de mes nouvelles au gardien. Deux fois, il paraît."
+          ]
+        ],
+        "epilogue": [
+          "La balle m'a traversé l'épaule. Perrin ne s'était jamais battu de sa vie. Il m'a avoué après qu'il avait sauté en fermant les yeux.",
+          "Miles a tout raconté quand même : la corde, la régie, les six faces. Il m'a écrit une lettre pour s'excuser du trou dans mon manteau.",
+          "Le contrat n'a jamais été signé. L'épaule me fait mal quand il pleut, et il pleut tout le temps.",
+          "Sa lettre était signée en entier : Miles Kettleborough. Victor avait coupé pour que ça tienne sur l'affiche."
+        ]
+      },
+      "clara": {
+        "plans": [
+          [
+            "ruelle",
+            "clara",
+            "Elle a mis son manteau toute seule. Sam voulait venir avec elle, on lui a dit non."
+          ],
+          [
+            "couloir",
+            "clara",
+            "À l'entrée, on lui a pris ses perles. C'est le règlement."
+          ],
+          [
+            "cellule",
+            "clara",
+            "Elle a demandé une deuxième couverture. C'est tout ce qu'elle a demandé."
+          ],
+          [
+            "scene",
+            "miles",
+            "Le même soir, au Velours Noir. Miles range ses partitions et rentre chez lui à pied."
+          ]
+        ],
+        "epilogue": [
+          "Clara Bell a pris vingt ans. Au procès, elle a répété qu'elle était au bar à 22 h 53. Sam l'a juré aussi. Personne ne les a crus, et moi non plus.",
+          "Sam lui porte un paquet tous les mercredis. Quand j'entre au bar, il trouve toujours quelque chose à faire à la cave.",
+          "En février, je suis retourné au club. Miles jouait « La Dernière Note » au piano, sans partition, jusqu'à la dernière mesure. Toute la salle s'est levée. Moi, je pensais à la corde qui manquait dans sa trousse, et à la clé de la régie.",
+          "C'était lui. J'ai envoyé une innocente en prison. J'ai rappelé le procureur dès le lendemain. Il m'a répondu que l'affaire était jugée, et il m'a souhaité une bonne journée."
+        ]
+      },
+      "victor": {
+        "plans": [
+          [
+            "ruelle",
+            "victor",
+            "Il a dit aux journalistes que le club rouvrait vendredi."
+          ],
+          [
+            "couloir",
+            "victor",
+            "Il a demandé s'il y avait moyen de s'arranger. Trois fois, à trois gardiens."
+          ],
+          [
+            "cellule",
+            "victor",
+            "Il parle tout seul, mais moins fort que d'habitude."
+          ],
+          [
+            "scene",
+            "miles",
+            "Le même soir, au Velours Noir. Miles range ses partitions et rentre chez lui à pied."
+          ]
+        ],
+        "epilogue": [
+          "Victor Moretti a pris vingt ans. Il a crié pendant tout le procès, et ça ne l'a pas aidé.",
+          "Lou, l'homme de la ruelle, aurait pu témoigner pour lui. Il avait quitté la ville le dimanche matin, avec les 200 dollars. C'est Clara qui tient le club, maintenant.",
+          "En février, je suis retourné au club. Miles jouait « La Dernière Note » au piano, sans partition, jusqu'à la dernière mesure. Toute la salle s'est levée. Moi, je pensais à la corde qui manquait dans sa trousse, et à la clé de la régie.",
+          "C'était lui. J'ai envoyé un innocent en prison. J'ai rappelé le procureur dès le lendemain. Il m'a répondu que l'affaire était jugée, et il m'a souhaité une bonne journée."
+        ]
+      },
+      "sam": {
+        "plans": [
+          [
+            "ruelle",
+            "sam",
+            "Il a fini d'essuyer ses verres, et puis il a mis son chapeau."
+          ],
+          [
+            "couloir",
+            "sam",
+            "Il connaissait deux des gardiens. Il leur a demandé des nouvelles des enfants."
+          ],
+          [
+            "cellule",
+            "sam",
+            "Il a fait le lit, et il s'est assis à côté pour ne pas le défaire."
+          ],
+          [
+            "scene",
+            "miles",
+            "Le même soir, au Velours Noir. Miles range ses partitions et rentre chez lui à pied."
+          ]
+        ],
+        "epilogue": [
+          "Sam a pris vingt ans. Il en avait soixante et un.",
+          "Derrière le bar, il y a un jeune qui met trop de glace. Clara va voir Sam tous les mercredis. Elle ne me dit plus bonjour.",
+          "En février, je suis retourné au club. Miles jouait « La Dernière Note » au piano, sans partition, jusqu'à la dernière mesure. Toute la salle s'est levée. Moi, je pensais à la corde qui manquait dans sa trousse, et à la clé de la régie.",
+          "C'était lui. J'ai envoyé un innocent en prison. J'ai rappelé le procureur dès le lendemain. Il m'a répondu que l'affaire était jugée, et il m'a souhaité une bonne journée."
+        ]
+      }
+    },
     "pieces": {
       "arme": ["I3", "D2"],
       "ruse": ["I10", "I11", "D12", "X5", "X1", "I4"],
       "mobile": ["D11", "D6", "X9"]
     },
     "confrontation": {
-      "ouverture": "Arthur Vance. C'était vous.",
+      "ouverture": "C'est vous qui avez tué Arthur Vance.",
       "depose": {
         "arme": "Voilà ce qui l'a tué.",
-        "ruse": "Voilà qui jouait à 23 h 20.",
+        "ruse": "Voilà comment il jouait encore à 23 h 20.",
         "mobile": "Et voilà pourquoi."
       },
       "coupable": {
         "accueil": ["Moi ? Je m'occupe du piano, inspecteur. On ne me donne même pas de solo.", "a"],
         "arme": {
-          "juste": ["Un millimètre d'acier. Bien accordé, ça tient soixante-dix kilos. Personne ne demande jamais.", "a"],
-          "faux": ["Ça n'a jamais fait de mal à personne, inspecteur. Regardez encore. Prenez votre temps.", "a"]
+          "juste": ["Un millimètre, oui. C'est une corde de piano. J'en ai toujours trois dans la trousse. Enfin, deux.", "a"],
+          "faux": ["Avec ça ? Je ne crois pas, inspecteur. Cherchez encore.", "a"]
         },
         "ruse": {
-          "juste": ["Six faces. Quatre minutes chacune. On compte les mesures, et on retourne. En retard, la salle entend le silence.", "b"],
-          "faux": ["Cent vingt personnes l'ont entendu, inspecteur. Il faudra leur expliquer.", "a"]
+          "juste": ["Quatre minutes par face, et il en faut six. Le plus dur, c'est de retourner le disque sans laisser de blanc. Je n'y suis jamais tout à fait arrivé.", "b"],
+          "faux": ["Ça ne joue pas du saxophone, ça, inspecteur. Cent vingt personnes l'ont entendu, vous savez.", "a"]
         },
         "mobile": {
-          "juste": ["Ils se levaient tous les soirs. Tous les soirs, pendant trois ans. Et c'est moi qui refermais le piano.", "d"],
-          "faux": ["Pourquoi j'aurais fait ça ? C'était mon ami, inspecteur. Il me devait tout.", "a"]
+          "juste": ["Tous les soirs, ils se levaient pour lui. Je lui ai demandé de mettre mon nom sur le contrat, et il a ri. Il n'était pas méchant, il a cru que je plaisantais.", "d"],
+          "faux": ["Pour ça ? Mais c'était mon ami, inspecteur. On a joué six ans ensemble.", "a"]
         },
-        "aveu": ["Vous avez écouté. Vous êtes le premier.", "b"],
-        "doute": ["Vous n'avez pas tout, inspecteur. Mais vous avez frappé à la bonne porte.", "d"]
+        "aveu": ["Vous êtes le premier à écouter jusqu'au bout.", "b"],
+        "doute": ["Il vous en manque un bout, inspecteur. Mais bon. Oui, c'est moi.", "d"]
       },
       "dementis": {
-        "clara": ["À 22 h 53 j'étais sur ce tabouret. Demandez à la caisse. Demandez à la photo. Et demandez-vous qui vous renvoyez chez lui.", "d"],
-        "victor": ["J'étais dans la boue avec un usurier ! La seule chose honnête que j'ai faite de la nuit ! Ha !", "d"],
-        "sam": ["J'ai servi jusqu'à 23 h 30, inspecteur. Tout est dans la caisse. J'aurais aimé le sauver. Ce n'est pas la même chose que le tuer.", "d"]
+        "clara": ["À 22 h 53, j'étais assise au bar. C'est sur la caisse, c'est sur la photo. Qu'est-ce qu'il vous faut de plus ?", "d"],
+        "victor": ["J'étais dans la ruelle avec un usurier ! J'ai un reçu ! Qui garde un reçu pour une chose pareille ? Moi !", "d"],
+        "sam": ["J'ai servi jusqu'à 23 h 30, inspecteur, tout est tapé. Je l'aimais bien, moi, monsieur Vance.", "d"]
       }
     }
   },

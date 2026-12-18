@@ -13,6 +13,7 @@ import {
   fil,
   FOUILLES,
   INTERROGATOIRES,
+  ouvrir,
   JUSQU_A_LA_REGIE,
   poser,
   presqueFini,
@@ -50,6 +51,15 @@ test("le bureau", async ({ page }) => {
   await page.goto("/");
   await expect(bureau(page)).toBeVisible();
   await comparer(page, "bureau");
+});
+
+test("chez l'inspecteur : le liege, la table et la porte", async ({ page }) => {
+  await poser(page, FOUILLES);
+  await page.goto("/");
+  await ouvrir(page);
+  // Loin des objets : rien n'est vise, et la ligne du bas aide.
+  await page.mouse.move(600, 785);
+  await comparer(page, "cabinet");
 });
 
 test("le club, une partie bien avancee", async ({ page }) => {
@@ -123,7 +133,7 @@ async function ruelle(page: Page) {
   await page.getByRole("button", { name: "Search: The back alley" }).click();
   // Au clavier : sur un telephone, l'enseigne est hors de l'ecran tant qu'on n'y est pas.
   await page.getByRole("button", { name: "Look at the neon sign" }).press("Enter");
-  await expect(page.getByText("It makes everybody look guilty.")).toBeVisible();
+  await expect(page.getByText("Everybody looks guilty under that")).toBeVisible();
   // L'inspecteur est dans un canvas : son image n'est pas dans la page.
   await page.waitForLoadState("networkidle");
 }
@@ -162,10 +172,31 @@ test("l'accusation", async ({ page }) => {
   await auTableau(page);
   await page.getByRole("button", { name: "Name the killer" }).click();
   await comparer(page, "accusation");
+  const scene = page.getByRole("dialog", { name: "Name the killer" });
+  for (const id of ["I3", "I10", "D11"]) await scene.getByRole("button", { name: titre(en, id), exact: true }).click();
+  // La souris s'ecarte : sinon, elle designe quelqu'un.
+  await page.mouse.move(600, 700);
+  await comparer(page, "suspects");
+});
+
+const ACCUSE = [...JUSQU_A_LA_REGIE, { type: "accuser", qui: "miles", arme: "I3", ruse: "I10", mobile: "D11" }];
+
+test("le duel", async ({ page }) => {
+  await poser(page, ACCUSE);
+  await page.goto("/");
+  await entrer(page);
+  await auTableau(page);
+  await page.getByRole("button", { name: "Read the report" }).click();
+  const duel = page.getByTestId("duel");
+  await expect(async () => {
+    await page.keyboard.press("Enter");
+    await expect(duel).toBeVisible({ timeout: 100 });
+  }).toPass();
+  await comparer(page, "duel");
 });
 
 test("le rapport", async ({ page }) => {
-  await poser(page, [...JUSQU_A_LA_REGIE, { type: "accuser", qui: "miles", arme: "I3", ruse: "I10", mobile: "D11" }]);
+  await poser(page, [...ACCUSE, { type: "degainer", cible: "jambe" }]);
   await page.goto("/");
   await entrer(page);
   await auTableau(page);

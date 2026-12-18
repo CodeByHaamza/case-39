@@ -11,7 +11,7 @@ test("face a Clara : la perle change son visage, et donne de quoi la presser", a
 
   // Sans indice, elle parle des masques, et rien ne permet de la presser.
   await page.getByRole("button", { name: "Question: Clara Bell" }).click();
-  await expect(clara.getByRole("button", { name: /Everybody wears a mask in here/ })).toBeVisible();
+  await expect(clara.getByRole("button", { name: /You look like you slept about as much as I did/ })).toBeVisible();
   await expect(clara.getByRole("button", { name: "Did you love him?" })).toBeVisible();
   await expect(perle).toHaveCount(0);
   await expect(visage).toHaveAttribute("data-humeur", "a");
@@ -33,7 +33,7 @@ test("face a Clara : la perle change son visage, et donne de quoi la presser", a
   await expect(perle).toHaveCount(0);
   await clara.getByRole("button", { name: titre(en, "T6") }).click();
   await perle.click();
-  await expect(clara.getByRole("button", { name: /How careless of me/ })).toBeVisible();
+  await expect(clara.getByRole("button", { name: /I looked everywhere for that one/ })).toBeVisible();
   await clara.getByRole("button", { name: "Leave" }).click();
   await expect(page.getByRole("button", { name: "Question: Clara Bell", exact: true })).toBeVisible();
 

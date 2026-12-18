@@ -29,7 +29,7 @@
     },
     {
       "id": "clara", "nom": "Clara Bell", "age": 31, "metier": "Singer",
-      "ligne": "She sings the first set, and the room goes quiet.",
+      "ligne": "She sings the first set. Even the bar goes quiet.",
       "connu": [
         "Was not on the bill after the intermission.",
         "Lived with Arthur for two years. They split up in the spring. Still friends, they say.",
@@ -40,20 +40,20 @@
         "voix": "Low, calm, a little wry. She takes her time before she answers.",
         "veut": "To keep you away from her papers.",
         "cache": "She went to see Arthur from 10:40 to 10:50. Somebody is blackmailing her: her papers are fake, and her real name is Klara Belinski.",
-        "accueil": "Ask, Inspector. I have sung for tougher rooms.",
-        "avant_indice": "Everybody wears a mask in here, Inspector. Yours is a good one.",
+        "accueil": "Have a seat, Inspector. And be nice, I slept two hours.",
+        "avant_indice": "Morning, Inspector. You look like you slept about as much as I did.",
         "questions": [
-          ["Did you love him?", "For two years. After that we got along. That's rarer."],
-          ["Where are you from?", "A place where nobody asks that question.", "d"],
-          ["What do you make of Victor?", "He counts everything. Mostly what you don't show him."]
+          ["Did you love him?", "For two years, sure. But he snored, and he only ever talked about himself. We got on a lot better after."],
+          ["Where are you from?", "A long way off. A village, you wouldn't know it. And frankly, I like it that way.", "d"],
+          ["What do you make of Victor?", "He pays me late and brings me chocolates to make up for it. I've got a drawer full of chocolates."]
         ],
-        "presser": ["I5", "You're missing a pearl.", "…Am I. How careless of me."],
+        "presser": ["I5", "You're missing a pearl.", "Oh, damn. I looked everywhere for that one."],
         "touche": {"I5": "X3", "D3": "X3"}
       }
     },
     {
       "id": "victor", "nom": "Victor Moretti", "age": 54, "metier": "Club owner",
-      "ligne": "He owns the walls, the glasses and the debts.",
+      "ligne": "It's his club, and he'll be sure to tell you so.",
       "connu": [
         "Opened the Black Velvet nine years ago. Back then, the sign said “Tea Room”.",
         "Owes money all over town.",
@@ -64,20 +64,20 @@
         "voix": "Loud. He cuts people off, slaps the table, and laughs when he lies.",
         "veut": "To hide that he is broke.",
         "cache": "From 11:00 to 11:15 he was in the alley, paying Lou, his loan shark. The $200 came from Clara: he is the one blackmailing her.",
-        "accueil": "Make it quick, Inspector. In here even the silence belongs to me.",
+        "accueil": "Make it quick, will you? I've got a club to reopen, and a caterer calling me every ten minutes.",
         "questions": [
-          ["You owe people money?", "Investments. They take a while to grow.", "d"],
-          ["Who has a master key?", "Me. In my pocket. It stays there."],
-          ["What do you make of Clara?", "A voice. And papers in order, so I hear. Ha!"],
-          ["What about Arthur's contract?", "There's a copy in my office. I read it three times. It doesn't change."]
+          ["You owe people money?", "Who told you that? No, really, who? Everybody owes money! What, you don't?", "d"],
+          ["Who has a master key?", "Me, and only me. Look, it's right here in my pocket. It stays there."],
+          ["What do you make of Clara?", "Best voice in town! And her papers are in order, whatever anybody tells you. Ha!"],
+          ["What about Arthur's contract?", "There's a copy in my office. I had my brother-in-law look at it, he's practically a lawyer. Nothing doing. Arthur was leaving."]
         ],
-        "presser": ["I1", "Your coat is soaked, Mr. Moretti.", "Ha! I stuck my head out to look at the rain. Once. Ha!"],
+        "presser": ["I1", "Your coat is soaked, Mr. Moretti.", "Ha! All right, I stuck my head out for one second, to see if it was raining. It was raining!"],
         "touche": {"I1": "X2", "I8": "X2", "I9": "X6"}
       }
     },
     {
       "id": "miles", "nom": "Miles K.", "age": 35, "metier": "Pianist and tuner",
-      "ligne": "He plays on the left of the stage, right where the light stops.",
+      "ligne": "He plays on the left of the stage. The spotlight doesn't reach that far.",
       "connu": [
         "Backed Arthur for six years. On the poster, his name is the small one.",
         "Tunes the piano, sets the speaker, fixes anything that makes noise.",
@@ -88,21 +88,21 @@
         "voix": "Soft, precise. He finishes other people's sentences. He never gets angry.",
         "veut": "To keep everyone saying that Arthur was playing at 11:20.",
         "cache": "Everything. He did it. He was in the control booth from 10:55 to 11:20, turning over the records.",
-        "accueil": "Morning, Inspector. Mind the piano, please. It didn't sleep either.",
+        "accueil": "Morning, Inspector. Put your hat anywhere you like, just not on the piano, please. It's bad for the varnish.",
         "questions": [
-          ["Who wrote “The Last Note”?", "Arthur Vance. It's on the poster, in big letters."],
-          ["What will you do without him?", "Six years sitting next to him. I haven't learned to play alone yet.", "d"],
-          ["Who has the key to the booth?", "I do. And Victor, with his master key."],
-          ["Who was angry at Arthur?", "Nobody, I hope. Victor was shouting on Thursday. But then Victor always shouts."],
-          ["K. for what?", "It saves room on the poster."]
+          ["Who wrote “The Last Note”?", "It's on the poster, Inspector. Arthur Vance."],
+          ["What will you do without him?", "I don't know. Six years I've been coming in when he takes a breath. I'll have to count for myself now.", "d"],
+          ["Who has the key to the booth?", "I do. Victor too, with his master key. That's all, I think."],
+          ["Who was angry at Arthur?", "Nobody I can think of. Victor was shouting on Thursday, about the contract. But Victor shouts when we run out of olives."],
+          ["K. for what?", "It's a long one. It wouldn't fit on the poster."]
         ],
-        "presser": ["I7", "Not one cigarette butt by the iron door.", "I put them in my pocket, Inspector. I'm the one who sweeps up."],
+        "presser": ["I7", "Not one cigarette butt by the iron door.", "I pick them up, Inspector. I'm the one who sweeps, so I try not to make it worse."],
         "touche": {"I7": "X7", "I8": "X7"}
       }
     },
     {
       "id": "sam", "nom": "Sam", "age": 61, "metier": "Bartender",
-      "ligne": "He was here before the bar was.",
+      "ligne": "Behind the bar since opening night. He bolted the counter down himself.",
       "connu": [
         "Has poured at the same counter since opening night.",
         "Rings up everything, even the staff's drinks.",
@@ -113,14 +113,14 @@
         "voix": "Slow and deep. He wipes a glass while he talks.",
         "veut": "To protect Clara, who is like a daughter to him.",
         "cache": "Clara didn't reach the bar until 10:53, white as a sheet. He is scared for her.",
-        "accueil": "What'll it be, Inspector? We're all out of truth.",
+        "accueil": "You'll have something, Inspector? There's coffee. It's from yesterday, but it's hot.",
         "questions": [
-          ["Where were you?", "Behind my bar. Ask the register, it talks better than I do."],
-          ["What do you make of Miles?", "Good fella. You have to hear him when the room's empty. That's when he really plays."],
-          ["Did Arthur have enemies?", "He had admirers. Sometimes that's the same thing.", "d"],
-          ["Who holds the keys?", "The ledger's in the boss's office."]
+          ["Where were you?", "Behind my bar, where else? Never left it, except to take the bourbon up. Look at the register, it's all rung up."],
+          ["What do you make of Miles?", "Nice fella. Sometimes, after we close, he plays for himself while I do the glasses. It's awful pretty."],
+          ["Did Arthur have enemies?", "Enemies, no. People tired of hearing him talk, sure. Me, some nights.", "d"],
+          ["Who holds the keys?", "It's in the ledger, in the boss's office. I've got three, and if I lose one he docks me a week's pay."]
         ],
-        "presser": ["D3", "Your register says 10:53 for Miss Bell.", "Then my register had a long night too. Leave her be, Inspector."],
+        "presser": ["D3", "Your register says 10:53 for Miss Bell.", "Then I must've rung it up wrong. Leave the kid alone, Inspector."],
         "touche": {"D3": "X1"}
       }
     }
@@ -133,7 +133,7 @@
     { "id": "regie", "nom": "The control booth", "court": "Booth", "texte": "A small door next to the dressing room. Locked.", "texteOuvert": "A small door next to the dressing room. The locksmith has been: it's open.", "ferme": true, "contient": ["I10", "I11", "D11", "D12"],
       "decor": {
         "objets": { "pupitre": "the music stand", "fils": "the shelf of wire", "platine": "the turntable", "disques": "the records", "pointe": "the paper on the spike", "ampli": "the amplifier" },
-        "remarques": { "fils": "Wire, fuses, a jar of screws. Not one of them in its own box.", "ampli": "It hums when you get close. So do I, some mornings." },
+        "remarques": { "fils": "Wire, fuses, a jar of screws. Not one of them in its own box.", "ampli": "It hums when you get close. I didn't touch anything." },
         "vide": "Nothing else here but the hum."
       } }
   ],
@@ -152,26 +152,26 @@
     { "id": "I12", "nom": "The program", "lieu": "salle", "texte": "9:30, first set. 10:30, intermission. 10:55, Arthur Vance plays “The Last Note”, alone, curtain down, house lights out." }
   ],
   "temoignages": [
-    { "id": "T1", "qui": "sam", "sujet": "The bourbon", "texte": "Ten minutes after the solo, I take Mr. Vance his bourbon. Every night. Last night, 11:30, I knocked. He was in front of his mirror. He was looking right at me, and he wasn't seeing me." },
-    { "id": "T2", "qui": "sam", "sujet": "Miss Bell", "texte": "Miss Bell? At the bar, right from the top of the intermission. 10:30 on the dot. I served her straight away and she never left that stool. So you leave her be." },
-    { "id": "T3", "qui": "victor", "sujet": "Victor during the solo", "texte": "During the solo? In my office, with my books, start to finish. I didn't stick my nose outside all night. I can't stand the rain." },
-    { "id": "T4", "qui": "victor", "sujet": "Arthur leaving", "texte": "Monday, Arthur was signing in New York. He was leaving me, sure. But nobody kills the golden goose two days before it flies off. You get down on your knees and beg it to stay." },
-    { "id": "T5", "qui": "clara", "sujet": "The dressing room", "texte": "His dressing room? I didn't set foot in there last night. We crossed paths on stage in the first set, that's all. Ask Sam, I was at the bar." },
-    { "id": "T6", "qui": "clara", "sujet": "The solo", "texte": "He always played “The Last Note” with the curtain down and the lights out. He said people listen better when they can't see. Three years, and nobody ever watched him play it. Nobody." },
-    { "id": "T7", "qui": "miles", "sujet": "Miles during the solo", "texte": "I don't play on that number. At 10:50 I took my coat and went out to the alley for a smoke, until the applause. 11:20. I could hear Arthur through the door." },
-    { "id": "T8", "qui": "miles", "sujet": "What he saw", "texte": "I didn't want to say it. Around 11:10, from the alley, I saw Victor come out of Arthur's dressing room. He closed the door softly. Like when somebody's sleeping." },
-    { "id": "T9", "qui": "salle", "sujet": "A hundred and twenty people", "texte": "The whole room tells it the same way: Arthur Vance played until 11:20, and they gave him a standing ovation, in the dark. “A little sad, last night,” says table 6." }
+    { "id": "T1", "qui": "sam", "sujet": "The bourbon", "texte": "Every night I take Mr. Vance his bourbon, ten minutes after the solo, so he can catch his breath. Last night, 11:30, I knocked, I waited, and I pushed the door. He was sitting there in front of his mirror. I'd put the glass down before I understood." },
+    { "id": "T2", "qui": "sam", "sujet": "Miss Bell", "texte": "Miss Bell? She was at the bar, right from the start of the intermission. 10:30 on the dot, I looked at the clock. I served her straight away, and she never left that stool. So you leave her be, all right?" },
+    { "id": "T3", "qui": "victor", "sujet": "Victor during the solo", "texte": "During the solo? In my office, with my books, start to finish! I didn't stick my nose outside all night. In that rain? At my age? You're kidding." },
+    { "id": "T4", "qui": "victor", "sujet": "Arthur leaving", "texte": "Monday he was signing in New York, fine. He was walking out on me. But think about it for two minutes: he's the one who filled the place! I wanted him to stay. I'd have got down on my knees." },
+    { "id": "T5", "qui": "clara", "sujet": "The dressing room", "texte": "His dressing room? No, I didn't set foot in there last night. I saw him on stage in the first set, and that's all. Ask Sam, I was at the bar." },
+    { "id": "T6", "qui": "clara", "sujet": "The solo", "texte": "He always played “The Last Note” with the curtain down and the lights out. He said people listen better in the dark. If you ask me, he just liked the mystery. Three years, and nobody ever saw him play it. Not even me." },
+    { "id": "T7", "qui": "miles", "sujet": "Miles during the solo", "texte": "I don't play on that number. At 10:50 I took my coat and went out to the alley for a smoke. I came back in on the applause, so that's 11:20. I could hear Arthur very well through the door." },
+    { "id": "T8", "qui": "miles", "sujet": "What he saw", "texte": "I'd rather not be telling you this. Around 11:10, from the alley, I saw Victor come out of Arthur's dressing room. He pulled the door shut very softly, like he was afraid of waking somebody." },
+    { "id": "T9", "qui": "salle", "sujet": "A hundred and twenty people", "texte": "The whole room tells it the same way: Arthur Vance played until 11:20, and they gave him a standing ovation, in the dark. The lady at table 6 found him “a little sad, last night.”" }
   ],
   "confrontations": [
-    { "id": "X1", "qui": "sam", "sujet": "Sam sets it straight", "texte": "All right. She came in at 10:53, white as a sheet. After that she didn't move, and that I'll swear to. And Mr. Vance played funny last night. Every four minutes, a blank. And at 11:05 his sax went down, and down, and then it picked up again. He was tired, Inspector. There was nothing in there but a man's breath.", "donne": [] },
-    { "id": "X2", "qui": "victor", "sujet": "Victor gets his feet wet", "texte": "The alley, fine. From 11:00 to 11:15, with a man I owe money to. Just the two of us, out in that downpour. Nobody else, believe me: in that line of business, you look around. Here, his receipt. Before 11:00? Alone in my office. For that, I don't have a receipt.", "donne": ["D10"] },
-    { "id": "X3", "qui": "clara", "sujet": "Clara tells it", "texte": "I was there, from 10:40 to 10:50. I had gotten this letter. I had paid. He was the only one who knew my real name, so I thought it was him. He read it, and he said: “It's not me, kid. Close the door, I'm on in five minutes.” He was alive.", "donne": ["D9"] },
-    { "id": "X4", "qui": "perrin", "sujet": "Perrin opens up", "texte": "A dead man doesn't play the saxophone, Inspector. So I followed the speaker wire. It ends in the control booth, and the door was locked. I called a locksmith. It's open.", "donne": ["regie"] },
-    { "id": "X5", "qui": "perrin", "sujet": "The power plant confirms", "texte": "I got the power plant on the line. At 11:05, three seconds of weak current, all over the neighborhood. Lamps dim, motors slow down. But a man blowing into a saxophone doesn't slow down.", "donne": [] },
-    { "id": "X6", "qui": "victor", "sujet": "Victor confesses, a little", "texte": "My typewriter, yes. My letter. I found her real papers cleaning out the safe, and I had $200 due on Saturday. I'm a blackmailer, Inspector. A louse. But with Arthur dead, I close.", "donne": [] },
-    { "id": "X7", "qui": "miles", "sujet": "Miles takes it back", "texte": "All right, I didn't go out. I was in the hallway. Alone. I didn't dare say so. But I heard Arthur like everybody else, right to the end. He was playing, Inspector. He was alive.", "donne": [] },
-    { "id": "X8", "qui": "miles", "sujet": "Miles explains himself", "texte": "You think you see things, at night. Victor has a master key, he goes anywhere he likes. All I have is the key to the booth, for the speaker. It never leaves my pocket. Never.", "donne": [] },
-    { "id": "X9", "qui": "miles", "sujet": "Miles and the sheet music", "texte": "Do you read music, Inspector? Then you know who wrote it. Three years they've been on their feet for him. I read that contract the day it came in. On Monday, he was going to sign that I never existed.", "donne": [] }
+    { "id": "X1", "qui": "sam", "sujet": "Sam sets it straight", "texte": "All right. She came in at 10:53, white as a sheet. But after that she didn't budge, that I'll swear to. And while I'm at it: Mr. Vance played funny last night. Every four minutes, a blank. And at 11:05 his sax went down, and down, and then it picked up again. I figured he was tired. A man's only got so much breath.", "donne": [] },
+    { "id": "X2", "qui": "victor", "sujet": "Victor gets his feet wet", "texte": "The alley, fine, the alley! From 11:00 to 11:15, with a man I owe money to. Just the two of us in that downpour, and nobody else. Believe me, times like that, you look over your shoulder. Here, his receipt. Before 11:00? In my office, by myself. Well, no, I don't have a receipt for that.", "donne": ["D10"] },
+    { "id": "X3", "qui": "clara", "sujet": "Clara tells it", "texte": "I was there, from 10:40 to 10:50. I'd gotten this letter, and I'd paid. He was the only one who knew my real name, so I thought it came from him. He read it, and he said: “It's not me, kid. Close the door, I'm on in five minutes.” When I walked out he was alive. He was combing his hair.", "donne": ["D9"] },
+    { "id": "X4", "qui": "perrin", "sujet": "Perrin opens up", "texte": "I figured, a dead man doesn't play the saxophone, right, Inspector? So I followed the speaker wire, on my hands and knees. It ends in the control booth, and the door was locked. I called a locksmith. It's open. He wants to know who's paying him.", "donne": ["regie"] },
+    { "id": "X5", "qui": "perrin", "sujet": "The power plant confirms", "texte": "I finally got the power plant on the phone. At 11:05 the current dropped for three seconds, all over the neighborhood. Lamps go dim, motors slow down. But a man blowing into a saxophone doesn't slow down. I asked my cousin, he plays the horn.", "donne": [] },
+    { "id": "X6", "qui": "victor", "sujet": "Victor confesses, a little", "texte": "All right, yes, it's my typewriter. And it's my letter. I came across her real papers cleaning out the safe, and I had $200 due on Saturday. I'm not proud of it, you know. She's a nice girl. But Arthur? With Arthur dead, I close!", "donne": [] },
+    { "id": "X7", "qui": "miles", "sujet": "Miles takes it back", "texte": "All right. I didn't go out, that's true. I was in the hallway, by myself. I was afraid you'd take it badly. But I heard Arthur right to the end, like everybody else. He was playing, Inspector. He was alive.", "donne": [] },
+    { "id": "X8", "qui": "miles", "sujet": "Miles explains himself", "texte": "Then I must have been mistaken. It's dark in that hallway, and Victor has a master key, he goes anywhere he likes. All I have is the key to the booth, for the speaker. It never leaves my pocket. I don't lend it to anybody.", "donne": [] },
+    { "id": "X9", "qui": "miles", "sujet": "Miles and the sheet music", "texte": "You read music, Inspector? Then you've seen whose handwriting that is. Three years they've been on their feet for him. I read that contract the day it came in. Monday, he was going to sign that all of it was his. I wasn't asking for half. Just my name, in small print.", "donne": [] }
   ],
   "documents": [
     { "id": "D1", "nom": "The Beacon, Sunday edition", "ou": "depart" },
@@ -220,9 +220,15 @@
     "heures": ["10:30", "10:35", "10:40", "10:45", "10:50", "10:55", "11:00", "11:05", "11:10", "11:15", "11:20", "11:25", "11:30"]
   },
   "accusation": {
+    "rang": {
+      "clara": "The four of us in a row. Feels like an audition.",
+      "victor": "Is this going to take long? Only, that spotlight, I'm the one paying for it!",
+      "miles": "Where do you want me, Inspector? Is here all right?",
+      "sam": "I left the light on at the bar. If anybody wants a drink after."
+    },
     "defi": [
-      "You're holding everything now, Inspector. Nine links, and every lie in the house is pinned to your board. Nothing that matters is still in a drawer.",
-      "A man is dead before eleven. He plays until eleven twenty. A hundred and twenty people would swear to it.",
+      "Well, that's everything, Inspector. Your nine links hold, and there's nothing left to find at the club.",
+      "Arthur was dead before eleven. A hundred and twenty people heard him play until eleven twenty, and they're sure of it.",
       "Who, with what, how, and why? Take your time. You only get to say it once."
     ],
     "questions": {
@@ -261,45 +267,245 @@
       ["Miles", "No alibi. His coat is dry, he made up what he saw, and he says himself that the key to the booth never left his pocket."]
     ],
     "epilogue": [
-      "Miles K. didn't run. He asked if he could close the piano.",
-      "He told it all in order, without raising his voice: the string, the door, the six sides. He counted the bars to know when to turn the record over. At 11:05, when the sound sank, he thought it was all over. Nobody said a word. The room found it sad, and beautiful.",
+      "Miles K. didn't try to run. He asked if he could close the piano before we left.",
+      "He told it all in order: the string, the booth, the six sides. At 11:05, when the current dropped and the record slowed down, he thought he was done for. And at the end, the whole room stood up. He still couldn't get over it.",
       "The contract was never signed. On the sheet music, you can still read: “For Arthur, who will know how to play it.”",
-      "Nobody had ever known what the K. stood for. This time, somebody asked."
+      "The K. is for Kettleborough. Somebody asked him, this time. Thirteen letters: Victor had cut it so it would fit on the poster."
     ],
-    "rate": "Your report goes to the D.A. The next night, somebody plays “The Last Note” again at the Black Velvet. On the piano, this time. The whole room is on its feet. He looks at his hands.",
+    "rate": "Your report goes to the D.A., and somebody goes to prison for nothing. In February, at the Black Velvet, “The Last Note” is back, on the piano, with no sheet music. The whole room gets up.",
+    "duel": {
+      "annonce": [
+        "Just let me put my sheet music away, please. I don't like leaving it out.",
+        "a"
+      ],
+      "geste": "He lifts the lid of the piano bench.",
+      "apres": {
+        "tete": "He went down all at once. Clara screamed, and then nobody said anything.",
+        "main": "Got him in the hand. The gun slid to the edge of the stage, and Perrin put his foot on it.",
+        "jambe": "Got him in the leg. He went down on one knee and let go of the gun.",
+        "tard": "He shot before I did. Perrin jumped on him before he could shoot again."
+      }
+    },
+    "fins": {
+      "tete": {
+        "plans": [
+          [
+            "scene",
+            null,
+            "Nobody thought to turn off the spotlight."
+          ],
+          [
+            "cimetiere",
+            null,
+            "They buried them the same Wednesday, Arthur and him. It was still raining."
+          ]
+        ],
+        "epilogue": [
+          "Miles K. died on the stage a little before midnight. The doctor got there ten minutes later.",
+          "So there was no trial. I typed three pages for the D.A.: the piano string, the booth, the six sides he kept turning over while the room thought it was listening to Arthur. He filed them in a cabinet.",
+          "Meridian took its contract back. The song doesn't belong to anybody now, so everybody plays it. I heard it last week in an elevator.",
+          "I never did find out about the K. I could have asked him. I'd had all day."
+        ]
+      },
+      "main": {
+        "plans": [
+          [
+            "ruelle",
+            "miles",
+            "We took him out the back, on account of the photographers. They were out back too."
+          ],
+          [
+            "couloir",
+            "miles",
+            "He was counting the doors under his breath. Habit, he told me."
+          ],
+          [
+            "cellule",
+            "miles",
+            "The doctor had made the bandage too tight. Miles said it didn't matter now."
+          ]
+        ],
+        "epilogue": [
+          "The bullet went through his right hand. The surgeon saved the fingers, but he's done with the piano.",
+          "He told it all in order, and he'd wait for me to finish writing before he went on. Arthur had seen him come in, in the mirror, and hadn't moved. He figured Miles was there about the speaker.",
+          "The contract ended up in the trash. In the spring, a publisher put out the sheet music with the right name on it. I took him a copy. He found a mistake on page two.",
+          "The K. is for Kettleborough, by the way. I asked him. Thirteen letters: Victor had cut it so it would fit on the poster."
+        ]
+      },
+      "jambe": {
+        "plans": [
+          [
+            "ruelle",
+            "miles",
+            "We took him out the back, on account of the photographers. They were out back too."
+          ],
+          [
+            "couloir",
+            "miles",
+            "Perrin lent him an arm. He said thank you at every step."
+          ],
+          [
+            "cellule",
+            "miles",
+            "He asked if they had a piano. There's one in the chapel, but it's missing some keys."
+          ]
+        ],
+        "epilogue": [
+          "He still limps a little. That night, before we left, he wanted to close the piano. We let him.",
+          "He told it all in order: the string, the booth, the six sides. At 11:05, when the current dropped and the record slowed down, he thought he was done for. And at the end, the whole room stood up. He still couldn't get over it.",
+          "The contract was never signed. Miles fixed the piano in the chapel, and on Sundays, I hear, you can't find a chair.",
+          "The K. is for Kettleborough, by the way. I asked him. Thirteen letters: Victor had cut it so it would fit on the poster."
+        ]
+      },
+      "tard": {
+        "plans": [
+          [
+            "ruelle",
+            "miles",
+            "We left by the same door, him in handcuffs, me on a stretcher."
+          ],
+          [
+            "couloir",
+            "miles",
+            "Perrin was the one who walked him down. I was in the hospital."
+          ],
+          [
+            "cellule",
+            "miles",
+            "He asked the guard how I was doing. Twice, I'm told."
+          ]
+        ],
+        "epilogue": [
+          "The bullet went through my shoulder. Perrin had never been in a fight in his life. He told me later he'd jumped with his eyes shut.",
+          "Miles told it all anyway: the string, the booth, the six sides. He wrote me a letter to apologize for the hole in my coat.",
+          "The contract was never signed. My shoulder hurts when it rains, and it rains all the time.",
+          "He'd signed the letter with his whole name: Miles Kettleborough. Victor had cut it so it would fit on the poster."
+        ]
+      },
+      "clara": {
+        "plans": [
+          [
+            "ruelle",
+            "clara",
+            "She put her coat on by herself. Sam wanted to go with her. They told him no."
+          ],
+          [
+            "couloir",
+            "clara",
+            "They took her pearls at the front desk. Those are the rules."
+          ],
+          [
+            "cellule",
+            "clara",
+            "She asked for a second blanket. That's all she asked for."
+          ],
+          [
+            "scene",
+            "miles",
+            "That same night, at the Black Velvet. Miles puts away his sheet music and walks home."
+          ]
+        ],
+        "epilogue": [
+          "Clara Bell got twenty years. At the trial she kept saying she was at the bar at 10:53. Sam swore to it too. Nobody believed them, and neither did I.",
+          "Sam takes her a package every Wednesday. When I walk into the bar, he always finds something to do in the cellar.",
+          "In February I went back to the club. Miles was playing “The Last Note” on the piano, no sheet music, right down to the last bar. The whole room got up. I was thinking about the string missing from his kit, and the key to the booth.",
+          "It was him. I sent an innocent woman to prison. I called the D.A. first thing the next morning. He told me the case was closed, and to have a nice day."
+        ]
+      },
+      "victor": {
+        "plans": [
+          [
+            "ruelle",
+            "victor",
+            "He told the reporters the club would be open again on Friday."
+          ],
+          [
+            "couloir",
+            "victor",
+            "He asked if something could be worked out. Three times, to three different guards."
+          ],
+          [
+            "cellule",
+            "victor",
+            "He talks to himself, but not as loud as he used to."
+          ],
+          [
+            "scene",
+            "miles",
+            "That same night, at the Black Velvet. Miles puts away his sheet music and walks home."
+          ]
+        ],
+        "epilogue": [
+          "Victor Moretti got twenty years. He shouted through the whole trial, and it didn't help.",
+          "Lou, the man in the alley, could have testified for him. He'd left town on Sunday morning with the $200. Clara runs the club now.",
+          "In February I went back to the club. Miles was playing “The Last Note” on the piano, no sheet music, right down to the last bar. The whole room got up. I was thinking about the string missing from his kit, and the key to the booth.",
+          "It was him. I sent an innocent man to prison. I called the D.A. first thing the next morning. He told me the case was closed, and to have a nice day."
+        ]
+      },
+      "sam": {
+        "plans": [
+          [
+            "ruelle",
+            "sam",
+            "He finished wiping his glasses, and then he put on his hat."
+          ],
+          [
+            "couloir",
+            "sam",
+            "He knew two of the guards. He asked how their kids were doing."
+          ],
+          [
+            "cellule",
+            "sam",
+            "He made the bed, and then he sat down next to it so he wouldn't mess it up."
+          ],
+          [
+            "scene",
+            "miles",
+            "That same night, at the Black Velvet. Miles puts away his sheet music and walks home."
+          ]
+        ],
+        "epilogue": [
+          "Sam got twenty years. He was sixty-one.",
+          "There's a young fella behind the bar now who puts in too much ice. Clara goes to see Sam every Wednesday. She doesn't say hello to me anymore.",
+          "In February I went back to the club. Miles was playing “The Last Note” on the piano, no sheet music, right down to the last bar. The whole room got up. I was thinking about the string missing from his kit, and the key to the booth.",
+          "It was him. I sent an innocent man to prison. I called the D.A. first thing the next morning. He told me the case was closed, and to have a nice day."
+        ]
+      }
+    },
     "pieces": {
       "arme": ["I3", "D2"],
       "ruse": ["I10", "I11", "D12", "X5", "X1", "I4"],
       "mobile": ["D11", "D6", "X9"]
     },
     "confrontation": {
-      "ouverture": "Arthur Vance. It was you.",
+      "ouverture": "You killed Arthur Vance.",
       "depose": {
         "arme": "This is what killed him.",
-        "ruse": "This is who was playing at 11:20.",
+        "ruse": "This is how he was still playing at 11:20.",
         "mobile": "And this is why."
       },
       "coupable": {
         "accueil": ["Me? I look after the piano, Inspector. I don't even get a solo.", "a"],
         "arme": {
-          "juste": ["One millimeter of steel. In tune, it holds a hundred and sixty pounds. People never ask.", "a"],
-          "faux": ["That never hurt anybody, Inspector. Look again. Take your time.", "a"]
+          "juste": ["One millimeter, yes. That's a piano string. I always carry three in the kit. Well. Two.", "a"],
+          "faux": ["With that? I don't think so, Inspector. Keep looking.", "a"]
         },
         "ruse": {
-          "juste": ["Six sides. Four minutes each. You count the bars, and you turn. If you're late, the room hears the silence.", "b"],
-          "faux": ["A hundred and twenty people heard him, Inspector. You'll have to explain it to them.", "a"]
+          "juste": ["Four minutes a side, and you need six. The hard part is turning the record over without leaving a gap. I never quite managed it.", "b"],
+          "faux": ["That doesn't play the saxophone, Inspector. A hundred and twenty people heard him, you know.", "a"]
         },
         "mobile": {
-          "juste": ["They stood up every night. Every night, for three years. And I was the one who closed the piano.", "d"],
-          "faux": ["Why would I? He was my friend, Inspector. He owed me everything.", "a"]
+          "juste": ["Every night they got on their feet for him. I asked him to put my name on the contract, and he laughed. He wasn't being mean. He thought I was joking.", "d"],
+          "faux": ["Over that? He was my friend, Inspector. We played together for six years.", "a"]
         },
-        "aveu": ["You listened. You're the first.", "b"],
-        "doute": ["You don't have it all, Inspector. But you knocked on the right door.", "d"]
+        "aveu": ["You're the first one who ever listened to the end.", "b"],
+        "doute": ["You're missing a piece, Inspector. But all right. Yes. It was me.", "d"]
       },
       "dementis": {
-        "clara": ["At 10:53 I was on that stool. Ask the register. Ask the photograph. Then ask yourself who you're sending home.", "d"],
-        "victor": ["I was in the mud with a loan shark! The only honest thing I did all night! Ha!", "d"],
-        "sam": ["I poured drinks till eleven thirty, Inspector. It's all on the tape. I'd have liked to save him. That's not the same as killing him.", "d"]
+        "clara": ["At 10:53 I was on that stool. It's on the register, it's in the photograph. What more do you want?", "d"],
+        "victor": ["I was in the alley with a loan shark! I've got a receipt! Who keeps a receipt for a thing like that? I do!", "d"],
+        "sam": ["I was pouring till 11:30, Inspector, it's all rung up. I liked Mr. Vance.", "d"]
       }
     }
   },

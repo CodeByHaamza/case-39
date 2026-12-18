@@ -2,6 +2,7 @@
 /** La boite de texte : un nom decoupe dans le journal, et une replique qui se tape lettre par lettre. */
 import { useEffect, useEffectEvent, useState } from "react";
 import { delai } from "./replique";
+import { parler } from "./son";
 import styles from "./scene.module.css";
 
 /** Un titre en lettres decoupees, comme une lettre anonyme. */
@@ -29,11 +30,13 @@ interface PropsFrappe {
   /** Un silence avant la premiere lettre. */
   attente: number;
   fini: boolean;
+  /** Qui le dit (sa voix), ou « machine » s'il s'ecrit. Sans voix, en silence. */
+  voix?: string;
   onFini: () => void;
 }
 
 /** Un texte qui se tape lettre par lettre. */
-export function Frappe({ texte, ms, attente, fini, onFini }: PropsFrappe) {
+export function Frappe({ texte, ms, attente, fini, voix, onFini }: PropsFrappe) {
   const [n, setN] = useState(0);
   const finir = useEffectEvent(onFini);
 
@@ -43,9 +46,13 @@ export function Frappe({ texte, ms, attente, fini, onFini }: PropsFrappe) {
       finir();
       return;
     }
-    const id = setTimeout(() => setN(n + 1), n === 0 ? attente + ms : delai(texte[n - 1], ms));
+    const ecrire = () => {
+      if (voix && /[\p{L}\d]/u.test(texte[n])) parler(voix, ms);
+      setN(n + 1);
+    };
+    const id = setTimeout(ecrire, n === 0 ? attente + ms : delai(texte[n - 1], ms));
     return () => clearTimeout(id);
-  }, [n, fini, texte, ms, attente]);
+  }, [n, fini, texte, ms, attente, voix]);
 
   // La suite est deja la, invisible : les lignes ne sautent pas pendant la frappe.
   return (
@@ -62,6 +69,8 @@ interface Props {
   /** Change a chaque replique, meme si le texte est le meme. */
   cle: number;
   cote: "lui" | "moi";
+  /** L'id de celui d'en face : sa voix. */
+  qui: string;
   ms: number;
   attente?: number;
   fini: boolean;
@@ -73,7 +82,7 @@ interface Props {
 }
 
 /** Un vrai bouton : Entree fait avancer, et son nom dit la replique entiere a un lecteur d'ecran. */
-export function Boite({ nom, texte, cle, cote, ms, attente = 0, fini, page, onFini, onSuite }: Props) {
+export function Boite({ nom, texte, cle, cote, qui, ms, attente = 0, fini, page, onFini, onSuite }: Props) {
   return (
     <button
       type="button"
@@ -88,7 +97,7 @@ export function Boite({ nom, texte, cle, cote, ms, attente = 0, fini, page, onFi
         <Decoupe>{nom.toUpperCase()}</Decoupe>
       </span>
       <span className={styles.replique} aria-hidden="true">
-        <Frappe key={cle} texte={texte} ms={ms} attente={attente} fini={fini} onFini={onFini} />
+        <Frappe key={cle} texte={texte} ms={ms} attente={attente} fini={fini} voix={cote === "moi" ? "inspecteur" : qui} onFini={onFini} />
       </span>
       {page && fini && <span className={styles.page} aria-hidden="true" />}
     </button>

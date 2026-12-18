@@ -11,6 +11,7 @@ import type { NoeudCarte } from "./contexte";
 import { attenteDepart, LARGEUR_CARTE, noeud, noeudsDepart, placeLibre } from "./depart";
 import { cleFil, memoire, type Notes } from "./memoire";
 import { dejaProuve } from "./messages";
+import { jouer } from "./son";
 import type { PriseTableau } from "./Tableau";
 import type { Textes } from "./textes";
 
@@ -57,7 +58,9 @@ export function useTableau(vue: VuePartie | null, t: Textes) {
   function deposer(id: string, x: number, y: number) {
     const ou = prise.current?.sous(x, y);
     // La punaise arrive sous le doigt, au milieu du haut de la carte.
-    if (ou) punaiser(id, { x: ou.x - LARGEUR_CARTE / 2, y: ou.y - 12 });
+    if (!ou) return;
+    jouer("punaise");
+    punaiser(id, { x: ou.x - LARGEUR_CARTE / 2, y: ou.y - 12 });
   }
 
   // Toujours la meme fonction : chaque fil du tableau la porte, et se redessinerait sinon.
@@ -79,6 +82,8 @@ export function useTableau(vue: VuePartie | null, t: Textes) {
 
   function poserFil(raison: Raison, note: string) {
     if (!choix) return;
+    jouer("punaise");
+    jouer("fil", { dans: 0.12 });
     // Reliees depuis la lecture, les deux cartes n'etaient peut-etre pas au tableau.
     punaiser(choix.de);
     punaiser(choix.vers);

@@ -5,6 +5,7 @@ import { Frappe } from "./Boite";
 import styles from "./bureau.module.css";
 import { regler, useReglages } from "./reglages";
 import { Scene } from "./Scene";
+import { jouer } from "./son";
 import type { Textes } from "./textes";
 
 function Cigarette({ nom, valeur, onValeur }: { nom: string; valeur: number; onValeur: (v: number) => void }) {
@@ -52,9 +53,18 @@ export function Cigarettes({ t, occupe, onLangue, onRecommencer, onFermer }: Pro
           <h2>{t.objets.clope[0]}</h2>
           <Cigarette nom={t.reglagesTexte} valeur={r.vitesse} onValeur={(vitesse) => regler({ vitesse })} />
           <p className={styles.essai}>
-            <Frappe key={r.ms} texte={t.reglagesEssai} ms={r.ms} attente={250} fini={r.ms === 0} onFini={() => {}} />
+            <Frappe
+              key={`${r.ms} ${r.sons}`}
+              texte={t.reglagesEssai}
+              ms={r.ms}
+              attente={250}
+              fini={r.ms === 0}
+              voix="inspecteur"
+              onFini={() => {}}
+            />
           </p>
           <Cigarette nom={t.reglagesPluie} valeur={r.pluie} onValeur={(pluie) => regler({ pluie })} />
+          <Cigarette nom={t.reglagesSons} valeur={r.sons} onValeur={(sons) => regler({ sons })} />
           <fieldset>
             <legend>{t.reglagesMouvements}</legend>
             {choix.map(([cle, valeur]) => (
@@ -65,7 +75,13 @@ export function Cigarettes({ t, occupe, onLangue, onRecommencer, onFermer }: Pro
             ))}
           </fieldset>
           <div className={styles.sortie}>
-            <button className={styles.ecraser} onClick={onFermer}>
+            <button
+              className={styles.ecraser}
+              onClick={() => {
+                jouer("ecrase");
+                onFermer();
+              }}
+            >
               {t.ecraser}
             </button>
             <button onClick={onLangue} disabled={occupe}>

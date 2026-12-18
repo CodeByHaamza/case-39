@@ -1,12 +1,17 @@
 /** Le bureau, ses reglages, le carnet et la nuit. */
 import { expect, test } from "@playwright/test";
-import { bureau, entrer, fouiller } from "./outils";
+import { auClub, bureau, entrer, fouiller, sAsseoir } from "./outils";
 
 test("le bureau : on y entre, on y revient avec Echap, et ses reglages tiennent", async ({ page }) => {
-  // On garde les AudioContext ouverts par la page, pour voir si la pluie tombe.
+  // On garde les AudioContext ouverts par la page, pour voir si le son tourne. Et le nombre de bruits joues.
   await page.addInitScript(() => {
     const sons: AudioContext[] = [];
-    Object.assign(window, { sons });
+    Object.assign(window, { sons, bruits: 0 });
+    const { start } = AudioBufferSourceNode.prototype;
+    AudioBufferSourceNode.prototype.start = function (...a) {
+      (window as unknown as { bruits: number }).bruits++;
+      return start.apply(this, a);
+    };
     window.AudioContext = class extends AudioContext {
       constructor() {
         super();
@@ -15,6 +20,7 @@ test("le bureau : on y entre, on y revient avec Echap, et ses reglages tiennent"
     };
   });
   const sons = () => page.evaluate(() => (window as unknown as { sons: AudioContext[] }).sons.map((s) => s.state));
+  const bruits = () => page.evaluate(() => (window as unknown as { bruits: number }).bruits);
   const html = page.locator("html");
 
   await page.goto("/");
@@ -28,19 +34,27 @@ test("le bureau : on y entre, on y revient avec Echap, et ses reglages tiennent"
   await entrer(page);
   await fouiller(page, "The main room");
   await expect(page.getByRole("status")).toContainText("New:");
-  expect(await sons()).toEqual([]);
+  // Un seul moteur pour tout le son : la pluie, la porte, la photo.
+  await expect.poll(sons).toEqual(["running"]);
+  expect(await bruits()).toBeGreaterThan(5);
 
-  await page.keyboard.press("Escape");
+  await sAsseoir(page);
   await expect(bureau(page).getByRole("heading", { name: "PAUSED" })).toBeVisible();
   await expect(bureau(page).getByRole("button", { name: "Coffee" })).toBeVisible();
   await bureau(page).getByRole("button", { name: "Settings" }).click();
   const reglages = page.getByRole("dialog", { name: "Settings" });
 
-  // La pluie ne tombe que si on la demande, et se tait a zero.
-  await reglages.getByLabel("Rain").fill("60");
-  await expect.poll(sons).toEqual(["running"]);
+  // Chacun se tait a zero ; les deux a zero, la machine dort, et plus rien ne se joue.
   await reglages.getByLabel("Rain").fill("0");
+  await expect.poll(sons).toEqual(["running"]);
+  await reglages.getByLabel("Sounds and voices").fill("0");
   await expect.poll(sons).toEqual(["suspended"]);
+  const avant = await bruits();
+  await page.keyboard.press("Escape");
+  await bureau(page).getByRole("button", { name: "The Captain" }).click();
+  await page.keyboard.press("Escape");
+  expect(await bruits()).toBe(avant);
+  await bureau(page).getByRole("button", { name: "Settings" }).click();
 
   // Les mouvements : l'appareil dit non, le joueur dit oui.
   await expect(html).toHaveAttribute("data-calme", "true");
@@ -111,12 +125,12 @@ test("le carnet et la nuit se remplissent, se gardent, et ne partent jamais au s
   page.on("dialog", (d) => d.accept());
   await page.route("**/api/partie", (r) => r.abort());
   const repartir = async () => {
-    await page.getByRole("button", { name: "The desk" }).click();
+    await sAsseoir(page);
     await bureau(page).getByRole("button", { name: "Settings" }).click();
     await page.getByRole("button", { name: "Start the case over" }).click();
   };
   await repartir();
-  await expect(page.getByRole("status")).toContainText("The line is dead.");
+  await expect(page.getByRole("status").filter({ hasText: "The line is dead." })).toBeVisible();
   await page.unrouteAll();
   await page.reload();
   await entrer(page);
@@ -125,6 +139,26 @@ test("le carnet et la nuit se remplissent, se gardent, et ne partent jamais au s
   // Une enquete neuve part d'un carnet vide.
   await repartir();
   await page.getByRole("button", { name: "To work" }).click();
+  await auClub(page);
   await page.getByRole("button", { name: "The notebook" }).click();
   await expect(carnet.getByRole("textbox")).toHaveValue("");
+});
+
+test("la premiere fois, un film : la ville, la cigarette, la porte, et l'enveloppe qu'on ouvre. Pas la fois d'apres", async ({ page }) => {
+  await page.goto("/");
+  await bureau(page).getByRole("button", { name: "Open the case" }).click();
+  const film = page.getByRole("dialog", { name: "The envelope" });
+  for (const debut of ["Sunday, eight in the morning.", "I'd slept at the office.", "First cigarette", "Two knocks"]) {
+    await expect(film.getByRole("status")).toContainText(debut);
+    await page.keyboard.press("Enter");
+  }
+  await expect(film.getByRole("status")).toContainText("with no stamp.");
+  await film.getByRole("button", { name: "Open the envelope" }).click();
+  const lettre = page.getByRole("dialog", { name: "The Captain's letter" });
+  await expect(lettre).toBeVisible();
+
+  await page.reload();
+  await bureau(page).getByRole("button", { name: "Open the case" }).click();
+  await expect(lettre).toBeVisible();
+  await expect(film).toHaveCount(0);
 });

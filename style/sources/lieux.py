@@ -1,7 +1,7 @@
-# python lieux.py [--essai dossier] [salle loge bureau regie] : les decors interieurs du jeu, depuis lieux.html
+# python lieux.py [--essai dossier] [salle loge bureau regie cabinet scene couloir cellule cimetiere] : les decors du jeu, depuis lieux.html
 # Chaque lieu donne deux images de meme taille : le decor, et ce qui passe devant l'inspecteur (le reste est transparent).
-# La salle, la loge et le bureau vont dans jeu/public/img/. La regie va dans jeu/documents/ : le serveur ne la donne
-# qu'une fois la porte ouverte. --essai ecrit ailleurs, avec un apercu agrandi, sans toucher au jeu.
+# La salle, la loge, le bureau et le cabinet de l'inspecteur vont dans jeu/public/img/. La regie va dans jeu/documents/ : le serveur ne la donne
+# qu'une fois la porte ouverte. Les quatre derniers ne se marchent pas : ce sont les plans de la fin. --essai ecrit ailleurs, avec un apercu agrandi, sans toucher au jeu.
 import base64, io, os, sys
 import numpy as np
 from PIL import Image, ImageDraw
@@ -10,9 +10,10 @@ import styles
 
 ICI = os.path.dirname(os.path.abspath(__file__))
 JEU = os.path.join(ICI, "..", "..", "jeu")
-OU = {"salle": "public/img", "loge": "public/img", "bureau": "public/img", "regie": "documents"}
+OU = {"salle": "public/img", "loge": "public/img", "bureau": "public/img", "regie": "documents", "cabinet": "public/img", **{x: "public/img" for x in ("scene", "couloir", "cellule", "cimetiere")}}
 # Le plus sombre, le plus clair et la courbe : chaque lieu a sa lumiere.
-TONS = {"salle": (0.01, 0.66, 0.66), "loge": (0.01, 0.7, 0.72), "bureau": (0.01, 0.66, 0.66), "regie": (0.01, 0.7, 0.7)}
+TONS = {"salle": (0.01, 0.66, 0.66), "loge": (0.01, 0.7, 0.72), "bureau": (0.01, 0.66, 0.66), "regie": (0.01, 0.7, 0.7), "cabinet": (0.01, 0.66, 0.68),
+        "scene": (0.01, 0.68, 0.7), "couloir": (0.01, 0.7, 0.7), "cellule": (0.01, 0.62, 0.7), "cimetiere": (0.01, 0.8, 0.85)}
 
 PUCES = ["--use-gl=angle", "--use-angle=swiftshader", "--enable-webgl", "--ignore-gpu-blocklist"]
 

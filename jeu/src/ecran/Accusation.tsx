@@ -1,21 +1,20 @@
 "use client";
-/** Nommer le coupable : une personne, puis une carte pour chaque question. On ne le dit qu'une fois. */
+/** Nommer le coupable : ses conclusions d'abord, une carte pour chaque question. Puis on les reunit tous, et on designe. Une seule fois. */
 import { useState } from "react";
 import { POSTES, type Poste } from "../moteur/affaire";
 import type { Accusation as Choix } from "../moteur/partie";
 import type { VuePartie } from "../moteur/vue";
-import { Decoupe } from "./Boite";
 import styles from "./fin.module.css";
 import { Planche } from "./Planche";
+import { Rang } from "./Rang";
 import { Scene } from "./Scene";
 import scene from "./scene.module.css";
 import type { Textes } from "./textes";
-import { Vignette } from "./Vignette";
 
 export type Brouillon = Partial<Choix>;
 type Etape = "qui" | Poste;
 
-const ETAPES: Etape[] = ["qui", ...POSTES];
+const ETAPES: Etape[] = [...POSTES, "qui"];
 
 interface Props {
   vue: VuePartie;
@@ -30,14 +29,12 @@ interface Props {
 
 export function Accusation({ vue, t, occupe, brouillon, onBrouillon, onAccuser, onFermer }: Props) {
   const complet = (b: Brouillon): b is Choix => ETAPES.every((e) => b[e]);
-  const manque = (b: Brouillon) => ETAPES.find((e) => !b[e]) ?? "relire";
-  const [etape, setEtape] = useState<Etape | "relire">(() => manque(brouillon));
+  // Tout est choisi : on reste devant eux, c'est la qu'on le dit.
+  const manque = (b: Brouillon): Etape => ETAPES.find((e) => !b[e]) ?? "qui";
+  const [etape, setEtape] = useState<Etape>(() => manque(brouillon));
 
-  const victime = vue.personnages.find((p) => p.victime)!;
-  const suspects = vue.personnages.filter((p) => !p.victime);
-  const nomme = suspects.find((s) => s.id === brouillon.qui);
+  const nomme = vue.personnages.find((s) => s.id === brouillon.qui);
   const carte = (id?: string) => vue.cartes.find((c) => c.id === id);
-  const question = (e: Etape) => (e === "qui" ? t.quiATue(victime.nom) : vue.accusation.questions[e]);
 
   function choisir(e: Etape, id: string) {
     const suite = { ...brouillon, [e]: id };
@@ -64,42 +61,19 @@ export function Accusation({ vue, t, occupe, brouillon, onBrouillon, onAccuser, 
           </ol>
         </header>
 
-        {etape === "relire" ? (
-          <section className={styles.relire}>
-            <h2>
-              <Decoupe>{(nomme?.nom ?? "").toUpperCase()}</Decoupe>
-            </h2>
-            <dl>
-              {POSTES.map((e) => (
-                <div key={e}>
-                  <dt>{question(e)}</dt>
-                  <dd>{carte(brouillon[e])?.titre}</dd>
-                </div>
-              ))}
-            </dl>
-            <p>{t.uneFois}</p>
-            <button className={styles.grand} disabled={occupe} onClick={() => complet(brouillon) && onAccuser(brouillon)}>
-              {t.accuserNom(nomme?.nom ?? "")}
-            </button>
-          </section>
+        {etape === "qui" ? (
+          <Rang
+            vue={vue}
+            t={t}
+            occupe={occupe}
+            choix={brouillon}
+            onChoisir={(id) => choisir("qui", id)}
+            onAccuser={complet(brouillon) ? () => onAccuser(brouillon) : undefined}
+          />
         ) : (
           <section key={etape} className={styles.choisir}>
-            <h2>{question(etape)}</h2>
-            {etape === "qui" ? (
-              <ul className={styles.visages}>
-                {suspects.map((s) => (
-                  <li key={s.id}>
-                    <button aria-pressed={brouillon.qui === s.id} onClick={() => choisir("qui", s.id)}>
-                      <Vignette qui={s.id} />
-                      <strong>{s.nom}</strong>
-                      <span>{s.metier}</span>
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <Planche cartes={vue.cartes} t={t} choisie={brouillon[etape]} onChoisir={(id) => choisir(etape, id)} />
-            )}
+            <h2>{vue.accusation.questions[etape]}</h2>
+            <Planche cartes={vue.cartes} t={t} choisie={brouillon[etape]} onChoisir={(id) => choisir(etape, id)} />
           </section>
         )}
       </div>

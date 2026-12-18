@@ -8,9 +8,10 @@
  * - on propose trois fils a la fois (moins s'il reste moins de trois liens a trouver) ;
  * - « all three hold » ou « it doesn't hold », sans jamais dire lequel cloche ;
  * - le premier refus est gratuit, les suivants coutent un point, chaque gorgee aussi ;
- * - on n'accuse qu'une fois, quand on veut : l'affaire se ferme.
+ * - on n'accuse qu'une fois, quand on veut : l'affaire se ferme ;
+ * - a l'ecran seulement : si c'est la bonne personne, il reste un duel, joue une fois. Il change la fin, pas la note.
  */
-import { POSTES, RAISONS, suspects, type Affaire, type Lieu, type Poste, type Raison } from "./affaire";
+import { CIBLES, POSTES, RAISONS, suspects, type Affaire, type Cible, type Lieu, type Poste, type Raison } from "./affaire";
 import { GORGEES, lienPourCafe } from "./cafe";
 import { correspond, dansPaires, liensOuverts, lieuxOuverts } from "./regles";
 
@@ -34,7 +35,8 @@ export type Action =
   | { type: "proposer"; fils: Fil[] }
   /** `tendus` : les fils du tableau pas encore proposes, pour ne pas aider dessus. */
   | { type: "boire"; tendus?: Paire[] }
-  | ({ type: "accuser" } & Accusation);
+  | ({ type: "accuser" } & Accusation)
+  | { type: "degainer"; cible: Cible };
 
 export interface Partie {
   actions: Action[];
@@ -50,6 +52,8 @@ export interface Partie {
   indices: { lien: number; rang: number }[];
   /** Posee, l'affaire est close. */
   accusation?: Accusation;
+  /** Ou le joueur a tire, apres une accusation juste. */
+  duel?: Cible;
 }
 
 export type Retour =
@@ -63,7 +67,8 @@ export type Retour =
   | { type: "conseil"; quoi: "accord" | "meme_lien" }
   | { type: "cafe"; froid: false; lien: number; rang: number; reste: number }
   | { type: "cafe"; froid: true }
-  | { type: "accusation" };
+  | { type: "accusation" }
+  | { type: "duel"; cible: Cible };
 
 export type CodeRefus =
   | "action_inconnue"
@@ -77,6 +82,7 @@ export type CodeRefus =
   | "taille_trio"
   | "fil_en_double"
   | "plus_rien_a_trouver"
+  | "pas_de_duel"
   | "partie_close";
 
 /** Une action impossible : rien ne change, rien n'est compte. */
@@ -134,6 +140,7 @@ function forme(x: unknown): Action {
     }
     if (o.type === "accuser" && texte(o.qui) && texte(o.arme) && texte(o.ruse) && texte(o.mobile))
       return { type: "accuser", qui: o.qui, arme: o.arme, ruse: o.ruse, mobile: o.mobile };
+    if (o.type === "degainer" && (CIBLES as readonly unknown[]).includes(o.cible)) return { type: "degainer", cible: o.cible as Cible };
     if (o.type === "proposer" && Array.isArray(o.fils)) {
       const fils = o.fils.map((f) => {
         const p = paire(f);
@@ -264,9 +271,16 @@ function accuser(a: Affaire, p: Partie, action: { type: "accuser" } & Accusation
   return { partie: avec(p, action, { accusation: { qui, arme, ruse, mobile } }), retour: { type: "accusation" } as Retour };
 }
 
+function degainer(a: Affaire, p: Partie, action: { type: "degainer"; cible: Cible }) {
+  if (!p.accusation) throw new ActionRefusee("pas_de_duel");
+  if (p.duel || p.accusation.qui !== a.verite.coupable) throw new ActionRefusee("partie_close");
+  return { partie: avec(p, action, { duel: action.cible }), retour: { type: "duel", cible: action.cible } as Retour };
+}
+
 /** Joue une action. Ne modifie jamais `p`. Leve ActionRefusee si l'action est impossible. */
 export function jouer(a: Affaire, p: Partie, brute: Action): { partie: Partie; retour: Retour } {
   const action = forme(brute);
+  if (action.type === "degainer") return degainer(a, p, action);
   if (p.accusation) throw new ActionRefusee("partie_close");
   switch (action.type) {
     case "fouiller":

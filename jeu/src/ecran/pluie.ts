@@ -1,6 +1,7 @@
 "use client";
 /** La pluie, fabriquee sur place : un bruit doux et des gouttes, sans un seul fichier a charger. */
 import { useEffect } from "react";
+import { contexte, jouer, reglerSon } from "./son";
 
 type Hasard = () => number;
 
@@ -40,10 +41,11 @@ function gouttes(s: Float32Array, combien: number, echantillons: number, hasard:
 export const gain = (v: number) => 0.4 * v * v;
 
 const SECONDES = 6;
-let son: { ctx: AudioContext; volume: GainNode } | null = null;
+/** Un orage au loin, de temps en temps : jamais deux de suite. En secondes. */
+const ORAGE = [70, 160];
+let averse: GainNode | null = null;
 
-function ouvrir() {
-  const ctx = new AudioContext();
+function ouvrir(ctx: AudioContext) {
   const n = SECONDES * ctx.sampleRate;
   // Deux bruits differents, un par oreille : la pluie est autour, pas devant.
   const tampon = ctx.createBuffer(2, n, ctx.sampleRate);
@@ -58,32 +60,51 @@ function ouvrir() {
   const volume = new GainNode(ctx, { gain: 0 });
   source.connect(sansGrave).connect(sansAigu).connect(volume).connect(ctx.destination);
   source.start();
-  return { ctx, volume };
+  return volume;
 }
 
 function pleuvoir(v: number) {
-  if (!son && v <= 0) return;
-  son ??= ouvrir();
-  son.volume.gain.setTargetAtTime(gain(v), son.ctx.currentTime, 0.15);
-  void (v > 0 ? son.ctx.resume() : son.ctx.suspend());
+  if (!averse && v <= 0) return;
+  const ctx = contexte();
+  if (!ctx) return;
+  averse ??= ouvrir(ctx);
+  averse.gain.setTargetAtTime(gain(v), ctx.currentTime, 0.15);
 }
 
-/** Il pleut tant que le volume n'est pas a zero, et que l'onglet est devant. */
-export function usePluie(v: number) {
+/** Le son du jeu : la pluie et les bruits, chacun son volume. Tout se tait quand l'onglet est derriere. */
+export function useSon(pluie: number, sons: number) {
   useEffect(() => {
-    const jouer = () => {
+    const regler = () => {
       // Avant un premier geste du joueur, le navigateur refuse le son : on attend.
-      if (!son && navigator.userActivation?.hasBeenActive === false) return;
-      pleuvoir(document.hidden ? 0 : v);
+      if (navigator.userActivation?.hasBeenActive === false) return;
+      reglerSon(sons, !document.hidden && (pluie > 0 || sons > 0));
+      pleuvoir(document.hidden ? 0 : pluie);
     };
-    jouer();
-    window.addEventListener("click", jouer);
-    window.addEventListener("keydown", jouer);
-    document.addEventListener("visibilitychange", jouer);
+    regler();
+    window.addEventListener("pointerdown", regler);
+    window.addEventListener("keydown", regler);
+    document.addEventListener("visibilitychange", regler);
     return () => {
-      window.removeEventListener("click", jouer);
-      window.removeEventListener("keydown", jouer);
-      document.removeEventListener("visibilitychange", jouer);
+      window.removeEventListener("pointerdown", regler);
+      window.removeEventListener("keydown", regler);
+      document.removeEventListener("visibilitychange", regler);
     };
-  }, [v]);
+  }, [pluie, sons]);
+
+  useEffect(() => {
+    if (pluie <= 0) return;
+    let id: ReturnType<typeof setTimeout>;
+    const attendre = () => {
+      const [court, long] = ORAGE;
+      id = setTimeout(
+        () => {
+          jouer("tonnerre", { force: 0.3, vite: 0.6 + 0.2 * Math.random(), cote: Math.random() * 1.6 - 0.8 });
+          attendre();
+        },
+        1000 * (court + (long - court) * Math.random()),
+      );
+    };
+    attendre();
+    return () => clearTimeout(id);
+  }, [pluie]);
 }

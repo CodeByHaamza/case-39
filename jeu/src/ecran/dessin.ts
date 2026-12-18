@@ -17,7 +17,7 @@ const PREMIER_PAS = 2;
 
 /** La planche des suspects (style/sources/encre/gens.py) : une ligne chacun, debout puis il respire, tournes a gauche. */
 const LARGE = 46;
-const GENS: Record<string, { ligne: number; souffle: number; cigarette?: Point }> = {
+export const GENS: Record<string, { ligne: number; souffle: number; cigarette?: Point }> = {
   // La cigarette : si loin devant lui, et si haut, pour un personnage de 100 pixels.
   clara: { ligne: 0, souffle: 0.4, cigarette: [16.7, 75] },
   victor: { ligne: 1, souffle: 1.5, cigarette: [7.8, 79] },
@@ -50,7 +50,7 @@ export interface Scene {
   fixe: boolean;
 }
 
-const prete = (image: HTMLImageElement | null): image is HTMLImageElement => Boolean(image?.complete && image.naturalWidth);
+export const prete = (image: HTMLImageElement | null): image is HTMLImageElement => Boolean(image?.complete && image.naturalWidth);
 
 /** Le sol est mouille : le pied qui se pose fait deux gouttes de chaque cote. */
 function eclabousser(g: CanvasRenderingContext2D, s: Scene, x: number, y: number, e: number) {
@@ -62,7 +62,7 @@ function eclabousser(g: CanvasRenderingContext2D, s: Scene, x: number, y: number
 }
 
 /** L'ombre, en lignes : pas de bord flou dans du pixel art. */
-function ombre(g: CanvasRenderingContext2D, x: number, y: number, l: number) {
+export function ombre(g: CanvasRenderingContext2D, x: number, y: number, l: number) {
   g.fillStyle = "rgba(12, 11, 16, 0.6)";
   for (let i = -2; i <= 2; i++) {
     const demi = Math.round(l * 0.42 * Math.sqrt(1 - (i / 3) ** 2));
@@ -71,7 +71,7 @@ function ombre(g: CanvasRenderingContext2D, x: number, y: number, l: number) {
 }
 
 /** Pose une image de 100 de haut, les pieds en (x, y). */
-function silhouette(
+export function silhouette(
   g: CanvasRenderingContext2D,
   planche: HTMLImageElement,
   [colonne, ligne, large]: readonly [number, number, number],

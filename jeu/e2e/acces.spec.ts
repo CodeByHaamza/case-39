@@ -1,12 +1,12 @@
 /** Sans souris : au clavier, et au doigt sur un telephone. */
 import { expect, test } from "@playwright/test";
-import { auClub, auTableau, bureau, cadree, en, entrer, fouiller, lire, noeud, pile, punaiser, titre } from "./outils";
+import { auClub, auTableau, bureau, cadree, en, entrer, fouiller, lire, noeud, pile, punaiser, sAsseoir, titre } from "./outils";
 
 test("on tire un fil au clavier, sans souris", async ({ page }) => {
   await page.goto("/");
   await entrer(page);
   await expect(page.getByRole("heading", { name: "How it works" })).toHaveCount(0);
-  await page.keyboard.press("Escape");
+  await sAsseoir(page);
   await bureau(page).getByRole("button", { name: "The Captain" }).click();
   await expect(page.getByRole("heading", { name: "How it works" })).toBeVisible();
   await page.keyboard.press("Escape");
@@ -35,12 +35,14 @@ test.describe("sur un telephone", () => {
     await page.goto("/");
     // La lettre s'ouvre a son debut, pas sur le bouton du bas.
     await bureau(page).getByRole("button", { name: "Open the case" }).tap();
+    await page.getByRole("button", { name: "Skip" }).tap();
     await expect(page.getByText(en.briefing.entete)).toBeInViewport();
     await page.getByRole("button", { name: "To work" }).tap();
     await fouiller(page, "The main room", ["table 6"]);
     await expect(page.getByRole("status")).toContainText("New:");
 
-    await page.getByRole("button", { name: /^The board/ }).tap();
+    await page.getByRole("button", { name: "My office" }).tap();
+    await page.getByRole("button", { name: /^Step up to the board/ }).tap();
     await expect(page.getByRole("button", { name: "Search: The main room" })).toBeHidden();
     for (const id of ["T9", "D2"]) {
       await pile(page)
@@ -57,7 +59,7 @@ test.describe("sur un telephone", () => {
 
     await expect(page.getByRole("heading", { name: "Threads ready: 1 / 3" })).toBeVisible();
 
-    // Rechargee, la partie reprend au club, et le tableau est bien cadre quand on y revient.
+    // Rechargee, la partie reprend au bureau, et le tableau est bien cadre quand on y revient.
     await page.reload();
     await entrer(page);
     await auTableau(page);

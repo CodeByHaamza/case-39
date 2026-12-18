@@ -5,37 +5,39 @@ import { joue, valider } from "./jouer";
 import { chargerAffaire } from "./outils";
 
 const a = chargerAffaire("en");
+/** Ce que l'affaire lui fait dire : les phrases changent, pas la facon de les servir. */
+const jeu = (qui: string) => a.personnages.find((x) => x.id === qui)!.jeu!;
 const dialogue = (p: Partie, qui: string) => vue(a, p).personnages.find((x) => x.id === qui)!.dialogue;
 const fouille = (...lieux: string[]) => lieux.reduce((p, lieu) => joue(a, p, { type: "fouiller", lieu }), nouvellePartie(a));
 
 describe("le dialogue d'un suspect", () => {
   it("commence par sa premiere phrase, calme, puis ses questions", () => {
     const d = dialogue(nouvellePartie(a), "victor")!;
-    expect(d.accueil).toEqual({ texte: "Make it quick, Inspector. In here even the silence belongs to me.", humeur: "a" });
+    expect(d.accueil).toEqual({ texte: jeu("victor").accueil, humeur: "a" });
     expect(d.questions).toHaveLength(4);
     expect(d.questions[1]).toEqual({
       question: "Who has a master key?",
-      reponse: { texte: "Me. In my pocket. It stays there.", humeur: "a" },
+      reponse: { texte: jeu("victor").questions[1][1], humeur: "a" },
       presse: false,
     });
   });
 
   it("change de visage sur une question qui le touche", () => {
     expect(dialogue(nouvellePartie(a), "victor")!.questions[0].reponse).toEqual({
-      texte: "Investments. They take a while to grow.",
+      texte: jeu("victor").questions[0][1],
       humeur: "d",
     });
   });
 
-  it("chez Clara, parle des masques tant qu'aucun indice n'est trouve", () => {
-    expect(dialogue(nouvellePartie(a), "clara")!.accueil.texte).toBe("Everybody wears a mask in here, Inspector. Yours is a good one.");
-    expect(dialogue(fouille("bureau"), "clara")!.accueil.texte).toBe("Ask, Inspector. I have sung for tougher rooms.");
+  it("chez Clara, accueille autrement tant qu'aucun indice n'est trouve", () => {
+    expect(dialogue(nouvellePartie(a), "clara")!.accueil.texte).toBe(jeu("clara").avant_indice);
+    expect(dialogue(fouille("bureau"), "clara")!.accueil.texte).toBe(jeu("clara").accueil);
   });
 
   it("laisse Miles repondre a « K. for what? » des le depart", () => {
     expect(dialogue(nouvellePartie(a), "miles")!.questions.at(-1)).toEqual({
       question: "K. for what?",
-      reponse: { texte: "It saves room on the poster.", humeur: "a" },
+      reponse: { texte: jeu("miles").questions.at(-1)![1], humeur: "a" },
       presse: false,
     });
   });
@@ -47,7 +49,7 @@ describe("le dialogue d'un suspect", () => {
   it("parle francais avec l'affaire francaise", () => {
     const fr = chargerAffaire("fr");
     const d = vue(fr, nouvellePartie(fr)).personnages.find((x) => x.id === "miles")!.dialogue!;
-    expect(d.accueil.texte).toBe("Bonjour, inspecteur. Attention au piano, s'il vous plaît. Il n'a pas dormi non plus.");
+    expect(d.accueil.texte).toBe(fr.personnages.find((x) => x.id === "miles")!.jeu!.accueil);
   });
 });
 
@@ -61,7 +63,7 @@ describe("une piece qui touche ce qu'il cache", () => {
   it("donne une question de plus pour le presser", () => {
     expect(dialogue(fouille("loge"), "clara")!.questions.at(-1)).toEqual({
       question: "You're missing a pearl.",
-      reponse: { texte: "…Am I. How careless of me.", humeur: "d" },
+      reponse: { texte: jeu("clara").presser![2], humeur: "d" },
       presse: true,
     });
   });

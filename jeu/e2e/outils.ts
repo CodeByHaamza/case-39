@@ -30,19 +30,57 @@ export async function cadree(page: Page, n: Locator) {
 
 export const bureau = (page: Page) => page.getByRole("dialog", { name: /^(The desk|Le bureau)$/ });
 
-/** Tourne la tete vers le club, ou vers le tableau. Ne fait rien si l'on y est deja. */
-export const auClub = (page: Page) => page.getByRole("button", { name: /^(The club|Le club)/ }).click();
-export const auTableau = (page: Page) => page.getByRole("button", { name: /^(The board|Le tableau)/ }).click();
+/** Le bureau de l'inspecteur, ou l'on marche. */
+export const cabinet = (page: Page) => page.getByRole("region", { name: /^(My office|Mon bureau)$/ });
+const moment = (page: Page) => page.locator("[data-moment]").getAttribute("data-moment");
 
-/** Ouvre le jeu : le bureau, le dossier, et la lettre du capitaine si l'enquete commence. */
-export async function entrer(page: Page) {
+/** Va dans le bureau, sur la carte du club, ou devant le tableau, en passant par la ou l'on passe. Rien si l'on y est deja. */
+export async function auBureau(page: Page) {
+  if ((await moment(page)) !== "cabinet") await page.getByRole("button", { name: /^(My office|Mon bureau|Step back|Reculer)$/ }).click();
+  await expect(cabinet(page)).toBeVisible();
+}
+export async function auClub(page: Page) {
+  if ((await moment(page)) === "club") return;
+  await auBureau(page);
+  await cabinet(page)
+    .getByRole("button", { name: /^(Exit|Sortie)$/ })
+    .click();
+  await expect(page.locator("[data-moment]")).toHaveAttribute("data-moment", "club");
+}
+export async function auTableau(page: Page) {
+  if ((await moment(page)) === "tableau") return;
+  await auBureau(page);
+  await cabinet(page)
+    .getByRole("button", { name: /^(Step up to the board|Aller au tableau)/ })
+    .click();
+  await expect(page.locator("[data-moment]")).toHaveAttribute("data-moment", "tableau");
+}
+
+/** Ouvre le jeu : le dossier, et la lettre du capitaine si l'enquete commence. On est dans le bureau. */
+export async function ouvrir(page: Page) {
   await bureau(page)
     .getByRole("button", { name: /^(Open the case|Ouvrir le dossier|Continue|Continuer)$/ })
     .click();
   await expect(bureau(page)).toHaveCount(0);
+  // La premiere fois, il y a le film : on le passe.
+  const passer = page.getByRole("dialog", { name: /^(The envelope|L'enveloppe)$/ }).getByRole("button", { name: /^(Skip|Passer)$/ });
+  if (await passer.isVisible()) await passer.click();
   const auTravail = page.getByRole("button", { name: /^(To work|Au travail)$/ });
   if (await auTravail.isVisible()) await auTravail.click();
   await expect(page.getByRole("dialog")).toHaveCount(0);
+}
+
+/** Ouvre le jeu, et sort jusqu'a la carte du club. */
+export async function entrer(page: Page) {
+  await ouvrir(page);
+  await auClub(page);
+}
+
+/** S'assoit a la table de travail : les reglages, la lettre, le carnet. */
+export async function sAsseoir(page: Page) {
+  await auBureau(page);
+  await page.keyboard.press("Escape");
+  await expect(bureau(page)).toBeVisible();
 }
 
 export const pile = (page: Page) => page.getByRole("region", { name: "Your cards" });
@@ -88,11 +126,11 @@ export async function interroger(page: Page, qui: string) {
   await page.getByRole("dialog", { name: qui }).getByRole("button", { name: "Leave", exact: true }).click();
 }
 
-/** Choisit les quatre reponses, et accuse. */
+/** Choisit ses trois conclusions, puis designe quelqu'un devant tout le monde. */
 export async function accuser(page: Page, nom: string, pieces: string[]) {
   const scene = page.getByRole("dialog", { name: "Name the killer" });
-  await scene.getByRole("button", { name: new RegExp(`^${nom}`) }).click();
   for (const id of pieces) await scene.getByRole("button", { name: titre(en, id), exact: true }).click();
+  await scene.getByRole("button", { name: `Look at ${nom}` }).click();
   await expect(scene.getByText("You only get to say it once.")).toBeVisible();
   await scene.getByRole("button", { name: `It was ${nom}` }).click();
 }
@@ -139,13 +177,13 @@ export async function fouiller(page: Page, lieu: string, objets = OBJETS[lieu]) 
     await scene.getByRole("button", { name: `Look at ${objet}` }).press("Enter");
     await ranger(page);
   }
-  await scene.getByRole("button", { name: "Leave" }).click();
+  await scene.getByRole("button", { name: "Exit" }).click();
   await expect(scene).toHaveCount(0);
 }
 
 /** La langue se change dans les reglages : le bureau, puis les cigarettes. */
 export async function changerLangue(page: Page, vers: "Français" | "English") {
-  await page.keyboard.press("Escape");
+  await sAsseoir(page);
   await bureau(page)
     .getByRole("button", { name: /^(Settings|Réglages)$/ })
     .click();

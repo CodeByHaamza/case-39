@@ -40,11 +40,12 @@ v1.<les actions, en base64url>.<signature HMAC-SHA256>
 
 ## Ce qu'il ne faut pas rater
 
-1. **Le navigateur ne reçoit jamais ce qui n'est pas trouvé.** Ni carte, ni lien, ni ce que cache un suspect, ni la scène de la fin avant l'accusation. Sinon, F12 donne la solution. Un test cherche ces textes dans la vue de toutes les parties possibles. Un lieu fermé suit la même règle : ni son image ni ses mots ne sont dans le code du navigateur.
+1. **Le navigateur ne reçoit jamais ce qui n'est pas trouvé.** Ni carte, ni lien, ni ce que cache un suspect, ni la scène de la fin avant l'accusation. Les fins et le coup de feu suivent la même règle : leurs textes n'arrivent qu'une fois l'accusation, puis le tir, joués. Sinon, F12 donne la solution. Un test cherche ces textes dans la vue de toutes les parties possibles. Un lieu fermé suit la même règle : ni son image ni ses mots ne sont dans le code du navigateur.
 2. **Un trio refusé ne dit pas quel fil est faux.** À partir du deuxième refus de suite, il dit combien tiennent.
 3. **Une erreur de méthode ne coûte rien.** Trois cas s'expliquent au lieu d'être jugés : un fil qui répète un lien déjà prouvé, deux fils qui prouvent la même chose, et deux cartes d'accord entre elles. Le jeu ne montre du doigt que le premier, qui n'est plus un secret.
 4. **Une affaire est un fichier**, séparé du moteur.
-5. **On n'accuse qu'une fois.** Après, le serveur refuse toute autre action.
+5. **On n'accuse qu'une fois, et on ne tire qu'une fois.** Après, le serveur refuse toute autre action. Le duel n'existe que si l'accusation est juste : un innocent ne dégaine pas.
+6. **Rien n'annonce le duel.** Avant qu'il dégaine, l'écran ne parle ni d'arme ni de tir. Un test le vérifie.
 
 ## Les fichiers de l'écran
 
@@ -52,7 +53,10 @@ v1.<les actions, en base64url>.<signature HMAC-SHA256>
 
 | Écran | Fichiers |
 |---|---|
-| Le bureau et les réglages | `Bureau`, `Cigarettes`, `reglages`, `pluie` |
+| L'accueil, la pause et les réglages | `Bureau`, `Cigarettes`, `reglages`, `pluie` |
+| Le bureau où l'on marche | `Cabinet`, `Plateau` |
+| Les films | `Cinema`, `Camera`, `Ouverture`, `film`, `plans` |
+| Le son | `son`, `bruits` |
 | Un lieu où l'on marche | `Promenade`, `Loupe`, `useMarche`, `marche`, `vivant`, `dessin`, `ambiance`, `decors` |
 | L'enquête, partout | `Barre`, `Annonce`, `Tasse`, `Cafe`, `Planche`, `Verdict` |
 | Le club | `Club`, `Averse`, `gouttes`, `decors` |
@@ -61,11 +65,11 @@ v1.<les actions, en base64url>.<signature HMAC-SHA256>
 | Une pièce trouvée | `Trouvaille`, `Fiche`, `Photo` |
 | Le face-à-face | `Dialogue`, `Boite`, `Portrait`, `useRepliques`, `replique` |
 | Les papiers du joueur | `Carnet`, `Nuit`, `grille`, `memoire` |
-| La fin | `Defi`, `Accusation`, `Finale`, `VisageNoeud` |
+| La fin | `Defi`, `Accusation`, `Rang`, `Finale`, `Duel`, `VisageNoeud` |
 
 ### L'écran d'enquête
 
-Pas de colonne : on est **au club**, ou **devant le tableau**, et chacun prend tout l'écran. On passe de l'un à l'autre avec la barre, ou avec les touches 1 et 2. Les deux restent chargés, pour ne pas perdre où l'on en était.
+Pas de colonne : on est **dans son bureau**, **au club** ou **devant le tableau**, et chacun prend tout l'écran. On y va à pied : la porte du bureau mène à la carte du club, le liège mène au tableau, et chaque lieu a sa sortie à gauche. Échap recule d'un cran. Le club et le tableau restent chargés, pour ne pas perdre où l'on en était.
 
 - **Celui qu'on ne voit pas est `inert`.** React Flow force ses cartes à rester visibles : cachées par le seul CSS, elles attraperaient les clics destinés au club.
 - **Un fil pend, puis se tend.** `corde.ts` calcule sa courbe. Il passe devant les cartes, mais il ne prend pas les clics : la carte du dessous s'ouvre toujours. Seule son étiquette se clique, pour le retirer.
@@ -87,6 +91,14 @@ Un clic au sol, et l'inspecteur y va. Un clic sur un objet, et il va le voir. Un
 - **Les suspects suivent tous la même règle :** ils tournent la tête quand il est près, et une bulle dit s'ils ont du nouveau. Rien ne met quelqu'un à part.
 - **Un indice ne luit qu'un instant, toutes les six secondes.** La loupe les montre tous : L enfoncée, ou le bouton (un appui long, ou un clic pour la laisser ouverte). Sans les mouvements, les étoiles restent allumées.
 - **Un objet est désigné par son rang dans le lieu**, jamais par sa carte : la vue dit « il y a deux choses ici, tu en tiens une », et rien sur l'autre.
+
+### Les films et le son
+
+- **Un film est une suite de plans** (`Cinema`) : une image, une phrase, des bruits, parfois un éclair. Il avance seul, au clic ou au clavier, et se passe. Sans les mouvements, il attend le joueur.
+- **`Camera` filme les décors du jeu** au lieu de vidéos : `plans.ts` dit où sont les gens, et d'où à où la caméra glisse. Les quatre décors de la fin sortent de `style/sources/lieux.py`.
+- **Les poses du duel** (`duel.png`) existent pour les quatre suspects, coupable ou non : l'image ne dit rien à qui la trouve.
+- **Tous les bruits sont calculés** au premier besoin par `bruits.ts`. Il n'y a aucun fichier de son à télécharger, ni de droits à vérifier. Chaque suspect a sa voix, une note par lettre.
+- **Un seul éclair par plan**, et aucun sans les mouvements.
 
 Le tableau (React Flow) se charge à part, pendant que le joueur est au bureau : la première page pèse 168 Ko de JavaScript compressé au lieu de 254.
 

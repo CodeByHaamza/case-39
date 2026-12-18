@@ -46,7 +46,7 @@ test("on ramasse les objets un par un, puis on ressort", async ({ page }) => {
   await ranger(page);
   await expect(ruelle(page)).toContainText("Nothing else here but the rain.");
 
-  await ruelle(page).getByRole("button", { name: "Leave" }).click();
+  await ruelle(page).getByRole("button", { name: "Exit" }).click();
   await expect(ruelle(page)).toHaveCount(0);
   await expect(page.getByRole("button", { name: "Search: The back alley (done)" })).toBeAttached();
   await auTableau(page);
@@ -209,7 +209,7 @@ test.describe("sur un telephone", () => {
       await trouvaille(page).getByRole("button", { name: "Put it away" }).tap();
       await expect(trouvaille(page)).toHaveCount(0);
     }
-    await ruelle(page).getByRole("button", { name: "Leave" }).tap();
+    await ruelle(page).getByRole("button", { name: "Exit" }).tap();
     await expect(ruelle(page)).toHaveCount(0);
   });
 });

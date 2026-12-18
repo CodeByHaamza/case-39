@@ -2,7 +2,7 @@
 
 Case 39 est un projet perso : il avance sur le temps libre, sans date. Une étape ne commence que si la précédente a donné envie. Le test sur papier est abandonné (17 décembre 2026) : l'affaire sera testée à l'écran, à la fin de l'étape 1.
 
-**Au 18 décembre 2026**, l'affaire se joue en entier. Ce qui manque demande de vrais joueurs, des dessins, du son, ou ta décision.
+**Au 18 décembre 2026**, l'affaire se joue en entier. Ce qui manque demande de vrais joueurs, quelques dessins, ou ta décision.
 
 | Étape | Ce qu'on obtient | Où on en est |
 | --- | --- | --- |
@@ -10,7 +10,7 @@ Case 39 est un projet perso : il avance sur le temps libre, sans date. Une étap
 | 1. Le prototype | L'affaire jouable à l'écran : les zones, les suspects, le tableau en liège | codé, **pas encore testé par quelqu'un** |
 | 2. Le serveur | Le jeu tourne avec une seule commande | fait sans Neo4j : à toi de trancher |
 | 3. Le club | Le vrai jeu : le bureau, les lieux en pixel, les dialogues | il manque Perrin |
-| 4. La finition | Le son, la fin, les clins d'œil, l'accessibilité | il manque la musique, les voix et le tourne-disque |
+| 4. La finition | Le son, la fin, les clins d'œil, l'accessibilité | il manque le tourne-disque |
 | 5. La mise en ligne | Le jeu en ligne, surveillé, puis dans le portfolio | pas commencé, c'est voulu |
 
 ## Le plan en cours
@@ -23,8 +23,11 @@ Validé le 17 décembre 2026. Chaque lot est une branche, une PR et un jalon sur
 | 3. La ruelle jouable | On marche dans la ruelle, on ramasse les objets un par un. On s'est arrêté là pour la tester | fait, testé |
 | 4. Les autres lieux | Quatre lieux, les suspects dedans, la loupe | fait, testé |
 | 5. L'écran d'enquête | Le club ou le tableau en plein écran, sans colonne, téléphone compris. Deux documents se lisent côte à côte | fait |
-| 6. Les testeurs | Cinq testeurs à l'aveugle, un programme qui joue des milliers de parties, puis les corrections de l'affaire ([ce qu'ils ont montré](3-technique.md#les-testeurs-vrais-et-imaginaires)) | codé, **à toi de tester** |
-| 7. Le son et le graphe | Les pas, le papier, le déclencheur, les voix ; Neo4j comme outil d'atelier | |
+| 6. Les testeurs | Cinq testeurs à l'aveugle, un programme qui joue des milliers de parties, puis les corrections de l'affaire ([ce qu'ils ont montré](3-technique.md#les-testeurs-vrais-et-imaginaires)) | fait |
+| 7. Les films et le son | On commence dans son bureau, et on va au tableau à pied. Un film au début et à la fin, la ligne des suspects, le duel, sept épilogues, des bruits et des voix partout, et des dialogues réécrits | codé, **à toi de tester** |
+| 8. Les fenêtres | Chaque fenêtre devient un objet : la lettre, le paquet de cigarettes, le sous-verre | |
+| 9. Les langues | L'espagnol, l'allemand, l'italien et le portugais du Brésil | |
+| 10. Le graphe | Neo4j comme outil d'atelier, pour chercher les contradictions de l'affaire | |
 
 Les étapes ci-dessous sont le plan d'origine.
 
@@ -79,7 +82,7 @@ Quatre lots, et chacun finit par quelque chose à voir ou à tester.
 
 ### Lot 4 : la fin
 
-- [x] Le café à l'écran : trois tasses, puis « It's cold. Like you. »
+- [x] Le café à l'écran : trois tasses, puis il est froid
 - [x] Le défi au lecteur : quand tout est sur le tableau, l'inspecteur le dit
 - [x] La fin en scène : on choisit qui confronter, on pose ses pièces une par une, il craque ; la fin ratée si on s'est trompé
 - [x] La note sur 12 et le grade
@@ -116,8 +119,10 @@ Quatre lots, et chacun finit par quelque chose à voir ou à tester.
 
 - [x] Les quatre humeurs par portrait
 - [x] La pluie : calculée par le navigateur, muette tant qu'on ne l'allume pas dans les réglages
-- [ ] Le dark jazz, une note par lettre, une voix par personnage (**il faut du son**)
-- [ ] Le tourne-disque : réécouter le solo et entendre soi-même la seconde qui descend à 11:05 (**il faut le solo**)
+- [x] Un thème au piano, une note par lettre, une voix par personnage : tout est calculé par le navigateur
+- [x] Un film à la première ouverture, et un film à la fin, avec l'orage et les sous-titres
+- [x] La ligne des suspects, le duel avec le vrai coupable, et un épilogue par issue, innocents compris
+- [ ] Le tourne-disque : réécouter le solo et entendre soi-même la seconde qui descend à 11:05 (**il faut le solo** : le moteur de son sait maintenant le jouer)
 - [x] Le trait rouge de la fin, de la victime au coupable
 - [x] Trois clins d'œil : le masque de Clara, `MATCH (n) RETURN n` dans le carnet, les cinq clics sur la lampe du bureau
 - [ ] Le Rubik's Cube (**il faut le dessiner** sur le bureau)

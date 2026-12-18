@@ -62,8 +62,7 @@
   white-space: nowrap;
 }
 
-.choisir,
-.relire {
+.choisir {
   overflow-y: auto;
   padding: 1.6rem clamp(1rem, 5vw, 5rem) 3rem;
 }
@@ -72,45 +71,6 @@
   margin: 0 0 1.2rem;
   font: 400 clamp(1.6rem, 3.6vw, 3rem) / 1.1 var(--titre);
   color: #fbf8f2;
-}
-
-.visages {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.visages button {
-  display: block;
-  width: 100%;
-  padding: 0 0 0.9rem;
-  border: 0;
-  background: #000;
-  color: #b9b0a2;
-  text-align: center;
-}
-
-.visages img {
-  filter: brightness(0.55);
-  transition: filter 0.25s;
-}
-
-.visages strong {
-  display: block;
-  padding-top: 0.6rem;
-  font: 400 1.5rem / 1.2 var(--titre);
-  color: #fbf8f2;
-}
-
-.visages button:is(:focus-visible, [aria-pressed="true"]) {
-  outline: 3px solid #e0142a;
-}
-
-.visages button:is(:focus-visible, [aria-pressed="true"]) img {
-  filter: none;
 }
 
 .table li {
@@ -129,46 +89,130 @@
   background: #ecd3cd;
 }
 
-/* Au doigt, le survol reste colle la ou on a touche : on le garde pour la souris. */
-@media (hover: hover) {
-  .visages button:hover {
-    outline: 3px solid #e0142a;
-  }
+/* Tous devant le rideau : on les regarde, puis on designe. */
 
-  .visages button:hover img {
-    filter: none;
+.rang {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  min-height: 0;
+  background: #050406;
+}
+
+.plateau {
+  /* Calee sur le bas : c'est en haut qu'on coupe, les noms sont sous les pieds. */
+  --cale: 100%;
+
+  position: relative;
+  min-height: 0;
+  overflow: clip;
+}
+
+.suspect {
+  cursor: pointer;
+}
+
+.suspect:focus-visible {
+  outline: none;
+}
+
+.suspect span {
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  padding: 0.1rem 0.5rem 0.2rem;
+  background: #0a090bcc;
+  color: #d3cbb9;
+  font: 400 clamp(0.8rem, 1.25vw, 1.15rem) / 1.2 var(--titre);
+  white-space: nowrap;
+  translate: -50% 0;
+}
+
+.suspect:is(:focus-visible, [aria-pressed="true"]) span {
+  background: #e0142a;
+  color: #fff;
+}
+
+@media (hover: hover) {
+  .suspect:hover span {
+    background: #e0142a;
+    color: #fff;
   }
 }
 
-.relire {
+.parole {
   display: grid;
   align-content: center;
   justify-items: center;
-  gap: 1.2rem;
+  gap: 0.9rem;
+  min-height: 13rem;
+  padding: 1rem clamp(1rem, 5vw, 5rem) 1.2rem;
   text-align: center;
 }
 
-.relire h2 {
+.parole h2 {
   margin: 0;
-  scale: 1.5;
+  font: 400 clamp(1.5rem, 3vw, 2.5rem) / 1.1 var(--titre);
+  color: #fbf8f2;
 }
 
-.relire dl {
-  margin: 1rem 0 0;
-}
-
-.relire dt {
+.parole small {
+  display: block;
+  margin-top: 0.6rem;
+  font: 400 1rem / 1.3 var(--texte);
   color: #b9b0a2;
 }
 
-.relire dd {
-  margin: 0.2rem 0 1.1rem;
-  font: 400 1.5rem / 1.2 var(--titre);
+.phrase {
+  margin: 0;
+  font-size: clamp(1rem, 1.6vw, 1.35rem);
+  font-weight: bold;
 }
 
-.relire p {
-  max-width: 34rem;
+.phrase strong {
+  display: block;
+  font: 400 1.1em / 1.3 var(--titre);
+  color: #ff5563;
+}
+
+.lu {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.sentence {
+  display: grid;
+  justify-items: center;
+  gap: 0.6rem;
+}
+
+.sentence dl {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.3rem 1.8rem;
   margin: 0;
+}
+
+.sentence dl div {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.sentence dt {
+  color: #b9b0a2;
+}
+
+.sentence dd {
+  margin: 0;
+  font-family: var(--titre);
+}
+
+.sentence p {
+  margin: 0;
+  color: #b9b0a2;
 }
 
 .grand {
@@ -254,6 +298,10 @@
 .epilogue > div {
   max-width: 40rem;
   margin: auto;
+}
+
+.epilogue h2 {
+  margin: 0 0 2rem;
 }
 
 .epilogue p {
@@ -436,16 +484,9 @@
     font-size: 0.7rem;
   }
 
-  .visages {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .visages img {
-    filter: none;
-  }
-
-  .relire h2 {
-    scale: 1;
+  .parole {
+    min-height: 17rem;
+    padding: 0.8rem 1rem 1rem;
   }
 
   .table {
@@ -469,5 +510,41 @@
     width: fit-content;
     margin-bottom: 1rem;
     rotate: -2deg;
+  }
+}
+
+/* Un telephone couche : la ligne a gauche, les mots a droite. Dessous, elle n'aurait plus de place. */
+@media (max-height: 520px) and (orientation: landscape) {
+  .accusation header {
+    flex-direction: row;
+  }
+
+  .rang {
+    grid-template: minmax(0, 1fr) / minmax(0, 1.45fr) minmax(0, 1fr);
+  }
+
+  .parole {
+    gap: 0.5rem;
+    min-height: 0;
+    padding: 0.6rem 0.8rem;
+    overflow-y: auto;
+  }
+
+  .suspect span {
+    padding: 0 0.25rem 0.1rem;
+    font-size: 0.7rem;
+  }
+
+  .phrase {
+    font-size: 0.95rem;
+  }
+
+  .sentence {
+    gap: 0.3rem;
+    font-size: 0.8rem;
+  }
+
+  .sentence dl {
+    gap: 0.1rem 1rem;
   }
 }

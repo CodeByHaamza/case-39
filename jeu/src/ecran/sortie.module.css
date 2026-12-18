@@ -1,0 +1,46 @@
+/* Une boite de tole et un verre rouge, allumee par derriere, comme au-dessus des portes d'un theatre. */
+
+.sortie.sortie {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 2.75rem;
+  padding: 0 1rem 0 0.8rem;
+  border: 3px solid #121014;
+  background: radial-gradient(ellipse at 50% 55%, #ff3b46, #b80d20 75%);
+  box-shadow:
+    inset 0 0 0 1px #ff8c80,
+    0 0 0 1px #5b5560,
+    0 0.2rem 1.4rem #e0142a73;
+  color: #fff3e0;
+  font: 400 1.15rem / 1 var(--titre);
+  letter-spacing: 0.06em;
+  text-shadow: 0 1px 0 #5c0611;
+  white-space: nowrap;
+}
+
+.sortie svg {
+  width: 1.4rem;
+  fill: currentcolor;
+}
+
+.sortie.sortie:is(:hover, :focus-visible) {
+  outline: none;
+  background: #fff3e0;
+  box-shadow:
+    0 0 0 1px #5b5560,
+    0 0.2rem 2rem #ff5a5ab3;
+  color: #b80d20;
+  text-shadow: none;
+}
+
+.sortie:is(:hover, :focus-visible) svg {
+  transform: translateX(-0.2rem);
+}
+
+@media (max-width: 800px) {
+  .sortie.sortie {
+    padding: 0 0.7rem 0 0.6rem;
+    font-size: 1.05rem;
+  }
+}

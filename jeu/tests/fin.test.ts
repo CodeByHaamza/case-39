@@ -122,23 +122,71 @@ describe("la scene", () => {
       ["moi", "a", "D11"],
       ["lui", "d", undefined],
       ["lui", "b", undefined],
+      // Sa derniere phrase est calme : rien ne dit qu'il va degainer.
+      ["lui", "a", undefined],
     ]);
-    expect(scene.at(-1)!.texte).toBe("You listened. You're the first.");
-    expect(conclusion).toEqual(a.verite.epilogue);
+    expect(scene.at(-2)!.texte).toBe(a.verite.confrontation.coupable.aveu[0]);
+    expect(scene.at(-1)!.texte).toBe(a.verite.duel.annonce[0]);
+    // Il reste le duel : l'epilogue en depend, donc il n'est pas encore la.
+    expect(conclusion).toEqual([]);
   });
 
   it("une piece fausse ne l'emeut pas, et il le dit a la fin", () => {
     const t = textes(accuser(complete, { mobile: "I1" }));
-    expect(t).toContain("Why would I? He was my friend, Inspector. He owed me everything.");
-    expect(t).not.toContain("They stood up every night. Every night, for three years. And I was the one who closed the piano.");
-    expect(t.at(-1)).toBe("You don't have it all, Inspector. But you knocked on the right door.");
+    expect(t).toContain(a.verite.confrontation.coupable.mobile.faux[0]);
+    expect(t).not.toContain(a.verite.confrontation.coupable.mobile.juste[0]);
+    expect(t.at(-2)).toBe(a.verite.confrontation.coupable.doute[0]);
   });
 
   it.each(["clara", "victor", "sam"])("contre %s : un dementi, et la fin ratee", (qui) => {
     const f = fin(accuser(complete, { qui }));
     expect(f.juste).toBe(false);
     expect(f.scene.map((l) => l.texte)).toEqual([a.verite.confrontation.ouverture, a.verite.confrontation.dementis[qui][0]]);
-    expect(f.conclusion).toEqual([a.verite.rate]);
+    // Un innocent va en prison : on l'apprend ici, et il n'y a pas de duel.
+    expect(f.conclusion).toEqual(a.verite.fins[qui].epilogue);
+    expect(f.plans).toEqual(a.verite.fins[qui].plans.map(([decor, qui, texte]) => ({ decor, qui, texte })));
+    expect(f.duel).toBeUndefined();
+    expect(refus(accuser(complete, { qui }), { type: "degainer", cible: "tete" })).toBe("partie_close");
+  });
+});
+
+describe("le duel", () => {
+  const p = accuser(complete);
+
+  it("attend le joueur : ni l'issue, ni les autres fins ne sont dans la vue", () => {
+    const f = fin(p);
+    expect(f.duel).toEqual({ geste: a.verite.duel.geste });
+    expect(f.plans).toEqual([]);
+    const json = JSON.stringify(f);
+    for (const { plans, epilogue } of Object.values(a.verite.fins))
+      for (const t of [...plans.map(([, , x]) => x), ...epilogue]) expect(json.includes(t), t).toBe(false);
+  });
+
+  it.each(["tete", "main", "jambe", "tard"] as const)("%s : son plan, son epilogue, et rien des autres", (cible) => {
+    const q = joue(a, p, { type: "degainer", cible });
+    const f = fin(q);
+    expect(f.duel).toEqual({ geste: a.verite.duel.geste, cible, apres: a.verite.duel.apres[cible] });
+    expect(f.conclusion).toEqual(a.verite.fins[cible].epilogue);
+    expect(f.plans.map((x) => x.texte)).toEqual(a.verite.fins[cible].plans.map(([, , t]) => t));
+    // La note ne juge que l'enquete, pas le tireur.
+    expect(f.total).toBe(fin(p).total);
+    expect(vue(a, rejouer(a, q.actions))).toEqual(vue(a, q));
+  });
+
+  it("ne se joue qu'une fois, apres l'accusation, et sur une vraie cible", () => {
+    expect(refus(complete, { type: "degainer", cible: "main" })).toBe("pas_de_duel");
+    expect(refus(p, { type: "degainer", cible: "pied" })).toBe("action_inconnue");
+    const q = joue(a, p, { type: "degainer", cible: "jambe" });
+    expect(refus(q, { type: "degainer", cible: "tete" })).toBe("partie_close");
+  });
+
+  it("a les memes plans et les memes fins dans les deux langues", () => {
+    const [x, y] = LANGUES.map((l) => chargerAffaire(l).verite.fins);
+    expect(Object.keys(x)).toEqual(Object.keys(y));
+    for (const k of Object.keys(x)) {
+      expect(x[k].plans.map(([d, q]) => [d, q])).toEqual(y[k].plans.map(([d, q]) => [d, q]));
+      expect(x[k].epilogue.length).toBe(y[k].epilogue.length);
+    }
   });
 });
 

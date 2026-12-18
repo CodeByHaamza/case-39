@@ -90,6 +90,7 @@ export function Dialogue({ suspect, sujets, dits, onDit, aPresser, t, onFermer }
             texte={ligne.texte}
             cle={r.cle}
             cote={ligne.qui}
+            qui={suspect.id}
             ms={ms}
             attente={ligne.eclat ? 1100 : 150}
             fini={r.fini}

@@ -13,10 +13,12 @@ import {
   INTERROGATOIRES,
   JUSQU_A_LA_REGIE,
   noeud,
+  ouvrir,
   pile,
   poser,
   presqueFini,
   ranger,
+  sAsseoir,
   titre,
   trio,
 } from "./outils";
@@ -35,6 +37,7 @@ const DEDANS = { ratio: 0.9 };
 test("la lettre du capitaine : on voit tout de suite comment la quitter, sur tous les ecrans", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("button", { name: "Open the case" }).click();
+  await page.getByRole("button", { name: "Skip" }).click();
   for (const [nom, width, height] of TAILLES) {
     await page.setViewportSize({ width, height });
     await expect(page.getByRole("button", { name: "To work" }), nom).toBeInViewport(DEDANS);
@@ -59,7 +62,7 @@ for (const [nom, width, height] of TAILLES)
     await expect(page.getByTestId("tableau")).toBeHidden();
     for (const l of en.lieux) await expect(page.getByRole("button", { name: `Search: ${l.nom}` })).toBeInViewport(DEDANS);
     for (const qui of ["Clara Bell", "Victor Moretti", "Miles K.", "Sam"]) await dedans(`Question: ${qui}`);
-    for (const b of ["The desk", "The notebook", "The night", /^Coffee/, /^The club/, /^The board/]) await dedans(b);
+    for (const b of ["My office", "The notebook", "The night", /^Coffee/]) await dedans(b);
     expect((await large())[0]).toBeLessThanOrEqual(width);
     expect((await large())[1]).toBeLessThanOrEqual(height);
 
@@ -69,45 +72,11 @@ for (const [nom, width, height] of TAILLES)
     const t = (await page.getByTestId("tableau").boundingBox())!;
     expect(t.width).toBeGreaterThan(width * 0.95);
     expect(t.height).toBeGreaterThan(height * 0.35);
-    for (const b of ["Put them forward", "The desk", /^Coffee/, /^The club/, /^The board/]) await dedans(b);
+    for (const b of ["Put them forward", "Step back", "The notebook", /^Coffee/]) await dedans(b);
     await expect(pile(page).getByRole("button", { name: titre(en, "D4") })).toBeVisible();
     expect((await large())[0]).toBeLessThanOrEqual(width);
     expect((await large())[1]).toBeLessThanOrEqual(height);
   });
-
-test("on passe du club au tableau d'un clic ou d'une touche, et la partie reprend au club", async ({ page }) => {
-  await page.goto("/");
-  await entrer(page);
-  const plan = page.getByRole("button", { name: "Search: The main room" });
-  await expect(plan).toBeVisible();
-  await page.keyboard.press("2");
-  await expect(page.getByTestId("tableau")).toBeVisible();
-  await expect(plan).toBeHidden();
-  await expect(page.getByRole("button", { name: /^The board/ })).toHaveAttribute("aria-pressed", "true");
-  await page.keyboard.press("1");
-  await expect(plan).toBeVisible();
-  await page.getByRole("button", { name: /^The board/ }).click();
-  await expect(pile(page)).toBeVisible();
-
-  // Ecrire un chiffre dans le carnet ne change pas d'ecran.
-  await page.getByRole("button", { name: "The notebook" }).click();
-  await page.getByRole("dialog", { name: "The notebook" }).getByRole("textbox").fill("");
-  await page.keyboard.type("11:05");
-  await page.keyboard.press("Escape");
-  await expect(page.getByTestId("tableau")).toBeVisible();
-});
-
-test("sur un clavier francais, les touches 1 et 2 marchent sans majuscule", async ({ page }) => {
-  await page.goto("/");
-  await entrer(page);
-  // Un clavier AZERTY : la touche du 2 ecrit « e accent aigu », celle du 1 « et commercial ».
-  const toucher = (key: string, code: string) =>
-    page.evaluate((k) => void window.dispatchEvent(new KeyboardEvent("keydown", k)), { key, code });
-  await toucher("\u00e9", "Digit2");
-  await expect(page.getByTestId("tableau")).toBeVisible();
-  await toucher("&", "Digit1");
-  await expect(page.getByTestId("tableau")).toBeHidden();
-});
 
 test("de retour au club, le tableau cache ne prend ni les clics ni le clavier", async ({ page }) => {
   // Des cartes partout, la ou sont les pieces du club.
@@ -134,7 +103,7 @@ test("viser un suspect allume la piece ou il se tient, et dit laquelle", async (
   await expect(page.getByRole("button", { name: "Search: Victor's office" })).toHaveAttribute("data-vise", "true");
   await expect(page.getByRole("button", { name: "Search: The main room" })).toHaveAttribute("data-vise", "false");
   await expect(page.getByTestId("fiche")).toContainText("Victor's office");
-  await expect(page.getByTestId("fiche")).toContainText("He owns the walls, the glasses and the debts.");
+  await expect(page.getByTestId("fiche")).toContainText(en.personnages.find((p: { id: string }) => p.id === "victor").ligne);
   await page.getByRole("button", { name: "Search: The main room" }).hover();
   await expect(page.getByTestId("fiche")).toContainText("0 / 7 found");
 });
@@ -262,7 +231,7 @@ test("le cafe : la tasse dit ce qu'il reste, et garde ce qu'il a dit", async ({ 
   await page.keyboard.press("Escape");
 
   // La tasse du bureau est la meme.
-  await page.getByRole("button", { name: "The desk" }).click();
+  await sAsseoir(page);
   await bureau(page).getByRole("button", { name: "Coffee" }).click();
   await expect(cafe.getByRole("listitem")).toHaveText(indice);
   await expect(cafe).toContainText("2 sips left");
@@ -281,6 +250,8 @@ test("recommencer est dans les reglages, et seulement si l'enquete a commence", 
   await reglages.getByRole("button", { name: "Start the case over" }).click();
   await expect(page.getByRole("dialog", { name: "The Captain's letter" })).toBeVisible();
   await page.getByRole("button", { name: "To work" }).click();
+  // On se retrouve chez lui, comme au premier jour.
+  await auClub(page);
   await expect(page.getByRole("button", { name: "Search: The back alley", exact: true })).toBeVisible();
 });
 
@@ -318,11 +289,39 @@ test("accuser : chaque piece se reconnait a son image", async ({ page }) => {
   await auTableau(page);
   await page.getByRole("button", { name: "Name the killer" }).click();
   const scene = page.getByRole("dialog", { name: "Name the killer" });
-  await scene.getByRole("button", { name: /^Sam/ }).click();
   for (const id of ["D3", "I3", "T5"]) {
     const image = scene.getByRole("button", { name: titre(en, id), exact: true }).locator("img");
     await expect.poll(() => image.evaluate((x: HTMLImageElement) => x.naturalWidth)).toBeGreaterThan(50);
   }
+});
+
+test("la ligne des suspects : on les voit tous, puis on voit comment conclure, sur tous les ecrans", async ({ page }) => {
+  await presqueFini(page);
+  await page.goto("/");
+  await entrer(page);
+  await auTableau(page);
+  await page.getByRole("button", { name: "Name the killer" }).click();
+  const scene = page.getByRole("dialog", { name: "Name the killer" });
+  for (const id of ["I3", "I10", "D11"]) await scene.getByRole("button", { name: titre(en, id), exact: true }).click();
+  const tailles = async (verifier: (nom: string) => Promise<void>) => {
+    for (const [nom, width, height] of TAILLES) {
+      await page.setViewportSize({ width, height });
+      await verifier(nom);
+    }
+  };
+  const ligne = scene.getByRole("button", { name: /^Look at / });
+  await tailles(async (nom) => {
+    for (const s of await ligne.all()) {
+      await expect(s, nom).toBeInViewport(DEDANS);
+      await expect(s.locator("span"), nom).toBeInViewport(DEDANS);
+      expect((await s.boundingBox())!.height, nom).toBeGreaterThan(90);
+    }
+  });
+  await scene.getByRole("button", { name: "Look at Sam" }).click();
+  await tailles(async (nom) => {
+    await expect(scene.getByRole("button", { name: "Look at Sam" }), nom).toBeInViewport({ ratio: 0.8 });
+    await expect(scene.getByRole("button", { name: "It was Sam" }), nom).toBeInViewport(DEDANS);
+  });
 });
 
 test("l'affaire close, le dossier du bureau l'est aussi", async ({ page }) => {
@@ -370,7 +369,7 @@ test("le bandeau attend qu'on puisse le lire, puis s'efface, meme sans les mouve
   await page.goto("/");
   await expect(bureau(page)).toBeVisible();
   await page.clock.fastForward(30_000);
-  await entrer(page);
+  await ouvrir(page);
   const bandeau = page.getByRole("status").filter({ hasText: "A new one starts." });
   await expect(bandeau).toBeVisible();
   await page.clock.fastForward(8_000);
@@ -400,10 +399,10 @@ test("en francais, tout tient aussi sur un petit telephone", async ({ page }) =>
   await poser(page, AVANCE, { fils: [1, 2, 4].map(fil) });
   await page.goto("/");
   await entrer(page);
-  for (const b of ["Le bureau", "Le carnet", "La nuit", /^Le café/, /^Le club/, /^Le tableau/])
+  for (const b of ["Mon bureau", "Le carnet", "La nuit", /^Le café/])
     await expect(page.getByRole("button", { name: b, exact: typeof b === "string" })).toBeInViewport(DEDANS);
   for (const l of fr.lieux) await expect(page.getByRole("button", { name: `Fouiller : ${l.nom}` })).toBeInViewport(DEDANS);
-  await page.getByRole("button", { name: /^Le tableau/ }).click();
+  await auTableau(page);
   await expect(page.getByRole("button", { name: "Les proposer" })).toBeInViewport(DEDANS);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
 });

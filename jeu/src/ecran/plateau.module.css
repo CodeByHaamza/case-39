@@ -1,10 +1,7 @@
 /* Un lieu ou l'on marche : le decor en grand, et une ligne en bas pour dire ce qu'on va faire. */
 
-.scene {
-  background: #0b0a0c;
-}
-
 .cadre {
+  position: relative;
   /* Tout le decor si la place le permet. Sinon, en hauteur, on en voit un bout qui suit l'inspecteur. */
   --barre: 4.6rem;
   --h: max(min(100dvh - var(--barre), 100vw * 9 / 16), min(64dvh, 100dvh - 12rem));
@@ -13,6 +10,30 @@
   display: flex;
   flex-direction: column;
   min-height: 100%;
+  background: #0b0a0c;
+}
+
+/* Le noir du cinema : on arrive par lui, et on repart par lui. */
+.cadre::after {
+  content: "";
+  position: absolute;
+  z-index: 5;
+  inset: 0;
+  background: #050406;
+  opacity: 0;
+  pointer-events: none;
+  animation: ouvrir 0.45s ease-out;
+  transition: opacity 0.3s ease-in;
+}
+
+.cadre[data-noir="true"]::after {
+  opacity: 1;
+}
+
+@keyframes ouvrir {
+  from {
+    opacity: 1;
+  }
 }
 
 .vue {
@@ -78,6 +99,29 @@
 .objet.objet:focus-visible {
   outline: none;
   opacity: 1;
+}
+
+/* Toujours la, meme quand le decor defile. */
+.sortie {
+  position: absolute;
+  z-index: 1;
+  top: 0.9rem;
+  left: 0.9rem;
+}
+
+/* Un bout de papier epingle sur un objet : combien de cartes attendent le liege. */
+.papier {
+  position: absolute;
+  min-width: 1.6em;
+  padding: 0.1em 0.4em;
+  background: #f0e7d3;
+  color: #14120f;
+  font: 400 1.15rem / 1.2 var(--titre);
+  text-align: center;
+  box-shadow: 0.15rem 0.2rem 0 #00000080;
+  translate: -70% -30%;
+  rotate: 5deg;
+  pointer-events: none;
 }
 
 /* Ce qu'il dit, au-dessus de sa tete. Sans sortir du decor. */
@@ -159,9 +203,8 @@
   clip-path: polygon(0 8%, 100% 0, 97% 100%, 3% 94%);
 }
 
-.barre button[data-fini="true"] {
-  background: #e0142a;
-  color: #fff;
+.phrase[data-fini="true"] {
+  color: #ff8b8b;
 }
 
 .barre .loupe {

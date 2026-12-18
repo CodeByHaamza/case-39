@@ -1,33 +1,49 @@
 "use client";
-/** La fin : on pose ses pieces une par une, puis l'epilogue, puis le rapport et toute la verite. */
-import { useState } from "react";
+/** La fin : on pose ses pieces une par une, il degaine si c'est lui, puis la derniere scene, l'epilogue, et le rapport avec toute la verite. */
+import { useMemo, useState } from "react";
+import type { Cible } from "../moteur/affaire";
 import type { VueFin } from "../moteur/fin";
 import type { VuePartie } from "../moteur/vue";
 import { Boite, Decoupe } from "./Boite";
+import { Camera } from "./Camera";
+import { Cinema, type Plan } from "./Cinema";
+import { Duel } from "./Duel";
 import styles from "./fin.module.css";
+import { filmerFin } from "./plans";
 import { Portrait } from "./Portrait";
 import { useReglages } from "./reglages";
 import { Scene } from "./Scene";
 import scene from "./scene.module.css";
+import { useBruit } from "./son";
 import type { Textes } from "./textes";
 import { useRepliques } from "./useRepliques";
 import { useViser } from "./useViser";
 
-export type Acte = "scene" | "epilogue" | "rapport";
+export type Acte = "scene" | "duel" | "film" | "epilogue" | "rapport";
+
+/** Le bon accuse attend encore la balle du joueur. Tant qu'il attend, il n'y a ni derniere scene, ni rapport. */
+export const duelEnAttente = (f: VueFin) => f.duel !== undefined && f.duel.cible === undefined;
 
 interface Props {
   vue: VuePartie & { fin: VueFin };
   t: Textes;
   depart: Acte;
+  message: string;
+  onTirer: (c: Cible) => Promise<boolean>;
   onFermer: () => void;
   onRecommencer: () => void;
 }
 
-export function Finale({ vue, t, depart, onFermer, onRecommencer }: Props) {
+export function Finale({ vue, t, depart, message, onTirer, onFermer, onRecommencer }: Props) {
   const [acte, setActe] = useState<Acte>(depart);
+  const { duel } = vue.fin;
   return (
     <Scene titre={t.laFin} onFermer={onFermer}>
-      {acte === "scene" && <Confrontation vue={vue} t={t} onSuite={() => setActe("epilogue")} />}
+      {acte === "scene" && <Confrontation vue={vue} t={t} onSuite={() => setActe(duelEnAttente(vue.fin) ? "duel" : "film")} />}
+      {acte === "duel" && duel && (
+        <Duel fin={{ ...vue.fin, duel }} t={t} message={message} onTirer={onTirer} onSuite={() => setActe("film")} />
+      )}
+      {acte === "film" && <Film fin={vue.fin} t={t} onSuite={() => setActe("epilogue")} />}
       {acte === "epilogue" && <Epilogue vue={vue} t={t} onSuite={() => setActe("rapport")} />}
       {acte === "rapport" && (
         <Rapport vue={vue} t={t} onFermer={onFermer} onRevoir={() => setActe("scene")} onRecommencer={onRecommencer} />
@@ -66,6 +82,7 @@ function Confrontation({ vue, t, onSuite }: { vue: Props["vue"]; t: Textes; onSu
           texte={ligne.texte}
           cle={r.cle}
           cote={ligne.qui}
+          qui={accuse}
           ms={ms}
           attente={250}
           fini={r.fini}
@@ -78,11 +95,29 @@ function Confrontation({ vue, t, onSuite }: { vue: Props["vue"]; t: Textes; onSu
   );
 }
 
+/** La derniere scene : la prison, ou la pluie sur deux tombes. Le serveur dit quels plans, et ce qu'on lit dessous. */
+function Film({ fin, t, onSuite }: { fin: VueFin; t: Textes; onSuite: () => void }) {
+  const plans = useMemo<Plan[]>(
+    () =>
+      fin.plans.map(({ decor, qui, texte }) => {
+        const { prise, de, vers, ...reste } = filmerFin(decor, qui, fin.duel?.cible !== "tard");
+        return { ...reste, texte, image: <Camera prise={prise} de={de} vers={vers} duree={7} /> };
+      }),
+    [fin],
+  );
+  return <Cinema plans={plans} t={t} onFin={onSuite} />;
+}
+
 function Epilogue({ vue, t, onSuite }: { vue: Props["vue"]; t: Textes; onSuite: () => void }) {
   const suite = useViser<HTMLButtonElement>();
+  // Le piano attend qu'on ait commence a lire.
+  useBruit("theme", undefined, 0.6, 0.8);
   return (
     <div className={styles.epilogue}>
       <div>
+        <h2>
+          <Decoupe>{t.epilogue.toUpperCase()}</Decoupe>
+        </h2>
         {vue.fin.conclusion.map((p, i) => (
           <p key={i} style={{ animationDelay: `${i * 1.6}s` }}>
             {p}

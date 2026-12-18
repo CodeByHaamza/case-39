@@ -9,8 +9,10 @@ import {
   entrer,
   fouiller,
   interroger,
+  JUSQU_A_LA_REGIE,
   lire,
   noeud,
+  poser,
   presqueFini,
   punaiser,
   ranger,
@@ -56,13 +58,39 @@ test("la fin : le defi, la confrontation piece par piece, la note, et le trait r
     null,
     coupable.mobile.juste,
     coupable.aveu,
+    en.verite.duel.annonce,
   ]) {
     await avancer(page);
     if (replique) await expect(fin.getByRole("button", { name: `Miles K. : ${replique[0]}` })).toBeVisible();
   }
   await expect(fin.getByRole("listitem")).toHaveText(["I3", "I10", "D11"].map((id) => titre(en, id)));
   await avancer(page);
-  await expect(fin).toContainText("This time, somebody asked.");
+
+  // Il degaine. A cote, rien n'est perdu ; a la main, il vivra. La suite n'arrive du serveur qu'apres le tir.
+  // Rien ne previent : avant le clic, l'ecran ne parle ni d'arme ni de tir.
+  const duel = fin.getByTestId("duel");
+  await expect(duel).toContainText(en.verite.duel.geste);
+  await expect(fin).not.toContainText(/gun|shoot|bullet|ready|duel/i);
+  await expect(duel.getByRole("button")).toHaveText(["Next"]);
+  const suites = Object.entries(en.verite.fins as Record<string, { epilogue: string[] }>).map(([, f]) => f.epilogue[0]);
+  for (const r of reponses) for (const s of suites) expect(r).not.toContain(JSON.stringify(s).slice(1, 40));
+  await duel.getByRole("button", { name: "Next" }).click();
+  await expect(duel).toHaveAttribute("data-temps", "vise");
+  const cadre = (await duel.getByRole("button", { name: "Head" }).boundingBox())!;
+  await page.mouse.click(cadre.x - 120, cadre.y + 10);
+  await expect(duel).toHaveAttribute("data-temps", "vise");
+  await duel.getByRole("button", { name: "Hand" }).click();
+  await expect(duel).toContainText(en.verite.duel.apres.main);
+  await duel.getByRole("button", { name: "Next" }).click();
+
+  // La prison, plan par plan, puis l'epilogue de cette fin-la.
+  const film = fin.getByTestId("cinema");
+  for (const [, , legende] of en.verite.fins.main.plans) {
+    await expect(film).toContainText(legende);
+    await film.getByRole("button", { name: "Next" }).click();
+  }
+  await expect(fin).toContainText(en.verite.fins.main.epilogue[0]);
+  await expect(fin).toContainText("The K. is for Kettleborough");
   await fin.getByRole("button", { name: "The report" }).click();
   await expect(fin.getByRole("heading", { name: /^The Last Note/ })).toBeInViewport();
   await expect(fin).toContainText("12 / 12");
@@ -81,6 +109,31 @@ test("la fin : le defi, la confrontation piece par piece, la note, et le trait r
   await expect(page.getByRole("heading", { name: "The case is closed." })).toBeVisible();
   await page.getByRole("button", { name: "Read the report" }).click();
   await expect(fin).toContainText("12 / 12");
+});
+
+test("trop tard, il tire le premier ; et qui part avant la fin du duel y revient", async ({ page }) => {
+  await page.clock.install();
+  await poser(page, [...JUSQU_A_LA_REGIE, { type: "accuser", qui: "miles", arme: "I3", ruse: "I10", mobile: "D11" }]);
+  await page.goto("/");
+  await entrer(page);
+  await auTableau(page);
+  await page.getByRole("button", { name: "Read the report" }).click();
+  const fin = page.getByRole("dialog", { name: "The end" });
+  const duel = fin.getByTestId("duel");
+  await expect(async () => {
+    await page.keyboard.press("Enter");
+    await expect(duel).toBeVisible({ timeout: 100 });
+  }).toPass();
+  await duel.getByRole("button", { name: "Next" }).click();
+  await expect(duel.getByRole("button", { name: "Head" })).toBeVisible();
+  await page.clock.fastForward(20_000);
+  await expect(duel).toContainText(en.verite.duel.apres.tard);
+  // Rechargee : le coup est parti, on ne le rejoue pas.
+  await page.reload();
+  await entrer(page);
+  await auTableau(page);
+  await page.getByRole("button", { name: "Read the report" }).click();
+  await expect(fin.getByRole("heading", { name: /^The Last Note/ })).toBeVisible();
 });
 
 test("toute l'enquete a l'ecran, de la lettre au rapport, avec un refus et une gorgee de cafe", async ({ page }) => {
@@ -150,10 +203,12 @@ test("toute l'enquete a l'ecran, de la lettre au rapport, avec un refus et une g
   await accuser(page, "Miles K.", ["D2", "X5", "X9"]);
 
   const fin = page.getByRole("dialog", { name: "The end" });
+  // Entree tourne toutes les pages ; devant l'arme, il faut viser : au clavier, 3, c'est la jambe.
   while (!(await fin.getByRole("button", { name: "The report" }).isVisible())) {
-    await page.keyboard.press("Enter");
+    await page.keyboard.press((await fin.locator('[data-temps="vise"]').count()) ? "3" : "Enter");
     await page.waitForTimeout(30);
   }
+  await expect(fin).toContainText(en.verite.fins.jambe.epilogue[0]);
   await fin.getByRole("button", { name: "The report" }).click();
   await expect(fin).toContainText("11 / 12");
 });
@@ -169,7 +224,11 @@ test("accuser la mauvaise personne : un dementi, et la fin ratee", async ({ page
   await avancer(page);
   await expect(fin.getByRole("button", { name: /^Clara Bell : At 10:53 I was on that stool/ })).toBeVisible();
   await avancer(page);
-  await expect(fin).toContainText("He looks at his hands.");
+  // Pas de duel : un innocent ne degaine pas. Il va en prison, et l'epilogue le dit.
+  await expect(fin.getByTestId("cinema")).toContainText(en.verite.fins.clara.plans[0][2]);
+  await expect(fin.getByTestId("duel")).toHaveCount(0);
+  await fin.getByRole("button", { name: "Skip" }).click();
+  await expect(fin).toContainText("I sent an innocent woman to prison.");
   await fin.getByRole("button", { name: "The report" }).click();
   await expect(fin).toContainText("8 / 12");
   await expect(fin).toContainText("Wrong call");

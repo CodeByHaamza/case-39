@@ -1,15 +1,23 @@
-/* L'ecran de l'enquete : une barre, et un seul endroit a la fois. Le club, ou le tableau. */
+/* L'ecran de l'enquete : un seul endroit a la fois. Le bureau prend tout l'ecran ; le club et le tableau ont leur barre. */
 
 .ecran {
   --barre: 3.3rem;
-  --pied: 0px;
   position: relative;
   display: grid;
-  grid-template: "barre" var(--barre) "moment" minmax(0, 1fr) "pied" var(--pied) / minmax(0, 1fr);
+  grid-template: "barre" var(--barre) "moment" minmax(0, 1fr) / minmax(0, 1fr);
   height: 100vh;
   height: 100dvh;
   overflow: clip;
   background: #0c0b10;
+}
+
+/* Chez l'inspecteur, rien ne depasse : pas de barre. */
+.cabinet {
+  position: absolute;
+  z-index: 5;
+  inset: 0;
+  overflow: hidden auto;
+  background: #0b0a0c;
 }
 
 /* Les deux endroits sont l'un sur l'autre : on tourne la tete, et l'autre est la. */
@@ -86,7 +94,7 @@
 /* Ce qui vient de se passer, sur une bande de papier. Elle s'efface : tout ce qu'elle dit est aussi ailleurs. */
 .annonce {
   position: absolute;
-  z-index: 3;
+  z-index: 6;
   top: calc(var(--barre) + 0.7rem);
   left: 50%;
   width: max-content;
@@ -149,8 +157,7 @@
 
 @media (max-width: 800px) and (min-height: 481px) {
   .ecran {
-    --barre: 3rem;
-    --pied: 3.2rem;
+    --barre: 3.3rem;
   }
 
   .tablette {
@@ -166,7 +173,7 @@
 /* Un telephone couche : chaque ligne compte. */
 @media (max-height: 480px) {
   .ecran {
-    --barre: 2.75rem;
+    --barre: 3rem;
   }
 
   .tablette {

@@ -19,6 +19,7 @@ const CLES = {
   carnet: "case39-carnet",
   nuit: "case39-nuit",
   reglages: "case39-reglages",
+  ouverture: "case39-ouverture",
 };
 
 function lire<T>(cle: string, defaut: T): T {
@@ -64,6 +65,9 @@ export const memoire = {
   garderNuit: (g: Grille) => garder(CLES.nuit, g),
   reglages: () => lire<unknown>(CLES.reglages, null),
   garderReglages: (r: unknown) => garder(CLES.reglages, r),
+  /** Il a deja vu le film du debut : on ne le lui repasse pas. */
+  ouverture: () => lire<boolean>(CLES.ouverture, false),
+  garderOuverture: () => garder(CLES.ouverture, true),
   /** Efface la partie. La langue et les reglages restent : ils sont au joueur, pas a l'enquete. */
   effacer: () => {
     for (const cle of [CLES.sauvegarde, CLES.positions, CLES.notes, CLES.attente, CLES.dits, CLES.carnet, CLES.nuit]) {

@@ -3,8 +3,13 @@ import { DEFAUT, msParLettre, propre } from "../src/ecran/reglages";
 
 describe("les reglages", () => {
   it("gardent ce qui est valable, et remplacent le reste", () => {
-    expect(propre({ vitesse: 0.2, pluie: 0.8, mouvements: false })).toEqual({ vitesse: 0.2, pluie: 0.8, mouvements: false });
-    expect(propre({ vitesse: 7, pluie: -1, mouvements: "oui" })).toEqual({ vitesse: 1, pluie: 0, mouvements: null });
+    expect(propre({ vitesse: 0.2, pluie: 0.8, sons: 0.1, mouvements: false })).toEqual({
+      vitesse: 0.2,
+      pluie: 0.8,
+      sons: 0.1,
+      mouvements: false,
+    });
+    expect(propre({ vitesse: 7, pluie: -1, sons: 3, mouvements: "oui" })).toEqual({ vitesse: 1, pluie: 0, sons: 1, mouvements: null });
     for (const x of [null, undefined, "x", [], { vitesse: "vite", pluie: NaN }]) expect(propre(x)).toEqual(DEFAUT);
   });
 

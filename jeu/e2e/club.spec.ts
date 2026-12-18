@@ -25,7 +25,7 @@ test("on trouve un suspect la ou il se tient, on lui parle, et on reste dans la 
   await expect(salle.getByRole("button", { name: "Talk to Sam", exact: true })).toBeVisible();
   for (const nom of ["Clara Bell", "Miles K."])
     await expect(salle.getByRole("button", { name: `Talk to ${nom} (has something to say)` })).toBeAttached();
-  await salle.getByRole("button", { name: "Leave" }).click();
+  await salle.getByRole("button", { name: "Exit" }).click();
   await auTableau(page);
   for (const id of ["T1", "T2"]) await expect(pile(page).getByRole("button", { name: titre(en, id) })).toBeVisible();
 });
@@ -216,8 +216,8 @@ test("la regie tarde a repondre : si l'on est parti ailleurs, elle ne s'ouvre pa
 });
 
 for (const [langue, sortir, loupe] of [
-  ["en", "Leave", "Magnifier"],
-  ["fr", "Partir", "Loupe"],
+  ["en", "Exit", "Magnifier"],
+  ["fr", "Sortie", "Loupe"],
 ])
   test(`sur un petit telephone couche, la sortie et la loupe sont a l'ecran (${langue})`, async ({ page }) => {
     await page.setViewportSize({ width: 667, height: 375 });
@@ -253,6 +253,6 @@ test.describe("sur un telephone", () => {
     await ranger(page);
     await expect(salle).toContainText("1 / 7 found");
     // Tout tient dans l'ecran, sans defiler.
-    await expect(salle.getByRole("button", { name: "Leave" })).toBeInViewport({ ratio: 1 });
+    await expect(salle.getByRole("button", { name: "Exit" })).toBeInViewport({ ratio: 1 });
   });
 });

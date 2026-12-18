@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { DECORS, HAUTEUR, type Decor, type Mots, type Point } from "../src/ecran/decors";
+import { CABINET, DECORS, HAUTEUR, type Decor, type Mots, type Point } from "../src/ecran/decors";
 import { auSol, avancer, deDos, echelle, parcouru, PAS, pasDe } from "../src/ecran/marche";
 import { TEXTES } from "../src/ecran/textes";
 import { dans } from "../src/ecran/zones";
@@ -115,9 +115,15 @@ describe("sa silhouette", () => {
 });
 
 /** Les lieux ouverts, dans le code du navigateur ; les lieux fermes, que le serveur garde. */
-const TOUS: Record<string, Decor> = { ...DECORS, ...DECORS_FERMES };
+const LIEUX: Record<string, Decor> = { ...DECORS, ...DECORS_FERMES };
+/** Et le bureau de l'inspecteur, ou l'affaire ne cache rien. */
+const TOUS: Record<string, Decor> = { ...LIEUX, cabinet: CABINET };
 const mots = (langue: (typeof LANGUES)[number], id: string): Mots =>
-  id in DECORS ? TEXTES[langue].promenade.lieux[id as keyof typeof DECORS] : chargerAffaire(langue).lieux.find((l) => l.id === id)!.decor!;
+  id === "cabinet"
+    ? { ...TEXTES[langue].cabinet, vide: "Rien a trouver ici." }
+    : id in DECORS
+      ? TEXTES[langue].promenade.lieux[id as keyof typeof DECORS]
+      : chargerAffaire(langue).lieux.find((l) => l.id === id)!.decor!;
 
 /** La taille d'un webp sans perte : 14 bits chacune, apres la signature. */
 function taille(url: string | URL): [number, number] {
@@ -148,18 +154,19 @@ describe("les decors", () => {
 
 describe.each(Object.entries(TOUS))("le decor de %s", (id, d) => {
   it.each(LANGUES)("montre chaque objet du lieu, une seule fois (%s)", (langue) => {
-    const { contient } = chargerAffaire(langue).lieux.find((l) => l.id === id)!;
+    const contient = chargerAffaire(langue).lieux.find((l) => l.id === id)?.contient ?? [];
     const rangs = d.objets.flatMap((o) => o.rang ?? []);
     expect(rangs.sort()).toEqual([...contient.keys()]);
   });
 
   it.each(LANGUES)("a un nom pour chaque objet, et une remarque pour ceux qui ne sont pas des indices (%s)", (langue) => {
     const { objets, remarques, vide } = mots(langue, id);
+    const gestes = id === "cabinet" ? Object.keys(TEXTES[langue].cabinet.gestes) : [];
     const choses = d.objets.filter((o) => !o.qui);
     expect(Object.keys(objets).sort()).toEqual(choses.map((o) => o.cle).sort());
     expect(Object.keys(remarques).sort()).toEqual(
       choses
-        .filter((o) => o.rang === undefined)
+        .filter((o) => o.rang === undefined && !gestes.includes(o.cle))
         .map((o) => o.cle)
         .sort(),
     );
@@ -185,6 +192,11 @@ describe.each(Object.entries(TOUS))("le decor de %s", (id, d) => {
       const milieu = o.zone[0] + o.zone[2] / 2;
       expect(Math.sign(milieu - o.pied[0]), `${o.cle} : il lui tourne le dos`).toBe(o.sens);
     }
+  });
+
+  it("a sa sortie a gauche : rien n'est plus pres du bord", () => {
+    expect(auSol(d, d.sortie)).toEqual(d.sortie);
+    for (const o of d.objets) expect(o.pied[0], o.cle).toBeGreaterThanOrEqual(d.sortie[0]);
   });
 
   it("le fait entrer de face, sans cacher un indice des son arrivee", () => {
@@ -231,7 +243,7 @@ describe.each(Object.entries(TOUS))("le decor de %s", (id, d) => {
   });
 
   it("a une image a sa taille, et la meme pour ce qui passe devant", () => {
-    const dossier = id in DECORS ? "../public" : "../documents";
+    const dossier = id in DECORS_FERMES ? "../documents" : "../public";
     for (const image of [d.image, ...(d.devant ? [d.devant.image] : [])])
       expect(taille(new URL(dossier + image, import.meta.url)), image).toEqual([d.largeur, HAUTEUR]);
     for (const {

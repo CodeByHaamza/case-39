@@ -27,6 +27,7 @@ export function messageRetour(r: Retour, v: VuePartie, t: Textes): string {
       if (r.quoi === "deja") return dejaProuve(r.fil, v, t);
       return r.quoi === "accord" ? t.accord : t.memeLien;
     case "accusation":
+    case "duel":
       return t.affaireClose;
     case "cafe":
       return r.froid ? t.froid : `${t.gorgee} ${v.cafe.indices.at(-1) ?? ""}`.trim();

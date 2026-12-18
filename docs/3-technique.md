@@ -1,46 +1,102 @@
 # La technique
 
-Rien n'est codé. Ceci est le plan, à partir du GDD et de ce que l'affaire écrite a appris. Les requêtes n'ont pas été lancées sur un vrai Neo4j.
+Comment le jeu est fait, et pourquoi. Pour le lancer, le configurer ou le publier : [l'infra](7-infra.md).
 
 ## L'ensemble
 
 | Morceau | Choix | Pourquoi |
 |---|---|---|
-| Écran | Next.js, React, `@xyflow/react` | le tableau en liège est un graphe à l'écran |
-| Son | Web Audio API | les voix, et le solo qui descend à 23 h 05 |
-| API | NestJS, `neo4j-driver` | elle seule connaît la solution |
-| Base | Neo4j, dans Docker | les contradictions sont des chemins |
-| Lancer | `docker compose` et un `Makefile` | `make up`, `make test`, `make reset` |
-| CI | GitHub Actions | une affaire sans solution ne part pas en ligne |
+| L'affaire | un fichier JSON par langue, dans `affaire/` | l'affaire 2 ne doit demander aucun code |
+| Les règles | TypeScript pur, dans `jeu/src/moteur/` | pas d'écran ni de réseau dedans : tout se teste en quelques secondes |
+| Le serveur | trois routes Next.js, dans `jeu/src/serveur/` et `jeu/src/app/api/` | lui seul lit l'affaire, donc la solution |
+| L'écran | React et `@xyflow/react`, dans `jeu/src/ecran/` | le tableau en liège est un graphe à l'écran |
+| La partie | une sauvegarde signée, gardée par le navigateur | pas de base de données, pas de compte |
+| Le son | Web Audio API | la pluie est calculée, il n'y a aucun fichier |
+| Lancer | Docker, `docker compose` et un `Makefile` | `make up`, `make check`, `make reset` |
 
-## Le graphe
+## Une action, du clic au tableau
 
-Une contradiction n'est pas écrite à la main. On range **qui dit être où, et quand**, et **ce qui est prouvé**. Le graphe trouve le reste.
+1. L'écran envoie `{ langue, sauvegarde, action }` à `/api/partie`. Une action, c'est fouiller, interroger, proposer, boire ou accuser.
+2. Le serveur vérifie la signature de la sauvegarde, puis **rejoue toutes les actions** depuis le début avec le moteur.
+3. Il joue la nouvelle action, signe la nouvelle sauvegarde, et calcule **la vue** : ce que ce joueur a le droit de voir, rien d'autre.
+4. L'écran affiche la vue. Il ne sait rien de plus.
+
+| Route | Ce qu'elle fait |
+|---|---|
+| `POST /api/partie` | ouvre, reprend ou joue une partie |
+| `POST /api/document` | rend l'image d'un document, si le joueur le tient |
+| `GET /api/sante` | 200 si l'affaire se lit et si le secret est là, 503 sinon |
+
+## La sauvegarde
+
+```
+v1.<les actions, en base64url>.<signature HMAC-SHA256>
+```
+
+- Le joueur peut la lire : il n'y a que ses propres gestes. Il ne peut pas la modifier sans le secret du serveur.
+- Elle porte **l'empreinte** de l'affaire (lieux, cartes, liens). Si l'affaire change, le serveur le voit, le dit au joueur et ouvre une partie neuve. Corriger une faute de texte ne casse aucune partie.
+- Ce que le joueur **écrit** (ses phrases, son carnet, la grille de la nuit) reste dans son navigateur et ne part jamais au serveur.
+
+## Ce qu'il ne faut pas rater
+
+1. **Le navigateur ne reçoit jamais ce qui n'est pas trouvé.** Ni carte, ni lien, ni ce que cache un suspect, ni la scène de la fin avant l'accusation. Sinon, F12 donne la solution. Un test cherche ces textes dans la vue de toutes les parties possibles.
+2. **Un trio refusé ne dit pas quel fil est faux**, ni combien.
+3. **Une affaire est un fichier**, séparé du moteur.
+4. **On n'accuse qu'une fois.** Après, le serveur refuse toute autre action.
+
+## Les fichiers de l'écran
+
+`Enquete.tsx` tient l'ensemble, et `usePartie.ts` parle au serveur. Le reste va par écran :
+
+| Écran | Fichiers |
+|---|---|
+| Le bureau et les réglages | `Bureau`, `Cigarettes`, `reglages`, `pluie` |
+| L'enquête | `Panneau`, `Club`, `Tableau`, `Lecture`, `ChoixFil` |
+| Le face-à-face | `Dialogue`, `Boite`, `Portrait`, `useRepliques`, `replique` |
+| Les papiers du joueur | `Carnet`, `Nuit`, `grille`, `memoire` |
+| La fin | `Defi`, `Accusation`, `Finale`, `VisageNoeud` |
+
+Tous les mots de l'écran sont dans `textes.ts`. Le français doit avoir exactement les mêmes clés que l'anglais : le compilateur le vérifie.
+
+## Les tests
+
+| Quoi | Où | Ce que ça garantit |
+|---|---|---|
+| L'affaire | `atelier/verifier.py` | elle se résout dans tous les ordres, avec un seul coupable, dans les deux langues |
+| Les règles | `jeu/tests/` | le moteur et le vérificateur disent la même chose, dans toutes les parties possibles |
+| Les fuites | `jeu/tests/vue.test.ts`, `secrets.ts` | rien de pas trouvé ne sort du serveur |
+| Le jeu entier | `jeu/e2e/` | une vraie partie, dans un vrai navigateur, à la souris, au clavier et au doigt |
+
+C'est la meilleure chose à raconter en entretien : **une affaire qui ne se résout pas ne part pas en ligne.**
+
+## Les limites connues
+
+- **Une vieille sauvegarde peut se rejouer.** Un joueur qui en garde une copie peut accuser deux fois. Sans base de données, on ne peut pas l'empêcher. Il ne triche que contre lui-même.
+- **Une sauvegarde est limitée à 200 000 caractères.** Il faudrait environ mille trios refusés pour y arriver.
+- **Changer de navigateur, c'est recommencer.** Il n'y a pas de compte.
+
+## Et Neo4j ?
+
+Le plan d'origine mettait les parties dans Neo4j, derrière une API NestJS. **Ma recommandation est de ne pas le faire pour les parties**, et c'est à toi de trancher.
+
+| | Les parties dans Neo4j | Les sauvegardes signées (aujourd'hui) |
+|---|---|---|
+| Ce qu'il faut faire tourner | deux services et une base à sauvegarder | un seul conteneur, sans état |
+| Plusieurs serveurs | une base partagée | rien à faire |
+| Reprendre sur un autre appareil | oui, avec un compte | non |
+| Empêcher d'accuser deux fois | oui | non |
+
+NestJS n'apporterait rien ici : les trois routes tiennent dans Next.
+
+Là où Neo4j a du sens, c'est **pour l'affaire elle-même** : ranger qui dit être où et quand, et laisser le graphe trouver les contradictions. Ce serait un outil d'atelier, à côté de `verifier.py`, et une belle démonstration pour le portfolio. Le jeu n'en dépendrait pas.
 
 ```
 (:Personne)-[:DIT_ETRE {debut, fin}]->(:Lieu)        ce qu'on raconte
 (:Piece)-[:SITUE {debut, fin}]->(:Lieu)              ce qu'on prouve
 (:Piece)-[:CONCERNE]->(:Personne)
-(:Piece)-[:SE_TROUVE]->(:Lieu)                       où on la ramasse
-(:Lien)-[:OUVRE]->(:Piece | :Lieu)                   la carte X, la régie
-
-(:Partie)-[:A_TROUVE {quand}]->(:Piece)              une partie par joueur
-(:Partie)-[:A_VALIDE]->(:Lien)
 ```
 
-Les heures en minutes depuis minuit : 22 h 53 devient 1373. Une affaire qui passe minuit ne casse rien, on continue après 1440.
-
-Qui n'était pas là où il le dit :
-
-```cypher
-MATCH (:Partie {id: $partie})-[:A_TROUVE]->(i:Piece)-[:CONCERNE]->(p:Personne),
-      (p)-[dit:DIT_ETRE]->(l1:Lieu),
-      (i)-[vu:SITUE]->(l2:Lieu)
-WHERE l1 <> l2 AND dit.debut < vu.fin AND vu.debut < dit.fin
-RETURN p.nom, i.id, l1.nom, l2.nom
-```
-
-Qui n'a pas d'alibi pendant les six changements de disque :
+Qui n'a pas d'alibi pendant les six changements de disque (requête jamais lancée sur un vrai Neo4j) :
 
 ```cypher
 MATCH (p:Personne {role: 'suspect'})
@@ -52,26 +108,4 @@ WHERE NOT EXISTS {
 RETURN p.nom
 ```
 
-La deuxième doit rendre un seul nom. Sinon l'affaire est ratée.
-
 **Tous les liens ne sont pas des lieux.** Sur les neuf, quatre comparent des lieux (2, 3, 7, 8) : le graphe peut les trouver. Les cinq autres comparent des heures (1, 4, 5) ou des objets (6, 9), et restent écrits dans l'affaire. Autant le savoir avant de promettre que le graphe trouve tout.
-
-## Ce qu'il ne faut pas rater
-
-1. **Le navigateur ne reçoit jamais une pièce pas encore trouvée.** Sinon F12 donne la solution.
-2. **Une partie par joueur.** Dans le GDD, `discovered` est sur l'indice : deux joueurs partageraient la même enquête.
-3. **Une affaire est un fichier**, séparé du moteur. L'affaire 2 ne doit demander aucun code.
-4. **Le refus d'un trio ne dit pas quel fil est faux**, ni combien.
-5. **Jamais de requête construite avec du texte de joueur.** Que des paramètres `$`.
-
-## Le test qui existe déjà
-
-[atelier/verifier.py](../atelier/verifier.py) lit l'affaire et vérifie que :
-
-- chaque pièce citée existe, et se trouve quelque part ;
-- quel que soit l'ordre des trios, on arrive au bout (59 chemins suivis) ;
-- une même paire ne sert pas à deux liens ;
-- un seul suspect n'a pas d'alibi pendant le faux solo ;
-- ce que les joueurs ont au départ ne donne pas la solution, en anglais comme en français.
-
-C'est lui qu'il faudra mettre dans la CI. C'est aussi la meilleure chose à raconter en entretien.

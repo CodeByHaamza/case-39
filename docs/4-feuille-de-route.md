@@ -2,14 +2,16 @@
 
 Case 39 est un projet perso : il avance sur le temps libre, sans date. Une étape ne commence que si la précédente a donné envie. Le test sur papier est abandonné (17 décembre 2026) : l'affaire sera testée à l'écran, à la fin de l'étape 1.
 
-| Étape | Ce qu'on obtient |
-| --- | --- |
-| 0. Le papier | L'affaire écrite, vérifiée, et un kit à imprimer |
-| 1. Le prototype | L'affaire jouable à l'écran : les zones, les suspects, le tableau en liège |
-| 2. Le serveur | Neo4j, l'API et Docker : le jeu tourne avec une seule commande |
-| 3. Le club | Le vrai jeu : le bureau, les lieux en pixel, les dialogues |
-| 4. La finition | Le son, la fin, les clins d'œil, l'accessibilité |
-| 5. La mise en ligne | Le jeu en ligne, surveillé, puis dans le portfolio |
+**Au 18 décembre 2026**, l'affaire se joue en entier. Ce qui manque demande de vrais joueurs, des dessins, du son, ou ta décision.
+
+| Étape | Ce qu'on obtient | Où on en est |
+| --- | --- | --- |
+| 0. Le papier | L'affaire écrite, vérifiée, et un kit à imprimer | fait |
+| 1. Le prototype | L'affaire jouable à l'écran : les zones, les suspects, le tableau en liège | codé, **pas encore testé par quelqu'un** |
+| 2. Le serveur | Le jeu tourne avec une seule commande | fait sans Neo4j : à toi de trancher |
+| 3. Le club | Le vrai jeu : le bureau, les lieux en pixel, les dialogues | il manque les lieux en pixel, la loupe et Perrin |
+| 4. La finition | Le son, la fin, les clins d'œil, l'accessibilité | il manque la musique, les voix et le tourne-disque |
+| 5. La mise en ligne | Le jeu en ligne, surveillé, puis dans le portfolio | pas commencé, c'est voulu |
 
 ## 0. Le papier
 
@@ -40,76 +42,79 @@ Quatre lots, et chacun finit par quelque chose à voir ou à tester.
 
 ### Lot 2 : le tableau, sans décor
 
-- [ ] Le serveur garde l'affaire : le navigateur ne reçoit une carte qu'une fois trouvée
-- [ ] Une partie par navigateur, et une sauvegarde signée pour reprendre le lendemain
-- [ ] Les lieux et les suspects en simples boutons : fouiller fait tomber les cartes dans la pile
-- [ ] Punaiser et déplacer les cartes, tirer un fil rouge entre deux (React Flow)
-- [ ] Donner la raison (l'heure, le lieu ou l'objet) en voyant ce que dira l'inspecteur, et une phrase
-- [ ] Proposer par trois : « all three hold » ou « it doesn't hold », sans dire lequel cloche
-- [ ] Un trio juste donne ses cartes rouges, et ce qu'elles ouvrent
-- [ ] Le choix de la langue, anglais ou français
+- [x] Le serveur garde l'affaire : le navigateur ne reçoit une carte qu'une fois trouvée
+- [x] Une partie par navigateur, et une sauvegarde signée pour reprendre le lendemain
+- [x] Les lieux et les suspects en simples boutons : fouiller fait tomber les cartes dans la pile
+- [x] Punaiser et déplacer les cartes, tirer un fil rouge entre deux (React Flow)
+- [x] Donner la raison (l'heure, le lieu ou l'objet) en voyant ce que dira l'inspecteur, et une phrase
+- [x] Proposer par trois : « all three hold » ou « it doesn't hold », sans dire lequel cloche
+- [x] Un trio juste donne ses cartes rouges, et ce qu'elles ouvrent
+- [x] Le choix de la langue, anglais ou français
 - [ ] **Premier test** : une personne joue, on la regarde sans rien dire
+
 
 ### Lot 3 : le club
 
-- [ ] La carte du club de la maquette, avec ses cinq lieux cliquables
-- [ ] La régie reste fermée jusqu'à la carte X4
-- [ ] Interroger un suspect : ses déclarations deviennent des cartes
-- [ ] Ses questions, avec sa voix, ses quatre visages et ses répliques
-- [ ] Sa quatrième humeur quand on touche à ce qu'il cache, et la phrase de Clara sur les masques avant le premier indice
-- [ ] Miles aimable jusqu'au bout : rien dans son jeu ne doit le désigner
+- [x] La carte du club de la maquette, avec ses cinq lieux cliquables
+- [x] La régie reste fermée jusqu'à la carte X4
+- [x] Interroger un suspect : ses déclarations deviennent des cartes
+- [x] Ses questions, avec sa voix, ses quatre visages et ses répliques
+- [x] Sa quatrième humeur quand on touche à ce qu'il cache, et la phrase de Clara sur les masques avant le premier indice
+- [x] Miles aimable jusqu'au bout : rien dans son jeu ne doit le désigner
 
 ### Lot 4 : la fin
 
-- [ ] Le café à l'écran : trois tasses, puis « It's cold. Like you. »
-- [ ] Le défi au lecteur : quand tout est sur le tableau, l'inspecteur le dit
-- [ ] La fin en scène : on choisit qui confronter, on pose ses pièces une par une, il craque ; la fin ratée si on s'est trompé
-- [ ] La note sur 12 et le grade
+- [x] Le café à l'écran : trois tasses, puis « It's cold. Like you. »
+- [x] Le défi au lecteur : quand tout est sur le tableau, l'inspecteur le dit
+- [x] La fin en scène : on choisit qui confronter, on pose ses pièces une par une, il craque ; la fin ratée si on s'est trompé
+- [x] La note sur 12 et le grade
 - [ ] **Deuxième test**, avec deux personnes : noter où chacune bloque, et ce qui la fait accuser quelqu'un
-- [ ] Corriger `affaire/the-last-note.json`, relancer `verifier.py` et `fabriquer.py`
+- [ ] Après les tests, corriger `affaire/the-last-note.json`, relancer `verifier.py` et `fabriquer.py`
+
 
 **Fini quand** deux personnes l'ont finie à l'écran sans aide, et que tirer un fil fait plaisir même sans histoire autour.
 
 ## 2. Le serveur pour de vrai
 
-- [ ] `docker compose` avec l'écran, l'API (NestJS) et Neo4j, et un `Makefile` : `make up`, `make test`, `make reset`
-- [ ] L'affaire chargée dans le graphe au démarrage, depuis le même JSON
-- [ ] Les parties dans Neo4j, une par joueur, plus en mémoire
-- [ ] Les deux requêtes de [la technique](3-technique.md) : qui ment sur un lieu, qui n'a pas d'alibi
-- [ ] Des requêtes avec des paramètres seulement, jamais du texte de joueur collé dedans
-- [ ] Des tests avec un vrai Neo4j dans la CI, et un test qui vérifie que F12 ne montre rien
+- [x] `docker compose` et un `Makefile` : `make up`, `make check`, `make reset`
+- [x] Les parties gardées dans le navigateur, signées par le serveur : ni base, ni compte
+- [x] Un test qui vérifie que F12 ne montre rien, et un test de bout en bout contre le conteneur
+- [x] La CI qui construit l'image, la teste, cherche ses failles et la publie en privé
+- [ ] **À trancher : Neo4j.** Je recommande de garder les sauvegardes signées, et de n'utiliser Neo4j que pour ranger l'affaire et chercher ses contradictions. Les raisons sont dans [la technique](3-technique.md#et-neo4j-).
 
-**Fini quand** `make up` sur une machine neuve suffit pour jouer.
+**Fini quand** `make up` sur une machine neuve suffit pour jouer. Il faut Docker et un secret dans `.env` : [l'infra](7-infra.md).
 
 ## 3. Le club
 
-- [ ] Le bureau de l'inspecteur en écran d'accueil et de pause, avec la photo où l'on plonge
-- [ ] Les cinq lieux en pixel, où l'on marche, avec la pluie
-- [ ] La loupe : rester appuyé assombrit la pièce et fait briller ce qui compte (un bouton sur téléphone)
-- [ ] Les questions qui n'apparaissent qu'avec la bonne pièce en main
-- [ ] Le carnet de liens et la soirée minute par minute, dans le jeu
-- [ ] Les réglages en cigarettes
-- [ ] L'agent Perrin dessiné dans le même trait que les autres
-- [ ] Jouable au téléphone comme à l'ordinateur
+- [x] Le bureau de l'inspecteur en écran d'accueil et de pause, avec le dossier où l'on plonge
+- [ ] Les cinq lieux en pixel, où l'on marche, avec la pluie (**il faut les dessiner** ; seule la ruelle existe)
+- [ ] La loupe : rester appuyé assombrit la pièce et fait briller ce qui compte, avec un bouton sur téléphone (après les lieux)
+- [x] Les questions qui n'apparaissent qu'avec la bonne pièce en main
+- [x] Le carnet de liens et la soirée minute par minute, dans le jeu
+- [x] Les réglages en cigarettes
+- [ ] L'agent Perrin dessiné dans le même trait que les autres (**il faut le dessiner**)
+- [x] Jouable au téléphone comme à l'ordinateur
 
 **Fini quand** on joue toute l'affaire sans jamais tomber sur un écran qui ressemble à un site web.
 
 ## 4. La finition
 
 - [x] Les quatre humeurs par portrait
-- [ ] Le dark jazz, la pluie, une note par lettre, une voix par personnage
-- [ ] Le tourne-disque : réécouter le solo et entendre soi-même la seconde qui descend à 11:05
-- [ ] Le trait rouge de la fin, de la victime au coupable
-- [ ] Les clins d'œil : le Rubik's Cube, le masque, `MATCH (n) RETURN n`, les cinq clics
-- [ ] L'accessibilité : un fil validé plus épais pour les daltoniens, les mouvements réduits, le clavier
+- [x] La pluie : calculée par le navigateur, muette tant qu'on ne l'allume pas dans les réglages
+- [ ] Le dark jazz, une note par lettre, une voix par personnage (**il faut du son**)
+- [ ] Le tourne-disque : réécouter le solo et entendre soi-même la seconde qui descend à 11:05 (**il faut le solo**)
+- [x] Le trait rouge de la fin, de la victime au coupable
+- [x] Trois clins d'œil : le masque de Clara, `MATCH (n) RETURN n` dans le carnet, les cinq clics sur la lampe du bureau
+- [ ] Le Rubik's Cube (**il faut le dessiner** sur le bureau)
+- [x] L'accessibilité : un fil validé plus épais et plein, les mouvements réduits, tout au clavier
 - [ ] Faire relire l'anglais par quelqu'un dont c'est la langue
 
 ## 5. La mise en ligne
 
 - [ ] Revérifier le nom : « Case 39 » est aussi un film d'horreur de 2009
 - [ ] Vérifier les droits de tout : les polices sont libres, la musique est à composer ou à choisir libre
-- [ ] Le dépôt sur GitHub, privé d'abord, avec la CI qui refuse une affaire sans solution
-- [ ] Le déploiement automatique : les images Docker, un hébergement à choisir
+- [x] Le dépôt sur GitHub, privé d'abord, avec la CI qui refuse une affaire sans solution
+- [ ] Le déploiement automatique : l'image Docker est prête et publiée en privé, l'hébergement reste à choisir
 - [ ] Une supervision simple : le jeu répond, les erreurs remontent
 - [ ] Faire jouer des inconnus et lire leurs retours
 - [ ] Le jeu dans le portfolio, **une fois fini** et pas avant, sans dévoiler le coupable
@@ -117,9 +122,9 @@ Quatre lots, et chacun finit par quelque chose à voir ou à tester.
 ## Ce que ça raconte en entretien DevOps
 
 - Une CI avec un vrai test métier : une affaire qui ne se résout pas ne part pas en ligne.
-- Tout le jeu monte avec `docker compose`, et se déploie tout seul.
-- Un graphe Neo4j qui trouve les contradictions, et un serveur qui ne laisse rien fuiter.
-- Un service supervisé, avec de vrais joueurs dessus.
+- Tout le jeu monte avec `docker compose`, et l'image publiée sort des mêmes couches que celle que la CI a testée.
+- Un serveur sans état qui ne laisse rien fuiter, et un test qui le prouve sur toutes les parties possibles.
+- Plus tard : un graphe Neo4j qui trouve les contradictions, et un service supervisé avec de vrais joueurs.
 
 ## Ce qui t'attend à décider
 
@@ -128,6 +133,8 @@ Quatre lots, et chacun finit par quelque chose à voir ou à tester.
 - [x] La fin : une scène face au suspect qu'on choisit, plus un formulaire (17 décembre 2026)
 - [x] Les liens 1, 2 et 3 n'ont qu'une pièce : on attend le premier test avant d'en ajouter (17 décembre 2026)
 - [ ] Le vrai nom de Clara, Klara Belinski : à garder ?
+- [ ] Neo4j : pour l'affaire seulement, pour les parties aussi, ou pas du tout
+- [ ] Qui dessine les lieux et Perrin : en code, comme les visages, ou avec un outil payant
 - [ ] L'hébergement, et la musique
 
 ## Plus tard

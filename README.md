@@ -2,13 +2,23 @@
 
 Un jeu d'enquête en film noir. New York n'est pas loin, on est en 1934, il pleut, et cent vingt personnes ont entendu jouer un mort.
 
-**Où on en est, le 17 décembre 2026 :** l'affaire 1 est écrite, traduite en anglais, et s'imprime. Le test sur table est abandonné : elle sera testée à l'écran, avec le prototype de l'étape 1. Le jeu s'appelle **Case 39** (avant : « Dossier 34 ») et il est **en anglais**, pour que tout le monde puisse y jouer. Les documents pour toi restent en français.
-
-**Le moteur du jeu est écrit** (étape 1, lot 1) : les règles, sans écran, en anglais et en français. Voir [Le jeu](#le-jeu).
+**Où on en est, le 18 décembre 2026 :** l'affaire 1 se joue en entier à l'écran, du coup de téléphone au rapport final, en anglais et en français, sur ordinateur et sur téléphone. Seuls les tests automatiques l'ont finie pour l'instant : il manque de vrais joueurs. Le jeu n'est pas en ligne.
 
 **Le style est choisi, et les six personnages sont validés.** [style/index.html](style/index.html) est une maquette qui se joue : le bureau en écran d'accueil et de pause, la ruelle, un dialogue, la carte du club, les réglages. Les cartes et les fiches à imprimer ont les mêmes visages que la maquette.
 
-## Jouer ce soir
+## Jouer
+
+```sh
+cd jeu
+npm install
+npm run dev       # puis ouvre http://localhost:3000
+```
+
+Il faut Node 24. Le jeu suit la langue du navigateur, et se change dans les réglages. La partie se garde toute seule dans le navigateur.
+
+Pour le lancer avec Docker, comme en production : [l'infra](docs/7-infra.md).
+
+## Jouer sur papier
 
 Tout est dans [imprimer/](imprimer/), en A4.
 
@@ -44,32 +54,37 @@ python style/sources/encre/export.py sprites   # seulement les petits en pixels
 
 Les décors viennent des autres fichiers de [style/sources/](style/sources/). La première page, avec les six styles proposés, est dans l'historique git (`d931b58`).
 
-## Le jeu
+## Le code
 
-Le code est dans [jeu/](jeu/) : Next.js et TypeScript. Pour l'instant, il n'y a que le moteur, dans [jeu/src/moteur/](jeu/src/moteur/) : fouiller, interroger, proposer trois fils, boire son café, et ce que le navigateur a le droit de voir. L'écran vient au lot 2.
+Le jeu est dans [jeu/](jeu/) : Next.js et TypeScript.
+
+| Dossier | Ce qu'il y a dedans |
+|---|---|
+| [affaire/](affaire/) | l'affaire, un fichier JSON par langue |
+| [atelier/](atelier/) | le vérificateur, et ce qui fabrique le kit papier et les documents |
+| [jeu/src/moteur/](jeu/src/moteur/) | les règles, sans écran |
+| [jeu/src/serveur/](jeu/src/serveur/) | ce qui lit l'affaire et signe les parties |
+| [jeu/src/ecran/](jeu/src/ecran/) | tout ce qu'on voit |
 
 ```sh
-cd jeu
-npm install
-npm test          # les règles, comparées à verifier.py, en anglais et en français
-npm run dev       # une page d'accueil, sur http://localhost:3000
+make check        # tout ce que vérifie la CI, avant de pousser
+make              # la liste des commandes
 ```
-
-Les tests ont besoin de Python : ils lancent [atelier/etats.py](atelier/etats.py) pour vérifier que le moteur et le vérificateur disent la même chose, dans toutes les parties possibles. La CI ([.github/workflows/ci.yml](.github/workflows/ci.yml)) fait la même chose, plus le lint et le build. Elle tournera dès que le dépôt sera sur GitHub.
 
 ## Les documents
 
 1. [Le concept](docs/1-concept.md) : ce que c'est, à quoi ça ressemble, comment on y joue.
 2. [L'affaire 1](docs/2-affaire-1.md) : toute l'enquête, avec la solution.
-3. [La technique](docs/3-technique.md) : Neo4j, l'API, ce qu'il ne faut pas rater.
+3. [La technique](docs/3-technique.md) : comment le jeu est fait, ce qu'il ne faut pas rater, et la question Neo4j.
 4. [La feuille de route](docs/4-feuille-de-route.md) : quoi faire, dans quel ordre, et quand.
 5. [Les idées](docs/5-idees.md) : ce qui est pris, ce qui attend ta décision, ce qui est écarté.
 6. [Les maîtres](docs/6-les-maitres.md) : ce que Christie, Chandler, Hitchcock ou Obra Dinn apprennent à l'affaire, avec les sources.
-7. [Le GDD d'origine](docs/original/GDD-fil-rouge.md), sans une virgule changée.
+7. [L'infra](docs/7-infra.md) : lancer, configurer, tester, publier l'image.
+8. [Le GDD d'origine](docs/original/GDD-fil-rouge.md), sans une virgule changée.
 
 ## Modifier l'affaire
 
-Tout part d'un seul fichier, [affaire/the-last-note.json](affaire/the-last-note.json). Les cartes, les livrets et la fiche de l'affaire en sont tirés. La version française d'origine est gardée dans [affaire/fr/](affaire/fr/la-derniere-note.json) : le vérificateur contrôle les deux, mais seule l'anglaise sert à imprimer.
+Tout part d'un seul fichier, [affaire/the-last-note.json](affaire/the-last-note.json). Les cartes, les livrets et la fiche de l'affaire en sont tirés. La version française d'origine est gardée dans [affaire/fr/](affaire/fr/la-derniere-note.json) : le jeu lit les deux et le vérificateur contrôle les deux, mais seule l'anglaise sert à imprimer.
 
 Dans la traduction, le club s'appelle **The Black Velvet** (l'enseigne « VELVET » de la ruelle), le journal **The Beacon**, le commissaire Hale devient **Captain Hale**, les heures sont sur douze (10:55, 11:20) et les dollars restent des dollars.
 
@@ -78,9 +93,10 @@ pip install playwright && playwright install chromium   # une seule fois
 python atelier/verifier.py     # l'affaire se résout-elle encore ?
 python atelier/fabriquer.py    # refait les PDF et docs/2-affaire-1.md
 python atelier/fabriquer.py cards   # seulement les cartes
+python atelier/documents_jeu.py     # refait les images des documents pour l'écran
 cd jeu && npm test               # le jeu suit-il toujours l'affaire ?
 ```
 
-Quelques documents ont leur texte dans [atelier/documents.py](atelier/documents.py) : le journal, la caisse, les lettres. Les lieux, les indices, le plan et la photo sont dans `decors.py`. Les visages viennent de la maquette, par [atelier/visages.py](atelier/visages.py) : ce sont les mêmes dessins, en vectoriel, donc nets à l'impression.
+Quelques documents ont leur texte dans [atelier/documents.py](atelier/documents.py), et en français dans [atelier/documents_fr.py](atelier/documents_fr.py) : le journal, la caisse, les lettres. Les lieux, les indices, le plan et la photo sont dans `decors.py`. Les visages viennent de la maquette, par [atelier/visages.py](atelier/visages.py) : ce sont les mêmes dessins, en vectoriel, donc nets à l'impression.
 
 Les polices sont libres (SIL Open Font License, et Apache pour Special Elite et Homemade Apple), elles viennent de Google Fonts. Anton sert aux noms en lettres découpées, comme dans les dialogues de la maquette.

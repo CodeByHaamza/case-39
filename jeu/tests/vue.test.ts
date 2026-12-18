@@ -92,6 +92,18 @@ describe("la vue en cours de partie", () => {
     expect(v.cartes.find((c) => c.id === "T9")).toMatchObject({ genre: "temoignage", titre: "A hundred and twenty people", qui: "salle" });
   });
 
+  it("dit combien d'objets un lieu ouvert contient, et lesquels on tient, sans nommer les autres", () => {
+    const ruelle = (p: Partie) => vue(a, p).lieux.find((l) => l.id === "ruelle")!;
+    const depart = nouvellePartie(a);
+    expect(ruelle(depart)).toMatchObject({ etat: "ouvert", objets: [null, null] });
+    const un = joue(a, depart, { type: "ramasser", lieu: "ruelle", rang: 1 });
+    expect(ruelle(un)).toMatchObject({ etat: "ouvert", objets: [null, "I8"] });
+    const deux = joue(a, un, { type: "ramasser", lieu: "ruelle", rang: 0 });
+    expect(ruelle(deux)).toMatchObject({ etat: "fouille", objets: ["I7", "I8"] });
+    // Une porte fermee ne dit meme pas combien.
+    expect(vue(a, depart).lieux.find((l) => l.id === "regie")!.objets).toEqual([]);
+  });
+
   it("marque les suspects deja interroges", () => {
     const suspect = a.personnages.find((x) => !x.victime)!.id;
     const avant = vue(a, nouvellePartie(a));
@@ -133,6 +145,17 @@ describe.each(LANGUES)("rien ne fuit, en %s", (langue) => {
 
   it("dans aucune des parties possibles", () => {
     parcourir(a, (p) => sansFuite(a, p));
+  });
+
+  it("ni entre deux objets ramasses, et jamais le numero d'une carte absente", () => {
+    let p = nouvellePartie(a);
+    for (const lieu of a.lieux.filter((l) => !l.ferme))
+      for (const rang of lieu.contient.keys()) {
+        p = joue(a, p, { type: "ramasser", lieu: lieu.id, rang });
+        sansFuite(a, p);
+        const json = JSON.stringify(vue(a, p).lieux);
+        for (const c of lieu.contient.slice(rang + 1)) expect(json).not.toContain(`"${c}"`);
+      }
   });
 
   it("ni avant, ni apres chaque gorgee", () => {

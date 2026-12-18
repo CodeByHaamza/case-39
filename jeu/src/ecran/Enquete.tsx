@@ -13,6 +13,7 @@ import { ChoixFil } from "./ChoixFil";
 import { Cigarettes } from "./Cigarettes";
 import commun from "./commun.module.css";
 import { Contexte, type ContexteTableau } from "./contexte";
+import { DECORS } from "./decors";
 import { Defi } from "./Defi";
 import { commencee, visagesFin } from "./depart";
 import { Dialogue } from "./Dialogue";
@@ -25,6 +26,7 @@ import { Nuit } from "./Nuit";
 import { Panneau } from "./Panneau";
 import { Pile } from "./Pile";
 import { usePluie } from "./pluie";
+import { Promenade } from "./Promenade";
 import { useReglages } from "./reglages";
 import { sujets } from "./replique";
 import { TEXTES } from "./textes";
@@ -51,6 +53,7 @@ export default function Enquete() {
       tableau.vider();
       setDits([]);
       setFace(null);
+      setPromenade(null);
       setLecture(null);
       setTrouvees([]);
       setBrouillon({});
@@ -64,6 +67,8 @@ export default function Enquete() {
   const [lecture, setLecture] = useState<string | null>(null);
   const [dits, setDits] = useState<string[]>([]);
   const [face, setFace] = useState<string | null>(null);
+  // Le lieu ou l'on marche.
+  const [promenade, setPromenade] = useState<string | null>(null);
   // Ce qu'on vient de trouver, montre piece par piece.
   const [trouvees, setTrouvees] = useState<string[]>([]);
   // Le jeu s'ouvre sur le bureau, et la pause y ramene.
@@ -125,9 +130,17 @@ export default function Enquete() {
     memoire.garderDits(suite);
   }
 
+  /** Entrer dans un lieu. Ceux qui n'ont pas encore de decor se fouillent d'un coup. */
   async function fouiller(lieu: string) {
+    if (DECORS[lieu]) return setPromenade(lieu);
     const r = await agir({ type: "fouiller", lieu });
     if (r?.retour?.type === "fouille") setTrouvees(r.retour.nouvelles);
+  }
+
+  async function ramasser(lieu: string, rang: number) {
+    const r = await agir({ type: "ramasser", lieu, rang });
+    if (r?.retour?.type === "fouille") setTrouvees(r.retour.nouvelles);
+    return r !== null;
   }
 
   async function proposer() {
@@ -168,6 +181,8 @@ export default function Enquete() {
   };
   const pile = vue.cartes.filter((c) => !tableau.surLeTableau(c.id));
   const enFace = face ? vue.personnages.find((p) => p.id === face) : undefined;
+  const ici = vue.lieux.find((l) => l.id === promenade);
+  const decor = ici && DECORS[ici.id];
   const lue = lecture ? cartes.get(lecture) : undefined;
 
   return (
@@ -234,6 +249,18 @@ export default function Enquete() {
             </button>
           </nav>
         </div>
+
+        {ici && decor && (
+          <Promenade
+            lieu={ici}
+            decor={decor}
+            t={t}
+            message={message}
+            onRamasser={(rang) => ramasser(ici.id, rang)}
+            onRelire={setLecture}
+            onFermer={() => setPromenade(null)}
+          />
+        )}
 
         {lue && (
           <Lecture

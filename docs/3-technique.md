@@ -16,7 +16,7 @@ Comment le jeu est fait, et pourquoi. Pour le lancer, le configurer ou le publie
 
 ## Une action, du clic au tableau
 
-1. L'écran envoie `{ langue, sauvegarde, action }` à `/api/partie`. Une action, c'est fouiller, interroger, proposer, boire ou accuser.
+1. L'écran envoie `{ langue, sauvegarde, action }` à `/api/partie`. Une action, c'est fouiller, ramasser, interroger, proposer, boire ou accuser.
 2. Le serveur vérifie la signature de la sauvegarde, puis **rejoue toutes les actions** depuis le début avec le moteur.
 3. Il joue la nouvelle action, signe la nouvelle sauvegarde, et calcule **la vue** : ce que ce joueur a le droit de voir, rien d'autre.
 4. L'écran affiche la vue. Il ne sait rien de plus.
@@ -51,11 +51,22 @@ v1.<les actions, en base64url>.<signature HMAC-SHA256>
 | Écran | Fichiers |
 |---|---|
 | Le bureau et les réglages | `Bureau`, `Cigarettes`, `reglages`, `pluie` |
+| Un lieu où l'on marche | `Promenade`, `useMarche`, `marche`, `dessin`, `decors` |
 | L'enquête | `Panneau`, `Club`, `Tableau`, `Pile`, `Lecture`, `ChoixFil` |
 | Une pièce trouvée | `Trouvaille`, `Fiche`, `Photo` |
 | Le face-à-face | `Dialogue`, `Boite`, `Portrait`, `useRepliques`, `replique` |
 | Les papiers du joueur | `Carnet`, `Nuit`, `grille`, `memoire` |
 | La fin | `Defi`, `Accusation`, `Finale`, `VisageNoeud` |
+
+### Marcher dans un lieu
+
+Un clic au sol, et l'inspecteur y va. Un clic sur un objet, et il va le voir. Un double clic, et il y est. Au clavier, les flèches le font marcher et Tab passe d'un objet à l'autre.
+
+- **`decors.ts` décrit le lieu**, en pixels de l'image (384 sur 216) : le sol, les objets, où s'arrêter devant chacun. Un lieu sans décor se fouille encore d'un coup, sur le plan. Un test vérifie que chaque objet de l'affaire est dans le décor, sur le sol, et assez grand pour un doigt.
+- **Le sol n'a pas de creux**, donc une ligne droite n'en sort jamais : il n'y a pas de chemin à calculer.
+- **La profondeur :** au fond, il est plus petit et avance moins vite à l'écran. `marche.ts` fait ce calcul.
+- **Ses pieds ne glissent pas :** l'image du pas dépend de la distance parcourue, pas de l'heure. La planche (`jeu/public/img/inspecteur.png`) sort de `python style/sources/encre/inspecteur.py`.
+- **Un objet est désigné par son rang dans le lieu**, jamais par sa carte : la vue dit « il y a deux choses ici, tu en tiens une », et rien sur l'autre.
 
 Le tableau (React Flow) se charge à part, pendant que le joueur est au bureau : la première page pèse 156 Ko de JavaScript compressé au lieu de 236.
 
@@ -68,7 +79,7 @@ Tous les mots de l'écran sont dans `textes.ts`. Le français doit avoir exactem
 | L'affaire | `atelier/verifier.py` | elle se résout dans tous les ordres, avec un seul coupable, dans les deux langues |
 | Les règles | `jeu/tests/` | le moteur et le vérificateur disent la même chose, dans toutes les parties possibles |
 | Les fuites | `jeu/tests/vue.test.ts`, `secrets.ts` | rien de pas trouvé ne sort du serveur |
-| L'allure | `jeu/e2e/images/` | neuf écrans n'ont pas bougé sans qu'on le veuille |
+| L'allure | `jeu/e2e/images/` | onze écrans n'ont pas bougé sans qu'on le veuille |
 | Le jeu entier | `jeu/e2e/` | une vraie partie, dans un vrai navigateur, à la souris, au clavier et au doigt |
 
 C'est la meilleure chose à raconter en entretien : **une affaire qui ne se résout pas ne part pas en ligne.**

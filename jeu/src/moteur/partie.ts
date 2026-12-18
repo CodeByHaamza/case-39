@@ -4,12 +4,13 @@
  *
  * Les regles viennent du livret papier (atelier/fabriquer.py) :
  * - fouiller donne tout ce que contient un lieu ouvert ; interroger donne les declarations ;
+ * - a l'ecran seulement : ramasser donne un seul objet du lieu, designe par son rang, jamais par sa carte ;
  * - on propose trois fils a la fois (moins s'il reste moins de trois liens a trouver) ;
  * - « all three hold » ou « it doesn't hold », sans jamais dire lequel cloche ;
  * - le premier refus est gratuit, les suivants coutent un point, chaque gorgee aussi ;
  * - on n'accuse qu'une fois, quand on veut : l'affaire se ferme.
  */
-import { POSTES, RAISONS, suspects, type Affaire, type Poste, type Raison } from "./affaire";
+import { POSTES, RAISONS, suspects, type Affaire, type Lieu, type Poste, type Raison } from "./affaire";
 import { GORGEES, lienPourCafe } from "./cafe";
 import { correspond, liensOuverts, lieuxOuverts } from "./regles";
 
@@ -28,6 +29,7 @@ export type Accusation = { qui: string } & Record<Poste, string>;
 
 export type Action =
   | { type: "fouiller"; lieu: string }
+  | { type: "ramasser"; lieu: string; rang: number }
   | { type: "interroger"; qui: string }
   | { type: "proposer"; fils: Fil[] }
   /** `tendus` : les fils du tableau pas encore proposes, pour ne pas aider dessus. */
@@ -61,6 +63,7 @@ export type CodeRefus =
   | "action_inconnue"
   | "lieu_inconnu"
   | "lieu_ferme"
+  | "objet_inconnu"
   | "suspect_inconnu"
   | "carte_absente"
   | "meme_carte"
@@ -115,6 +118,8 @@ function forme(x: unknown): Action {
   const o = x as Record<string, unknown> | null;
   if (typeof o === "object" && o !== null) {
     if (o.type === "fouiller" && texte(o.lieu)) return { type: "fouiller", lieu: o.lieu };
+    if (o.type === "ramasser" && texte(o.lieu) && Number.isInteger(o.rang))
+      return { type: "ramasser", lieu: o.lieu, rang: o.rang as number };
     if (o.type === "interroger" && texte(o.qui)) return { type: "interroger", qui: o.qui };
     if (o.type === "boire" && o.tendus === undefined) return { type: "boire" };
     if (o.type === "boire" && Array.isArray(o.tendus)) {
@@ -136,16 +141,36 @@ function forme(x: unknown): Action {
 
 const avec = (p: Partie, action: Action, change: Partial<Partie>): Partie => ({ ...p, ...change, actions: [...p.actions, action] });
 
-function fouiller(a: Affaire, p: Partie, action: { type: "fouiller"; lieu: string }) {
-  const lieu = a.lieux.find((l) => l.id === action.lieu);
+/** Le lieu, s'il existe et si on peut y entrer. */
+function entrer(a: Affaire, p: Partie, id: string): Lieu {
+  const lieu = a.lieux.find((l) => l.id === id);
   if (!lieu) throw new ActionRefusee("lieu_inconnu");
-  if (!lieuxOuverts(a, new Set(p.valides)).has(lieu.id)) throw new ActionRefusee("lieu_ferme");
+  if (!lieuxOuverts(a, new Set(p.valides)).has(id)) throw new ActionRefusee("lieu_ferme");
+  return lieu;
+}
+
+function fouiller(a: Affaire, p: Partie, action: { type: "fouiller"; lieu: string }) {
+  const lieu = entrer(a, p, action.lieu);
   const retour: Retour = { type: "fouille", lieu: lieu.id, nouvelles: [] };
   if (p.fouilles.includes(lieu.id)) return { partie: p, retour };
   const nouvelles = lieu.contient.filter((c) => !p.cartes.includes(c));
   return {
     partie: avec(p, action, { cartes: [...p.cartes, ...nouvelles], fouilles: [...p.fouilles, lieu.id] }),
     retour: { ...retour, nouvelles },
+  };
+}
+
+function ramasser(a: Affaire, p: Partie, action: { type: "ramasser"; lieu: string; rang: number }) {
+  const lieu = entrer(a, p, action.lieu);
+  const objet = lieu.contient[action.rang];
+  if (!objet) throw new ActionRefusee("objet_inconnu");
+  const retour: Retour = { type: "fouille", lieu: lieu.id, nouvelles: [] };
+  if (p.cartes.includes(objet)) return { partie: p, retour };
+  const cartes = [...p.cartes, objet];
+  const vide = lieu.contient.every((c) => cartes.includes(c));
+  return {
+    partie: avec(p, action, { cartes, ...(vide && { fouilles: [...p.fouilles, lieu.id] }) }),
+    retour: { ...retour, nouvelles: [objet] },
   };
 }
 
@@ -225,6 +250,8 @@ export function jouer(a: Affaire, p: Partie, brute: Action): { partie: Partie; r
   switch (action.type) {
     case "fouiller":
       return fouiller(a, p, action);
+    case "ramasser":
+      return ramasser(a, p, action);
     case "interroger":
       return interroger(a, p, action);
     case "proposer":

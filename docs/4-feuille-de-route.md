@@ -20,7 +20,7 @@ Validé le 17 décembre 2026. Chaque lot est une branche, une PR et un jalon sur
 | Lot | Ce qu'on obtient | Où on en est |
 | --- | --- | --- |
 | 1. Ce qui se voit | Les cartes avec leur image, le glisser-déposer, les cadres, les réglages à leur place | fait |
-| 3. La ruelle jouable | On marche dans la ruelle, on ramasse les objets un par un. **On s'arrête là pour la tester** | ensuite |
+| 3. La ruelle jouable | On marche dans la ruelle, on ramasse les objets un par un. **On s'arrête là pour la tester** | codé, **à toi de tester** |
 | 4. Les autres lieux | Quatre lieux, les suspects dedans, la loupe | |
 | 5. L'écran d'enquête | En plein écran, sans la colonne de gauche, téléphone compris | |
 | 6. Les testeurs | Cinq testeurs à l'aveugle, un programme qui joue des milliers de parties, puis les corrections de l'affaire | |
@@ -102,7 +102,7 @@ Quatre lots, et chacun finit par quelque chose à voir ou à tester.
 ## 3. Le club
 
 - [x] Le bureau de l'inspecteur en écran d'accueil et de pause, avec le dossier où l'on plonge
-- [ ] Les cinq lieux en pixel, où l'on marche, avec la pluie (**il faut les dessiner** ; seule la ruelle existe)
+- [ ] Les cinq lieux en pixel, où l'on marche, avec la pluie (la ruelle est faite, **il faut dessiner les autres**)
 - [ ] La loupe : rester appuyé assombrit la pièce et fait briller ce qui compte, avec un bouton sur téléphone (après les lieux)
 - [x] Les questions qui n'apparaissent qu'avec la bonne pièce en main
 - [x] Le carnet de liens et la soirée minute par minute, dans le jeu

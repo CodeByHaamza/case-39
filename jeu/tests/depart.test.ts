@@ -101,5 +101,6 @@ describe("une enquete commencee", () => {
     expect(commencee(vue(a, p))).toBe(false);
     expect(commencee(vue(a, joue(a, p, { type: "fouiller", lieu: "salle" })))).toBe(true);
     expect(commencee(vue(a, joue(a, p, { type: "interroger", qui: "sam" })))).toBe(true);
+    expect(commencee(vue(a, joue(a, p, { type: "ramasser", lieu: "ruelle", rang: 0 })))).toBe(true);
   });
 });

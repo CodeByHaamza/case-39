@@ -9,8 +9,11 @@ PAS={0:((468,1010,440,1210,430,1400),(540,1010,566,1200,590,1400)),
  1:((500,1010,430,1190,330,1372),(510,1010,600,1180,650,1400)), 2:((500,1010,490,1180,400,1330),(510,1010,540,1190,540,1404)),
  3:((510,1010,600,1180,650,1400),(500,1010,430,1190,330,1372)), 4:((510,1010,540,1190,540,1404),(500,1010,490,1180,400,1330))}
 def insp(e='a',pas=0):
-    pas=int(pas); o=''; b=0 if pas in(0,) else (6 if pas in(1,3) else -6); v=0 if pas==0 else (26 if pas in (1,3) else 10)
-    A,Bj=PAS[pas]; o+=jambe(*A,'#1d1b1e')+jambe(*Bj,F if pas in(0,1,2) else F)
+    pas=int(pas); b=0 if pas in(0,) else (6 if pas in(1,3) else -6); v=0 if pas==0 else (26 if pas in (1,3) else 10)
+    A,Bj=PAS[pas]
+    return jambe(*A,'#1d1b1e')+jambe(*Bj,F)+f'<g transform="translate(0 {b})">{manteau(e,v)}</g>'
+def manteau(e='a',v=0):
+    """L'inspecteur sans ses jambes. v : de combien le pan du manteau s'envole."""
     g=''
     # manteau long, ouvert en bas, pan qui traine derriere
     g+=forme([(420,352),(350,384),(318,440),(300,560),(282,640),(318,742),(330,800),(300,960),(262-v*2,1130),(246-v*3,1216,1),(330-v,1240),(420,1226),(470,1236,1),(492,1080),(520,1240,1),(620+v,1222),(706+v,1196,1),(690,1060),(660,900),(650,790),(690,690),(716,620),(690,520),(672,430),(640,380),(580,352)],N)
@@ -33,7 +36,7 @@ def insp(e='a',pas=0):
     g+=forme([(380,256,1),(420,320),(470,400),(508,470,1),(500,560,1),(400,470),(350,400)],N)+forme([(598,318,1),(626,360),(650,396),(590,500,1),(512,580,1),(508,478),(556,410)],N)
     g+=trait([(380,258),(422,322),(472,402),(508,472)],7,M,1,2)+trait([(598,320),(556,412),(510,480)],7,P,1,2)+trait([(404,474),(500,562)],5,M)+trait([(592,502),(514,580)],5,P)
     g+=f'<g transform="translate(306 24) scale(.42) rotate(7 520 700)">{I.clope(e)}</g>'
-    return o+f'<g transform="translate(0 {b})">{g}</g>'
+    return g
 def clara(e='a'):
     """Clara en pied. Le buste du portrait est pris un peu plus grand que la tete, sinon elle parait maigre."""
     S=C.S; b=lambda p,c: C.bord(p,c,7); g=lambda p,w: trait(p,w,C.GL,0,0); o=''

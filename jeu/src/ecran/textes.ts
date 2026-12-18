@@ -1,6 +1,7 @@
 /** Les mots de l'ecran, en anglais et en francais. Les deux langues ont exactement les memes cles. */
 import type { Poste, Raison } from "../moteur/affaire";
 import { insecables, partout } from "../moteur/typo";
+import type { CleObjet, CleRemarque } from "./decors";
 
 export type Langue = "en" | "fr";
 
@@ -78,6 +79,24 @@ const en = {
   relier: "Pull",
   aFouiller: "to search",
   choisirLieu: "Pick a room on the plan to search it.",
+  promenade: {
+    aide: "Pick a spot to walk to, or something to look at.",
+    regarder: (quoi: string) => `Look at ${quoi}`,
+    trouves: (n: number, total: number) => `${n} / ${total} found`,
+    vide: "Nothing else here but the rain.",
+    objets: {
+      porte: "the iron door",
+      traces: "the mud under the streetlamp",
+      poubelles: "the trash cans",
+      enseigne: "the neon sign",
+      ardoise: "the chalkboard",
+    } satisfies Record<CleObjet, string>,
+    remarques: {
+      poubelles: "Somebody threw out a whole fish. The fish looks let down, too.",
+      enseigne: "Red light. It makes everybody look guilty. Even me.",
+      ardoise: "The rain washed off the menu. One word left: “Tonight.”",
+    } satisfies Record<CleRemarque, string>,
+  },
   inspecteur: "Inspector",
   partir: "Leave",
   presser: "Press the point",
@@ -219,6 +238,24 @@ const fr: Textes = {
   relier: "Tirer",
   aFouiller: "à fouiller",
   choisirLieu: "Choisis une pièce sur le plan pour la fouiller.",
+  promenade: {
+    aide: "Choisis où marcher, ou quoi regarder.",
+    regarder: (quoi: string) => `Regarder ${quoi}`,
+    trouves: (n: number, total: number) => `${n} / ${total} trouvé${n > 1 ? "s" : ""}`,
+    vide: "Plus rien ici, à part la pluie.",
+    objets: {
+      porte: "la porte de fer",
+      traces: "la boue, sous le réverbère",
+      poubelles: "les poubelles",
+      enseigne: "l'enseigne au néon",
+      ardoise: "l'ardoise",
+    },
+    remarques: {
+      poubelles: "Quelqu'un a jeté un poisson entier. Le poisson a l'air déçu, lui aussi.",
+      enseigne: "Une lumière rouge. Elle donne l'air coupable à tout le monde. Même à moi.",
+      ardoise: "La pluie a lavé le menu. Il reste deux mots : « Ce soir ».",
+    },
+  },
   inspecteur: "Inspecteur",
   partir: "Partir",
   presser: "Insister",

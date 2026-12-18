@@ -47,6 +47,24 @@ test("une trouvaille : un objet, puis une confrontation", async ({ page }) => {
   await comparer(page, "trouvaille");
 });
 
+/** Entre dans la ruelle, ou il reste la porte a voir. */
+async function ruelle(page: Page) {
+  await poser(page, [{ type: "ramasser", lieu: "ruelle", rang: 1 }]);
+  await page.goto("/");
+  await entrer(page);
+  await page.getByRole("button", { name: "Search: The back alley" }).click();
+  // Au clavier : sur un telephone, l'enseigne est hors de l'ecran tant qu'on n'y est pas.
+  await page.getByRole("button", { name: "Look at the neon sign" }).press("Enter");
+  await expect(page.getByText("It makes everybody look guilty.")).toBeVisible();
+  // L'inspecteur est dans un canvas : son image n'est pas dans la page.
+  await page.waitForLoadState("networkidle");
+}
+
+test("la ruelle, devant l'enseigne", async ({ page }) => {
+  await ruelle(page);
+  await comparer(page, "ruelle");
+});
+
 test("face a un suspect, sa declaration notee", async ({ page }) => {
   await page.goto("/");
   await entrer(page);
@@ -82,6 +100,11 @@ test("le rapport", async ({ page }) => {
 
 test.describe("sur un telephone", () => {
   test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+
+  test("la ruelle", async ({ page }) => {
+    await ruelle(page);
+    await comparer(page, "telephone-ruelle");
+  });
 
   test("l'enquete, puis le tableau", async ({ page }) => {
     await poser(page, [...FOUILLES, ...INTERROGATOIRES, trio(1, 2, 3)], { fils: [fil(4)], tableau });

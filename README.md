@@ -6,6 +6,8 @@ Un jeu d'enquête en film noir. New York n'est pas loin, on est en 1934, il pleu
 
 **Le style est choisi, et les six personnages sont validés.** [style/index.html](style/index.html) est une maquette qui se joue : le bureau en écran d'accueil et de pause, la ruelle, un dialogue, la carte du club, les réglages. Les cartes et les fiches à imprimer ont les mêmes visages que la maquette.
 
+![La ruelle derrière le club : on y marche, et on ramasse les indices un par un](jeu/e2e/images/ruelle.png)
+
 | | |
 |---|---|
 | ![Le bureau de l'inspecteur](jeu/e2e/images/bureau.png) | ![Le tableau en liège et ses fils rouges](jeu/e2e/images/enquete.png) |
@@ -51,12 +53,13 @@ Si tu veux faire jouer quelqu'un, ne lui montre pas ce dossier. La solution est 
 
 Ouvrir [style/index.html](style/index.html) dans un navigateur. Le bouton « Copier mon avis » donne un texte à coller dans la conversation.
 
-Les personnages sont dessinés en code dans [style/sources/encre/](style/sources/encre/) : un fichier par visage (`insp.py`, `arthur.py`, `clara.py`, `victor.py`, `miles.py`, `sam.py`), `corps.py` pour les corps entiers, `ville.py` pour la ville derrière eux. Les visages des petits sprites sont posés pixel par pixel dans `pixels.py`.
+Les personnages sont dessinés en code dans [style/sources/encre/](style/sources/encre/) : un fichier par visage (`insp.py`, `arthur.py`, `clara.py`, `victor.py`, `miles.py`, `sam.py`), `corps.py` pour les corps entiers, `inspecteur.py` pour les pas de l'inspecteur dans le jeu, `ville.py` pour la ville derrière eux. Les visages des petits sprites sont posés pixel par pixel dans `pixels.py`.
 
 ```sh
 pip install playwright pillow numpy
 python style/sources/encre/export.py           # refait toutes les images des personnages
 python style/sources/encre/export.py sprites   # seulement les petits en pixels
+python style/sources/encre/inspecteur.py       # les pas de l'inspecteur, pour le jeu
 ```
 
 Les décors viennent des autres fichiers de [style/sources/](style/sources/). La première page, avec les six styles proposés, est dans l'historique git (`d931b58`).

@@ -67,6 +67,40 @@ describe("fouiller", () => {
   });
 });
 
+describe("ramasser", () => {
+  const ruelle = (rang: number): Action => ({ type: "ramasser", lieu: "ruelle", rang });
+
+  it("donne un seul objet, celui qu'on a choisi", () => {
+    const r = jouer(a, nouvellePartie(a), ruelle(1));
+    expect(r.retour).toEqual({ type: "fouille", lieu: "ruelle", nouvelles: ["I8"] });
+    expect(r.partie.cartes).toEqual(["D1", "D2", "D4", "I8"]);
+    expect(r.partie.fouilles).toEqual([]);
+  });
+
+  it("le dernier objet vide le lieu", () => {
+    const p = joue(a, joue(a, nouvellePartie(a), ruelle(1)), ruelle(0));
+    expect(p.cartes).toEqual(["D1", "D2", "D4", "I8", "I7"]);
+    expect(p.fouilles).toEqual(["ruelle"]);
+  });
+
+  it("deux fois le meme objet ne donne rien, et ne s'ecrit pas dans la partie", () => {
+    const p = joue(a, nouvellePartie(a), ruelle(1));
+    const r = jouer(a, p, ruelle(1));
+    expect(r.retour).toEqual({ type: "fouille", lieu: "ruelle", nouvelles: [] });
+    expect(r.partie).toEqual(p);
+  });
+
+  it("puis fouiller donne seulement ce qui reste", () => {
+    const r = jouer(a, joue(a, nouvellePartie(a), ruelle(1)), { type: "fouiller", lieu: "ruelle" });
+    expect(r.retour).toEqual({ type: "fouille", lieu: "ruelle", nouvelles: ["I7"] });
+    expect(r.partie.fouilles).toEqual(["ruelle"]);
+  });
+
+  it("ne passe pas une porte fermee", () => refusee(nouvellePartie(a), { type: "ramasser", lieu: "regie", rang: 0 }, "lieu_ferme"));
+  it("ne connait pas la cave", () => refusee(nouvellePartie(a), { type: "ramasser", lieu: "cave", rang: 0 }, "lieu_inconnu"));
+  it.each([2, -1])("ne trouve pas d'objet %d dans la ruelle", (rang) => refusee(nouvellePartie(a), ruelle(rang), "objet_inconnu"));
+});
+
 describe("interroger", () => {
   it("donne les declarations du suspect", () => {
     expect(jouer(a, nouvellePartie(a), { type: "interroger", qui: "sam" }).retour).toEqual({
@@ -270,6 +304,9 @@ describe("rejouer", () => {
     [[{ type: "proposer" }], "action_inconnue"],
     [[{ type: "proposer", fils: [{ de: "T2" }] }], "action_inconnue"],
     [[{ type: "fouiller", lieu: 3 }], "action_inconnue"],
+    [[{ type: "ramasser", lieu: "ruelle" }], "action_inconnue"],
+    [[{ type: "ramasser", lieu: "ruelle", rang: 0.5 }], "action_inconnue"],
+    [[{ type: "ramasser", lieu: "ruelle", rang: "0" }], "action_inconnue"],
     [[{ type: "proposer", fils: [fil("T2", "D3"), fil("T3", "I1"), fil("T5", "I5")] }], "carte_absente"],
   ])("refuse un journal trafique : %j", (actions, code) => {
     let erreur: unknown;

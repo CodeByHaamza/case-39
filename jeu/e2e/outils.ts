@@ -78,9 +78,17 @@ export async function ranger(page: Page) {
   await expect(trouvaille).toHaveCount(0);
 }
 
+/** Fouille un lieu. Dans la ruelle, il faut aller chercher les objets un par un. */
 export async function fouiller(page: Page, lieu: string) {
   await page.getByRole("button", { name: `Search: ${lieu}` }).click();
-  await ranger(page);
+  if (lieu !== "The back alley") return ranger(page);
+  const ruelle = page.getByRole("dialog", { name: lieu });
+  for (const objet of ["the mud under the streetlamp", "the iron door"]) {
+    await ruelle.getByRole("button", { name: `Look at ${objet}` }).click();
+    await ranger(page);
+  }
+  await ruelle.getByRole("button", { name: "Leave" }).click();
+  await expect(ruelle).toHaveCount(0);
 }
 
 /** La langue se change dans les reglages : le bureau, puis les cigarettes. */

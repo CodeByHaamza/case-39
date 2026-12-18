@@ -1,0 +1,200 @@
+/* Un lieu ou l'on marche : le decor en grand, et une ligne en bas pour dire ce qu'on va faire. */
+
+.scene {
+  background: #0b0a0c;
+}
+
+.cadre {
+  /* Tout le decor si la place le permet. Sinon, en hauteur, on en voit un bout qui suit l'inspecteur. */
+  --barre: 4.6rem;
+  --h: max(min(100dvh - var(--barre), 100vw * 9 / 16), min(64dvh, 100dvh - 12rem));
+  --l: calc(var(--h) * 16 / 9);
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+
+.vue {
+  position: relative;
+  container-type: inline-size;
+  width: min(100vw, var(--l));
+  height: var(--h);
+  margin: 0 auto;
+  overflow: clip;
+}
+
+.plan {
+  --camera: var(--regard, var(--x));
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--l);
+  translate: clamp(100cqw - var(--l), 50cqw - var(--camera) / 384 * var(--l), 0px);
+  cursor: crosshair;
+  user-select: none;
+  touch-action: manipulation;
+}
+
+.plan:focus {
+  outline: none;
+}
+
+.plan img,
+.plan canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+
+.plan canvas {
+  pointer-events: none;
+}
+
+/* Rien tant qu'on ne le vise pas ; ensuite, les quatre coins du viseur. */
+.objet.objet {
+  --trait: #f6efdc;
+  --coin: min(1.1rem, 40%);
+  position: absolute;
+  padding: 0;
+  border: 0;
+  background:
+    linear-gradient(var(--trait) 0 0) 0 0 / var(--coin) 3px,
+    linear-gradient(var(--trait) 0 0) 0 0 / 3px var(--coin),
+    linear-gradient(var(--trait) 0 0) 100% 0 / var(--coin) 3px,
+    linear-gradient(var(--trait) 0 0) 100% 0 / 3px var(--coin),
+    linear-gradient(var(--trait) 0 0) 0 100% / var(--coin) 3px,
+    linear-gradient(var(--trait) 0 0) 0 100% / 3px var(--coin),
+    linear-gradient(var(--trait) 0 0) 100% 100% / var(--coin) 3px,
+    linear-gradient(var(--trait) 0 0) 100% 100% / 3px var(--coin);
+  background-repeat: no-repeat;
+  filter: drop-shadow(0 0 1px #000) drop-shadow(0 0 2px #000);
+  opacity: 0;
+  cursor: pointer;
+}
+
+.objet.objet:hover,
+.objet.objet:focus-visible {
+  outline: none;
+  opacity: 1;
+}
+
+/* Ce qu'il dit, au-dessus de sa tete. Sans sortir du decor. */
+.bulle {
+  --demi: min(11rem, 42cqw);
+  position: absolute;
+  top: calc(var(--tete) / 216 * 100%);
+  left: clamp(var(--demi), var(--x) / 384 * 100%, 100% - var(--demi));
+  width: calc(var(--demi) * 2);
+  margin: 0;
+  padding-bottom: 0.6rem;
+  translate: -50% -100%;
+  color: #fff6df;
+  font-weight: 700;
+  font-size: 1.05rem;
+  line-height: 1.3;
+  text-align: center;
+  text-wrap: balance;
+  text-shadow:
+    0 2px 0 #0b0a0c,
+    2px 0 0 #0b0a0c,
+    -2px 0 0 #0b0a0c,
+    0 -2px 0 #0b0a0c,
+    0 0 8px #0b0a0c,
+    0 0 8px #0b0a0c;
+  pointer-events: none;
+}
+
+.barre {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 1.4rem;
+  width: min(100vw, max(var(--l), 52rem));
+  min-height: var(--barre);
+  margin: 0 auto;
+  padding: 0.5rem 1rem;
+}
+
+.ici {
+  flex: 1;
+}
+
+.ici h2 {
+  margin: 0;
+  color: #e0435a;
+  font: 400 1.3rem / 1.1 var(--titre);
+  letter-spacing: 0.03em;
+}
+
+.ici p {
+  margin: 0.25rem 0 0;
+  color: #a89f91;
+  font-size: 0.82rem;
+  line-height: 1.3;
+}
+
+.phrase {
+  flex: 1;
+  margin: 0;
+  font-size: 1.05rem;
+  text-align: center;
+}
+
+.compte {
+  color: #a89f91;
+  white-space: nowrap;
+}
+
+.barre button {
+  min-height: 44px;
+  padding: 0.5rem 1.4rem;
+  border: 0;
+  background: #2a2622;
+  color: #f0e7d3;
+  font: 400 1.1rem var(--titre);
+  clip-path: polygon(0 8%, 100% 0, 97% 100%, 3% 94%);
+}
+
+.barre button[data-fini="true"] {
+  background: #e0142a;
+  color: #fff;
+}
+
+.barre button:hover,
+.barre button:focus-visible {
+  outline: none;
+  background: #fff;
+  color: #0b0a0c;
+}
+
+/* En hauteur : le nom et le compte, la phrase dessous, puis la sortie, sous le pouce. */
+@media (max-width: 720px) {
+  .barre {
+    flex-wrap: wrap;
+    align-content: space-between;
+    justify-content: space-between;
+    padding: 1rem;
+  }
+
+  .phrase {
+    order: 1;
+    flex: 1 0 100%;
+  }
+
+  .barre button {
+    order: 2;
+    flex: 1;
+  }
+}
+
+/* Un telephone couche : le decor d'abord. */
+@media (max-height: 480px) {
+  .ici p {
+    display: none;
+  }
+
+  .phrase {
+    font-size: 0.95rem;
+  }
+}

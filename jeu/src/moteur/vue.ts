@@ -44,6 +44,8 @@ export interface VueLieu {
   court: string;
   texte: string;
   etat: "ferme" | "ouvert" | "fouille";
+  /** Ce qu'il y a a ramasser, dans l'ordre : la carte si on la tient, null sinon. Vide si la porte est fermee. */
+  objets: (string | null)[];
 }
 
 export interface VuePartie {
@@ -111,12 +113,13 @@ export function vue(a: Affaire, p: Partie): VuePartie {
         dialogue: dialogue(a, perso, p.cartes),
       };
     }),
-    lieux: a.lieux.map(({ id, nom, court, texte, texteOuvert }) => ({
+    lieux: a.lieux.map(({ id, nom, court, texte, texteOuvert, contient }) => ({
       id,
       nom,
       court,
       texte: (ouverts.has(id) && texteOuvert) || texte,
       etat: p.fouilles.includes(id) ? "fouille" : ouverts.has(id) ? "ouvert" : "ferme",
+      objets: ouverts.has(id) ? contient.map((c) => (p.cartes.includes(c) ? c : null)) : [],
     })),
     cartes: p.cartes.map((id) => carte(a, id)),
     fils: p.fils,

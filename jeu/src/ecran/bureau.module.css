@@ -80,6 +80,17 @@
   container-type: size;
 }
 
+/* L'affaire est close : un morceau d'image sur le tampon du dossier. Sa place est dans atelier/tampon.py. */
+.clos {
+  position: absolute;
+  left: calc(222 * 100% / 480);
+  top: calc(138 * 100% / 270);
+  width: calc(66 * 100% / 480);
+  aspect-ratio: 66 / 32;
+  background: url(/img/clos.webp) 0 0 / 100% 100%;
+  image-rendering: pixelated;
+}
+
 /* La lampe : un clic l'eteint. Il ne reste que les objets, dans le noir. */
 .lampe {
   position: absolute;
@@ -432,6 +443,12 @@
   .table::before {
     height: 56.25vw;
     inset: 0 0 auto;
+  }
+
+  .clos {
+    left: calc(222 * 100vw / 480);
+    top: calc(138 * 100vw / 480);
+    width: calc(66 * 100vw / 480);
   }
 
   .table svg {

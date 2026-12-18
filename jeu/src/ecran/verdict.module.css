@@ -1,0 +1,52 @@
+.verdict {
+  position: fixed;
+  z-index: 20;
+  inset: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem 1.1rem;
+  padding: 1rem 8vw;
+  background: radial-gradient(closest-side, rgb(5 4 8 / 72%), rgb(5 4 8 / 25%));
+  pointer-events: none;
+  animation: passer 1.7s both;
+}
+
+.verdict > span {
+  font-size: clamp(2rem, 6.5vw, 5.4rem);
+  animation: claquer 0.35s cubic-bezier(0.2, 1.5, 0.4, 1) both;
+}
+
+.verdict[data-tient="true"] > span {
+  rotate: -2deg;
+}
+
+.verdict > span:nth-child(2) {
+  animation-delay: 0.09s;
+}
+
+.verdict > span:nth-child(n + 3) {
+  animation-delay: 0.18s;
+}
+
+@keyframes passer {
+  0% {
+    opacity: 0;
+  }
+  8%,
+  82% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes claquer {
+  from {
+    opacity: 0;
+    transform: scale(1.8);
+  }
+}

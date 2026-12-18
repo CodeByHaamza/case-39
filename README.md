@@ -10,7 +10,8 @@ Un jeu d'enquête en film noir. New York n'est pas loin, on est en 1934, il pleu
 
 | | |
 |---|---|
-| ![Le bureau de l'inspecteur](jeu/e2e/images/bureau.png) | ![Le tableau en liège et ses fils rouges](jeu/e2e/images/enquete.png) |
+| ![Le bureau de l'inspecteur](jeu/e2e/images/bureau.png) | ![Le tableau en liège et ses fils rouges](jeu/e2e/images/tableau.png) |
+| ![Le club vu de haut, sous la pluie](jeu/e2e/images/club.png) | ![Deux documents comparés côte à côte](jeu/e2e/images/comparaison.png) |
 | ![Une pièce trouvée, sa photo et son papier](jeu/e2e/images/trouvaille.png) | ![Face à un suspect](jeu/e2e/images/dialogue.png) |
 
 Ces captures sont celles que la CI compare à chaque changement : elles sont toujours à jour.
@@ -109,6 +110,7 @@ python atelier/verifier.py     # l'affaire se résout-elle encore ?
 python atelier/fabriquer.py    # refait les PDF et docs/2-affaire-1.md
 python atelier/fabriquer.py cards   # seulement les cartes
 python atelier/documents_jeu.py     # refait les images des documents pour l'écran
+python atelier/tampon.py            # le tampon CLOSED du dossier, une fois l'affaire finie
 cd jeu && npm test               # le jeu suit-il toujours l'affaire ?
 ```
 

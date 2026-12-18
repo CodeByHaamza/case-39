@@ -5,7 +5,7 @@
 import { HAUTEUR, type Decor, type Lueur, type Point, type Rectangle } from "./decors";
 
 /** Un nombre de 0 a 1, toujours le meme pour le meme n. */
-const sort = (n: number) => {
+export const sort = (n: number) => {
   const x = Math.sin(n * 127.1 + 11.7) * 43758.5453;
   return x - Math.floor(x);
 };

@@ -19,7 +19,7 @@ test("le bureau : on y entre, on y revient avec Echap, et ses reglages tiennent"
 
   await page.goto("/");
   await expect(bureau(page).getByRole("button", { name: "Open the case" })).toBeVisible();
-  await expect(bureau(page).getByRole("button", { name: "Start over" })).toHaveCount(0);
+  await expect(bureau(page).getByRole("button", { name: "Coffee" })).toHaveCount(0);
   // Un objet banal : au cinquieme clic, l'inspecteur s'agace.
   for (let i = 0; i < 4; i++) await bureau(page).getByTestId("lampe").click();
   await expect(bureau(page)).not.toContainText("It's a lamp.");
@@ -32,7 +32,7 @@ test("le bureau : on y entre, on y revient avec Echap, et ses reglages tiennent"
 
   await page.keyboard.press("Escape");
   await expect(bureau(page).getByRole("heading", { name: "PAUSED" })).toBeVisible();
-  await expect(bureau(page).getByRole("button", { name: "Start over" })).toBeVisible();
+  await expect(bureau(page).getByRole("button", { name: "Coffee" })).toBeVisible();
   await bureau(page).getByRole("button", { name: "Settings" }).click();
   const reglages = page.getByRole("dialog", { name: "Settings" });
 
@@ -110,7 +110,12 @@ test("le carnet et la nuit se remplissent, se gardent, et ne partent jamais au s
   await expect(page.getByRole("status")).toContainText("New:");
   page.on("dialog", (d) => d.accept());
   await page.route("**/api/partie", (r) => r.abort());
-  await page.getByRole("button", { name: "Start over" }).click();
+  const repartir = async () => {
+    await page.getByRole("button", { name: "The desk" }).click();
+    await bureau(page).getByRole("button", { name: "Settings" }).click();
+    await page.getByRole("button", { name: "Start the case over" }).click();
+  };
+  await repartir();
   await expect(page.getByRole("status")).toContainText("The line is dead.");
   await page.unrouteAll();
   await page.reload();
@@ -118,8 +123,7 @@ test("le carnet et la nuit se remplissent, se gardent, et ne partent jamais au s
   await expect(page.getByRole("button", { name: "Search: The back alley (done)" })).toBeAttached();
 
   // Une enquete neuve part d'un carnet vide.
-  await page.getByRole("button", { name: "The desk" }).click();
-  await bureau(page).getByRole("button", { name: "Start over" }).click();
+  await repartir();
   await page.getByRole("button", { name: "To work" }).click();
   await page.getByRole("button", { name: "The notebook" }).click();
   await expect(carnet.getByRole("textbox")).toHaveValue("");

@@ -21,8 +21,8 @@ Validé le 17 décembre 2026. Chaque lot est une branche, une PR et un jalon sur
 | --- | --- | --- |
 | 1. Ce qui se voit | Les cartes avec leur image, le glisser-déposer, les cadres, les réglages à leur place | fait |
 | 3. La ruelle jouable | On marche dans la ruelle, on ramasse les objets un par un. On s'est arrêté là pour la tester | fait, testé |
-| 4. Les autres lieux | Quatre lieux, les suspects dedans, la loupe | codé, **à toi de tester** |
-| 5. L'écran d'enquête | En plein écran, sans la colonne de gauche, téléphone compris | |
+| 4. Les autres lieux | Quatre lieux, les suspects dedans, la loupe | fait, testé |
+| 5. L'écran d'enquête | Le club ou le tableau en plein écran, sans colonne, téléphone compris. Deux documents se lisent côte à côte | codé, **à toi de tester** |
 | 6. Les testeurs | Cinq testeurs à l'aveugle, un programme qui joue des milliers de parties, puis les corrections de l'affaire | |
 | 7. Le son et le graphe | Les pas, le papier, le déclencheur, les voix ; Neo4j comme outil d'atelier | |
 

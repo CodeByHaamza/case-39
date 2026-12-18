@@ -1,0 +1,205 @@
+/* Les fils prets, sur la tablette, a droite de la main. */
+
+.fils {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  min-width: 0;
+  padding: 0.6rem 1rem 0.8rem;
+  border-left: 1px solid #40342a;
+}
+
+.fils header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.8rem;
+}
+
+.fils h2 {
+  margin: 0;
+  color: #fbf8f2;
+  font: 400 1.15rem / 1.2 var(--titre);
+  letter-spacing: 0.02em;
+}
+
+.fils header p {
+  display: grid;
+  margin: 0;
+  color: #a89f91;
+  font-size: 0.72rem;
+  line-height: 1.35;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.fils ul {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fils li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 1.7rem;
+  padding-left: 0.5rem;
+  border-left: 3px solid #e0142a;
+  background: #0000004d;
+  font-size: 0.78rem;
+}
+
+.fils li.libre {
+  border-left: 3px dotted #5b4c3f;
+  background: #00000026;
+}
+
+.fils li em {
+  flex: none;
+  color: #ff5a68;
+  font: 400 0.85rem / 1 var(--titre);
+}
+
+.fils li span {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fils li button {
+  align-self: stretch;
+  width: 2rem;
+  border: 0;
+  background: none;
+  color: #a89f91;
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+.fils li button:is(:hover, :focus-visible) {
+  outline: none;
+  background: #e0142a;
+  color: #fff;
+}
+
+.gestes {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: auto;
+}
+
+.gestes button {
+  flex: 1;
+  min-height: 2.75rem;
+  padding: 0 0.6rem;
+  border: 0;
+  background: #3a2f27;
+  color: #f0e7d3;
+  font: 400 1.08rem / 1.1 var(--titre);
+  letter-spacing: 0.02em;
+  clip-path: polygon(0 8%, 100% 0, 98% 100%, 2% 94%);
+}
+
+.gestes button:disabled {
+  background: #2a221c;
+  color: #857a6e;
+}
+
+.gestes .fort:not(:disabled) {
+  background: #e0142a;
+  color: #fff;
+}
+
+.gestes button:not(:disabled):is(:hover, :focus-visible) {
+  outline: none;
+  background: #fff;
+  color: #0b0a0c;
+}
+
+.grade {
+  margin: 0;
+  color: #f0e7d3;
+  font: 400 1.5rem / 1.2 var(--titre);
+}
+
+/* Sur un telephone, les fils sont au-dessus de la main, et tiennent en peu de lignes. */
+@media (max-width: 800px) {
+  .fils {
+    gap: 0.35rem;
+    padding: 0.45rem 0.7rem 0.5rem;
+    border-left: 0;
+    border-bottom: 1px solid #40342a;
+  }
+
+  .fils header p {
+    display: flex;
+    gap: 0.8rem;
+  }
+
+  .fils h2 {
+    font-size: 1rem;
+  }
+
+  /* Une place vide n'apprend rien : la place est precieuse. */
+  .fils li.libre {
+    display: none;
+  }
+
+  .fils li {
+    height: 1.6rem;
+    font-size: 0.72rem;
+  }
+}
+
+/* Un petit telephone tenu droit : les trois fils sur une ligne, par leur raison. Les titres sont au tableau. */
+@media (max-width: 800px) and (max-height: 700px) and (orientation: portrait) {
+  .fils ul {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .fils li {
+    justify-content: space-between;
+  }
+
+  .fils li span {
+    display: none;
+  }
+}
+
+@media (max-height: 480px) {
+  .fils {
+    gap: 0.25rem;
+    padding: 0.3rem 0.6rem;
+  }
+
+  .fils h2 {
+    font-size: 0.95rem;
+  }
+
+  .fils ul {
+    gap: 0.1rem;
+  }
+
+  .fils li {
+    height: 1.2rem;
+    font-size: 0.66rem;
+  }
+
+  .fils li em {
+    font-size: 0.72rem;
+  }
+
+  .fils header p {
+    display: none;
+  }
+
+  .gestes button {
+    min-height: 2.2rem;
+    font-size: 0.95rem;
+  }
+}

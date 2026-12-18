@@ -1,0 +1,59 @@
+.cafe {
+  width: min(38rem, 94vw);
+}
+
+.tete {
+  display: flex;
+  gap: 1.4rem;
+  align-items: center;
+}
+
+.tasse {
+  flex: none;
+  width: clamp(5rem, 22vw, 8.5rem);
+}
+
+.tete h2 {
+  margin: 0;
+  font: 400 2rem / 1.1 var(--titre);
+}
+
+.tete p {
+  margin: 0.4rem 0;
+  color: #b9b0a2;
+  line-height: 1.4;
+}
+
+.tete strong {
+  color: #ff5a68;
+  font: 400 1.15rem / 1.2 var(--titre);
+}
+
+.cafe h3 {
+  margin: 1.2rem 0 0.4rem;
+  color: #b9b0a2;
+  font: 400 1rem / 1.2 var(--titre);
+}
+
+.cafe ol {
+  margin: 0;
+  padding-left: 1.4rem;
+  line-height: 1.45;
+}
+
+.cafe li {
+  margin-bottom: 0.5rem;
+}
+
+/* Le dernier servi. */
+.cafe li:last-child {
+  color: #fff;
+}
+
+.message:empty {
+  display: none;
+}
+
+.message {
+  color: #ff5a68;
+}

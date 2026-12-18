@@ -1,6 +1,6 @@
 /** Dans le club : les suspects sont la, la loupe montre ce qu'il reste, et la regie attend sa cle. */
 import { expect, test, type Page } from "@playwright/test";
-import { aller, en, entrer, fouiller, FOUILLES, fr, INTERROGATOIRES, pile, poser, ranger, titre, trio } from "./outils";
+import { aller, auTableau, en, entrer, fouiller, FOUILLES, fr, INTERROGATOIRES, pile, poser, ranger, titre, trio } from "./outils";
 
 const OUVERTE = [...FOUILLES, ...INTERROGATOIRES, trio(1, 2, 4)];
 const regie = (a: typeof en) => a.lieux.find((l: { id: string }) => l.id === "regie").decor;
@@ -26,6 +26,7 @@ test("on trouve un suspect la ou il se tient, on lui parle, et on reste dans la 
   for (const nom of ["Clara Bell", "Miles K."])
     await expect(salle.getByRole("button", { name: `Talk to ${nom} (has something to say)` })).toBeAttached();
   await salle.getByRole("button", { name: "Leave" }).click();
+  await auTableau(page);
   for (const id of ["T1", "T2"]) await expect(pile(page).getByRole("button", { name: titre(en, id) })).toBeVisible();
 });
 
@@ -179,6 +180,7 @@ test("la regie ouverte : le serveur la donne, meme apres une coupure, et on y ra
   await page.unrouteAll();
   await fouiller(page, "The control booth");
   await expect(page.getByRole("button", { name: "Search: The control booth (done)" })).toBeAttached();
+  await auTableau(page);
   for (const id of ["I10", "I11", "D11", "D12"]) await expect(pile(page).getByRole("button", { name: titre(en, id) })).toBeVisible();
   const scene = await aller(page, "The control booth");
   await expect(scene).toContainText(regie(en).vide);

@@ -1,5 +1,21 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
-import { aller, en, entrer, fil, FOUILLES, fouiller, INTERROGATOIRES, noeud, pile, poser, punaiser, ranger, titre } from "./outils";
+import {
+  aller,
+  auTableau,
+  en,
+  entrer,
+  fil,
+  FOUILLES,
+  fouiller,
+  INTERROGATOIRES,
+  interroger,
+  noeud,
+  pile,
+  poser,
+  punaiser,
+  ranger,
+  titre,
+} from "./outils";
 
 /** L'image est la, chargee pour de vrai, et pas un cadre vide. */
 const chargee = (image: Locator) =>
@@ -13,6 +29,7 @@ async function proposerTrio(page: Page) {
   await poser(page, [...FOUILLES, ...INTERROGATOIRES], { fils: [1, 2, 4].map(fil) });
   await page.goto("/");
   await entrer(page);
+  await auTableau(page);
   return page.getByRole("button", { name: "Put them forward" });
 }
 
@@ -20,8 +37,7 @@ test("au tableau, on voit le document, l'objet et le visage, pas seulement leur 
   await page.goto("/");
   await entrer(page);
   await fouiller(page, "Arthur's dressing room");
-  await page.getByRole("button", { name: "Question: Victor Moretti" }).click();
-  await page.getByRole("button", { name: "Leave" }).click();
+  await interroger(page, "Victor Moretti");
   for (const id of ["D2", "I5", "T3"]) {
     await punaiser(page, id);
     await chargee(noeud(page, id).locator("img"));
@@ -31,7 +47,7 @@ test("au tableau, on voit le document, l'objet et le visage, pas seulement leur 
   await chargee(pile(page).locator("img").first());
 });
 
-test("la pile est a sa place des l'entree, meme si le tableau tarde a arriver", async ({ page }) => {
+test("la main est a sa place des l'entree, meme si le tableau tarde a arriver", async ({ page }) => {
   let livrer = () => {};
   const retenu = new Promise<void>((ok) => (livrer = ok));
   let tableaux = 0;
@@ -45,6 +61,7 @@ test("la pile est a sa place des l'entree, meme si le tableau tarde a arriver", 
   });
   await page.goto("/");
   await entrer(page);
+  await auTableau(page);
   await expect.poll(() => tableaux).toBeGreaterThan(0);
   await expect(page.getByTestId("tableau")).toHaveCount(0);
   const avant = await pile(page).boundingBox();
@@ -57,14 +74,15 @@ test("la pile est a sa place des l'entree, meme si le tableau tarde a arriver", 
 test("on glisse une carte de la pile au tableau : elle se punaise la ou on la lache", async ({ page }) => {
   await page.goto("/");
   await entrer(page);
+  await auTableau(page);
   const carte = pile(page).getByRole("button", { name: titre(en, "D2") });
   const [c, t] = [(await carte.boundingBox())!, (await page.getByTestId("tableau").boundingBox())!];
   const ou = { x: t.x + 500, y: t.y + 260 };
 
-  // Lachee hors du tableau, elle revient dans la pile.
+  // Lachee hors du tableau, elle revient dans la main.
   await page.mouse.move(c.x + 20, c.y + 15);
   await page.mouse.down();
-  await page.mouse.move(60, 400, { steps: 5 });
+  await page.mouse.move(60, 20, { steps: 5 });
   await page.mouse.up();
   await expect(carte).toBeVisible();
   await expect(page.getByRole("dialog")).toHaveCount(0);
@@ -221,7 +239,7 @@ test.describe("au doigt", () => {
   test("on glisse une carte de la pile au tableau", async ({ page }) => {
     await page.goto("/");
     await entrer(page);
-    await page.getByRole("button", { name: /^Board/ }).tap();
+    await auTableau(page);
     const c = (await pile(page)
       .getByRole("button", { name: titre(en, "D2") })
       .boundingBox())!;

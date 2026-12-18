@@ -26,11 +26,13 @@ interface Props {
   /** Vrai a l'ouverture du jeu, faux en pause. */
   accueil: boolean;
   commencee: boolean;
+  /** L'affaire est close : le tampon le dit, et le cafe est froid pour de bon. */
+  close: boolean;
   onEntrer: () => void;
   onObjet: (o: Exclude<Objet, "dossier">) => void;
 }
 
-export function Bureau({ t, calme, accueil, commencee, onEntrer, onObjet }: Props) {
+export function Bureau({ t, calme, accueil, commencee, close, onEntrer, onObjet }: Props) {
   const [vise, setVise] = useState<Objet>("dossier");
   const [plonge, setPlonge] = useState(false);
   const [clics, setClics] = useState(0);
@@ -52,6 +54,7 @@ export function Bureau({ t, calme, accueil, commencee, onEntrer, onObjet }: Prop
           <Decoupe>{(accueil ? "Case 39" : t.pause).toUpperCase()}</Decoupe>
         </h1>
         <div className={styles.table} style={{ "--x": `${x}%`, "--y": `${y}%` } as CSSProperties}>
+          {close && <span className={styles.clos} data-testid="clos" aria-hidden="true" />}
           {/* Rien qu'un clin d'oeil, pour la souris : la lampe s'eteint, se rallume, et lasse l'inspecteur. */}
           <span className={styles.lampe} data-testid="lampe" aria-hidden="true" onClick={() => setClics(clics + 1)} />
           <span className={styles.fumee} aria-hidden="true">
@@ -60,8 +63,8 @@ export function Bureau({ t, calme, accueil, commencee, onEntrer, onObjet }: Prop
             ))}
           </span>
           <ul>
-            {/* Rien a recommencer tant que rien n'est commence. */}
-            {OBJETS.filter((o) => commencee || o !== "cafe").map((o) => {
+            {/* Le cafe ne sert qu'a qui cherche. */}
+            {OBJETS.filter((o) => o !== "cafe" || (commencee && !close)).map((o) => {
               const [cx, cy, l, h, etiquette] = PLACES[o];
               return (
                 <li key={o}>

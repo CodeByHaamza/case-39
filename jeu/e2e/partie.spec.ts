@@ -2,7 +2,23 @@
 import { createHmac } from "node:crypto";
 import { expect, test } from "@playwright/test";
 import { SECRET_E2E } from "../playwright.config";
-import { aller, bureau, changerLangue, en, entrer, fouiller, fr, pile, punaiser, ranger, texte, tirer, titre } from "./outils";
+import {
+  aller,
+  auTableau,
+  bureau,
+  changerLangue,
+  en,
+  entrer,
+  fouiller,
+  fr,
+  interroger,
+  pile,
+  punaiser,
+  ranger,
+  texte,
+  tirer,
+  titre,
+} from "./outils";
 
 test("une enquete, du premier trio au francais, sans rien laisser fuir", async ({ page }) => {
   const reponses: string[] = [];
@@ -32,8 +48,7 @@ test("une enquete, du premier trio au francais, sans rien laisser fuir", async (
     await expect(page.getByRole("status")).toContainText("New:");
   }
   for (const qui of ["Sam", "Victor Moretti", "Clara Bell"]) {
-    await page.getByRole("button", { name: `Question: ${qui}` }).click();
-    await page.getByRole("dialog", { name: qui }).getByRole("button", { name: "Leave" }).click();
+    await interroger(page, qui);
     await expect(page.getByRole("status")).toContainText("New:");
   }
 
@@ -52,6 +67,7 @@ test("une enquete, du premier trio au francais, sans rien laisser fuir", async (
   // Rechargee, la partie est toujours la.
   await page.reload();
   await entrer(page);
+  await auTableau(page);
   await expect(page.getByText("Links: 3 / 9")).toBeVisible();
   await expect(pile(page).getByRole("button", { name: titre(en, "X1") })).toBeVisible();
   await expect(page.getByRole("dialog")).toHaveCount(0);
@@ -108,6 +124,7 @@ test("changer de langue pendant qu'on ramasse un objet ne perd pas l'objet", asy
 
   await page.reload();
   await entrer(page);
+  await auTableau(page);
   await expect(
     page.getByRole("region", { name: /Your cards|Tes cartes/ }).getByRole("button", { name: /The coat check|Le vestiaire/ }),
   ).toBeVisible();

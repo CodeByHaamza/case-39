@@ -30,6 +30,10 @@ export async function cadree(page: Page, n: Locator) {
 
 export const bureau = (page: Page) => page.getByRole("dialog", { name: /^(The desk|Le bureau)$/ });
 
+/** Tourne la tete vers le club, ou vers le tableau. Ne fait rien si l'on y est deja. */
+export const auClub = (page: Page) => page.getByRole("button", { name: /^(The club|Le club)/ }).click();
+export const auTableau = (page: Page) => page.getByRole("button", { name: /^(The board|Le tableau)/ }).click();
+
 /** Ouvre le jeu : le bureau, le dossier, et la lettre du capitaine si l'enquete commence. */
 export async function entrer(page: Page) {
   await bureau(page)
@@ -45,6 +49,7 @@ export const pile = (page: Page) => page.getByRole("region", { name: "Your cards
 export const noeud = (page: Page, id: string) => page.locator(`.react-flow__node[data-id="${id}"]`);
 
 export async function punaiser(page: Page, id: string) {
+  await auTableau(page);
   await pile(page)
     .getByRole("button", { name: titre(en, id) })
     .click();
@@ -53,12 +58,34 @@ export async function punaiser(page: Page, id: string) {
 }
 
 export async function tirer(page: Page, de: string, vers: string, raison: "The time" | "The place") {
+  await auTableau(page);
   await noeud(page, de).click();
   await page.getByRole("button", { name: "Pull a thread from here" }).click();
   await noeud(page, vers).click();
-  await page.getByLabel(raison).check();
+  await page.getByRole("radio", { name: raison }).check();
   await page.getByLabel("In one sentence, for you alone:").fill("Ma phrase, qui ne part jamais au serveur.");
   await page.getByRole("button", { name: "Pin the thread" }).click();
+}
+
+/** Ouvre la carte depuis le tableau, au clavier : ou qu'elle soit sur le liege. */
+export async function lire(page: Page, id: string): Promise<Locator> {
+  await noeud(page, id).getByRole("button", { name: "Read" }).focus();
+  await page.keyboard.press("Enter");
+  return page.getByRole("dialog", { name: titre(en, id) });
+}
+
+/** Pose la deuxieme carte a cote de celle qu'on lit, et tend le fil entre les deux. */
+export async function relier(lecture: Locator, vers: string) {
+  await lecture.getByRole("button", { name: "Compare with…" }).click();
+  await lecture.getByRole("button", { name: titre(en, vers), exact: true }).click();
+  await lecture.getByRole("button", { name: "Pull a thread between them" }).click();
+}
+
+/** Questionne un suspect, puis s'en va. */
+export async function interroger(page: Page, qui: string) {
+  await auClub(page);
+  await page.getByRole("button", { name: `Question: ${qui}` }).click();
+  await page.getByRole("dialog", { name: qui }).getByRole("button", { name: "Leave", exact: true }).click();
 }
 
 /** Choisit les quatre reponses, et accuse. */
@@ -97,6 +124,7 @@ const OBJETS: Record<string, string[]> = {
 
 /** Ouvre un lieu, et rend sa fenetre. */
 export async function aller(page: Page, lieu: string): Promise<Locator> {
+  await auClub(page);
   await page.getByRole("button", { name: `Search: ${lieu}` }).click();
   const scene = page.getByRole("dialog", { name: lieu });
   await expect(scene).toBeVisible();

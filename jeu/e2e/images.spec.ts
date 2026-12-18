@@ -4,7 +4,21 @@
  * conteneur de Playwright, par `make images`. Apres un changement voulu : `make images-refaire`.
  */
 import { expect, test, type Page } from "@playwright/test";
-import { aller, bureau, en, entrer, fil, FOUILLES, INTERROGATOIRES, JUSQU_A_LA_REGIE, poser, presqueFini, titre, trio } from "./outils";
+import {
+  aller,
+  auTableau,
+  bureau,
+  en,
+  entrer,
+  fil,
+  FOUILLES,
+  INTERROGATOIRES,
+  JUSQU_A_LA_REGIE,
+  poser,
+  presqueFini,
+  titre,
+  trio,
+} from "./outils";
 
 test.skip(!process.env.IMAGES, "dans le conteneur seulement : make images");
 // Plus petit que d'habitude : ces images vont dans git.
@@ -21,7 +35,16 @@ async function comparer(page: Page, nom: string) {
   await expect(page).toHaveScreenshot(`${nom}.png`);
 }
 
-const tableau = { T2: { x: 40, y: 60 }, D3: { x: 420, y: 60 }, T3: { x: 40, y: 360 }, I1: { x: 800, y: 380 }, D1: { x: 800, y: 40 } };
+const tableau = {
+  T2: { x: 40, y: 60 },
+  D3: { x: 420, y: 60 },
+  T3: { x: 40, y: 360 },
+  I1: { x: 800, y: 380 },
+  D1: { x: 800, y: 40 },
+  // Les deux bouts du fil encore en attente.
+  T9: { x: 40, y: 210 },
+  D2: { x: 1120, y: 60 },
+};
 
 test("le bureau", async ({ page }) => {
   await page.goto("/");
@@ -29,12 +52,20 @@ test("le bureau", async ({ page }) => {
   await comparer(page, "bureau");
 });
 
-test("l'enquete : des cartes, des fils prets et des fils valides", async ({ page }) => {
+test("le club, une partie bien avancee", async ({ page }) => {
+  await poser(page, [...FOUILLES, ...INTERROGATOIRES]);
+  await page.goto("/");
+  await entrer(page);
+  await comparer(page, "club");
+});
+
+test("le tableau : des cartes, des fils prets et des fils valides", async ({ page }) => {
   await poser(page, [...FOUILLES, ...INTERROGATOIRES, trio(1, 2, 3)], { fils: [fil(4)], tableau });
   await page.goto("/");
   await entrer(page);
+  await auTableau(page);
   await expect(page.locator(".react-flow__edge").first()).toBeAttached();
-  await comparer(page, "enquete");
+  await comparer(page, "tableau");
 });
 
 test("une trouvaille", async ({ page }) => {
@@ -112,17 +143,23 @@ test("face a un suspect, sa declaration notee", async ({ page }) => {
   await comparer(page, "dialogue");
 });
 
-test("une carte lue", async ({ page }) => {
+test("une carte lue, puis une autre posee a cote", async ({ page }) => {
   await page.goto("/");
   await entrer(page);
+  await auTableau(page);
   await page.getByRole("button", { name: titre(en, "D2") }).click();
   await comparer(page, "lecture");
+  const lecture = page.getByRole("dialog", { name: titre(en, "D2") });
+  await lecture.getByRole("button", { name: "Compare with…" }).click();
+  await lecture.getByRole("button", { name: titre(en, "D1"), exact: true }).click();
+  await comparer(page, "comparaison");
 });
 
 test("l'accusation", async ({ page }) => {
   await presqueFini(page);
   await page.goto("/");
   await entrer(page);
+  await auTableau(page);
   await page.getByRole("button", { name: "Name the killer" }).click();
   await comparer(page, "accusation");
 });
@@ -131,6 +168,7 @@ test("le rapport", async ({ page }) => {
   await poser(page, [...JUSQU_A_LA_REGIE, { type: "accuser", qui: "miles", arme: "I3", ruse: "I10", mobile: "D11" }]);
   await page.goto("/");
   await entrer(page);
+  await auTableau(page);
   await page.getByRole("button", { name: "Read the report" }).click();
   await comparer(page, "rapport");
 });
@@ -148,12 +186,12 @@ test.describe("sur un telephone", () => {
     await comparer(page, "telephone-salle");
   });
 
-  test("l'enquete, puis le tableau", async ({ page }) => {
+  test("le club, puis le tableau", async ({ page }) => {
     await poser(page, [...FOUILLES, ...INTERROGATOIRES, trio(1, 2, 3)], { fils: [fil(4)], tableau });
     await page.goto("/");
     await entrer(page);
-    await comparer(page, "telephone-enquete");
-    await page.getByRole("button", { name: /^Board/ }).tap();
+    await comparer(page, "telephone-club");
+    await auTableau(page);
     await expect(page.locator(".react-flow__edge").first()).toBeAttached();
     await comparer(page, "telephone-tableau");
   });

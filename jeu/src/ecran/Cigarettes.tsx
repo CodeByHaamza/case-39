@@ -32,10 +32,12 @@ interface Props {
   t: Textes;
   occupe: boolean;
   onLangue: () => void;
+  /** Reprendre l'affaire a zero. Absent tant que rien n'est commence. */
+  onRecommencer?: () => void;
   onFermer: () => void;
 }
 
-export function Cigarettes({ t, occupe, onLangue, onFermer }: Props) {
+export function Cigarettes({ t, occupe, onLangue, onRecommencer, onFermer }: Props) {
   const r = useReglages();
   const nom = useId();
   const choix = [
@@ -69,6 +71,11 @@ export function Cigarettes({ t, occupe, onLangue, onFermer }: Props) {
             <button onClick={onLangue} disabled={occupe}>
               {t.autreLangue}
             </button>
+            {onRecommencer && (
+              <button onClick={onRecommencer} disabled={occupe}>
+                {t.recommencer}
+              </button>
+            )}
           </div>
         </div>
       </div>

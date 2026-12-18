@@ -1,8 +1,11 @@
 /** Ce que chaque carte du tableau a besoin de savoir, sans le passer noeud par noeud. */
 import { createContext } from "react";
 import type { Node } from "@xyflow/react";
-import type { Carte } from "../moteur/vue";
+import type { Carte, Genre } from "../moteur/vue";
 import type { Textes } from "./textes";
+
+/** L'ordre ou l'on range les cartes quand on les montre toutes. */
+export const GENRES: Genre[] = ["document", "indice", "temoignage", "confrontation"];
 
 export type NoeudCarte = Node<Record<string, never>, "carte">;
 /** A la fin : la victime et son assassin, relies par le trait rouge. */

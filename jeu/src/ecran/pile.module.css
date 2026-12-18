@@ -1,51 +1,142 @@
-/* Les cartes en main, en bas de l'ecran. */
+/* La main : les cartes debout sur la tablette, au pied du liege. On la fait defiler de cote. */
 
 .pile {
-  max-height: 12rem;
-  overflow-y: auto;
-  padding: 0.5rem 1rem 0.8rem;
-  border-top: 1px solid #2a2622;
-  background: #12100e;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 0.4rem 0 0;
 }
 
-.pile h2 {
-  margin: 0 0 0.4rem;
-  font-size: 0.8rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+.pile header {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  min-height: 2.2rem;
+  padding: 0 1rem;
+}
+
+.titre {
+  flex: none;
+  padding: 0.3rem 0;
+  border: 0;
+  background: none;
+  color: #fbf8f2;
+  font: 400 1.15rem / 1.2 var(--titre);
+  letter-spacing: 0.02em;
+}
+
+/* La fleche : baisser la main, ou la relever. */
+.titre::after {
+  content: "";
+  display: inline-block;
+  margin-left: 0.55rem;
+  border: 0.32rem solid transparent;
+  border-top-color: #e0142a;
+  translate: 0 0.15rem;
+}
+
+.titre[aria-expanded="false"]::after {
+  border-color: transparent transparent #e0142a;
+  translate: 0 -0.15rem;
+}
+
+.titre:is(:hover, :focus-visible) {
+  outline: none;
+  color: #ff5a68;
+}
+
+.genres {
+  display: flex;
+  gap: 0.2rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.genres button {
+  flex: none;
+  min-height: 2rem;
+  padding: 0 0.6rem;
+  border: 0;
+  background: none;
   color: #a89f91;
+  font-size: 0.8rem;
+}
+
+.genres button span {
+  color: #ff5a68;
+}
+
+.genres button[aria-pressed="true"] {
+  background: #00000059;
+  color: #fff;
+}
+
+.genres button:is(:hover, :focus-visible) {
+  outline: none;
+  color: #fff;
+  box-shadow: inset 0 -2px 0 #e0142a;
 }
 
 .pile ul {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: 0.6rem;
   margin: 0;
-  padding: 0;
+  /* De quoi lever une carte sans la couper. */
+  padding: 0.6rem 1rem 0.7rem;
+  overflow-x: auto;
   list-style: none;
+  scrollbar-width: thin;
+  scrollbar-color: #5b4c3f transparent;
+}
+
+.rien {
+  margin: 0;
+  padding: 1rem;
+  color: #a89f91;
+}
+
+.pile li {
+  flex: none;
 }
 
 .petite {
   composes: papier from "./carte.module.css";
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  max-width: 15rem;
-  padding: 0.25rem 0.6rem 0.25rem 0.25rem;
+  display: block;
+  width: 7.4rem;
+  height: 8.1rem;
+  padding: 0.3rem;
+  overflow: hidden;
   text-align: left;
-  font-size: 0.8rem;
   cursor: grab;
   user-select: none;
+  /* Le doigt fait defiler de cote, et tire la carte vers le haut. */
+  touch-action: pan-x;
+  transition: translate 0.15s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+
+.petite:is(:hover, :focus-visible) {
+  translate: 0 -0.4rem;
+  outline: 3px solid #e0142a;
+  outline-offset: -1px;
 }
 
 .petite[data-prise="true"] {
   opacity: 0.35;
 }
 
+.petite > span:last-child {
+  display: -webkit-box;
+  overflow: hidden;
+  padding: 0.3rem 0.1rem 0;
+  font-size: 0.76rem;
+  font-weight: bold;
+  line-height: 1.2;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
 .mini {
-  flex: none;
-  width: 2.9rem;
-  height: 2.4rem;
+  height: 5rem;
   aspect-ratio: auto;
 }
 
@@ -69,18 +160,61 @@
 }
 
 @media (max-width: 800px) {
-  /* Une main de cartes : on la fait defiler de cote, et on tire une carte vers le haut. */
-  .pile ul {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    padding-bottom: 0.4rem;
+  .pile {
+    padding-top: 0.2rem;
   }
 
-  .pile li {
-    flex: none;
+  .pile header {
+    gap: 0.5rem;
+    padding: 0 0.7rem;
+  }
+
+  .titre {
+    font-size: 1rem;
+  }
+
+  .pile ul {
+    gap: 0.45rem;
+    padding: 0.35rem 0.7rem 0.5rem;
   }
 
   .petite {
-    touch-action: pan-x;
+    width: 5.8rem;
+    height: 6rem;
+  }
+
+  .petite > span:last-child {
+    font-size: 0.66rem;
+  }
+
+  .mini {
+    height: 3.5rem;
+  }
+}
+
+@media (max-height: 480px) {
+  .pile {
+    padding-top: 0;
+  }
+
+  .pile header {
+    min-height: 1.9rem;
+  }
+
+  .pile ul {
+    padding: 0.2rem 1rem 0.35rem;
+  }
+
+  .petite {
+    width: 5.4rem;
+    height: 4.7rem;
+  }
+
+  .petite > span:last-child {
+    font-size: 0.62rem;
+  }
+
+  .mini {
+    height: 2.5rem;
   }
 }

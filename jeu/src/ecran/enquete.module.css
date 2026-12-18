@@ -1,30 +1,58 @@
-/* L'ecran de l'enquete : le panneau a gauche, le liege au centre, la pile en bas. */
+/* L'ecran de l'enquete : une barre, et un seul endroit a la fois. Le club, ou le tableau. */
 
 .ecran {
+  --barre: 3.3rem;
+  --pied: 0px;
+  position: relative;
   display: grid;
-  grid-template-columns: 24rem 1fr;
-  grid-template-rows: auto 1fr;
+  grid-template: "barre" var(--barre) "moment" minmax(0, 1fr) "pied" var(--pied) / minmax(0, 1fr);
   height: 100vh;
   height: 100dvh;
+  overflow: clip;
+  background: #0c0b10;
 }
 
-.ecran > [role="status"] {
-  grid-column: 2;
-  grid-row: 1;
+/* Les deux endroits sont l'un sur l'autre : on tourne la tete, et l'autre est la. */
+.moments {
+  grid-area: moment;
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  overflow: clip;
 }
 
-.ecran > aside {
-  grid-column: 1;
-  grid-row: 1 / 3;
+.moment {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  transition:
+    transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.25s,
+    visibility 0.4s;
 }
 
-.ecran > main {
-  grid-column: 2;
-  grid-row: 2;
+.moment[data-actif="false"] {
+  visibility: hidden;
+  opacity: 0;
+  transform: translateX(var(--cote));
 }
 
-.onglets {
-  display: none;
+.club {
+  --cote: -6%;
+}
+
+.reflexion {
+  --cote: 6%;
+}
+
+/* La tablette, sous le liege : les cartes en main, et les fils prets a partir. */
+.tablette {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 24rem;
+  border-top: 3px solid #050407;
+  background: linear-gradient(#2b211a, #17110d 1.2rem);
+  box-shadow: 0 -0.5rem 1.2rem #00000080;
 }
 
 .attente {
@@ -34,77 +62,99 @@
   padding: 4rem 1.5rem;
 }
 
-.centre {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  min-height: 0;
-}
-
 /* La place du tableau, le temps qu'il arrive : la couleur du liege (tableau.module.css). */
 .place {
   flex: 1;
   background: #6b4f33;
 }
 
-.bandeau {
-  composes: sobre from "./commun.module.css";
-  min-height: 2.6rem;
-  padding: 0.6rem 1rem;
-  background: #171411;
-  border-bottom: 1px solid #2a2622;
+/* Ce qui vient de se passer, sur une bande de papier. Elle s'efface : tout ce qu'elle dit est aussi ailleurs. */
+.annonce {
+  position: absolute;
+  z-index: 3;
+  top: calc(var(--barre) + 0.7rem);
+  left: 50%;
+  width: max-content;
+  max-width: min(44rem, 100vw - 1.5rem);
+  margin: 0;
+  translate: -50%;
+  pointer-events: none;
+}
+
+.annonce > span {
+  display: block;
+  padding: 0.5rem 1rem;
+  background: #f0e7d3;
+  color: #14120f;
+  box-shadow: 0 0.4rem 1rem #00000090;
+  font-size: 0.92rem;
+  line-height: 1.35;
+  text-align: center;
+  text-wrap: balance;
+  animation:
+    poser 0.25s cubic-bezier(0.2, 1.4, 0.4, 1),
+    partir 0.5s 11s both;
+}
+
+/* Un fil en main : ca reste tant qu'on ne l'a pas noue ou lache. */
+.annonce > .consigne {
+  background: #e0142a;
+  color: #fff;
+  animation: none;
+  pointer-events: auto;
+}
+
+.consigne button {
+  margin-left: 0.6rem;
+  padding: 0.2rem 0.7rem;
+  border: 1px solid #fff;
+  background: none;
+  color: #fff;
+}
+
+@keyframes poser {
+  from {
+    opacity: 0;
+    transform: translateY(-0.8rem) rotate(-1.5deg);
+  }
+}
+
+@keyframes partir {
+  to {
+    visibility: hidden;
+    opacity: 0;
+  }
+}
+
+@media (max-width: 1100px) {
+  .tablette {
+    grid-template-columns: minmax(0, 1fr) 19rem;
+  }
 }
 
 @media (max-width: 800px) {
   .ecran {
-    grid-template-columns: 1fr;
-    grid-template-rows: auto 1fr auto;
+    --barre: 3rem;
+    --pied: 3.2rem;
   }
 
-  .ecran > [role="status"],
-  .ecran > aside,
-  .ecran > main {
-    grid-column: 1;
-  }
-
-  .ecran > [role="status"] {
-    grid-row: 1;
-  }
-
-  .ecran > aside,
-  .ecran > main {
-    grid-row: 2;
-    min-height: 0;
-  }
-
-  .ecran[data-onglet="enquete"] > main,
-  .ecran[data-onglet="tableau"] > aside {
-    display: none;
-  }
-
-  .onglets {
+  .tablette {
     display: flex;
-    grid-row: 3;
-    border-top: 1px solid #2a2622;
-    background: #12100e;
+    flex-direction: column-reverse;
   }
 
-  .onglets button {
-    flex: 1;
-    padding: 0.9rem;
-    border: none;
-    background: none;
-    color: #a89f91;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
+  .annonce > span {
+    font-size: 0.82rem;
+  }
+}
+
+/* Un telephone couche : chaque ligne compte. */
+@media (max-height: 480px) {
+  .ecran {
+    --barre: 2.75rem;
   }
 
-  .onglets button[aria-pressed="true"] {
-    color: #e9e6df;
-    box-shadow: inset 0 3px 0 #c8102e;
-  }
-
-  .compte {
-    color: #c8102e;
+  .tablette {
+    grid-template-columns: minmax(0, 1fr) 17rem;
   }
 }

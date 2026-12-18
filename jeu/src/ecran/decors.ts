@@ -246,3 +246,7 @@ export const DECORS: Record<LieuOuvert, Decor> = {
 
 /** Vrai si le navigateur a deja ce lieu. Sinon, c'est au serveur de le donner. */
 export const estOuvert = (id: string): id is LieuOuvert => Object.hasOwn(DECORS, id);
+
+/** Le lieu ou se tient un suspect. Rien pour la victime. */
+export const ouEst = (qui: string): LieuOuvert | undefined =>
+  (Object.keys(DECORS) as LieuOuvert[]).find((id) => DECORS[id].objets.some((o) => o.qui === qui));

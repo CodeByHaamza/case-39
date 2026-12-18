@@ -1,14 +1,4 @@
-/* Les fenetres posees sur l'enquete : lire une carte, choisir une raison, la lettre du capitaine. */
-
-/* Dans la lecture d'une carte. */
-.grandCliche {
-  float: right;
-  width: min(15rem, 45%);
-  margin: 0 0 0.8rem 1.2rem;
-  border: 8px solid #f6f1e6;
-  box-shadow: 0 4px 14px #00000066;
-  rotate: 2deg;
-}
+/* Les fenetres posees sur l'enquete : choisir une raison, la lettre du capitaine, le cafe. */
 
 .fenetre {
   max-width: min(46rem, 92vw);
@@ -31,13 +21,6 @@
   margin-top: 0.2rem;
 }
 
-.image {
-  display: block;
-  max-width: 100%;
-  margin: 0.8rem 0;
-  background: none;
-}
-
 .lettre {
   max-width: 36rem;
   line-height: 1.5;
@@ -52,35 +35,93 @@
   font-style: italic;
 }
 
-.relierA {
-  display: flex;
-  gap: 0.5rem;
-  align-items: center;
-  margin-top: 0.8rem;
-}
-
-.relierA select {
-  font: inherit;
-  background: #0c0b0a;
-  color: #e9e6df;
-  border: 1px solid #4a433b;
-  max-width: 22rem;
-}
-
 .regles {
   margin: 0.4rem 0 0;
   padding-left: 1.2rem;
   line-height: 1.5;
 }
 
+/* Les deux cartes, et le fil entre elles. */
 .paire {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  max-width: 30rem;
+  margin: 0 auto 1rem;
+}
+
+.paire::before {
+  content: "";
+  position: absolute;
+  top: 4.5rem;
+  right: 20%;
+  left: 20%;
+  border-top: 3px dashed #f0354b;
+}
+
+.paire figure {
+  position: relative;
+  margin: 0;
+  text-align: center;
+}
+
+.paire figcaption {
+  margin-top: 0.4rem;
+  font-size: 0.85rem;
   font-weight: bold;
+  line-height: 1.25;
+}
+
+.cliche {
+  width: 100%;
+  height: 9rem;
+  border: 5px solid #f6f1e6;
 }
 
 .raisons {
-  display: flex;
-  gap: 1rem;
-  border: 1px solid #4a433b;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.raisons legend {
+  padding: 0 0 0.6rem;
+  font: 400 1.5rem / 1.2 var(--titre);
+}
+
+/* Tout le papier est le bouton : le rond est cache, il garde le clavier. */
+.raisons label {
+  position: relative;
+  padding: 0.75rem 0.4rem;
+  background: #f0e7d3;
+  color: #14120f;
+  font: 400 1.15rem / 1.2 var(--titre);
+  text-align: center;
+  cursor: pointer;
+}
+
+.raisons input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.raisons label:has(:checked) {
+  background: #e0142a;
+  color: #fff;
+}
+
+.raisons label:has(:focus-visible) {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
 }
 
 .inspecteur {

@@ -50,7 +50,7 @@ make check
 
 La commande lance le vérificateur de l'affaire, le format, le lint, les types, les tests, le build et le test de bout en bout. Il faut Python 3 : les tests comparent le moteur à l'atelier.
 
-`make images` compare neuf écrans à leurs images de référence, dans le conteneur de Playwright : les mêmes polices et le même navigateur partout. Si le changement est voulu, `make images-refaire` les reprend, et on les regarde avant de les enregistrer.
+`make images` compare dix-huit écrans à leurs images de référence, dans le conteneur de Playwright : les mêmes polices et le même navigateur partout. Si le changement est voulu, `make images-refaire` les reprend, et on les regarde avant de les enregistrer.
 
 ### Avant chaque commit
 

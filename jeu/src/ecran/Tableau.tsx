@@ -1,11 +1,12 @@
 "use client";
-/** Le tableau en liege : les cartes punaisees, et les fils rouges entre elles. */
+/** Le tableau en liege : les cartes punaisees, et les fils rouges par-dessus. */
 import "@xyflow/react/dist/style.css";
 import { useEffect, useImperativeHandle, useMemo, useRef, useState, type Ref } from "react";
 import { ConnectionMode, Controls, ReactFlow, useViewport, type Edge, type ReactFlowInstance } from "@xyflow/react";
 import type { Fil } from "../moteur/partie";
 import CarteNoeud from "./CarteNoeud";
 import type { NoeudCarte, NoeudVisage } from "./contexte";
+import FilRouge from "./FilRouge";
 import { cleFil } from "./memoire";
 import styles from "./tableau.module.css";
 import type { Textes } from "./textes";
@@ -15,6 +16,9 @@ import VisageNoeud from "./VisageNoeud";
 const CADRAGE = { maxZoom: 1, padding: "6%" } as const;
 
 const TYPES = { carte: CarteNoeud, visage: VisageNoeud };
+const FILS = { fil: FilRouge };
+/** Devant toutes les cartes, meme celle qu'on tient : React Flow les leve a 1000. */
+const DEVANT = 2000;
 
 /** Le grain du liege glisse avec les cartes : c'est le tableau qu'on pousse, pas elles. */
 function Grain() {
@@ -31,18 +35,23 @@ export interface PriseTableau {
 }
 
 /** Les fils en aretes. A la fin, le trait rouge relie les deux visages. */
-function tendre(valides: Fil[], attente: Fil[], visages: NoeudVisage[], t: Textes): Edge[] {
-  const arete = (f: Fil, valide: boolean): Edge => ({
-    id: cleFil(f.de, f.vers),
-    source: f.de,
-    sourceHandle: "s",
-    target: f.vers,
-    targetHandle: "c",
-    type: "straight",
-    label: t.raisons[f.raison],
-    className: valide ? styles.filValide : styles.filAttente,
-    data: { valide },
-  });
+function tendre(valides: Fil[], attente: Fil[], visages: NoeudVisage[], t: Textes, onRetirer: (cle: string) => void): Edge[] {
+  const arete = (f: Fil, valide: boolean): Edge => {
+    const cle = cleFil(f.de, f.vers);
+    return {
+      id: cle,
+      source: f.de,
+      sourceHandle: "s",
+      target: f.vers,
+      targetHandle: "c",
+      type: "fil",
+      zIndex: DEVANT,
+      // Le fil ne prend pas les clics : la carte du dessous s'ouvre toujours.
+      selectable: false,
+      focusable: false,
+      data: { raison: t.raisons[f.raison], ...(!valide && { onRetirer: () => onRetirer(cle) }) },
+    };
+  };
   const fils = [...valides.map((f) => arete(f, true)), ...attente.map((f) => arete(f, false))];
   if (visages.length < 2) return fils;
   const [source, target] = visages.map((v) => v.id);
@@ -57,6 +66,8 @@ interface Props {
   /** Les fils prouves, et ceux que le joueur a tendus. */
   valides: Fil[];
   attente: Fil[];
+  /** Ce que le serveur vient de repondre a un trio : les fils tremblent, ou se tendent. */
+  verdict: boolean | null;
   t: Textes;
   onNoeuds: (suite: (avant: NoeudCarte[]) => NoeudCarte[]) => void;
   onCarte: (id: string) => void;
@@ -64,17 +75,16 @@ interface Props {
   onRetirer: (cle: string) => void;
 }
 
-export function Tableau({ prise, noeuds, visages, valides, attente, t, onNoeuds, onCarte, onRelier, onRetirer }: Props) {
+export function Tableau({ prise, noeuds, visages, valides, attente, verdict, t, onNoeuds, onCarte, onRelier, onRetirer }: Props) {
   const tous = useMemo<NoeudTableau[]>(() => [...noeuds, ...visages], [noeuds, visages]);
   const aretes = useMemo(() => {
     const sur = new Set(tous.map((n) => n.id));
-    return tendre(valides, attente, visages, t).filter((e) => sur.has(e.source) && sur.has(e.target));
-  }, [tous, visages, valides, attente, t]);
+    return tendre(valides, attente, visages, t, onRetirer).filter((e) => sur.has(e.source) && sur.has(e.target));
+  }, [tous, visages, valides, attente, t, onRetirer]);
   // Cadrer une seule fois, et seulement si le tableau a deja des cartes au chargement :
   // sinon la vue sauterait a chaque carte punaisee.
   const [cadrer] = useState(tous.length > 0);
-  // Sur un telephone, l'onglet du tableau est cache au chargement : cadrer dans un cadre de taille
-  // nulle donnerait n'importe quoi. On attend donc de le voir une premiere fois.
+  // Cadrer dans un cadre de taille nulle donnerait n'importe quoi : on attend donc qu'il ait sa place.
   const cadre = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
   const flux = useRef<ReactFlowInstance<NoeudTableau, Edge> | null>(null);
@@ -94,13 +104,14 @@ export function Tableau({ prise, noeuds, visages, valides, attente, t, onNoeuds,
   }, []);
 
   return (
-    <div ref={cadre} className={styles.liege} data-testid="tableau">
+    <div ref={cadre} className={styles.liege} data-testid="tableau" data-verdict={verdict ?? undefined}>
       {tous.length === 0 && <p className={styles.vide}>{t.tableauVide}</p>}
       {visible && (
         <ReactFlow<NoeudTableau, Edge>
           nodes={tous}
           edges={aretes}
           nodeTypes={TYPES}
+          edgeTypes={FILS}
           onInit={(f) => {
             flux.current = f;
           }}
@@ -109,12 +120,11 @@ export function Tableau({ prise, noeuds, visages, valides, attente, t, onNoeuds,
             onNoeuds((n) => changes.applyTo(n).filter((x): x is NoeudCarte => x.type === "carte"))
           }
           onNodeClick={(_, n) => n.type === "carte" && onCarte(n.id)}
-          onEdgeClick={(_, e) => e.data?.valide === false && onRetirer(e.id)}
           onConnect={(c) => onRelier(c.source, c.target)}
           isValidConnection={(c) => c.source !== c.target}
           connectionMode={ConnectionMode.Loose}
           deleteKeyCode={null}
-          minZoom={0.2}
+          minZoom={0.1}
           maxZoom={2}
           defaultViewport={{ x: 0, y: 0, zoom: 0.85 }}
           fitView={cadrer}

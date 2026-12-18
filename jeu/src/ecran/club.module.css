@@ -1,29 +1,50 @@
-/* Le plan du club, dans le panneau. */
+/* Le club en grand : le plan, la pluie, et les suspects en rang sous la lampe. */
 
-/* L'image a beaucoup de nuit autour du club : on cadre dessus. */
+.club {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  background: #0c0b10;
+}
+
 .cadre {
   position: relative;
-  aspect-ratio: 16 / 10;
-  overflow: hidden;
-  border: 1px solid #2a2622;
-  background: #16141c;
+  container-type: size;
+  flex: 1;
+  min-height: 0;
+  overflow: clip;
 }
 
+/* Le club n'occupe que le milieu de l'image (de 12 a 88 % en largeur, de 3 a 93 % en hauteur) : c'est lui qu'on cadre. */
 .plan {
   position: absolute;
-  left: -15%;
-  top: -3%;
-  width: 130%;
+  left: 50%;
+  top: 50%;
+  width: min(100cqw / 0.76, 100cqh / 0.9 * 16 / 9);
   aspect-ratio: 16 / 9;
+  translate: -50% -48%;
 }
 
-.plan img {
+.plan img,
+.pluie {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   image-rendering: pixelated;
+  /* Le bord de l'image se perd dans la nuit. */
+  mask-image:
+    linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent), linear-gradient(transparent, #000 6%, #000 94%, transparent);
+  mask-composite: intersect;
+}
+
+.plan img {
   filter: brightness(1.45);
+}
+
+.pluie {
+  pointer-events: none;
 }
 
 /* Chaque zone montre sa part de l'image allumee : eteinte, visee, ou fouillee. */
@@ -35,12 +56,12 @@
   background-image: url(/img/club1.webp);
   background-repeat: no-repeat;
   image-rendering: pixelated;
-  opacity: 0;
+  opacity: 0.12;
   transition: opacity 0.35s;
 }
 
 .zone.zone[data-etat="fouille"] {
-  opacity: 0.8;
+  opacity: 0.62;
 }
 
 .zone.zone[data-vise="true"] {
@@ -52,53 +73,295 @@
   cursor: not-allowed;
 }
 
-.repere {
+.zone.zone:focus-visible {
+  outline: none;
+}
+
+/* Le nom des pieces, en papier decoupe, comme sur le bureau. */
+.etiquette {
   position: absolute;
-  width: 11px;
-  height: 11px;
-  margin: -5.5px;
-  background: #f0e7d3;
-  box-shadow: 0 0 0 2px #0b0a0c;
-  rotate: 45deg;
-  pointer-events: none;
-  transition: scale 0.2s;
-}
-
-.repere[data-etat="ouvert"] {
-  background: #e0142a;
-}
-
-.repere[data-etat="ferme"] {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5em;
+  padding: 0.14em 0.5em 0.22em;
+  translate: -50% -50%;
+  rotate: -2deg;
   background: #0b0a0c;
-  box-shadow: 0 0 0 2px #6d665d;
+  color: #fbf8f2;
+  font: 400 clamp(0.72rem, 2.1cqw, 1.5rem) / 1.2 var(--titre);
+  white-space: nowrap;
+  pointer-events: none;
+  transition:
+    scale 0.25s cubic-bezier(0.2, 1.6, 0.4, 1),
+    background 0.15s;
 }
 
-.repere[data-etat="fouille"] {
-  scale: 0.6;
+.etiquette:nth-of-type(even) {
+  rotate: 1.5deg;
 }
 
-.repere[data-vise="true"] {
-  scale: 1.5;
+.etiquette small {
+  color: #ff5a68;
+  font-size: 0.78em;
 }
 
-/* La place de trois lignes, pour que rien ne bouge en passant d'une piece a l'autre. */
-.fiche {
-  min-height: 4.2em;
-  margin: 0.5rem 0 0;
-  font-size: 0.8rem;
-  line-height: 1.4;
+.etiquette[data-etat="fouille"] {
   color: #b9b0a2;
 }
 
-.fiche strong {
-  color: #f0e7d3;
+.etiquette[data-etat="fouille"] small,
+.etiquette[data-etat="ferme"] {
+  color: #8a8175;
 }
 
-.fiche em {
-  margin-left: 0.4rem;
-  font-style: normal;
-  font-size: 0.68rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #e0435a;
+.etiquette[data-etat="ferme"] small {
+  color: inherit;
+}
+
+.etiquette[data-vise="true"] {
+  background: #e0142a;
+  color: #fff;
+  scale: 1.12;
+}
+
+.etiquette[data-vise="true"] small {
+  color: #fff;
+}
+
+.etiquette[data-etat="ferme"][data-vise="true"] {
+  background: #2a2622;
+}
+
+/* En bas : ce qu'on vise, et la seance d'identification. */
+.pied {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 2rem;
+  padding: 0 1.8rem 1rem;
+}
+
+.fiche {
+  align-self: center;
+  min-height: 7.4rem;
+}
+
+.fiche h2 {
+  margin: 0;
+  color: #fbf8f2;
+  font: 400 clamp(1.5rem, 2.4vw, 2.2rem) / 1.15 var(--titre);
+  letter-spacing: 0.02em;
+}
+
+.fiche p {
+  max-width: 34rem;
+  margin: 0.3rem 0;
+  color: #d8cfbf;
+  line-height: 1.4;
+}
+
+.fiche small {
+  color: #ff5a68;
+  font-size: 0.85rem;
+}
+
+/* Les traits de la toise, derriere eux. */
+.rang {
+  display: flex;
+  gap: 0.9rem;
+  margin: 0;
+  padding: 0.8rem 1rem 0;
+  list-style: none;
+  background: repeating-linear-gradient(#2c2833 0 1px, transparent 1px 1.7rem) 0 0.8rem / 100% 6.8rem no-repeat;
+}
+
+.rang li {
+  width: clamp(6rem, 9vw, 7.6rem);
+  text-align: center;
+}
+
+.rang strong {
+  display: block;
+  margin-top: 0.35rem;
+  color: #fbf8f2;
+  font: 400 1.05rem / 1.15 var(--titre);
+  letter-spacing: 0.02em;
+}
+
+.rang small {
+  display: block;
+  color: #a89f91;
+  font-size: 0.75rem;
+  line-height: 1.25;
+}
+
+.photo.photo {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 4px solid #ece6d6;
+  background: #000;
+  box-shadow: 0 0.5rem 1.2rem #000000a0;
+  transition: translate 0.2s cubic-bezier(0.2, 1.6, 0.4, 1);
+}
+
+.photo img {
+  filter: brightness(0.72);
+  transition: filter 0.2s;
+}
+
+.rang li[data-vise="true"] img {
+  filter: none;
+}
+
+button.photo:is(:hover, :focus-visible) {
+  translate: 0 -0.4rem;
+  border-color: #e0142a;
+  outline: none;
+}
+
+/* Il ne posera plus. */
+.victime .photo img {
+  filter: grayscale(1) brightness(0.5);
+}
+
+.victime .photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom right, transparent 66%, #0b0a0c 66% 80%, transparent 80%);
+}
+
+.victime strong {
+  color: #a89f91;
+}
+
+/* Il reste quelque chose a entendre. */
+.neuf {
+  position: absolute;
+  right: 5px;
+  top: 5px;
+  width: 12px;
+  height: 12px;
+  background: #e0142a;
+  box-shadow: 0 0 0 2px #0b0a0c;
+  rotate: 45deg;
+}
+
+/* Un telephone tenu droit : le plan en haut, la fiche, et le rang dessous. */
+@media (max-width: 800px) and (orientation: portrait) {
+  .cadre {
+    flex: 1 1 0;
+  }
+
+  .plan {
+    width: min(100cqw / 0.74, 100cqh / 0.9 * 16 / 9);
+  }
+
+  .pied {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.6rem;
+    padding: 0 0.8rem 0.7rem;
+  }
+
+  .fiche {
+    min-height: 6.4rem;
+    text-align: center;
+  }
+
+  .fiche h2 {
+    font-size: 1.35rem;
+  }
+
+  .fiche p {
+    margin: 0.2rem auto;
+    font-size: 0.85rem;
+  }
+
+  .fiche small {
+    font-size: 0.78rem;
+  }
+
+  .rang {
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.4rem 0 0;
+    background-position-y: 0.4rem;
+  }
+
+  .rang li {
+    flex: 1;
+    width: auto;
+    min-width: 0;
+    max-width: 9rem;
+  }
+
+  .rang strong {
+    font-size: 0.85rem;
+  }
+
+  .rang small {
+    font-size: 0.65rem;
+  }
+
+  .photo.photo {
+    border-width: 3px;
+  }
+}
+
+/* Un telephone couche : le plan a gauche, le rang a droite. */
+@media (max-height: 480px) {
+  .club {
+    flex-direction: row;
+  }
+
+  .pied {
+    align-content: center;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.4rem;
+    width: 20rem;
+    padding: 0 0.8rem 0 0;
+  }
+
+  .fiche {
+    min-height: 6.6rem;
+  }
+
+  .fiche h2 {
+    font-size: 1.2rem;
+  }
+
+  .fiche p {
+    display: -webkit-box;
+    overflow: hidden;
+    font-size: 0.8rem;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+  }
+
+  .rang {
+    gap: 0.4rem;
+    padding: 0;
+    background: none;
+  }
+
+  .rang li {
+    flex: 1;
+    width: auto;
+    min-width: 0;
+  }
+
+  .rang strong {
+    font-size: 0.75rem;
+  }
+
+  .rang small {
+    display: none;
+  }
+
+  .photo.photo {
+    border-width: 2px;
+  }
 }

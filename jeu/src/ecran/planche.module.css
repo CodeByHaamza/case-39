@@ -1,0 +1,98 @@
+/* Une planche de cartes a choisir : pour accuser, ou pour en comparer deux. */
+
+.genre h3 {
+  margin: 1.2rem 0 0.5rem;
+  color: #b9b0a2;
+  font: 400 1rem / 1 var(--titre);
+  letter-spacing: 0.04em;
+}
+
+.genre:first-child h3 {
+  margin-top: 0.2rem;
+}
+
+.genre ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.genre button {
+  display: flex;
+  gap: 0.7rem;
+  width: 100%;
+  height: 100%;
+  min-height: 5.6rem;
+  padding: 0.4rem;
+  border: 0;
+  color: #1c1a17;
+  text-align: left;
+}
+
+.photo {
+  flex: none;
+  align-self: start;
+  width: 4.8rem;
+  height: 4.8rem;
+  aspect-ratio: auto;
+}
+
+/* Un document se reconnait a son en-tete : on le montre plus large. */
+.photo[data-genre="document"] {
+  width: 7.4rem;
+}
+
+.mots {
+  min-width: 0;
+  font-size: 0.75rem;
+  line-height: 1.3;
+}
+
+.mots strong {
+  display: block;
+  margin: 0.1rem 0 0.2rem;
+  font-size: 0.92rem;
+  line-height: 1.2;
+}
+
+.genre button:is(:focus-visible, [aria-pressed="true"]) {
+  outline: 3px solid #e0142a;
+  outline-offset: 2px;
+}
+
+/* Au doigt, le survol reste colle la ou on a touche : on le garde pour la souris. */
+@media (hover: hover) {
+  .genre button:hover {
+    outline: 3px solid #e0142a;
+  }
+}
+
+@media (max-width: 800px) {
+  .genre ul {
+    grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+    gap: 0.45rem;
+  }
+
+  .genre button {
+    min-height: 4.2rem;
+    padding: 0.3rem;
+    gap: 0.45rem;
+  }
+
+  .photo,
+  .photo[data-genre="document"] {
+    width: 3.5rem;
+    height: 3.5rem;
+  }
+
+  .mots > span {
+    display: none;
+  }
+
+  .mots strong {
+    font-size: 0.78rem;
+  }
+}

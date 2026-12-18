@@ -1,6 +1,6 @@
 "use client";
 /**
- * L'ecran de l'enquete : il assemble la vue que rend le serveur (usePartie), ce que le joueur range
+ * L'ecran de l'enquete, un endroit a la fois : le club, ou le tableau. Il assemble la vue que rend le serveur (usePartie), ce que le joueur range
  * (useTableau), et la fenetre ouverte. Il ne sait rien de la solution.
  */
 import dynamic from "next/dynamic";
@@ -8,16 +8,19 @@ import { useEffect, useEffectEvent, useMemo, useState } from "react";
 import type { Accusation as Choix } from "../moteur/partie";
 import { Accusation, type Brouillon } from "./Accusation";
 import { lieuServi } from "./api";
+import { Barre, type Moment } from "./Barre";
 import { Bureau } from "./Bureau";
+import { Cafe } from "./Cafe";
 import { Carnet } from "./Carnet";
 import { ChoixFil } from "./ChoixFil";
 import { Cigarettes } from "./Cigarettes";
-import commun from "./commun.module.css";
+import { Club } from "./Club";
 import { Contexte, type ContexteTableau } from "./contexte";
 import { DECORS, estOuvert, type LieuServi } from "./decors";
 import { Defi } from "./Defi";
 import { commencee, visagesFin } from "./depart";
 import { Dialogue } from "./Dialogue";
+import { Fils } from "./Fils";
 import { Finale, type Acte } from "./Finale";
 import { Images } from "./images";
 import { Lecture } from "./Lecture";
@@ -25,7 +28,6 @@ import { Lettre } from "./Lettre";
 import { memoire } from "./memoire";
 import { messageErreur } from "./messages";
 import { Nuit } from "./Nuit";
-import { Panneau } from "./Panneau";
 import { Pile } from "./Pile";
 import { usePluie } from "./pluie";
 import { Promenade } from "./Promenade";
@@ -35,18 +37,19 @@ import { TEXTES } from "./textes";
 import { Trouvaille } from "./Trouvaille";
 import { usePartie } from "./usePartie";
 import { useTableau } from "./useTableau";
+import { Verdict } from "./Verdict";
 import styles from "./enquete.module.css";
 
 // Le tableau porte React Flow, le plus gros morceau du jeu : il arrive a part, pendant qu'on est encore au bureau.
 const chargerTableau = () => import("./Tableau");
 const Tableau = dynamic(() => chargerTableau().then((m) => m.Tableau), {
   ssr: false,
-  // Sa place est tenue : sinon la pile s'affiche tout en haut, puis saute en bas.
+  // Sa place est tenue : sinon la main s'affiche tout en haut, puis saute en bas.
   loading: () => <div className={styles.place} />,
 });
 
 /** Ce qui s'ouvre par-dessus l'enquete ou le bureau, une chose a la fois. */
-type Ouvert = "lettre" | "carnet" | "nuit" | "reglages" | "defi" | "accusation";
+type Ouvert = "lettre" | "carnet" | "nuit" | "cafe" | "reglages" | "defi" | "accusation";
 
 export default function Enquete() {
   const { langue, vue, sauvegarde, message, setMessage, occupe, agir, repartir, changerLangue } = usePartie({
@@ -64,12 +67,14 @@ export default function Enquete() {
       setTrouvees([]);
       setBrouillon({});
       setActe(null);
+      setVerdict(null);
+      setMoment("club");
       setBureau(null);
       setOuvert("lettre");
     },
   });
   const t = TEXTES[langue];
-  const tableau = useTableau(vue, t, setMessage);
+  const tableau = useTableau(vue, t);
   const [lecture, setLecture] = useState<string | null>(null);
   const [dits, setDits] = useState<string[]>([]);
   const [face, setFace] = useState<string | null>(null);
@@ -82,7 +87,10 @@ export default function Enquete() {
   const [ouvert, setOuvert] = useState<Ouvert | null>(null);
   const [brouillon, setBrouillon] = useState<Brouillon>({});
   const [acte, setActe] = useState<Acte | null>(null);
-  const [onglet, setOnglet] = useState<"enquete" | "tableau">("enquete");
+  const [moment, setMoment] = useState<Moment>("club");
+  const [baissee, setBaissee] = useState(false);
+  /** La reponse a un trio, le temps qu'elle claque a l'ecran. Ce qu'elle rapporte attend derriere. */
+  const [verdict, setVerdict] = useState<{ tient: boolean; n: number } | null>(null);
   const { calme, pluie } = useReglages();
   usePluie(pluie);
 
@@ -91,16 +99,28 @@ export default function Enquete() {
     document.documentElement.dataset.calme = String(calme);
   }, [langue, calme]);
 
-  // Echap lache le fil qu'on tient, ou recule jusqu'au bureau. Une fenetre ouverte passe avant : elle se ferme seule.
-  const echapper = useEffectEvent((e: KeyboardEvent) => {
-    if (e.key !== "Escape" || !vue || document.querySelector("dialog[open]")) return;
+  /** Tourner la tete : le club, ou le tableau. */
+  function regarder(m: Moment) {
+    if (m === moment) return;
+    setMoment(m);
+    tableau.setTirage(null);
+    setMessage("");
+  }
+
+  // 1 et 2 changent d'endroit. Echap lache le fil qu'on tient, ou recule jusqu'au bureau.
+  // Une fenetre ouverte passe avant : elle garde ses touches, et se ferme seule.
+  const toucher = useEffectEvent((e: KeyboardEvent) => {
+    if (!vue || e.ctrlKey || e.metaKey || e.altKey || document.querySelector("dialog[open]")) return;
+    if (e.key === "1") return regarder("club");
+    if (e.key === "2") return regarder("tableau");
+    if (e.key !== "Escape") return;
     // Sinon le navigateur finit son Echap sur le bureau qui vient de s'ouvrir, et le referme.
     e.preventDefault();
     if (tableau.tirage) tableau.setTirage(null);
     else setBureau("pause");
   });
   useEffect(() => {
-    const ecouter = (e: KeyboardEvent) => echapper(e);
+    const ecouter = (e: KeyboardEvent) => toucher(e);
     window.addEventListener("keydown", ecouter);
     return () => window.removeEventListener("keydown", ecouter);
   }, []);
@@ -117,8 +137,10 @@ export default function Enquete() {
   const images = useMemo(() => ({ langue, sauvegarde: sauvegarde ?? "" }), [langue, sauvegarde]);
 
   const visages = useMemo(() => (vue ? visagesFin(vue, noeuds) : []), [vue, noeuds]);
+  /** Tend un fil sur le tableau. Le bandeau dit ce qui l'en empeche. */
+  const tendre = (de: string, vers: string) => setMessage(tableau.relier(de, vers) ?? "");
   function cliquerCarte(id: string) {
-    if (tirage && tirage !== id) tableau.relier(tirage, id);
+    if (tirage && tirage !== id) tendre(tirage, id);
     else if (tirage === id) tableau.setTirage(null);
     else setLecture(id);
   }
@@ -155,7 +177,10 @@ export default function Enquete() {
 
   async function proposer() {
     const r = await agir({ type: "proposer", fils: attente });
-    if (r?.retour?.type !== "verdict" || !r.retour.tient) return;
+    if (r?.retour?.type !== "verdict") return;
+    // Sans mouvements, le bandeau suffit : rien ne claque, et rien n'attend.
+    if (!calme) setVerdict({ tient: r.retour.tient, n: attente.length });
+    if (!r.retour.tient) return;
     tableau.viderAttente();
     setTrouvees(r.retour.nouvelles);
     // Le defi attend son tour : la trouvaille d'abord.
@@ -175,8 +200,8 @@ export default function Enquete() {
     return (
       <main className={styles.attente}>
         <h1>Case 39</h1>
-        <p role="status">{message || t.chargement}</p>
-        {message && <button onClick={() => window.location.reload()}>{t.reessayer}</button>}
+        <p role="status">{message.texte || t.chargement}</p>
+        {message.texte && <button onClick={() => window.location.reload()}>{t.reessayer}</button>}
       </main>
     );
   }
@@ -184,12 +209,14 @@ export default function Enquete() {
   const fermer = () => setOuvert(null);
   const recommencer = () => {
     if (!window.confirm(t.confirmerRecommencer)) return;
-    // Le bureau et le rapport cachent le bandeau : on les ferme, pour lire le message si la ligne est coupee.
+    // Les reglages, le bureau et le rapport cachent le bandeau : on les ferme, pour lire le message si la ligne est coupee.
+    setOuvert(null);
     setBureau(null);
     setActe(null);
     void repartir();
   };
-  const pile = vue.cartes.filter((c) => !tableau.surLeTableau(c.id));
+  // La derniere trouvee d'abord : c'est elle qu'on cherche des yeux.
+  const pile = vue.cartes.filter((c) => !tableau.surLeTableau(c.id)).reverse();
   const enFace = face ? vue.personnages.find((p) => p.id === face) : undefined;
   const ici = vue.lieux.find((l) => l.id === promenade?.id);
   const lue = lecture ? cartes.get(lecture) : undefined;
@@ -197,66 +224,86 @@ export default function Enquete() {
   return (
     <Images value={images}>
       <Contexte value={contexte}>
-        <div className={styles.ecran} data-onglet={onglet}>
-          <div className={styles.bandeau} role="status" aria-live="polite">
-            {tirage ? (
-              <>
-                {t.choisirCible} <button onClick={() => tableau.setTirage(null)}>{t.annuler}</button>
-              </>
-            ) : (
-              message
-            )}
-          </div>
-          <Panneau
-            vue={vue}
+        <div className={styles.ecran}>
+          <Barre
+            moment={moment}
+            enMain={pile.length}
+            cafe={vue.fin ? undefined : vue.cafe.reste}
             t={t}
-            occupe={occupe}
-            attente={attente}
-            notes={tableau.notes}
-            dits={dits}
-            titre={titre}
+            onMoment={regarder}
             onBureau={() => setBureau("pause")}
             onCarnet={() => setOuvert("carnet")}
             onNuit={() => setOuvert("nuit")}
-            onFouiller={entrer}
-            onInterroger={parler}
-            onBoire={() => agir({ type: "boire", tendus: attente.map(({ de, vers }) => ({ de, vers })) })}
-            onRetirerFil={tableau.retirerFil}
-            onProposer={proposer}
-            onRecommencer={recommencer}
-            onAccuser={() => setOuvert("accusation")}
-            onRapport={() => setActe("rapport")}
+            onCafe={() => setOuvert("cafe")}
           />
+          <p role="status" aria-live="polite" className={styles.annonce}>
+            {tirage ? (
+              <span className={styles.consigne}>
+                {t.choisirCible} <button onClick={() => tableau.setTirage(null)}>{t.annuler}</button>
+              </span>
+            ) : (
+              message.texte && <span key={message.n}>{message.texte}</span>
+            )}
+          </p>
 
-          <main className={styles.centre}>
-            <h2 className={commun.cache}>{t.tableau}</h2>
-            <Tableau
-              // A la sortie de la fin, un tableau neuf : il se cadre sur les deux visages et le trait.
-              key={vue.fin && !acte ? "close" : "ouverte"}
-              prise={tableau.prise}
-              noeuds={noeuds}
-              visages={visages}
-              valides={vue.fils}
-              attente={attente}
-              t={t}
-              onNoeuds={tableau.setNoeuds}
-              onCarte={cliquerCarte}
-              onRelier={tableau.relier}
-              onRetirer={tableau.retirerFil}
-            />
-            <Pile cartes={pile} vide={vue.cartes.length === 0} t={t} onLire={setLecture} onPoser={tableau.deposer} />
+          {/* `inert`, et pas seulement cache : React Flow force ses cartes a etre visibles, et elles prendraient les clics. */}
+          <main className={styles.moments}>
+            <section
+              className={`${styles.moment} ${styles.club}`}
+              data-actif={moment === "club"}
+              inert={moment !== "club"}
+              aria-label={t.club}
+            >
+              <Club vue={vue} dits={dits} t={t} occupe={occupe} actif={moment === "club"} onFouiller={entrer} onInterroger={parler} />
+            </section>
+            <section
+              className={`${styles.moment} ${styles.reflexion}`}
+              data-actif={moment === "tableau"}
+              inert={moment !== "tableau"}
+              aria-label={t.tableau}
+            >
+              <Tableau
+                // A la sortie de la fin, un tableau neuf : il se cadre sur les deux visages et le trait.
+                key={vue.fin && !acte ? "close" : "ouverte"}
+                prise={tableau.prise}
+                noeuds={noeuds}
+                visages={visages}
+                valides={vue.fils}
+                attente={attente}
+                verdict={verdict?.tient ?? null}
+                t={t}
+                onNoeuds={tableau.setNoeuds}
+                onCarte={cliquerCarte}
+                onRelier={tendre}
+                onRetirer={tableau.retirerFil}
+              />
+              <div className={styles.tablette}>
+                <Pile
+                  cartes={pile}
+                  vide={vue.cartes.length === 0}
+                  baissee={baissee}
+                  t={t}
+                  onBaisser={() => setBaissee(!baissee)}
+                  onLire={setLecture}
+                  onPoser={tableau.deposer}
+                />
+                <Fils
+                  vue={vue}
+                  attente={attente}
+                  notes={tableau.notes}
+                  serre={baissee}
+                  t={t}
+                  occupe={occupe}
+                  titre={titre}
+                  onRetirer={tableau.retirerFil}
+                  onProposer={proposer}
+                  onAccuser={() => setOuvert("accusation")}
+                  onRapport={() => setActe("rapport")}
+                />
+              </div>
+            </section>
           </main>
-
-          {/* Sur un telephone, un onglet a la fois : l'enquete ou le tableau. */}
-          <nav className={styles.onglets} aria-label={t.onglets}>
-            <button aria-pressed={onglet === "enquete"} onClick={() => setOnglet("enquete")}>
-              {t.ongletEnquete}
-            </button>
-            <button aria-pressed={onglet === "tableau"} onClick={() => setOnglet("tableau")}>
-              {t.ongletTableau}
-              {pile.length > 0 && <span className={styles.compte}> {pile.length}</span>}
-            </button>
-          </nav>
+          {verdict && <Verdict {...verdict} t={t} onFin={() => setVerdict(null)} />}
         </div>
 
         {ici && promenade && (
@@ -268,7 +315,7 @@ export default function Enquete() {
             // Jamais interroge, ou quelque chose a ajouter. Plus rien a entendre quand l'affaire est close.
             neufs={vue.personnages.filter((p) => !vue.fin && !p.victime && (!p.interroge || aDuNouveau(vue, p.id, dits))).map((p) => p.id)}
             t={t}
-            message={message}
+            message={message.texte}
             onRamasser={(rang) => ramasser(ici.id, rang)}
             onParler={parler}
             onRelire={setLecture}
@@ -283,11 +330,8 @@ export default function Enquete() {
             t={t}
             noms={noms}
             surTableau={tableau.surLeTableau(lue.id)}
-            autres={noeuds.filter((n) => n.id !== lue.id).map((n) => ({ id: n.id, titre: titre(n.id) }))}
-            onRelier={(vers) => {
-              setLecture(null);
-              tableau.relier(lue.id, vers);
-            }}
+            autres={vue.cartes.filter((c) => c.id !== lue.id)}
+            onRelier={(vers) => tableau.relier(lue.id, vers)}
             detachable={!tableau.tenueParUnFil(lue.id)}
             onFermer={() => setLecture(null)}
             onPunaiser={() => {
@@ -298,18 +342,27 @@ export default function Enquete() {
               tableau.depunaiser(lue.id);
               setLecture(null);
             }}
-            onTirer={() => {
-              tableau.setTirage(lue.id);
-              setLecture(null);
-            }}
+            onTirer={
+              moment === "tableau"
+                ? () => {
+                    tableau.setTirage(lue.id);
+                    setLecture(null);
+                  }
+                : undefined
+            }
           />
         )}
 
         {tableau.choix && (
           <ChoixFil
-            titres={[titre(tableau.choix.de), titre(tableau.choix.vers)]}
+            paire={[tableau.choix.de, tableau.choix.vers].flatMap((id) => cartes.get(id) ?? [])}
             t={t}
-            onPoser={tableau.poserFil}
+            onPoser={(raison, note) => {
+              tableau.poserFil(raison, note);
+              // Du club, on ne voit pas le fil : on dit combien sont prets.
+              setMessage(moment === "club" ? t.filsPrets(attente.length + 1, vue.tailleTrio) : "");
+              setLecture(null);
+            }}
             onAnnuler={tableau.annulerChoix}
           />
         )}
@@ -346,7 +399,7 @@ export default function Enquete() {
             depart={acte}
             onFermer={() => {
               setActe(null);
-              setOnglet("tableau");
+              regarder("tableau");
             }}
             onRecommencer={recommencer}
           />
@@ -358,18 +411,18 @@ export default function Enquete() {
             calme={calme}
             accueil={bureau === "accueil"}
             commencee={commencee(vue)}
+            close={vue.fin !== undefined}
             onEntrer={() => {
               setBureau(null);
               if (bureau === "accueil" && !commencee(vue)) setOuvert("lettre");
             }}
-            onObjet={(o) => {
-              if (o === "cafe") recommencer();
-              else setOuvert(({ plan: "nuit", carnet: "carnet", telephone: "lettre", clope: "reglages" } as const)[o]);
-            }}
+            onObjet={(o) =>
+              setOuvert(({ plan: "nuit", carnet: "carnet", telephone: "lettre", clope: "reglages", cafe: "cafe" } as const)[o])
+            }
           />
         )}
 
-        {trouvees.length > 0 && (
+        {trouvees.length > 0 && !verdict && (
           <Trouvaille
             key={trouvees.join()}
             cartes={trouvees.flatMap((id) => cartes.get(id) ?? [])}
@@ -383,8 +436,26 @@ export default function Enquete() {
         {ouvert === "lettre" && <Lettre briefing={vue.briefing} t={t} onFermer={fermer} />}
         {ouvert === "carnet" && <Carnet t={t} fils={vue.fils} phrases={tableau.notes} titre={titre} onFermer={fermer} />}
         {ouvert === "nuit" && <Nuit vue={vue} t={t} onFermer={fermer} />}
-        {ouvert === "reglages" && <Cigarettes t={t} occupe={occupe} onLangue={changerLangue} onFermer={fermer} />}
-        {ouvert === "defi" && trouvees.length === 0 && vue.accusation.defi && (
+        {ouvert === "cafe" && !vue.fin && (
+          <Cafe
+            vue={vue}
+            t={t}
+            occupe={occupe}
+            message={message.texte}
+            onBoire={async () => (await agir({ type: "boire", tendus: attente.map(({ de, vers }) => ({ de, vers })) })) !== null}
+            onFermer={fermer}
+          />
+        )}
+        {ouvert === "reglages" && (
+          <Cigarettes
+            t={t}
+            occupe={occupe}
+            onLangue={changerLangue}
+            onRecommencer={commencee(vue) ? recommencer : undefined}
+            onFermer={fermer}
+          />
+        )}
+        {ouvert === "defi" && trouvees.length === 0 && !verdict && vue.accusation.defi && (
           <Defi texte={vue.accusation.defi} t={t} onAccuser={() => setOuvert("accusation")} onFermer={fermer} />
         )}
       </Contexte>

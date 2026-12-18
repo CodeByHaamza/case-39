@@ -1,9 +1,9 @@
 "use client";
-/** Les cartes en main. Un clic les lit ; en les glissant, on les punaise ou l'on veut. */
+/** Les cartes en main, sur la tablette. Un clic les lit ; en les glissant, on les punaise ou l'on veut. */
 import { useRef, useState, type PointerEvent } from "react";
-import type { Carte } from "../moteur/vue";
+import type { Carte, Genre } from "../moteur/vue";
 import papier from "./carte.module.css";
-import commun from "./commun.module.css";
+import { GENRES } from "./contexte";
 import styles from "./pile.module.css";
 import { Photo } from "./Photo";
 import type { Textes } from "./textes";
@@ -12,19 +12,29 @@ import type { Textes } from "./textes";
 const SEUIL = 8;
 
 interface Props {
+  /** La derniere trouvee d'abord. */
   cartes: Carte[];
   /** Vrai si le joueur n'a encore rien trouve. */
   vide: boolean;
+  /** La main est baissee : il ne reste que son titre, et le tableau prend la place. */
+  baissee: boolean;
   t: Textes;
+  onBaisser: () => void;
   onLire: (id: string) => void;
   /** La carte est lachee en ce point de l'ecran. */
   onPoser: (id: string, x: number, y: number) => void;
 }
 
-export function Pile({ cartes, vide, t, onLire, onPoser }: Props) {
+export function Pile({ cartes, vide, baissee, t, onBaisser, onLire, onPoser }: Props) {
   const [tenue, setTenue] = useState<{ carte: Carte; x: number; y: number } | null>(null);
+  const [tri, setTri] = useState<Genre | null>(null);
   const depart = useRef<{ x: number; y: number } | null>(null);
   const glissee = useRef(false);
+
+  const combien = (g: Genre) => cartes.filter((c) => c.genre === g).length;
+  // La derniere carte d'un genre vient d'etre punaisee : on revient a toutes.
+  const genre = tri && combien(tri) > 0 ? tri : null;
+  const montrees = genre ? cartes.filter((c) => c.genre === genre) : cartes;
 
   const prendre = (e: PointerEvent) => {
     if (e.button !== 0) return;
@@ -49,14 +59,37 @@ export function Pile({ cartes, vide, t, onLire, onPoser }: Props) {
     setTenue(null);
   };
 
+  const onglet = (g: Genre | null, nom: string, n: number) => (
+    <button key={nom} aria-pressed={genre === g} onClick={() => setTri(g)}>
+      {nom} <span>{n}</span>
+    </button>
+  );
+
   return (
     <section className={styles.pile} aria-label={t.pile} data-tenue={tenue !== null}>
-      <h2>{t.pile}</h2>
-      {cartes.length === 0 ? (
-        <p className={commun.discret}>{vide && t.pileVide}</p>
+      <header>
+        <button className={styles.titre} aria-expanded={!baissee} onClick={onBaisser}>
+          {t.pile}
+        </button>
+        {!baissee && cartes.length > 0 && (
+          <div className={styles.genres}>
+            {onglet(null, t.toutes, cartes.length)}
+            {GENRES.filter(combien).map((g) => onglet(g, t.genresPluriel[g], combien(g)))}
+          </div>
+        )}
+      </header>
+      {baissee ? null : cartes.length === 0 ? (
+        <p className={styles.rien}>{vide && t.pileVide}</p>
       ) : (
-        <ul onDragStart={(e) => e.preventDefault()}>
-          {cartes.map((c) => (
+        <ul
+          key={genre}
+          onDragStart={(e) => e.preventDefault()}
+          // La molette fait defiler la main de cote : elle n'a rien d'autre a faire ici.
+          onWheel={(e) => {
+            if (!e.deltaX) e.currentTarget.scrollLeft += e.deltaY;
+          }}
+        >
+          {montrees.map((c) => (
             <li key={c.id}>
               <button
                 className={`${styles.petite} ${papier[c.genre]}`}
@@ -72,10 +105,7 @@ export function Pile({ cartes, vide, t, onLire, onPoser }: Props) {
                 }}
               >
                 <Photo carte={c} className={styles.mini} />
-                <span>
-                  <span className={papier.genre}>{t.genres[c.genre]}</span>
-                  {c.titre}
-                </span>
+                <span>{c.titre}</span>
               </button>
             </li>
           ))}

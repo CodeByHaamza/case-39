@@ -18,9 +18,11 @@ const PAS: Record<string, [ligne: number, colonne: number]> = {
 export function Nuit({ vue, t, onFermer }: { vue: VuePartie; t: Textes; onFermer: () => void }) {
   const { heures, consigne } = vue.soiree;
   // La victime d'abord, comme sur le papier.
+  // Le couloir n'est pas un lieu qu'on fouille, mais on peut y etre.
+  const endroits = [...vue.lieux.map((l) => [l.id, l.court] as const), ["couloir", t.couloir] as const];
   const gens = [...vue.personnages].sort((a, b) => Number(b.victime) - Number(a.victime));
   const [grille, setGrille] = useState<Grille>(() =>
-    grillePropre(memoire.nuit(), { qui: gens.map((p) => p.id), heures: heures.length, lieux: vue.lieux.map((l) => l.id) }),
+    grillePropre(memoire.nuit(), { qui: gens.map((p) => p.id), heures: heures.length, lieux: endroits.map(([id]) => id) }),
   );
   const [lieu, setLieu] = useState<string | null>(vue.lieux[0].id);
   const [sur, setSur] = useState(false);
@@ -50,7 +52,7 @@ export function Nuit({ vue, t, onFermer }: { vue: VuePartie; t: Textes; onFermer
       <p>{consigne}</p>
       <div className={styles.outils}>
         <div role="radiogroup" aria-label={t.lieux}>
-          {[...vue.lieux.map((l) => [l.id, l.court] as const), [null, t.gomme] as const].map(([cle, nom]) => (
+          {[...endroits, [null, t.gomme] as const].map(([cle, nom]) => (
             <label key={nom}>
               <input type="radio" name="nuit-lieu" checked={lieu === cle} onChange={() => setLieu(cle)} />
               <span>{nom}</span>
@@ -85,7 +87,7 @@ export function Nuit({ vue, t, onFermer }: { vue: VuePartie; t: Textes; onFermer
                 {gens.map((p, j) => {
                   const cle = cleCase(p.id, i);
                   const c = grille[cle];
-                  const nom = vue.lieux.find((l) => l.id === c?.lieu)?.court;
+                  const nom = endroits.find(([id]) => id === c?.lieu)?.[1];
                   return (
                     <td key={p.id}>
                       <button

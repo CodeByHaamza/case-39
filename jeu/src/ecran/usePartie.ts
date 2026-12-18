@@ -3,7 +3,7 @@
  * La conversation avec le serveur : la vue qu'il rend, la sauvegarde signee, et ses messages.
  * Ici, rien de ce que le joueur range ou ecrit : ca, c'est l'affaire de l'ecran.
  */
-import { useEffect, useEffectEvent, useRef, useState } from "react";
+import { useEffect, useEffectEvent, useReducer, useRef, useState } from "react";
 import type { Action } from "../moteur/partie";
 import type { VuePartie } from "../moteur/vue";
 import { appeler, type Reponse } from "./api";
@@ -26,7 +26,8 @@ export function usePartie({ onReprise, onNeuve }: Suites) {
   const [langue, setLangue] = useState<Langue>("en");
   const [vue, setVue] = useState<VuePartie | null>(null);
   const [sauvegarde, setSauvegarde] = useState<string | null>(null);
-  const [message, setMessage] = useState("");
+  // Le numero change a chaque message, meme si le texte est le meme : il se reaffiche.
+  const [message, setMessage] = useReducer(({ n }: { n: number }, texte: string) => ({ n: n + 1, texte }), { n: 0, texte: "" });
   const [occupe, setOccupe] = useState(false);
 
   // Une seule requete a la fois, et toujours avec la derniere sauvegarde : sinon une reponse

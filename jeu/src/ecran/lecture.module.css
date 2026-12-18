@@ -1,0 +1,233 @@
+/* La lecture : une ou deux pieces sous la lampe, et de quoi les relier en dessous. */
+
+.lecture {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  height: 100%;
+  background: radial-gradient(90% 80% at 50% 0, #3a2a1c, transparent), #0f0b09;
+}
+
+.table {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1px;
+  min-height: 0;
+}
+
+.lecture[data-deux="true"] .table {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  background: linear-gradient(transparent, #e0142a 20%, #e0142a 80%, transparent) 50% 0 / 2px 100% no-repeat;
+}
+
+.piece {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  min-width: 0;
+  min-height: 0;
+}
+
+.piece header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: min(100%, 62rem);
+  margin: 0 auto;
+  padding: 1rem 1.5rem 0.7rem;
+}
+
+.piece header p {
+  margin: 0;
+  color: #b9b0a2;
+}
+
+.piece h2,
+.choisir h2 {
+  margin: 0.1rem 0;
+  color: #fbf8f2;
+  font: 400 clamp(1.2rem, 2vw, 1.8rem) / 1.15 var(--titre);
+  letter-spacing: 0.02em;
+}
+
+.piece header button {
+  flex: none;
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border: 1px solid #5b4c3f;
+  background: #0f0b09;
+  color: #f0e7d3;
+}
+
+.piece header button:is(:hover, :focus-visible) {
+  outline: none;
+  border-color: #f0e7d3;
+}
+
+.cadre {
+  overflow: auto;
+  padding: 0.3rem 1.5rem 1.5rem;
+  overscroll-behavior: contain;
+}
+
+.cadre:focus-visible {
+  outline: 2px solid #f0e7d3;
+  outline-offset: -3px;
+}
+
+/* Le papier, a la taille ou il se lit. Agrandi, il deborde, et on le fait defiler. */
+.cadre img[data-gros] {
+  display: block;
+  width: min(100%, 46rem);
+  margin: 0 auto;
+  box-shadow: 0 0.6rem 2rem #000000a0;
+  cursor: zoom-in;
+}
+
+.cadre img[data-gros="true"] {
+  width: calc(min(100%, 46rem) * 1.8);
+  cursor: zoom-out;
+}
+
+.papier {
+  composes: papier from "./carte.module.css";
+  width: min(100%, 46rem);
+  margin: 0 auto;
+  padding: 1.2rem;
+  font-size: clamp(1rem, 1.35vw, 1.2rem);
+  line-height: 1.55;
+  box-shadow: 0 0.6rem 2rem #000000a0;
+}
+
+.papier p {
+  margin: 1rem 0.3rem 0;
+}
+
+.cliche {
+  height: min(42vh, 24rem);
+  border: 0.5rem solid #f6f1e6;
+}
+
+/* Un visage reste carre. */
+.piece:is([data-genre="temoignage"], [data-genre="confrontation"]) .cliche {
+  width: min(42vh, 60%);
+  height: auto;
+}
+
+.choisir {
+  min-height: 0;
+  overflow-y: auto;
+  padding: 1rem 1.5rem 2rem;
+}
+
+.choisir h2:focus {
+  outline: none;
+}
+
+.lecture footer {
+  border-top: 1px solid #40342a;
+  background: #0f0b09;
+}
+
+.lecture footer p {
+  margin: 0;
+  padding: 0.6rem 1rem;
+  background: #f0e7d3;
+  color: #14120f;
+  text-align: center;
+}
+
+.gestes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.7rem 1rem;
+}
+
+.gestes button {
+  min-height: 2.9rem;
+  padding: 0 1.4rem;
+  border: 0;
+  background: #3a2f27;
+  color: #f0e7d3;
+  font: 400 1.1rem / 1.1 var(--titre);
+  letter-spacing: 0.02em;
+  clip-path: polygon(0 8%, 100% 0, 98.5% 100%, 1.5% 94%);
+}
+
+.gestes .fort {
+  background: #e0142a;
+  color: #fff;
+}
+
+.gestes button:is(:hover, :focus-visible) {
+  outline: none;
+  background: #fbf8f2;
+  color: #0b0a0c;
+}
+
+/* Tenu droit, un ecran n'a pas la largeur pour deux feuilles : l'une au-dessus de l'autre. */
+@media (max-aspect-ratio: 1) {
+  .lecture[data-deux="true"] .table {
+    grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
+    background: none;
+  }
+
+  .lecture[data-deux="true"] .table > :nth-child(2) {
+    border-top: 2px solid #e0142a;
+  }
+}
+
+@media (max-width: 800px) {
+  .piece header {
+    padding: 0.6rem 0.8rem 0.4rem;
+  }
+
+  .piece header p {
+    font-size: 0.75rem;
+  }
+
+  .cadre {
+    padding: 0.2rem 0.8rem 0.8rem;
+  }
+
+  .choisir {
+    padding: 0.7rem 0.8rem 1.2rem;
+  }
+
+  .gestes {
+    gap: 0.4rem;
+    padding: 0.5rem;
+  }
+
+  .gestes button {
+    flex: 1 1 auto;
+    min-height: 2.75rem;
+    padding: 0 0.8rem;
+    font-size: 1rem;
+  }
+}
+
+/* Couche : la place manque en hauteur. Le titre et les boutons se font petits. */
+@media (max-height: 480px) {
+  .piece header {
+    padding: 0.3rem 0.8rem;
+  }
+
+  .piece header p {
+    display: none;
+  }
+
+  .piece h2 {
+    font-size: 1rem;
+  }
+
+  .gestes {
+    padding: 0.3rem;
+  }
+
+  .gestes button {
+    min-height: 2.4rem;
+  }
+}

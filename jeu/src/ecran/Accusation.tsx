@@ -3,10 +3,10 @@
 import { useState } from "react";
 import { POSTES, type Poste } from "../moteur/affaire";
 import type { Accusation as Choix } from "../moteur/partie";
-import type { Genre, VuePartie } from "../moteur/vue";
+import type { VuePartie } from "../moteur/vue";
 import { Decoupe } from "./Boite";
-import { apercu } from "./contexte";
 import styles from "./fin.module.css";
+import { Planche } from "./Planche";
 import { Scene } from "./Scene";
 import scene from "./scene.module.css";
 import type { Textes } from "./textes";
@@ -16,7 +16,6 @@ export type Brouillon = Partial<Choix>;
 type Etape = "qui" | Poste;
 
 const ETAPES: Etape[] = ["qui", ...POSTES];
-const GENRES: Genre[] = ["document", "indice", "temoignage", "confrontation"];
 
 interface Props {
   vue: VuePartie;
@@ -99,31 +98,7 @@ export function Accusation({ vue, t, occupe, brouillon, onBrouillon, onAccuser, 
                 ))}
               </ul>
             ) : (
-              GENRES.map((g) => {
-                const cartes = vue.cartes.filter((c) => c.genre === g);
-                return (
-                  cartes.length > 0 && (
-                    <div key={g}>
-                      <h3>{t.genresPluriel[g]}</h3>
-                      <ul className={styles.cartes}>
-                        {cartes.map((c) => (
-                          <li key={c.id}>
-                            <button
-                              data-genre={g}
-                              aria-pressed={brouillon[etape] === c.id}
-                              aria-label={c.titre}
-                              onClick={() => choisir(etape, c.id)}
-                            >
-                              <strong>{c.titre}</strong>
-                              {c.texte && <span>{apercu(c.texte, 90)}</span>}
-                            </button>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  )
-                );
-              })
+              <Planche cartes={vue.cartes} t={t} choisie={brouillon[etape]} onChoisir={(id) => choisir(etape, id)} />
             )}
           </section>
         )}

@@ -74,14 +74,6 @@
   color: #fbf8f2;
 }
 
-.choisir h3 {
-  margin: 1.2rem 0 0.5rem;
-  font: 400 0.95rem / 1 var(--titre);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #b9b0a2;
-}
-
 .visages {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -121,61 +113,25 @@
   filter: none;
 }
 
-.cartes {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
-  gap: 0.6rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.cartes button {
-  display: block;
-  width: 100%;
-  height: 100%;
-  padding: 0.6rem 0.8rem;
-  border: 0;
-  color: #1c1a17;
-  font-size: 0.8rem;
-  line-height: 1.35;
-  text-align: left;
-}
-
-.cartes strong {
-  display: block;
-  font-size: 0.95rem;
-}
-
-.cartes button,
 .table li {
   background: #ece6d6;
 }
 
-.cartes button[data-genre="document"],
 .table li[data-genre="document"] {
   background: #cfc6b0;
 }
 
-.cartes button[data-genre="indice"],
 .table li[data-genre="indice"] {
   background: #d9c79e;
 }
 
-.cartes button[data-genre="confrontation"],
 .table li[data-genre="confrontation"] {
   background: #ecd3cd;
 }
 
-.cartes button:is(:focus-visible, [aria-pressed="true"]) {
-  outline: 3px solid #e0142a;
-  outline-offset: 2px;
-}
-
 /* Au doigt, le survol reste colle la ou on a touche : on le garde pour la souris. */
 @media (hover: hover) {
-  .visages button:hover,
-  .cartes button:hover {
+  .visages button:hover {
     outline: 3px solid #e0142a;
   }
 
@@ -486,10 +442,6 @@
 
   .visages img {
     filter: none;
-  }
-
-  .cartes {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .relire h2 {

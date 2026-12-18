@@ -1,6 +1,6 @@
 /** La ruelle : on y marche a la souris, au clavier et au doigt, et on ramasse les objets un par un. */
 import { expect, test, type Page } from "@playwright/test";
-import { en, entrer, pile, ranger, titre } from "./outils";
+import { auTableau, en, entrer, pile, ranger, titre } from "./outils";
 
 const ruelle = (page: Page) => page.getByRole("dialog", { name: "The back alley" });
 const objet = (page: Page, nom: string) => ruelle(page).getByRole("button", { name: `Look at ${nom}` });
@@ -49,6 +49,7 @@ test("on ramasse les objets un par un, puis on ressort", async ({ page }) => {
   await ruelle(page).getByRole("button", { name: "Leave" }).click();
   await expect(ruelle(page)).toHaveCount(0);
   await expect(page.getByRole("button", { name: "Search: The back alley (done)" })).toBeAttached();
+  await auTableau(page);
   for (const id of ["I7", "I8"]) await expect(pile(page).getByRole("button", { name: titre(en, id) })).toBeVisible();
 
   // On peut y retourner, meme apres un rechargement.

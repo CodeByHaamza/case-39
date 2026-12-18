@@ -53,11 +53,24 @@ v1.<les actions, en base64url>.<signature HMAC-SHA256>
 |---|---|
 | Le bureau et les réglages | `Bureau`, `Cigarettes`, `reglages`, `pluie` |
 | Un lieu où l'on marche | `Promenade`, `Loupe`, `useMarche`, `marche`, `vivant`, `dessin`, `ambiance`, `decors` |
-| L'enquête | `Panneau`, `Club`, `Tableau`, `Pile`, `Lecture`, `ChoixFil` |
+| L'enquête, partout | `Barre`, `Tasse`, `Cafe`, `Planche`, `Verdict` |
+| Le club | `Club`, `Averse`, `gouttes`, `decors` |
+| Le tableau | `Tableau`, `CarteNoeud`, `FilRouge`, `corde`, `Fils`, `Pile` |
+| Une carte en grand | `Lecture`, `Piece`, `ChoixFil` |
 | Une pièce trouvée | `Trouvaille`, `Fiche`, `Photo` |
 | Le face-à-face | `Dialogue`, `Boite`, `Portrait`, `useRepliques`, `replique` |
 | Les papiers du joueur | `Carnet`, `Nuit`, `grille`, `memoire` |
 | La fin | `Defi`, `Accusation`, `Finale`, `VisageNoeud` |
+
+### L'écran d'enquête
+
+Pas de colonne : on est **au club**, ou **devant le tableau**, et chacun prend tout l'écran. On passe de l'un à l'autre avec la barre, ou avec les touches 1 et 2. Les deux restent chargés, pour ne pas perdre où l'on en était.
+
+- **Celui qu'on ne voit pas est `inert`.** React Flow force ses cartes à rester visibles : cachées par le seul CSS, elles attraperaient les clics destinés au club.
+- **Un fil pend, puis se tend.** `corde.ts` calcule sa courbe. Il passe devant les cartes, mais il ne prend pas les clics : la carte du dessous s'ouvre toujours. Seule son étiquette se clique, pour le retirer.
+- **Un fil se tire de deux façons :** depuis le tableau, d'une carte à l'autre, ou depuis deux cartes lues côte à côte.
+- **La réponse du serveur se voit sur les trois fils à la fois** (`Verdict`) : ils tremblent tous pareil, ou se tendent tous. Aucun ne se distingue, sinon on saurait lequel est faux.
+- **La main en bas** montre les cartes trouvées. On la trie par genre, ou on la baisse pour agrandir le tableau.
 
 ### Marcher dans un lieu
 
@@ -74,7 +87,7 @@ Un clic au sol, et l'inspecteur y va. Un clic sur un objet, et il va le voir. Un
 - **Un indice ne luit qu'un instant, toutes les six secondes.** La loupe les montre tous : L enfoncée, ou le bouton (un appui long, ou un clic pour la laisser ouverte). Sans les mouvements, les étoiles restent allumées.
 - **Un objet est désigné par son rang dans le lieu**, jamais par sa carte : la vue dit « il y a deux choses ici, tu en tiens une », et rien sur l'autre.
 
-Le tableau (React Flow) se charge à part, pendant que le joueur est au bureau : la première page pèse 156 Ko de JavaScript compressé au lieu de 236.
+Le tableau (React Flow) se charge à part, pendant que le joueur est au bureau : la première page pèse 168 Ko de JavaScript compressé au lieu de 254.
 
 Tous les mots de l'écran sont dans `textes.ts`. Le français doit avoir exactement les mêmes clés que l'anglais : le compilateur le vérifie.
 
@@ -85,7 +98,7 @@ Tous les mots de l'écran sont dans `textes.ts`. Le français doit avoir exactem
 | L'affaire | `atelier/verifier.py` | elle se résout dans tous les ordres, avec un seul coupable, dans les deux langues |
 | Les règles | `jeu/tests/` | le moteur et le vérificateur disent la même chose, dans toutes les parties possibles |
 | Les fuites | `jeu/tests/vue.test.ts`, `secrets.ts` | rien de pas trouvé ne sort du serveur |
-| L'allure | `jeu/e2e/images/` | seize écrans n'ont pas bougé sans qu'on le veuille |
+| L'allure | `jeu/e2e/images/` | dix-huit écrans n'ont pas bougé sans qu'on le veuille |
 | Le jeu entier | `jeu/e2e/` | une vraie partie, dans un vrai navigateur, à la souris, au clavier et au doigt |
 
 C'est la meilleure chose à raconter en entretien : **une affaire qui ne se résout pas ne part pas en ligne.**

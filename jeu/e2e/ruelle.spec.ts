@@ -93,6 +93,26 @@ test("une coupure le dit sur place, et l'objet reste a ramasser", async ({ page 
   await expect(trouvaille(page)).toBeVisible();
 });
 
+test("un deuxieme clic pendant que le serveur repond ne dit rien de travers", async ({ page }) => {
+  await yAller(page);
+  await objet(page, "the mud under the streetlamp").click();
+  await ranger(page);
+  let repondre = () => {};
+  const attente = new Promise<void>((r) => (repondre = r));
+  await page.route("**/api/partie", async (r) => {
+    await attente;
+    await r.continue();
+  });
+  const demande = page.waitForRequest("**/api/partie");
+  await objet(page, "the iron door").click();
+  await demande;
+  await objet(page, "the iron door").click();
+  await page.waitForTimeout(200);
+  await expect(ruelle(page).getByRole("status")).toBeEmpty();
+  repondre();
+  await expect(trouvaille(page).getByRole("article")).toContainText(titre(en, "I7"));
+});
+
 test("au clavier : les fleches marchent, Entree regarde, Echap ressort", async ({ page }) => {
   await yAller(page);
   const [x, y] = await ou(page);

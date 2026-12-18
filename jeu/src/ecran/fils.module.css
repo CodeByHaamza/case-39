@@ -128,7 +128,7 @@
 }
 
 /* Sur un telephone, les fils sont au-dessus de la main, et tiennent en peu de lignes. */
-@media (max-width: 800px) {
+@media (max-width: 800px) and (min-height: 481px) {
   .fils {
     gap: 0.35rem;
     padding: 0.45rem 0.7rem 0.5rem;

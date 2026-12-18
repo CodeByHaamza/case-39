@@ -159,7 +159,7 @@
   margin-bottom: 0.4rem;
 }
 
-@media (max-width: 800px) {
+@media (max-width: 800px) and (min-height: 481px) {
   .pile {
     padding-top: 0.2rem;
   }

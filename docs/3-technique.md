@@ -53,7 +53,7 @@ v1.<les actions, en base64url>.<signature HMAC-SHA256>
 |---|---|
 | Le bureau et les réglages | `Bureau`, `Cigarettes`, `reglages`, `pluie` |
 | Un lieu où l'on marche | `Promenade`, `Loupe`, `useMarche`, `marche`, `vivant`, `dessin`, `ambiance`, `decors` |
-| L'enquête, partout | `Barre`, `Tasse`, `Cafe`, `Planche`, `Verdict` |
+| L'enquête, partout | `Barre`, `Annonce`, `Tasse`, `Cafe`, `Planche`, `Verdict` |
 | Le club | `Club`, `Averse`, `gouttes`, `decors` |
 | Le tableau | `Tableau`, `CarteNoeud`, `FilRouge`, `corde`, `Fils`, `Pile` |
 | Une carte en grand | `Lecture`, `Piece`, `ChoixFil` |

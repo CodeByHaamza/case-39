@@ -56,10 +56,25 @@
 }
 
 .attente {
-  composes: sobre from "./commun.module.css";
   max-width: 40rem;
   margin: 0 auto;
   padding: 4rem 1.5rem;
+}
+
+.attente button {
+  min-height: 2.75rem;
+  padding: 0 1.3rem;
+  border: 0;
+  background: #e0142a;
+  color: #fff;
+  font: 400 1.1rem var(--titre);
+  clip-path: polygon(0 8%, 100% 0, 98% 100%, 2% 94%);
+}
+
+.attente button:is(:hover, :focus-visible) {
+  outline: none;
+  background: #fbf8f2;
+  color: #0b0a0c;
 }
 
 /* La place du tableau, le temps qu'il arrive : la couleur du liege (tableau.module.css). */
@@ -91,9 +106,16 @@
   line-height: 1.35;
   text-align: center;
   text-wrap: balance;
-  animation:
-    poser 0.25s cubic-bezier(0.2, 1.4, 0.4, 1),
-    partir 0.5s 11s both;
+  animation: poser 0.25s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+
+/* La minuterie est dans Annonce.tsx. */
+.bande {
+  transition: opacity 0.5s;
+}
+
+.bande[data-part="true"] {
+  opacity: 0;
 }
 
 /* Un fil en main : ca reste tant qu'on ne l'a pas noue ou lache. */
@@ -119,20 +141,13 @@
   }
 }
 
-@keyframes partir {
-  to {
-    visibility: hidden;
-    opacity: 0;
-  }
-}
-
 @media (max-width: 1100px) {
   .tablette {
     grid-template-columns: minmax(0, 1fr) 19rem;
   }
 }
 
-@media (max-width: 800px) {
+@media (max-width: 800px) and (min-height: 481px) {
   .ecran {
     --barre: 3rem;
     --pied: 3.2rem;

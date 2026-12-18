@@ -37,10 +37,10 @@ export const auTableau = (page: Page) => page.getByRole("button", { name: /^(The
 /** Ouvre le jeu : le bureau, le dossier, et la lettre du capitaine si l'enquete commence. */
 export async function entrer(page: Page) {
   await bureau(page)
-    .getByRole("button", { name: /^(Open the case|Continue|Continuer)$/ })
+    .getByRole("button", { name: /^(Open the case|Ouvrir le dossier|Continue|Continuer)$/ })
     .click();
   await expect(bureau(page)).toHaveCount(0);
-  const auTravail = page.getByRole("button", { name: "To work" });
+  const auTravail = page.getByRole("button", { name: /^(To work|Au travail)$/ });
   if (await auTravail.isVisible()) await auTravail.click();
   await expect(page.getByRole("dialog")).toHaveCount(0);
 }

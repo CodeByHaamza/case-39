@@ -186,6 +186,50 @@ test("la regie ouverte : le serveur la donne, meme apres une coupure, et on y ra
   await expect(scene).toContainText(regie(en).vide);
 });
 
+test("la regie tarde a repondre : si l'on est parti ailleurs, elle ne s'ouvre pas par-dessus", async ({ page }) => {
+  await poser(page, OUVERTE);
+  await page.goto("/");
+  await entrer(page);
+  const salle = page.getByRole("dialog", { name: "The main room" });
+  const cabine = page.getByRole("dialog", { name: "The control booth" });
+  for (const ailleurs of ["la salle", "le tableau"]) {
+    let repondre = () => {};
+    const attente = new Promise<void>((r) => (repondre = r));
+    await page.route("**/api/lieu", async (r) => {
+      await attente;
+      await r.continue();
+    });
+    await page.getByRole("button", { name: "Search: The control booth" }).click();
+    if (ailleurs === "la salle") await aller(page, "The main room");
+    else await auTableau(page);
+    const reponse = page.waitForResponse("**/api/lieu");
+    repondre();
+    await (await reponse).finished();
+    await page.waitForTimeout(200);
+    await expect(cabine, ailleurs).toHaveCount(0);
+    if (ailleurs === "la salle") {
+      await expect(salle).toBeVisible();
+      await page.keyboard.press("Escape");
+    }
+    await page.unrouteAll();
+  }
+});
+
+for (const [langue, sortir, loupe] of [
+  ["en", "Leave", "Magnifier"],
+  ["fr", "Partir", "Loupe"],
+])
+  test(`sur un petit telephone couche, la sortie et la loupe sont a l'ecran (${langue})`, async ({ page }) => {
+    await page.setViewportSize({ width: 667, height: 375 });
+    await page.addInitScript((l) => localStorage.setItem("case39-langue", JSON.stringify(l)), langue);
+    await page.goto("/");
+    await entrer(page);
+    const { nom } = (langue === "en" ? en : fr).lieux.find((l: { id: string }) => l.id === "bureau");
+    await page.getByRole("button", { name: nom }).click();
+    const scene = page.getByRole("dialog", { name: nom });
+    for (const b of [sortir, loupe]) await expect(scene.getByRole("button", { name: b })).toBeInViewport({ ratio: 0.9 });
+  });
+
 test.describe("sur un telephone", () => {
   test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
 

@@ -75,7 +75,7 @@
   width: 2.2rem;
 }
 
-@media (max-width: 800px) {
+@media (max-width: 800px) and (min-height: 481px) {
   .barre {
     grid-template-columns: 1fr auto;
     gap: 0;
@@ -104,5 +104,31 @@
     flex: 1;
     min-width: 0;
     height: 100%;
+  }
+}
+
+/* Un petit telephone couche : tout reste sur une ligne, en plus serre. */
+@media (max-width: 800px) and (max-height: 480px) {
+  .barre {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 0.3rem;
+    padding: 0 0.5rem;
+  }
+
+  .barre button {
+    padding: 0 0.5rem;
+  }
+
+  .outils {
+    margin-left: 0;
+  }
+
+  .moments {
+    justify-content: center;
+  }
+
+  .moments button {
+    min-width: 0;
+    padding: 0 0.9rem;
   }
 }

@@ -191,7 +191,7 @@
 }
 
 /* En hauteur : le nom et le compte, la phrase dessous, puis la sortie, sous le pouce. */
-@media (max-width: 720px) {
+@media (max-width: 720px) and (min-height: 481px) {
   .barre {
     flex-wrap: wrap;
     align-content: space-between;

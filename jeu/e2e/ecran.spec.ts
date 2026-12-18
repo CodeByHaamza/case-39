@@ -16,6 +16,7 @@ import {
   pile,
   poser,
   presqueFini,
+  ranger,
   titre,
   trio,
 } from "./outils";
@@ -26,6 +27,7 @@ const TAILLES = [
   ["un telephone", 390, 844],
   ["un petit telephone", 360, 640],
   ["un telephone couche", 844, 390],
+  ["un petit telephone couche", 667, 375],
 ] as const;
 /** Dans l'ecran. Pas tout a fait 1 : les ciseaux (clip-path) rognent un bout de chaque bouton decoupe. */
 const DEDANS = { ratio: 0.9 };
@@ -84,6 +86,18 @@ test("on passe du club au tableau d'un clic ou d'une touche, et la partie repren
   await page.keyboard.type("11:05");
   await page.keyboard.press("Escape");
   await expect(page.getByTestId("tableau")).toBeVisible();
+});
+
+test("sur un clavier francais, les touches 1 et 2 marchent sans majuscule", async ({ page }) => {
+  await page.goto("/");
+  await entrer(page);
+  // Un clavier AZERTY : la touche du 2 ecrit « e accent aigu », celle du 1 « et commercial ».
+  const toucher = (key: string, code: string) =>
+    page.evaluate((k) => void window.dispatchEvent(new KeyboardEvent("keydown", k)), { key, code });
+  await toucher("\u00e9", "Digit2");
+  await expect(page.getByTestId("tableau")).toBeVisible();
+  await toucher("&", "Digit1");
+  await expect(page.getByTestId("tableau")).toBeHidden();
 });
 
 test("de retour au club, le tableau cache ne prend ni les clics ni le clavier", async ({ page }) => {
@@ -340,6 +354,22 @@ test("l'affaire close, tout le tableau se voit d'un coup, meme sur un telephone 
   }).toPass({ timeout: 5000 });
 });
 
+test("le bandeau attend qu'on puisse le lire, puis s'efface, meme sans les mouvements", async ({ page }) => {
+  await page.clock.install();
+  // Une partie que le serveur ne sait plus lire : il faut dire au joueur pourquoi il repart de zero.
+  await page.addInitScript(() => localStorage.setItem("case39-sauvegarde", JSON.stringify("v1.vieille.partie")));
+  await page.goto("/");
+  await expect(bureau(page)).toBeVisible();
+  await page.clock.fastForward(30_000);
+  await entrer(page);
+  const bandeau = page.getByRole("status").filter({ hasText: "A new one starts." });
+  await expect(bandeau).toBeVisible();
+  await page.clock.fastForward(8_000);
+  await expect(bandeau).toBeVisible();
+  await page.clock.fastForward(5_000);
+  await expect(bandeau).toHaveCount(0);
+});
+
 test("le couloir se note dans la nuit, dans les deux langues", async ({ page }) => {
   await page.goto("/");
   await entrer(page);
@@ -407,6 +437,20 @@ test.describe("avec les mouvements", () => {
     await expect(page.getByRole("dialog", { name: "What you found" })).toHaveCount(0);
     await expect(page.getByRole("dialog", { name: "What you found" })).toBeVisible();
     await expect(page.getByTestId("verdict")).toHaveCount(0);
+  });
+
+  test("le dernier trio : ouvrir le carnet pendant la reponse ne fait pas perdre le defi", async ({ page }) => {
+    await presqueFini(page);
+    await page.goto("/");
+    await entrer(page);
+    await auTableau(page);
+    await page.getByRole("button", { name: "Put them forward" }).click();
+    await expect(page.getByTestId("verdict")).toHaveAttribute("data-tient", "true");
+    await page.getByRole("button", { name: "The notebook" }).click();
+    await ranger(page);
+    await expect(page.getByRole("dialog")).toHaveCount(1);
+    await page.keyboard.press("Escape");
+    await expect(page.getByRole("dialog", { name: "One more thing" })).toBeVisible();
   });
 });
 

@@ -4,9 +4,10 @@
  * (useTableau), et la fenetre ouverte. Il ne sait rien de la solution.
  */
 import dynamic from "next/dynamic";
-import { useEffect, useEffectEvent, useMemo, useState } from "react";
+import { useEffect, useEffectEvent, useMemo, useRef, useState } from "react";
 import type { Accusation as Choix } from "../moteur/partie";
 import { Accusation, type Brouillon } from "./Accusation";
+import { Annonce } from "./Annonce";
 import { lieuServi } from "./api";
 import { Barre, type Moment } from "./Barre";
 import { Bureau } from "./Bureau";
@@ -49,7 +50,7 @@ const Tableau = dynamic(() => chargerTableau().then((m) => m.Tableau), {
 });
 
 /** Ce qui s'ouvre par-dessus l'enquete ou le bureau, une chose a la fois. */
-type Ouvert = "lettre" | "carnet" | "nuit" | "cafe" | "reglages" | "defi" | "accusation";
+type Ouvert = "lettre" | "carnet" | "nuit" | "cafe" | "reglages" | "accusation";
 
 export default function Enquete() {
   const { langue, vue, sauvegarde, message, setMessage, occupe, agir, repartir, changerLangue } = usePartie({
@@ -68,6 +69,7 @@ export default function Enquete() {
       setBrouillon({});
       setActe(null);
       setVerdict(null);
+      setDefi(false);
       setMoment("club");
       setBureau(null);
       setOuvert("lettre");
@@ -91,6 +93,10 @@ export default function Enquete() {
   const [baissee, setBaissee] = useState(false);
   /** La reponse a un trio, le temps qu'elle claque a l'ecran. Ce qu'elle rapporte attend derriere. */
   const [verdict, setVerdict] = useState<{ tient: boolean; n: number } | null>(null);
+  /** Tout est trouve : le defi au lecteur attend que la place soit libre, sans jamais se perdre. */
+  const [defi, setDefi] = useState(false);
+  /** Le numero du dernier endroit ou l'on a voulu aller : une reponse en retard ne nous y ramene pas. */
+  const voulu = useRef(0);
   const { calme, pluie } = useReglages();
   usePluie(pluie);
 
@@ -102,6 +108,7 @@ export default function Enquete() {
   /** Tourner la tete : le club, ou le tableau. */
   function regarder(m: Moment) {
     if (m === moment) return;
+    voulu.current++;
     setMoment(m);
     tableau.setTirage(null);
     setMessage("");
@@ -111,8 +118,9 @@ export default function Enquete() {
   // Une fenetre ouverte passe avant : elle garde ses touches, et se ferme seule.
   const toucher = useEffectEvent((e: KeyboardEvent) => {
     if (!vue || e.ctrlKey || e.metaKey || e.altKey || document.querySelector("dialog[open]")) return;
-    if (e.key === "1") return regarder("club");
-    if (e.key === "2") return regarder("tableau");
+    // La place de la touche, pas ce qu'elle ecrit : sur un clavier AZERTY, le 1 et le 2 demandent la majuscule.
+    if (e.key === "1" || e.code === "Digit1") return regarder("club");
+    if (e.key === "2" || e.code === "Digit2") return regarder("tableau");
     if (e.key !== "Escape") return;
     // Sinon le navigateur finit son Echap sur le bureau qui vient de s'ouvrir, et le referme.
     e.preventDefault();
@@ -162,8 +170,11 @@ export default function Enquete() {
 
   /** Entrer dans un lieu. Le serveur garde le decor de ceux qui etaient fermes. */
   async function entrer(id: string) {
+    const n = ++voulu.current;
     if (estOuvert(id)) return setPromenade({ id, decor: DECORS[id], mots: t.promenade.lieux[id] });
     const r = await lieuServi(langue, sauvegarde!, id);
+    // Le temps de la reponse, on est peut-etre parti ailleurs.
+    if (n !== voulu.current || document.querySelector("dialog[open]")) return;
     if ("erreur" in r) return setMessage(messageErreur(r.erreur, t));
     setMessage("");
     setPromenade({ id, ...r });
@@ -183,8 +194,7 @@ export default function Enquete() {
     if (!r.retour.tient) return;
     tableau.viderAttente();
     setTrouvees(r.retour.nouvelles);
-    // Le defi attend son tour : la trouvaille d'abord.
-    if (r.vue.fini) setOuvert("defi");
+    if (r.vue.fini) setDefi(true);
   }
 
   async function accuser(choix: Choix) {
@@ -220,6 +230,9 @@ export default function Enquete() {
   const enFace = face ? vue.personnages.find((p) => p.id === face) : undefined;
   const ici = vue.lieux.find((l) => l.id === promenade?.id);
   const lue = lecture ? cartes.get(lecture) : undefined;
+  const trouvaille = trouvees.length > 0 && !verdict;
+  /** Une fenetre cache l'ecran de l'enquete. */
+  const couvert = !!(bureau || ouvert || promenade || lue || tableau.choix || enFace || acte || trouvaille);
 
   return (
     <Images value={images}>
@@ -242,7 +255,7 @@ export default function Enquete() {
                 {t.choisirCible} <button onClick={() => tableau.setTirage(null)}>{t.annuler}</button>
               </span>
             ) : (
-              message.texte && <span key={message.n}>{message.texte}</span>
+              message.texte && <Annonce key={message.n} texte={message.texte} couverte={couvert} onFin={() => setMessage("")} />
             )}
           </p>
 
@@ -308,6 +321,7 @@ export default function Enquete() {
 
         {ici && promenade && (
           <Promenade
+            key={promenade.id}
             lieu={ici}
             decor={promenade.decor}
             mots={promenade.mots}
@@ -422,7 +436,7 @@ export default function Enquete() {
           />
         )}
 
-        {trouvees.length > 0 && !verdict && (
+        {trouvaille && (
           <Trouvaille
             key={trouvees.join()}
             cartes={trouvees.flatMap((id) => cartes.get(id) ?? [])}
@@ -455,8 +469,16 @@ export default function Enquete() {
             onFermer={fermer}
           />
         )}
-        {ouvert === "defi" && trouvees.length === 0 && !verdict && vue.accusation.defi && (
-          <Defi texte={vue.accusation.defi} t={t} onAccuser={() => setOuvert("accusation")} onFermer={fermer} />
+        {defi && !couvert && !verdict && !vue.fin && vue.accusation.defi && (
+          <Defi
+            texte={vue.accusation.defi}
+            t={t}
+            onAccuser={() => {
+              setDefi(false);
+              setOuvert("accusation");
+            }}
+            onFermer={() => setDefi(false)}
+          />
         )}
       </Contexte>
     </Images>

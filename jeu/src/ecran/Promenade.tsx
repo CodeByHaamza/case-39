@@ -51,6 +51,8 @@ export function Promenade({ lieu, decor, mots, noms, neufs, t, message, onRamass
   const [loupe, setLoupe] = useState(false);
   /** Vrai tant que L est enfoncee : la loupe se ferme quand on la lache, ou quand une autre fenetre prend le clavier. */
   const toucheL = useRef(false);
+  /** Il attend deja une reponse du serveur : un deuxieme clic ne demande rien de plus. */
+  const attend = useRef(false);
   const p = t.promenade;
   const tenue = (o: Objet) => (o.rang === undefined ? null : lieu.objets[o.rang]);
   const restes = decor.objets.flatMap((o) => (o.rang === undefined || lieu.objets[o.rang] ? [] : [o.rang]));
@@ -64,13 +66,16 @@ export function Promenade({ lieu, decor, mots, noms, neufs, t, message, onRamass
     restes,
     neufs: aDire,
     async onArrive(o) {
-      if (o.qui) return void ((await onParler(o.qui)) || setDit("echec"));
-      if (o.rang === undefined) return setDit({ phrase: mots.remarques[o.cle] });
+      if (attend.current) return;
+      if (!o.qui && o.rang === undefined) return setDit({ phrase: mots.remarques[o.cle] });
       const carte = tenue(o);
-      if (carte) onRelire(carte);
-      else if (!(await onRamasser(o.rang))) setDit("echec");
+      if (carte) return onRelire(carte);
+      attend.current = true;
+      const fait = await (o.qui ? onParler(o.qui) : onRamasser(o.rang!));
+      attend.current = false;
+      if (!fait) setDit("echec");
       // Le dernier : il le dit, une fois la photo rangee.
-      else if (restes.length === 1 && aDire.length === 0) setDit({ phrase: mots.vide });
+      else if (!o.qui && restes.length === 1 && aDire.length === 0) setDit({ phrase: mots.vide });
     },
   });
 

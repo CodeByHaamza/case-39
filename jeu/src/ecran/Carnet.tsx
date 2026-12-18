@@ -2,6 +2,7 @@
 /** Le carnet : les liens qui tiennent, et une page pour les notes du joueur. */
 import { useState } from "react";
 import type { Fil } from "../moteur/partie";
+import { estCypher } from "./clins";
 import { Fenetre } from "./Fenetre";
 import { cleFil, memoire, type Notes } from "./memoire";
 import styles from "./papier.module.css";
@@ -54,6 +55,9 @@ export function Carnet({ t, fils, phrases, titre, onFermer }: Props) {
               memoire.garderCarnet(e.target.value);
             }}
           />
+          <p role="status" className={styles.clin}>
+            {estCypher(texte) && t.clinCypher}
+          </p>
         </section>
       </div>
       <button onClick={onFermer}>{t.fermer}</button>

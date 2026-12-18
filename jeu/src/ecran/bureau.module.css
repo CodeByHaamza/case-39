@@ -80,6 +80,21 @@
   container-type: size;
 }
 
+/* La lampe : un clic l'eteint. Il ne reste que les objets, dans le noir. */
+.lampe {
+  position: absolute;
+  z-index: 1;
+  left: 43%;
+  top: 0;
+  width: 16%;
+  height: 27%;
+  cursor: pointer;
+}
+
+.piece[data-eteinte="true"] .table::before {
+  background-color: rgb(5 4 8 / 72%);
+}
+
 /* L'ombre se referme autour de ce qu'on vise, et fond les bords de l'image dans la piece. */
 .table::before {
   content: "";
@@ -394,8 +409,16 @@
     padding: 1.4rem 1.2rem 0.4rem;
   }
 
-  .phrase {
+  .phrase:not([data-clin="true"]) {
     display: none;
+  }
+
+  .phrase {
+    top: 4.2rem;
+  }
+
+  .lampe {
+    height: 15vw;
   }
 
   .table {

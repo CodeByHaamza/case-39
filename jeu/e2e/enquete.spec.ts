@@ -363,6 +363,11 @@ test("le bureau : on y entre, on y revient avec Echap, et ses reglages tiennent"
   await page.goto("/");
   await expect(bureau(page).getByRole("button", { name: "Open the case" })).toBeVisible();
   await expect(bureau(page).getByRole("button", { name: "Start over" })).toHaveCount(0);
+  // Un objet banal : au cinquieme clic, l'inspecteur s'agace.
+  for (let i = 0; i < 4; i++) await bureau(page).getByTestId("lampe").click();
+  await expect(bureau(page)).not.toContainText("It's a lamp.");
+  await bureau(page).getByTestId("lampe").click();
+  await expect(bureau(page)).toContainText("It's a lamp.");
   await entrer(page);
   await page.getByRole("button", { name: "Search: The main room" }).click();
   await expect(page.getByRole("status")).toContainText("New:");
@@ -408,6 +413,8 @@ test("le carnet et la nuit se remplissent, se gardent, et ne partent jamais au s
   await entrer(page);
   await page.getByRole("button", { name: "The notebook" }).click();
   await expect(carnet).toContainText("Nothing yet.");
+  await carnet.getByRole("textbox").fill("MATCH (n) RETURN n");
+  await expect(carnet.getByRole("status")).toContainText("the old-fashioned way");
   await carnet.getByRole("textbox").fill("Sam ment pour Clara.");
   await page.keyboard.press("Escape");
 

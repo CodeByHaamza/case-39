@@ -3,6 +3,7 @@
 import { useId, useState, type CSSProperties } from "react";
 import { Decoupe } from "./Boite";
 import styles from "./bureau.module.css";
+import { PATIENCE } from "./clins";
 import { Scene } from "./Scene";
 import type { Textes } from "./textes";
 
@@ -32,9 +33,11 @@ interface Props {
 export function Bureau({ t, calme, accueil, commencee, onEntrer, onObjet }: Props) {
   const [vise, setVise] = useState<Objet>("dossier");
   const [plonge, setPlonge] = useState(false);
+  const [clics, setClics] = useState(0);
   const id = useId();
   const mots = (o: Objet) => t.objets[o === "dossier" && commencee ? "suite" : o];
   const [x, y] = PLACES[vise];
+  const agace = clics >= PATIENCE;
 
   return (
     <Scene titre={t.bureau} onFermer={onEntrer} className={styles.scene}>
@@ -42,12 +45,15 @@ export function Bureau({ t, calme, accueil, commencee, onEntrer, onObjet }: Prop
         className={styles.piece}
         data-plonge={plonge}
         data-accueil={accueil}
+        data-eteinte={clics % 2 === 1}
         onAnimationEnd={(e) => plonge && e.target === e.currentTarget && onEntrer()}
       >
         <h1 className={styles.titre}>
           <Decoupe>{(accueil ? "Case 39" : t.pause).toUpperCase()}</Decoupe>
         </h1>
         <div className={styles.table} style={{ "--x": `${x}%`, "--y": `${y}%` } as CSSProperties}>
+          {/* Rien qu'un clin d'oeil, pour la souris : la lampe s'eteint, se rallume, et lasse l'inspecteur. */}
+          <span className={styles.lampe} data-testid="lampe" aria-hidden="true" onClick={() => setClics(clics + 1)} />
           <span className={styles.fumee} aria-hidden="true">
             {[0, 1, 2, 3, 4, 5].map((n) => (
               <i key={n} style={{ animationDelay: `${n * 0.9}s`, "--d": `${[40, -30, 70, 10, -50, 25][n]}%` } as CSSProperties} />
@@ -65,7 +71,10 @@ export function Bureau({ t, calme, accueil, commencee, onEntrer, onObjet }: Prop
                     style={{ "--cx": `${cx}%`, "--cy": `${cy}%`, "--l": `${l}%`, "--h": `${h}%`, "--e": `${etiquette}%` } as CSSProperties}
                     // Viser a la souris, c'est aussi donner le focus : un seul objet entoure a la fois.
                     onPointerEnter={(e) => e.currentTarget.focus({ preventScroll: true })}
-                    onFocus={() => setVise(o)}
+                    onFocus={() => {
+                      setVise(o);
+                      setClics((n) => n % 2);
+                    }}
                     onClick={() => (o !== "dossier" ? onObjet(o) : calme ? onEntrer() : setPlonge(true))}
                   >
                     {/* Un rond au crayon rouge, autour de ce qu'on vise. */}
@@ -82,8 +91,8 @@ export function Bureau({ t, calme, accueil, commencee, onEntrer, onObjet }: Prop
             })}
           </ul>
         </div>
-        <p key={vise} className={styles.phrase} aria-hidden="true">
-          {mots(vise)[1]}
+        <p key={agace ? "lampe" : vise} className={styles.phrase} data-clin={agace} aria-hidden="true">
+          {agace ? t.clinLampe : mots(vise)[1]}
         </p>
       </div>
     </Scene>

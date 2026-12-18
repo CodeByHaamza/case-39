@@ -81,6 +81,12 @@
   resize: vertical;
 }
 
+.clin {
+  margin: 0.6rem 0 0;
+  color: #a30d24;
+  font-style: italic;
+}
+
 /* La nuit */
 
 .outils {

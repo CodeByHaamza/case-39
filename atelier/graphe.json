@@ -1,0 +1,56 @@
+{
+  "lire": [
+    "Qui est ou, et quand, d'apres chaque carte : [carte, personne, sens, lieu, debut, fin].",
+    "la : il y est tout le temps. jamais : il n'y est a aucun moment. passe : il y vient, on ne sait pas quand.",
+    "Les heures vont jusqu'a la fin non comprise. La scene, c'est Arthur qui joue.",
+    "Ce qui n'est pas une presence (une cle, une lettre, une signature) reste dans les liens de l'affaire."
+  ],
+  "lieux": {
+    "scene": ["La scène", "salle"],
+    "bar": ["Le bar", "salle"],
+    "couloir": ["Le couloir", null]
+  },
+  "presences": [
+    ["T9", "arthur", "la", "scene", "22:55", "23:20"],
+    ["I12", "arthur", "la", "scene", "22:55", "22:56"],
+    ["D1", "arthur", "la", "scene", "22:55", "23:20"],
+    ["X1", "arthur", "la", "scene", "22:55", "23:20"],
+    ["T7", "arthur", "la", "scene", "22:55", "23:20"],
+    ["X7", "arthur", "la", "scene", "22:55", "23:20"],
+    ["I4", "arthur", "jamais", "scene", "22:30", "23:40"],
+    ["X3", "arthur", "la", "loge", "22:40", "22:50"],
+    ["D2", "arthur", "la", "loge", "23:00", "23:30"],
+    ["T1", "arthur", "la", "loge", "23:30", "23:31"],
+
+    ["T2", "clara", "la", "bar", "22:30", "23:30"],
+    ["T5", "clara", "la", "bar", "22:30", "23:30"],
+    ["T5", "clara", "jamais", "loge", "21:30", "23:40"],
+    ["D3", "clara", "jamais", "bar", "22:30", "22:53"],
+    ["D3", "clara", "la", "bar", "22:53", "23:20"],
+    ["X1", "clara", "jamais", "bar", "22:30", "22:53"],
+    ["X1", "clara", "la", "bar", "22:53", "23:30"],
+    ["D5", "clara", "la", "bar", "23:10", "23:11"],
+    ["I5", "clara", "passe", "loge", "21:30", "23:40"],
+    ["X3", "clara", "la", "loge", "22:40", "22:50"],
+
+    ["D3", "sam", "la", "bar", "22:30", "23:29"],
+    ["D5", "sam", "la", "bar", "23:10", "23:11"],
+    ["T1", "sam", "la", "loge", "23:30", "23:31"],
+
+    ["T3", "victor", "la", "bureau", "22:55", "23:20"],
+    ["T3", "victor", "jamais", "ruelle", "21:30", "23:40"],
+    ["I1", "victor", "passe", "ruelle", "23:00", "23:40"],
+    ["X2", "victor", "la", "bureau", "22:30", "23:00"],
+    ["X2", "victor", "la", "ruelle", "23:00", "23:15"],
+    ["D10", "victor", "la", "ruelle", "23:10", "23:11"],
+    ["T8", "victor", "la", "loge", "23:10", "23:11"],
+
+    ["T7", "miles", "la", "ruelle", "22:50", "23:20"],
+    ["T8", "miles", "la", "ruelle", "23:10", "23:11"],
+    ["I1", "miles", "jamais", "ruelle", "23:00", "23:40"],
+    ["I7", "miles", "jamais", "ruelle", "22:50", "23:20"],
+    ["I8", "miles", "jamais", "ruelle", "23:00", "23:40"],
+    ["X2", "miles", "jamais", "ruelle", "23:00", "23:15"],
+    ["X7", "miles", "la", "couloir", "22:50", "23:20"]
+  ]
+}

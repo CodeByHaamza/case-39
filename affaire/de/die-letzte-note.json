@@ -188,7 +188,7 @@
     { "id": "D12", "nom": "Die Rechnung des Plattenschneiders", "ou": "regie" }
   ],
   "liens": [
-    { "n": 1, "a": "T2", "b": ["D3"], "aussi": [["T2", "X3"], ["T5", "D3"], ["T5", "X1"]], "raison": "heure", "dire": "Sam sagt, Clara war um 22:30 Uhr an der Bar. Ihr erstes Glas wurde um 22:53 Uhr getippt.", "donne": "X1",
+    { "n": 1, "a": "T2", "b": ["D3"], "aussi": [["T2", "X3"], ["T2", "X1"], ["T5", "D3"], ["T5", "X1"]], "raison": "heure", "dire": "Sam sagt, Clara war um 22:30 Uhr an der Bar. Ihr erstes Glas wurde um 22:53 Uhr getippt.", "donne": "X1",
       "indices": ["Jemand nennt eine sehr genaue Uhrzeit, und sie ist falsch.", "Sam redet über Clara. Was schreibt an der Bar alles mit?", "Sams Aussage (T2) und der Kassenstreifen (D3)."] },
     { "n": 2, "a": "T3", "b": ["I1"], "aussi": [["T3", "X2"], ["T3", "D10"]], "raison": "lieu", "dire": "Victor sagt, er war nie draußen. Sein Mantel ist klatschnass.", "donne": "X2",
       "indices": ["Ein Mann schwört, er sei trocken geblieben.", "Victor sagt, er hat die Nase nicht rausgestreckt. Schau in der Nähe des Eingangs nach.", "Victors Aussage (T3) und die Mantelablage (I1)."] },
@@ -202,7 +202,7 @@
       "indices": ["Jemand behauptet, er sei noch nie hier gewesen.", "Sieh dir jedes »e« in dem Brief an, den Clara bekommen hat. Wo hast du die schon gesehen?", "Der anonyme Brief (D9) und der Aushang fürs Personal (D7)."] },
     { "n": 7, "a": "T7", "b": ["I1", "X2", "I7", "I8"], "aussi": [["T7", "D10"], ["T7", "D1"], ["T7", "X7"]], "raison": "lieu", "dire": "Miles sagt, er hat bis 23:20 Uhr draußen geraucht. Seit 23:00 Uhr hat es geschüttet. Sein Mantel ist trocken, und keiner hat ihn dort gesehen.", "donne": "X7",
       "indices": ["Es regnet seit 23:00 Uhr.", "Miles sagt, er war bis 23:20 Uhr draußen. Was müsste nass sein?", "Miles' Aussage (T7) und die Mantelablage (I1)."] },
-    { "n": 8, "a": "T8", "b": ["D4", "I7", "X2", "D10"], "aussi": [["T8", "T3"], ["T8", "I8"], ["T8", "I1"], ["T8", "X7"]], "raison": "lieu", "dire": "Von der Gasse aus sieht man die Garderobentür nicht: Der Flur macht einen Knick, und die Eisentür ist massiv.", "donne": "X8",
+    { "n": 8, "a": "T8", "b": ["D4", "I7", "X2", "D10"], "aussi": [["T8", "T3"], ["T8", "I8"], ["T8", "I1"], ["T8", "X7"], ["T8", "X8"]], "raison": "lieu", "dire": "Von der Gasse aus sieht man die Garderobentür nicht: Der Flur macht einen Knick, und die Eisentür ist massiv.", "donne": "X8",
       "indices": ["Ein Zeuge hat ein bisschen zu gute Augen.", "Miles sagt, er hat von der Gasse aus die Garderobentür gesehen. Hol den Plan raus.", "Miles' Aussage (T8) und der Plan des Clubs (D4)."] },
     { "n": 9, "a": "D11", "b": ["D6", "D7"], "aussi": [["D11", "D1"], ["X9", "D6"], ["X9", "D7"]], "raison": "objet", "dire": "Der Vertrag nennt Arthur als einzigen Urheber. Das Notenblatt ist mit M. K. unterschrieben, drei Jahre früher.", "donne": "X9",
       "indices": ["Wem gehört dieses Lied?", "Vergleiche, was im Vertrag steht, mit dem, was in der Regie lag.", "Das Notenblatt (D11) und der Vertrag (D6)."] }

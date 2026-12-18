@@ -188,7 +188,7 @@
     { "id": "D12", "nom": "A fatura do gravador", "ou": "regie" }
   ],
   "liens": [
-    { "n": 1, "a": "T2", "b": ["D3"], "aussi": [["T2", "X3"], ["T5", "D3"], ["T5", "X1"]], "raison": "heure", "dire": "Sam diz que Clara estava no balcão às 22h30. O primeiro copo dela foi registrado às 22h53.", "donne": "X1",
+    { "n": 1, "a": "T2", "b": ["D3"], "aussi": [["T2", "X3"], ["T2", "X1"], ["T5", "D3"], ["T5", "X1"]], "raison": "heure", "dire": "Sam diz que Clara estava no balcão às 22h30. O primeiro copo dela foi registrado às 22h53.", "donne": "X1",
       "indices": ["Alguém dá uma hora muito exata, e errada.", "Sam fala de Clara. No bar, o que é que anota tudo?", "O depoimento de Sam (T2) e a fita do caixa (D3)."] },
     { "n": 2, "a": "T3", "b": ["I1"], "aussi": [["T3", "X2"], ["T3", "D10"]], "raison": "lieu", "dire": "Victor diz que não saiu. O casaco dele está encharcado.", "donne": "X2",
       "indices": ["Um homem jura que ficou no seco.", "Victor diz que não pôs o nariz para fora. Olhe perto da entrada.", "O depoimento de Victor (T3) e a chapelaria (I1)."] },
@@ -202,7 +202,7 @@
       "indices": ["Alguém garante que nunca esteve aqui.", "Olhe cada “e” da carta que Clara recebeu. Onde você já viu isso?", "A carta anônima (D9) e o aviso aos funcionários (D7)."] },
     { "n": 7, "a": "T7", "b": ["I1", "X2", "I7", "I8"], "aussi": [["T7", "D10"], ["T7", "D1"], ["T7", "X7"]], "raison": "lieu", "dire": "Miles diz que fumou lá fora até as 23h20. Caía um dilúvio desde as 23h. O casaco dele está seco, e ninguém o viu por lá.", "donne": "X7",
       "indices": ["Chove desde as 23h.", "Miles diz que ficou lá fora até as 23h20. O que deveria estar molhado?", "O depoimento de Miles (T7) e a chapelaria (I1)."] },
-    { "n": 8, "a": "T8", "b": ["D4", "I7", "X2", "D10"], "aussi": [["T8", "T3"], ["T8", "I8"], ["T8", "I1"], ["T8", "X7"]], "raison": "lieu", "dire": "Do beco não dá para ver a porta do camarim: o corredor faz uma curva, e a porta de ferro é maciça.", "donne": "X8",
+    { "n": 8, "a": "T8", "b": ["D4", "I7", "X2", "D10"], "aussi": [["T8", "T3"], ["T8", "I8"], ["T8", "I1"], ["T8", "X7"], ["T8", "X8"]], "raison": "lieu", "dire": "Do beco não dá para ver a porta do camarim: o corredor faz uma curva, e a porta de ferro é maciça.", "donne": "X8",
       "indices": ["Uma testemunha tem a vista boa demais.", "Miles diz que viu a porta do camarim lá do beco. Pegue a planta.", "O depoimento de Miles (T8) e a planta da boate (D4)."] },
     { "n": 9, "a": "D11", "b": ["D6", "D7"], "aussi": [["D11", "D1"], ["X9", "D6"], ["X9", "D7"]], "raison": "objet", "dire": "O contrato diz que Arthur é o único autor. A partitura está assinada M. K., três anos antes.", "donne": "X9",
       "indices": ["De quem é esta canção?", "Compare o que diz o contrato com o que dormia na cabine.", "A partitura (D11) e o contrato (D6)."] }

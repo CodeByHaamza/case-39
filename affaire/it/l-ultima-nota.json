@@ -188,7 +188,7 @@
     { "id": "D12", "nom": "La fattura dell'incisore", "ou": "regie" }
   ],
   "liens": [
-    { "n": 1, "a": "T2", "b": ["D3"], "aussi": [["T2", "X3"], ["T5", "D3"], ["T5", "X1"]], "raison": "heure", "dire": "Sam dice che Clara era al banco alle 22:30. Il suo primo bicchiere è battuto alle 22:53.", "donne": "X1",
+    { "n": 1, "a": "T2", "b": ["D3"], "aussi": [["T2", "X3"], ["T2", "X1"], ["T5", "D3"], ["T5", "X1"]], "raison": "heure", "dire": "Sam dice che Clara era al banco alle 22:30. Il suo primo bicchiere è battuto alle 22:53.", "donne": "X1",
       "indices": ["Qualcuno dà un'ora molto precisa, e si sbaglia.", "Sam parla di Clara. Al bar, che cosa tiene il conto di tutto?", "La deposizione di Sam (T2) e lo scontrino della cassa (D3)."] },
     { "n": 2, "a": "T3", "b": ["I1"], "aussi": [["T3", "X2"], ["T3", "D10"]], "raison": "lieu", "dire": "Victor dice di non essere mai uscito. Il suo cappotto è fradicio.", "donne": "X2",
       "indices": ["Un uomo giura di essere rimasto all'asciutto.", "Victor dice di non aver messo fuori il naso. Guarda vicino all'ingresso.", "La deposizione di Victor (T3) e il guardaroba (I1)."] },
@@ -202,7 +202,7 @@
       "indices": ["Qualcuno sostiene di non essere mai stato qui.", "Guarda ogni «e» della lettera che ha ricevuto Clara. Dove le hai già viste?", "La lettera anonima (D9) e l'avviso al personale (D7)."] },
     { "n": 7, "a": "T7", "b": ["I1", "X2", "I7", "I8"], "aussi": [["T7", "D10"], ["T7", "D1"], ["T7", "X7"]], "raison": "lieu", "dire": "Miles dice di aver fumato fuori fino alle 23:20. Diluviava dalle 23:00. Il suo cappotto è asciutto, e là fuori non l'ha visto nessuno.", "donne": "X7",
       "indices": ["Piove dalle 23:00.", "Miles dice di essere stato fuori fino alle 23:20. Che cosa dovrebbe essere bagnato?", "La deposizione di Miles (T7) e il guardaroba (I1)."] },
-    { "n": 8, "a": "T8", "b": ["D4", "I7", "X2", "D10"], "aussi": [["T8", "T3"], ["T8", "I8"], ["T8", "I1"], ["T8", "X7"]], "raison": "lieu", "dire": "Dal vicolo la porta del camerino non si vede: il corridoio fa gomito, e la porta di ferro è piena.", "donne": "X8",
+    { "n": 8, "a": "T8", "b": ["D4", "I7", "X2", "D10"], "aussi": [["T8", "T3"], ["T8", "I8"], ["T8", "I1"], ["T8", "X7"], ["T8", "X8"]], "raison": "lieu", "dire": "Dal vicolo la porta del camerino non si vede: il corridoio fa gomito, e la porta di ferro è piena.", "donne": "X8",
       "indices": ["Un testimone ha la vista un po' troppo buona.", "Miles dice di aver visto la porta del camerino dal vicolo. Tira fuori la pianta.", "La deposizione di Miles (T8) e la pianta del locale (D4)."] },
     { "n": 9, "a": "D11", "b": ["D6", "D7"], "aussi": [["D11", "D1"], ["X9", "D6"], ["X9", "D7"]], "raison": "objet", "dire": "Il contratto indica Arthur come unico autore. Lo spartito è firmato M. K., tre anni prima.", "donne": "X9",
       "indices": ["Di chi è questa canzone?", "Confronta quello che dice il contratto con quello che dormiva in cabina regia.", "Lo spartito (D11) e il contratto (D6)."] }

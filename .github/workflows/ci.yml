@@ -28,6 +28,26 @@ jobs:
           python-version: "3.12"
       - run: python atelier/verifier.py
 
+  # Un outil d'atelier : il previent, mais il ne bloque pas la publication de l'image.
+  graphe:
+    name: Le graphe trouve les memes contradictions
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      neo4j:
+        image: neo4j:5.26.35-community
+        env:
+          NEO4J_AUTH: neo4j/velours-noir
+        ports:
+          - 7474:7474
+        options: --health-cmd "wget -qO- http://localhost:7474 || exit 1" --health-interval 3s --health-retries 40
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: python atelier/graphe.py
+
   qualite:
     name: Format, lint, types, tests, build
     runs-on: ubuntu-latest

@@ -84,6 +84,7 @@ Le jeu est dans [jeu/](jeu/) : Next.js et TypeScript.
 make install      # une fois : les dépendances, le navigateur des tests, le contrôle avant commit
 make check        # tout ce que vérifie la CI, avant de pousser
 make images       # les écrans ont-ils bougé ? (il faut Docker)
+make graphe       # l'affaire dans Neo4j, qui cherche les contradictions (il faut Docker)
 make              # la liste des commandes
 ```
 
@@ -92,7 +93,7 @@ make              # la liste des commandes
 
 1. [Le concept](docs/1-concept.md) : ce que c'est, à quoi ça ressemble, comment on y joue.
 2. [L'affaire 1](docs/2-affaire-1.md) : toute l'enquête, avec la solution.
-3. [La technique](docs/3-technique.md) : comment le jeu est fait, ce qu'il ne faut pas rater, et la question Neo4j.
+3. [La technique](docs/3-technique.md) : comment le jeu est fait, ce qu'il ne faut pas rater, et le graphe Neo4j.
 4. [La feuille de route](docs/4-feuille-de-route.md) : quoi faire, dans quel ordre, et quand.
 5. [Les idées](docs/5-idees.md) : ce qui est pris, ce qui attend ta décision, ce qui est écarté.
 6. [Les maîtres](docs/6-les-maitres.md) : ce que Christie, Chandler, Hitchcock ou Obra Dinn apprennent à l'affaire, avec les sources.

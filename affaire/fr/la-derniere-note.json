@@ -188,7 +188,7 @@
     { "id": "D12", "nom": "La facture du graveur", "ou": "regie" }
   ],
   "liens": [
-    { "n": 1, "a": "T2", "b": ["D3"], "aussi": [["T2", "X3"], ["T5", "D3"], ["T5", "X1"]], "raison": "heure", "dire": "Sam dit que Clara est au bar à 22 h 30. Son premier verre est tapé à 22 h 53.", "donne": "X1",
+    { "n": 1, "a": "T2", "b": ["D3"], "aussi": [["T2", "X3"], ["T2", "X1"], ["T5", "D3"], ["T5", "X1"]], "raison": "heure", "dire": "Sam dit que Clara est au bar à 22 h 30. Son premier verre est tapé à 22 h 53.", "donne": "X1",
       "indices": ["Quelqu'un est très précis sur une heure, et il a tort.", "Sam parle de Clara. Au bar, qu'est-ce qui note tout ?", "La déclaration de Sam (T2) et la bande de caisse (D3)."] },
     { "n": 2, "a": "T3", "b": ["I1"], "aussi": [["T3", "X2"], ["T3", "D10"]], "raison": "lieu", "dire": "Victor dit n'être pas sorti. Son manteau est trempé.", "donne": "X2",
       "indices": ["Un homme jure qu'il est resté au sec.", "Victor n'aurait pas mis le nez dehors. Regarde près de l'entrée.", "La déclaration de Victor (T3) et le vestiaire (I1)."] },
@@ -202,7 +202,7 @@
       "indices": ["Quelqu'un prétend n'être jamais entré ici.", "Regarde les « e » de la lettre reçue par Clara. Où les as-tu déjà vus ?", "La lettre anonyme (D9) et la note de service (D7)."] },
     { "n": 7, "a": "T7", "b": ["I1", "X2", "I7", "I8"], "aussi": [["T7", "D10"], ["T7", "D1"], ["T7", "X7"]], "raison": "lieu", "dire": "Miles dit avoir fumé vingt minutes sous la pluie. Son manteau est sec, et personne ne l'a vu dehors.", "donne": "X7",
       "indices": ["Il pleut depuis 23 heures.", "Miles serait resté dehors jusqu'à 23 h 20. Qu'est-ce qui devrait être mouillé ?", "La déclaration de Miles (T7) et le vestiaire (I1)."] },
-    { "n": 8, "a": "T8", "b": ["D4", "I7", "X2", "D10"], "aussi": [["T8", "T3"], ["T8", "I8"], ["T8", "I1"], ["T8", "X7"]], "raison": "lieu", "dire": "Depuis la ruelle, on ne peut pas voir la porte de la loge : le couloir tourne, et la porte de fer est pleine.", "donne": "X8",
+    { "n": 8, "a": "T8", "b": ["D4", "I7", "X2", "D10"], "aussi": [["T8", "T3"], ["T8", "I8"], ["T8", "I1"], ["T8", "X7"], ["T8", "X8"]], "raison": "lieu", "dire": "Depuis la ruelle, on ne peut pas voir la porte de la loge : le couloir tourne, et la porte de fer est pleine.", "donne": "X8",
       "indices": ["Un témoin a de trop bons yeux.", "Miles aurait vu la porte de la loge depuis la ruelle. Prends le plan.", "La déclaration de Miles (T8) et le plan (D4)."] },
     { "n": 9, "a": "D11", "b": ["D6", "D7"], "aussi": [["D11", "D1"], ["X9", "D6"], ["X9", "D7"]], "raison": "objet", "dire": "Le contrat donne Arthur pour seul auteur. La partition est signée M. K., trois ans plus tôt.", "donne": "X9",
       "indices": ["De qui est cette chanson ?", "Compare ce que dit le contrat et ce qui dormait dans la régie.", "La partition (D11) et le contrat (D6)."] }

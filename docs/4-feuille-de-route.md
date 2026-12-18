@@ -8,7 +8,7 @@ Case 39 est un projet perso : il avance sur le temps libre, sans date. Une étap
 | --- | --- | --- |
 | 0. Le papier | L'affaire écrite, vérifiée, et un kit à imprimer | fait |
 | 1. Le prototype | L'affaire jouable à l'écran : les zones, les suspects, le tableau en liège | codé, **pas encore testé par quelqu'un** |
-| 2. Le serveur | Le jeu tourne avec une seule commande | fait sans Neo4j : à toi de trancher |
+| 2. Le serveur | Le jeu tourne avec une seule commande | fait |
 | 3. Le club | Le vrai jeu : le bureau, les lieux en pixel, les dialogues | il manque Perrin |
 | 4. La finition | Le son, la fin, les clins d'œil, l'accessibilité | il manque le tourne-disque |
 | 5. La mise en ligne | Le jeu en ligne, surveillé, puis dans le portfolio | pas commencé, c'est voulu |
@@ -27,7 +27,7 @@ Validé le 17 décembre 2026. Chaque lot est une branche, une PR et un jalon sur
 | 7. Les films et le son | On commence dans son bureau, et on va au tableau à pied. Un film au début et à la fin, la ligne des suspects, le duel, sept épilogues, des bruits et des voix partout, et des dialogues réécrits | codé, **à toi de tester** |
 | 8. Les fenêtres | Chaque fenêtre devient un objet posé sur la table : la lettre et son trombone, le carnet à spirale, la feuille quadrillée, la serviette du café, les photos au liège, le télégramme, la pochette d'allumettes | codé, **à toi de tester** |
 | 9. Les langues | L'espagnol, l'allemand, l'italien et le portugais du Brésil : l'écran, l'affaire et les documents en image | codé, **à faire relire par quelqu'un dont c'est la langue** |
-| 10. Le graphe | Neo4j comme outil d'atelier, pour chercher les contradictions de l'affaire | |
+| 10. Le graphe | Neo4j comme outil d'atelier : il trouve seul six liens sur neuf, et il a montré un fil défendable que le jeu refusait ([comment](3-technique.md#et-neo4j-)) | fait |
 
 Les étapes ci-dessous sont le plan d'origine.
 
@@ -98,7 +98,7 @@ Quatre lots, et chacun finit par quelque chose à voir ou à tester.
 - [x] Les parties gardées dans le navigateur, signées par le serveur : ni base, ni compte
 - [x] Un test qui vérifie que F12 ne montre rien, et un test de bout en bout contre le conteneur
 - [x] La CI qui construit l'image, la teste, cherche ses failles et la publie en privé
-- [ ] **À trancher : Neo4j.** Je recommande de garder les sauvegardes signées, et de n'utiliser Neo4j que pour ranger l'affaire et chercher ses contradictions. Les raisons sont dans [la technique](3-technique.md#et-neo4j-).
+- [x] Neo4j pour ranger l'affaire et chercher ses contradictions, avec `make graphe`. Les parties restent des sauvegardes signées : [les raisons](3-technique.md#et-neo4j-).
 
 **Fini quand** `make up` sur une machine neuve suffit pour jouer. Il faut Docker et un secret dans `.env` : [l'infra](7-infra.md).
 
@@ -145,7 +145,8 @@ Quatre lots, et chacun finit par quelque chose à voir ou à tester.
 - Une CI avec un vrai test métier : une affaire qui ne se résout pas ne part pas en ligne.
 - Tout le jeu monte avec `docker compose`, et l'image publiée sort des mêmes couches que celle que la CI a testée.
 - Un serveur sans état qui ne laisse rien fuiter, et un test qui le prouve sur toutes les parties possibles.
-- Plus tard : un graphe Neo4j qui trouve les contradictions, et un service supervisé avec de vrais joueurs.
+- Un graphe Neo4j, rempli et interrogé dans la CI, qui trouve les contradictions de l'histoire.
+- Plus tard : un service supervisé avec de vrais joueurs.
 
 ## Ce qui t'attend à décider
 
@@ -154,7 +155,7 @@ Quatre lots, et chacun finit par quelque chose à voir ou à tester.
 - [x] La fin : une scène face au suspect qu'on choisit, plus un formulaire (17 décembre 2026)
 - [x] Les liens 1, 2 et 3 n'ont qu'une pièce : on attend le premier test avant d'en ajouter (17 décembre 2026)
 - [ ] Le vrai nom de Clara, Klara Belinski : à garder ?
-- [ ] Neo4j : pour l'affaire seulement, pour les parties aussi, ou pas du tout
+- [x] Neo4j : pour l'affaire seulement
 - [ ] Qui dessine les lieux et Perrin : en code, comme les visages, ou avec un outil payant
 - [ ] L'hébergement, et la musique
 

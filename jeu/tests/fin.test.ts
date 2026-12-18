@@ -180,8 +180,8 @@ describe("le duel", () => {
     expect(refus(q, { type: "degainer", cible: "tete" })).toBe("partie_close");
   });
 
-  it("a les memes plans et les memes fins dans les deux langues", () => {
-    const [x, y] = LANGUES.map((l) => chargerAffaire(l).verite.fins);
+  it.each(LANGUES)("a les memes plans et les memes fins en %s qu'en anglais", (l) => {
+    const [x, y] = [a.verite.fins, chargerAffaire(l).verite.fins];
     expect(Object.keys(x)).toEqual(Object.keys(y));
     for (const k of Object.keys(x)) {
       expect(x[k].plans.map(([d, q]) => [d, q])).toEqual(y[k].plans.map(([d, q]) => [d, q]));

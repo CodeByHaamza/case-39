@@ -193,6 +193,12 @@ describe("proposer un trio", () => {
     gratuit(p, [fil("T9", "I6"), fil("T2", "X3"), fil("T7", "I6")], { quoi: "deja", fil: { de: "T2", vers: "X3" } });
   });
 
+  it("un temoin qui se reprend contredit ce qu'il disait : ce fil vaut le lien, il ne coute rien", () => {
+    const p = toutJouer(a, proposer(pret, fil("T2", "D3"), fil("T3", "I1"), fil("T8", "I7")).partie);
+    for (const f of [fil("T2", "X1"), fil("X8", "T8")])
+      gratuit(p, [f, fil("T9", "D2"), fil("T5", "I5")], { quoi: "deja", fil: { de: f.de, vers: f.vers } });
+  });
+
   it("refuse une carte que le joueur n'a pas trouvee", () => {
     refusee(nouvellePartie(a), { type: "proposer", fils: [fil("T2", "D3"), fil("T3", "I1"), fil("T5", "I5")] }, "carte_absente");
     refusee(pret, { type: "proposer", fils: [fil("T2", "D3"), fil("T3", "I1"), fil("D11", "D6")] }, "carte_absente");

@@ -6,7 +6,7 @@ NPM := npm --prefix jeu
 COMPOSE := docker compose
 
 .DEFAULT_GOAL := help
-.PHONY: help install hooks dev verifier fabriquer documents test e2e images images-refaire check up down logs reset
+.PHONY: help install hooks dev verifier graphe fabriquer documents test e2e images images-refaire check up down logs reset
 
 help: ## Cette aide
 	@grep -hE '^[a-z0-9-]+:.*## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*## "} {printf "  make %-15s %s\n", $$1, $$2}'
@@ -26,6 +26,10 @@ verifier: ## L'affaire se resout-elle encore ?
 
 fabriquer: ## Refait le kit a imprimer (PDF, dans imprimer/) et la fiche de l'affaire
 	$(PYTHON) atelier/fabriquer.py
+
+graphe: ## Range l'affaire dans Neo4j, et cherche les contradictions (il faut Docker)
+	$(COMPOSE) --profile graphe up -d --wait graphe
+	$(PYTHON) atelier/graphe.py
 
 documents: ## Refait les images des documents pour l'ecran
 	$(PYTHON) atelier/documents_jeu.py
@@ -54,7 +58,7 @@ up: ## Lance le jeu dans Docker, sur http://localhost:3000 (il faut un .env)
 	$(COMPOSE) up --build -d
 
 down: ## Arrete le conteneur
-	$(COMPOSE) down
+	$(COMPOSE) --profile graphe down
 
 logs: ## Suit les logs du conteneur
 	$(COMPOSE) logs -f

@@ -22,3 +22,19 @@ services:
       - ALL
     security_opt:
       - no-new-privileges:true
+
+  # L'outil d'atelier (make graphe) : l'affaire dans Neo4j. Le jeu ne s'en sert pas.
+  # Une base jetable, ouverte a cette machine seulement : elle se remplit a chaque lancement.
+  graphe:
+    image: neo4j:5.26.35-community
+    profiles: [graphe]
+    ports:
+      - "127.0.0.1:7474:7474"
+      - "127.0.0.1:7687:7687"
+    environment:
+      NEO4J_AUTH: neo4j/velours-noir
+      NEO4J_server_memory_heap_max__size: 512m
+    healthcheck:
+      test: wget -qO- http://localhost:7474 || exit 1
+      interval: 3s
+      retries: 40

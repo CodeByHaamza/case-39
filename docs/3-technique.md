@@ -156,7 +156,7 @@ Dire combien de fils tiennent n'y change presque rien pour un joueur attentif. P
 
 ## Et Neo4j ?
 
-Le plan d'origine mettait les parties dans Neo4j, derrière une API NestJS. **Ma recommandation est de ne pas le faire pour les parties**, et c'est à toi de trancher.
+Le plan d'origine mettait les parties dans Neo4j, derrière une API NestJS. **On ne l'a pas fait pour les parties** :
 
 | | Les parties dans Neo4j | Les sauvegardes signées (aujourd'hui) |
 |---|---|---|
@@ -167,24 +167,26 @@ Le plan d'origine mettait les parties dans Neo4j, derrière une API NestJS. **Ma
 
 NestJS n'apporterait rien ici : les quatre routes tiennent dans Next.
 
-Là où Neo4j a du sens, c'est **pour l'affaire elle-même** : ranger qui dit être où et quand, et laisser le graphe trouver les contradictions. Ce serait un outil d'atelier, à côté de `verifier.py`, et une belle démonstration pour le portfolio. Le jeu n'en dépendrait pas.
+Là où Neo4j a du sens, c'est **pour l'affaire elle-même** : ranger qui dit être où et quand, et laisser le graphe trouver les contradictions. C'est un outil d'atelier, à côté de `verifier.py`. Le jeu n'en dépend pas.
 
-```
-(:Personne)-[:DIT_ETRE {debut, fin}]->(:Lieu)        ce qu'on raconte
-(:Piece)-[:SITUE {debut, fin}]->(:Lieu)              ce qu'on prouve
-(:Piece)-[:CONCERNE]->(:Personne)
+```sh
+make graphe    # lance Neo4j, range l'affaire, et cherche
 ```
 
-Qui n'a pas d'alibi pendant les six changements de disque (requête jamais lancée sur un vrai Neo4j) :
+Puis ouvre <http://localhost:7474> (`neo4j`, mot de passe `velours-noir`) et tape `MATCH (n) RETURN n`. La base est jetable, et ouverte à ta machine seulement. `make down` l'arrête.
 
-```cypher
-MATCH (p:Personne {role: 'suspect'})
-WHERE NOT EXISTS {
-  MATCH (i:Piece)-[:CONCERNE]->(p), (i)-[vu:SITUE]->(l:Lieu)
-  WHERE l.id <> 'regie'
-    AND any(t IN $changements WHERE vu.debut <= t AND t < vu.fin)
-}
-RETURN p.nom
+```
+(:Piece)-[:PLACE]->(:Presence {sens, debut, fin})-[:DE]->(:Personne)
+                   (:Presence)-[:A]->(:Lieu)-[:DANS]->(:Lieu)
+(:Piece)-[:LIEN {n, raison}]->(:Piece)        (:Piece)-[:ACCORD]->(:Piece)
 ```
 
-**Tous les liens ne sont pas des lieux.** Sur les neuf, quatre comparent des lieux (2, 3, 7, 8) : le graphe peut les trouver. Les cinq autres comparent des heures (1, 4, 5) ou des objets (6, 9), et restent écrits dans l'affaire. Autant le savoir avant de promettre que le graphe trouve tout.
+Une présence a un sens : `la` (il y est tout le temps), `jamais` (il n'y est pas) ou `passe` (il y vient, on ne sait pas quand). Qui est où, d'après chaque carte, est dans [graphe.json](../atelier/graphe.json). Les requêtes sont dans [graphe.py](../atelier/graphe.py).
+
+**Ce qu'il trouve, sans qu'on lui donne les liens :**
+
+- 33 paires de cartes qui se contredisent, et **six liens sur neuf** (1, 2, 3, 4, 7, 8). Les trois autres comparent un objet, une signature ou une panne de courant : ils restent écrits dans l'affaire.
+- Une seule personne sans alibi pendant les six changements de disque.
+- **Un défaut que personne n'avait vu.** Le barman se reprend sur une heure, et le jeu refusait le fil entre ses deux phrases. La paire est maintenant dans `aussi`.
+
+`graphe.py` échoue si le graphe et l'affaire ne sont plus d'accord, et la CI le lance à chaque PR.

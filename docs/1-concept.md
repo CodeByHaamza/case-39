@@ -44,7 +44,7 @@ Chaque affaire est un épisode. La première s'appelle *La Dernière Note*.
 
 ## Les clins d'œil
 
-- **Le Rubik's Cube** (pas encore dessiné) dans le bureau de l'inspecteur : « Des couleurs… je comprends pas ce truc. On dirait du bruit pour les yeux. »
+- **Le cube**, la seule chose du jeu qui soit en couleurs. Il est dans le tiroir du bas, chez l'inspecteur, derrière cinq chiffres que le locataire d'avant n'a donnés à personne. Il tourne pour de vrai : « Le rouge, je connais. Les autres, je ne saurais même pas te dire comment ça s'appelle. »
 - **Le masque**, si on parle à Clara avant d'avoir rien trouvé : « Tout le monde porte un masque ici, inspecteur. Le vôtre a des verres. »
 - **`MATCH (n) RETURN n`** dans les notes du carnet : « Ici on résout les affaires à l'ancienne, pas en tricotant la base de données. »
 - **Cinq clics sur un objet banal**, la lampe du bureau, et l'inspecteur s'agace.

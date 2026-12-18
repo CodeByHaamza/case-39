@@ -5,6 +5,7 @@
 import type { Fil } from "../moteur/partie";
 import type { Grille } from "./grille";
 import { estLangue, type Langue } from "../moteur/langues";
+import { enCoups } from "./quarts";
 
 export type Positions = Record<string, { x: number; y: number }>;
 export type Notes = Record<string, string>;
@@ -20,6 +21,7 @@ const CLES = {
   nuit: "case39-nuit",
   reglages: "case39-reglages",
   ouverture: "case39-ouverture",
+  tiroir: "case39-tiroir",
 };
 
 function lire<T>(cle: string, defaut: T): T {
@@ -68,7 +70,13 @@ export const memoire = {
   /** Il a deja vu le film du debut : on ne le lui repasse pas. */
   ouverture: () => lire<boolean>(CLES.ouverture, false),
   garderOuverture: () => garder(CLES.ouverture, true),
-  /** Efface la partie. La langue et les reglages restent : ils sont au joueur, pas a l'enquete. */
+  /** Le tiroir du bas : les chiffres qui l'ont ouvert, et ou en est ce qu'il y avait dedans. Null tant qu'il est ferme. */
+  tiroir: (): { code: string; coups: string } | null => {
+    const x = lire<{ code?: unknown; coups?: unknown } | null>(CLES.tiroir, null);
+    return typeof x?.code === "string" && /^\d{5}$/.test(x.code) ? { code: x.code, coups: enCoups(x.coups) } : null;
+  },
+  garderTiroir: (x: { code: string; coups: string }) => garder(CLES.tiroir, x),
+  /** Efface la partie. La langue, les reglages et le tiroir restent : ils sont au joueur, pas a l'enquete. */
   effacer: () => {
     for (const cle of [CLES.sauvegarde, CLES.positions, CLES.notes, CLES.attente, CLES.dits, CLES.carnet, CLES.nuit]) {
       try {

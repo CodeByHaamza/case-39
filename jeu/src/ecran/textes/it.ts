@@ -221,6 +221,7 @@ export const it: Textes = {
       liege: "Vai alla bacheca",
       table: "Siediti alla scrivania",
       cafetiere: "Versati un caffè",
+      tiroir: "Aprire l'ultimo cassetto",
     },
     aPunaiser: (n: number) => `${n} da appendere`,
     pasDeCafe: "Più tardi. Non ho nemmeno cominciato.",
@@ -234,6 +235,7 @@ export const it: Textes = {
       cafetiere: "la caffettiera",
       classeur: "lo schedario",
       corbeille: "il cestino",
+      tiroir: "l'ultimo cassetto",
     },
     remarques: {
       manteau: "L'altro mio cappotto. In tasca c'è un biglietto del tram del 1932.",
@@ -241,6 +243,17 @@ export const it: Textes = {
       classeur: "Trentotto casi lì dentro. Il trentanovesimo è sul muro, e non si archivia da solo.",
       corbeille: "Le mie prime teorie. Meno male che nessuno lo svuota.",
     },
+  },
+  tiroir: {
+    titre: "L'ultimo cassetto",
+    recit:
+      "La scrivania c'era già quando ho affittato, e anche la ragnatela. La portinaia dice che l'inquilino di prima se n'è andato dalla finestra. Terzo piano, e nessuno l'ha visto cadere. Mi ha lasciato questo cassetto, chiuso, con cinque cifre che non ho mai trovato.",
+    chiffres: "Cinque cifre",
+    chiffre: (n: number) => `Cifra ${n}`,
+    plus: (n: number) => `Cifra ${n}, su`,
+    moins: (n: number) => `Cifra ${n}, giù`,
+    tirer: "Tirare",
+    refus: ["Non si muove.", "Ancora no.", "Ho provato il mio compleanno. Ho provato quello di tutti.", "No. E il ragno non aiuta."],
   },
   sortie: "Uscita",
   versLaCarte: "Torna alla pianta del locale",

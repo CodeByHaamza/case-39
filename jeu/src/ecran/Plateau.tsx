@@ -39,6 +39,8 @@ interface Props {
   compte?: ReactNode;
   /** Un petit papier pose sur un objet. */
   papiers?: Readonly<Record<string, string>>;
+  /** Ce qu'on a pose dans le decor, en plus : place en % de l'image. */
+  poses?: ReactNode;
   /** Il est arrive devant. */
   onArrive: (o: Objet) => Dit | Promise<Dit>;
   onSortir: () => void;
@@ -60,7 +62,7 @@ const NOIR = 320;
 
 export function Plateau(props: Props) {
   const { decor, nom, texte, t, restes = [], aDire = [], geste, etat, aide, fini = false, message, depuis, loupable, compte } = props;
-  const { papiers = {}, onArrive, onSortir } = props;
+  const { papiers = {}, poses, onArrive, onSortir } = props;
   const { calme } = useReglages();
   /** L'objet sous la souris. Le decor qui defile en fait passer dessous : elle ne deplace jamais la vue. */
   const [survole, setSurvole] = useState<Objet | null>(null);
@@ -211,6 +213,7 @@ export function Plateau(props: Props) {
                 </span>
               ),
           )}
+          {poses}
           <p className={styles.bulle} role="status">
             {dit && <span>{dit === "echec" ? message : dit.phrase}</span>}
           </p>

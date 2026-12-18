@@ -222,6 +222,7 @@ export const en = {
       liege: "Step up to the board",
       table: "Sit at the desk",
       cafetiere: "Have some coffee",
+      tiroir: "Open the bottom drawer",
     } as Record<string, string>,
     aPunaiser: (n: number) => `${n} to pin`,
     pasDeCafe: "Later. I haven't even started yet.",
@@ -235,6 +236,7 @@ export const en = {
       cafetiere: "the coffee pot",
       classeur: "the filing cabinet",
       corbeille: "the wastebasket",
+      tiroir: "the bottom drawer",
     },
     remarques: {
       manteau: "My other coat. There's a 1932 streetcar ticket in the pocket.",
@@ -242,6 +244,17 @@ export const en = {
       classeur: "Thirty-eight cases in here. The thirty-ninth is on the wall, and it's not filing itself.",
       corbeille: "My first theories. Good thing nobody empties it.",
     },
+  },
+  tiroir: {
+    titre: "The bottom drawer",
+    recit:
+      "The desk came with the office, and so did the cobweb. The super says the last tenant left by the window. Third floor, and nobody saw him land. He left me this drawer, shut, with five numbers I never found.",
+    chiffres: "Five numbers",
+    chiffre: (n: number) => `Number ${n}`,
+    plus: (n: number) => `Number ${n}, up`,
+    moins: (n: number) => `Number ${n}, down`,
+    tirer: "Pull",
+    refus: ["It doesn't move.", "Still no.", "I've tried my birthday. I've tried everybody's birthday.", "No. The spider isn't helping."],
   },
   sortie: "Exit",
   versLaCarte: "Back to the map of the club",

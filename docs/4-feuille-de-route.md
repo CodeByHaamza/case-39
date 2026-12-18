@@ -28,6 +28,14 @@ Validé le 17 décembre 2026. Chaque lot est une branche, une PR et un jalon sur
 | 8. Les fenêtres | Chaque fenêtre devient un objet posé sur la table : la lettre et son trombone, le carnet à spirale, la feuille quadrillée, la serviette du café, les photos au liège, le télégramme, la pochette d'allumettes | codé, **à toi de tester** |
 | 9. Les langues | L'espagnol, l'allemand, l'italien et le portugais du Brésil : l'écran, l'affaire et les documents en image | codé, **à faire relire par quelqu'un dont c'est la langue** |
 | 10. Le graphe | Neo4j comme outil d'atelier : il trouve seul six liens sur neuf, et il a montré un fil défendable que le jeu refusait ([comment](3-technique.md#et-neo4j-)) | fait |
+| 11. Le tourne-disque | Dans la régie, on fait tourner le plateau, et un doigt posé dessus ralentit le solo | commencé, mis de côté |
+| 12. Le tiroir | Chez l'inspecteur, un tiroir à cinq chiffres, et la seule chose du jeu qui soit en couleurs | fait |
+| 13. La musique | Un morceau de jazz sombre par affaire, composé pour le jeu et joué par le code : aucun droit à demander | à faire |
+| 14. Plusieurs affaires | Le jeu sait en ranger plusieurs : une sauvegarde, un décor et des visages par affaire, et un film qui amène la suivante | à faire |
+| 15. L'affaire 2 | Une enquête aux empreintes, qui finit par une poursuite entre les taxis | à écrire |
+| 16. L'affaire 3 | Un drame de famille dans un petit appartement de Brooklyn : un adultère, un mensonge, un héritage. Elle finit au corps à corps, face à un couteau | à écrire |
+
+Demandé et validé le 18 décembre 2026 : trois affaires en tout, et un face-à-face différent à la fin de chacune. À la fin de la première, selon ce que le joueur a décidé, un coup de téléphone amène la deuxième. À la fin de la deuxième, une jeune veuve pousse la porte du bureau. La règle du duel vaut pour les trois : rien ne l'annonce, et un innocent ne s'en prend jamais à l'inspecteur.
 
 Les étapes ci-dessous sont le plan d'origine.
 
@@ -124,7 +132,7 @@ Quatre lots, et chacun finit par quelque chose à voir ou à tester.
 - [x] La ligne des suspects, le duel avec le vrai coupable, et un épilogue par issue, innocents compris
 - [ ] Le tourne-disque : réécouter le solo et entendre soi-même la seconde qui descend à 11:05 (**il faut le solo** : le moteur de son sait maintenant le jouer)
 - [x] Le trait rouge de la fin, de la victime au coupable
-- [x] Trois clins d'œil : le masque de Clara, `MATCH (n) RETURN n` dans le carnet, les cinq clics sur la lampe du bureau
+- [x] Quatre clins d'œil : le masque de Clara, `MATCH (n) RETURN n` dans le carnet, les cinq clics sur la lampe du bureau, et le tiroir du bas, dont les cinq chiffres ne sont connus que du serveur (`jeu/src/serveur/tiroir.ts`)
 - [ ] Le Rubik's Cube (**il faut le dessiner** sur le bureau)
 - [x] L'accessibilité : un fil validé plus épais et plein, les mouvements réduits, tout au clavier
 - [x] L'espagnol, l'allemand, l'italien et le portugais du Brésil

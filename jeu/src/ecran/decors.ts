@@ -280,6 +280,7 @@ export const CABINET: Decor = {
     { cle: "fenetre", zone: [221, 64, 66, 56], pied: [206, 176], sens: 1 },
     { cle: "table", zone: [224, 122, 82, 60], pied: [258, 192], sens: 1, dos: true },
     { cle: "cafetiere", zone: [302, 92, 34, 21], pied: [312, 194], sens: 1 },
+    { cle: "tiroir", zone: [307, 149, 27, 33], pied: [300, 196], sens: 1 },
     { cle: "classeur", zone: [308, 114, 32, 30], pied: [318, 194], sens: 1 },
     { cle: "corbeille", zone: [338, 158, 38, 34], pied: [326, 202], sens: 1 },
   ],

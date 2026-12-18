@@ -8,7 +8,7 @@ Comment le jeu est fait, et pourquoi. Pour le lancer, le configurer ou le publie
 |---|---|---|
 | L'affaire | un fichier JSON par langue, dans `affaire/` | l'affaire 2 ne doit demander aucun code |
 | Les règles | TypeScript pur, dans `jeu/src/moteur/` | pas d'écran ni de réseau dedans : tout se teste en quelques secondes |
-| Le serveur | quatre routes Next.js, dans `jeu/src/serveur/` et `jeu/src/app/api/` | lui seul lit l'affaire, donc la solution |
+| Le serveur | cinq routes Next.js, dans `jeu/src/serveur/` et `jeu/src/app/api/` | lui seul lit l'affaire, donc la solution |
 | L'écran | React et `@xyflow/react`, dans `jeu/src/ecran/` | le tableau en liège est un graphe à l'écran |
 | La partie | une sauvegarde signée, gardée par le navigateur | pas de base de données, pas de compte |
 | Le son | Web Audio API | la pluie est calculée, il n'y a aucun fichier |
@@ -26,6 +26,7 @@ Comment le jeu est fait, et pourquoi. Pour le lancer, le configurer ou le publie
 | `POST /api/partie` | ouvre, reprend ou joue une partie |
 | `POST /api/document` | rend l'image d'un document, si le joueur le tient |
 | `POST /api/lieu` | rend le décor de la régie et ses mots, si la porte est ouverte |
+| `POST /api/tiroir` | rend ce qu'il y a dans le tiroir du bureau, si les cinq chiffres sont les bons. Rien à voir avec l'enquête |
 | `GET /api/sante` | 200 si l'affaire se lit et si le secret est là, 503 sinon |
 
 ## La sauvegarde

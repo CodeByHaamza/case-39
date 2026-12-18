@@ -221,6 +221,7 @@ export const fr: Textes = {
       liege: "Aller au tableau",
       table: "S'asseoir au bureau",
       cafetiere: "Se servir un café",
+      tiroir: "Ouvrir le tiroir du bas",
     } as Record<string, string>,
     aPunaiser: (n: number) => `${n} à punaiser`,
     pasDeCafe: "Plus tard. Je n'ai même pas commencé.",
@@ -234,6 +235,7 @@ export const fr: Textes = {
       cafetiere: "la cafetière",
       classeur: "le classeur",
       corbeille: "la corbeille",
+      tiroir: "le tiroir du bas",
     },
     remarques: {
       manteau: "Mon autre manteau. Il y a un ticket de tramway de 1932 dans la poche.",
@@ -241,6 +243,22 @@ export const fr: Textes = {
       classeur: "Trente-huit affaires là-dedans. La trente-neuvième est au mur, et elle ne va pas se classer toute seule.",
       corbeille: "Mes premières théories. Heureusement que personne ne vide la corbeille.",
     },
+  },
+  tiroir: {
+    titre: "Le tiroir du bas",
+    recit:
+      "Le bureau était là quand j'ai loué, et la toile d'araignée aussi. D'après la concierge, le locataire d'avant est parti par la fenêtre. Au troisième étage, et personne ne l'a vu tomber. Il m'a laissé ce tiroir, fermé, avec cinq chiffres que je n'ai jamais trouvés.",
+    chiffres: "Cinq chiffres",
+    chiffre: (n: number) => `Chiffre ${n}`,
+    plus: (n: number) => `Chiffre ${n}, plus haut`,
+    moins: (n: number) => `Chiffre ${n}, plus bas`,
+    tirer: "Tirer",
+    refus: [
+      "Il ne bouge pas.",
+      "Toujours pas.",
+      "J'ai essayé mon anniversaire. J'ai essayé celui de tout le monde.",
+      "Non. Et l'araignée n'aide pas.",
+    ],
   },
   sortie: "Sortie",
   versLaCarte: "Retour à la carte du club",

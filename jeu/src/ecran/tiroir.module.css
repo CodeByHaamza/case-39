@@ -1,0 +1,228 @@
+/* La facade du tiroir : du bois sombre, une plaque de laiton et ses cinq roues. Puis ce qu'il y a dedans. */
+
+.tiroir {
+  display: grid;
+  justify-items: center;
+  gap: 1.1rem;
+  width: min(44rem, 100%);
+}
+
+.facade {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 1.6rem;
+  width: 100%;
+  padding: clamp(1.8rem, 5vw, 3rem) 1rem 1.6rem;
+  border: 0.45rem solid #17151b;
+  background:
+    repeating-linear-gradient(2deg, #0000 0 9px, #0003 10px 11px, #0000 12px 23px), linear-gradient(170deg, #55504f, #343138 60%, #262429);
+  box-shadow:
+    inset 0 0 0 0.35rem #6d6763,
+    inset 0 0 0 0.6rem #232127,
+    0 1.2rem 1.6rem #000000a0;
+}
+
+/* Elle resiste. */
+.facade[data-refus="true"] {
+  animation: resister 0.32s;
+}
+
+.toile {
+  position: absolute;
+  top: 0.6rem;
+  left: 0.6rem;
+  width: clamp(5rem, 22vw, 9rem);
+  fill: none;
+  stroke: #d8d2c4;
+  stroke-width: 0.9;
+  opacity: 0.75;
+}
+
+.plaque {
+  display: flex;
+  gap: clamp(0.25rem, 1.4vw, 0.7rem);
+  padding: 0.7rem clamp(0.6rem, 2.4vw, 1.2rem);
+  border-radius: 0.5rem;
+  background: linear-gradient(160deg, #d9d3c5, #8f8a83 55%, #b9b3a8);
+  box-shadow:
+    inset 0 0 0 2px #17151b,
+    0 0.3rem 0 #17151b;
+}
+
+.roue {
+  display: grid;
+  justify-items: center;
+  gap: 0.2rem;
+}
+
+.roue button {
+  width: clamp(2.75rem, 12vw, 3.6rem);
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+/* Une fleche taillee dans le laiton. */
+.roue button::before {
+  content: "";
+  display: block;
+  width: 1.1rem;
+  height: 0.7rem;
+  margin: auto;
+  background: #17151b;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+.roue button:last-child::before {
+  scale: 1 -1;
+}
+
+.roue button:hover::before {
+  background: #e0142a;
+}
+
+.roue [role="spinbutton"] {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  width: clamp(2.75rem, 12vw, 3.6rem);
+  height: 5.6rem;
+  overflow: clip;
+  border-radius: 0.25rem;
+  outline: 2px solid #17151b;
+  background: linear-gradient(#0c0b10, #3a373d 32%, #55515a 50%, #3a373d 68%, #0c0b10);
+  color: #f0e7d3;
+  font-family: var(--titre);
+  line-height: 1;
+  cursor: ns-resize;
+}
+
+.roue [role="spinbutton"]:focus-visible {
+  outline: 4px solid #e0142a;
+}
+
+.roue b {
+  font-size: 2.5rem;
+  font-weight: 400;
+}
+
+.roue small {
+  font-size: 1.3rem;
+  opacity: 0.35;
+}
+
+.poignee {
+  width: 9rem;
+  height: 1.5rem;
+  border-radius: 0 0 3rem 3rem;
+  background: linear-gradient(#e6e0d2, #77726c 70%, #17151b);
+  box-shadow: 0 0.4rem 0.5rem #000000a0;
+}
+
+.recit,
+.refus {
+  position: relative;
+  max-width: 38rem;
+  margin: 0;
+  color: #f0e7d3;
+  font: 400 1.02rem / 1.5 var(--texte);
+  text-align: center;
+  text-wrap: pretty;
+}
+
+/* Une ligne reservee : rien ne saute. */
+.refus {
+  min-height: 1.5em;
+  color: #ff5064;
+  font-weight: 700;
+}
+
+/* Ouvert : un fond de tiroir noir, et de la couleur qui deborde. */
+.dedans {
+  display: grid;
+  grid-template-columns: auto minmax(14rem, 21rem);
+  align-items: center;
+  gap: 1rem clamp(1rem, 4vw, 3.5rem);
+  max-width: 100%;
+}
+
+.dedans::before {
+  content: "";
+  position: absolute;
+  inset: -4rem;
+  z-index: -1;
+  background: conic-gradient(from 20deg at 34% 46%, #e0142a, #ff7a1a, #ffd21f, #12a85a, #1f5fe0, #8a3ad0, #e0142a);
+  mask: radial-gradient(ellipse 46% 54% at 34% 46%, #0009, transparent);
+  filter: blur(2.2rem) saturate(1.2);
+  animation: deborder 1.6s both;
+}
+
+.mots {
+  display: grid;
+  gap: 1.4rem;
+}
+
+.mots p {
+  margin: 0;
+  color: #f0e7d3;
+  font: 400 1.08rem / 1.5 var(--texte);
+}
+
+/* Le mot qui allait avec, ecrit a la main sur un bout de papier. */
+.mots blockquote {
+  position: relative;
+  margin: 0;
+  padding: 1.3rem 1.3rem 3.6rem;
+  background: #e9dfc8;
+  color: #1f2a44;
+  font: 400 1.15rem / 1.55 var(--main);
+  rotate: -1.6deg;
+  box-shadow: 0.2rem 0.5rem 0.9rem #00000090;
+  clip-path: polygon(0 1%, 98% 0, 100% 97%, 3% 100%);
+}
+
+.mots svg {
+  position: absolute;
+  right: 1.2rem;
+  bottom: 0.7rem;
+  width: 3rem;
+  fill: #1c1a17;
+  stroke: #1c1a17;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+.mots svg path {
+  fill: none;
+}
+
+@media (max-width: 860px) {
+  .dedans {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+  }
+
+  .mots {
+    max-width: 24rem;
+  }
+}
+
+@keyframes resister {
+  20% {
+    translate: -0.35rem 0;
+  }
+  50% {
+    translate: 0.3rem 0;
+  }
+  75% {
+    translate: -0.15rem 0;
+  }
+}
+
+@keyframes deborder {
+  from {
+    opacity: 0;
+  }
+}

@@ -1,6 +1,7 @@
 /** Les appels au serveur, depuis le navigateur. */
 import type { Action, Retour } from "../moteur/partie";
 import type { VuePartie } from "../moteur/vue";
+import type { MotsCube } from "./Cube";
 import type { LieuServi } from "./decors";
 import type { Langue } from "../moteur/langues";
 
@@ -46,5 +47,15 @@ export async function lieuServi(langue: Langue, sauvegarde: string, lieu: string
     return r.ok ? corps : { erreur: corps.erreur ?? "serveur" };
   } catch {
     return { erreur: "reseau" };
+  }
+}
+
+/** Essaie cinq chiffres sur le tiroir. Null : ce ne sont pas les bons. */
+export async function ouvrirTiroir(langue: Langue, code: string): Promise<MotsCube | null | "reseau"> {
+  try {
+    const r = await poster("/api/tiroir", { langue, code });
+    return r.ok ? (await r.json()).mots : "reseau";
+  } catch {
+    return "reseau";
   }
 }

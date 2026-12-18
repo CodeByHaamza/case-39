@@ -267,6 +267,7 @@ export default function Enquete() {
             <section className={styles.cabinet} aria-label={t.cabinet.nom}>
               <Cabinet
                 key={depuis}
+                langue={langue}
                 t={t}
                 enMain={vue.fin ? 0 : pile.length}
                 cafe={vue.fin ? "froid" : commencee(vue) ? "chaud" : "trop tot"}

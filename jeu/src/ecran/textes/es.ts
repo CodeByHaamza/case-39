@@ -221,6 +221,7 @@ export const es: Textes = {
       liege: "Ir al tablero",
       table: "Sentarse al escritorio",
       cafetiere: "Servirse un café",
+      tiroir: "Abrir el cajón de abajo",
     },
     aPunaiser: (n: number) => `${n} por clavar`,
     pasDeCafe: "Más tarde. Todavía ni he empezado.",
@@ -234,6 +235,7 @@ export const es: Textes = {
       cafetiere: "la cafetera",
       classeur: "el archivador",
       corbeille: "la papelera",
+      tiroir: "el cajón de abajo",
     },
     remarques: {
       manteau: "Mi otro abrigo. En el bolsillo hay un billete de tranvía de 1932.",
@@ -241,6 +243,17 @@ export const es: Textes = {
       classeur: "Treinta y ocho casos ahí dentro. El treinta y nueve está en la pared, y no se va a archivar solo.",
       corbeille: "Mis primeras teorías. Menos mal que nadie la vacía.",
     },
+  },
+  tiroir: {
+    titre: "El cajón de abajo",
+    recit:
+      "La mesa ya estaba cuando alquilé, y la telaraña también. Dice la portera que el inquilino de antes se fue por la ventana. Es un tercer piso, y nadie lo vio caer. Me dejó este cajón, cerrado, con cinco números que nunca he encontrado.",
+    chiffres: "Cinco números",
+    chiffre: (n: number) => `Número ${n}`,
+    plus: (n: number) => `Número ${n}, más`,
+    moins: (n: number) => `Número ${n}, menos`,
+    tirer: "Tirar",
+    refus: ["No se mueve.", "Tampoco.", "He probado mi cumpleaños. He probado el de todo el mundo.", "No. Y la araña no ayuda."],
   },
   sortie: "Salida",
   versLaCarte: "Volver al plano del club",

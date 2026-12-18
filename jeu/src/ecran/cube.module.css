@@ -1,0 +1,125 @@
+/* Un petit cube fait --u de cote. Tout se regle la-dessus. */
+
+.cube {
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+  --u: clamp(3rem, min(13vw, 9.4vh), 5.4rem);
+}
+
+.main {
+  display: grid;
+  place-items: center;
+  width: calc(var(--u) * 5.2);
+  max-width: 100%;
+  aspect-ratio: 1;
+  perspective: calc(var(--u) * 13);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.main:active {
+  cursor: grabbing;
+}
+
+.tout,
+.petit,
+.petit i {
+  position: absolute;
+  transform-style: preserve-3d;
+}
+
+/* Il se montre d'un coup, comme une tache de couleur dans une photo. */
+.tout {
+  animation: surgir 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.petit[data-tourne="true"] {
+  transition: transform 0.19s cubic-bezier(0.4, 0, 0.3, 1.2);
+}
+
+.petit i {
+  width: var(--u);
+  height: var(--u);
+  margin: calc(var(--u) / -2);
+  border-radius: 12%;
+  background: #17151b;
+  backface-visibility: hidden;
+}
+
+/* Les pastilles : une couleur pleine, un trait noir, et un eclat dans le coin. */
+.petit i[data-cube]::after {
+  content: "";
+  position: absolute;
+  inset: 6%;
+  border-radius: 16%;
+  background:
+    radial-gradient(circle at 24% 22%, #ffffff8c 0 7%, transparent 8%),
+    radial-gradient(circle, #00000026 1.1px, transparent 1.3px) 0 0 / 5px 5px,
+    var(--teinte);
+}
+
+.petit i[data-cote="0"] {
+  --teinte: #fdfaf0;
+  transform: rotateX(90deg) translateZ(calc(var(--u) / 2));
+}
+
+.petit i[data-cote="1"] {
+  --teinte: #ffd21f;
+  transform: rotateX(-90deg) translateZ(calc(var(--u) / 2));
+}
+
+.petit i[data-cote="2"] {
+  --teinte: #ff7a1a;
+  transform: rotateY(-90deg) translateZ(calc(var(--u) / 2));
+}
+
+.petit i[data-cote="3"] {
+  --teinte: #e0142a;
+  transform: rotateY(90deg) translateZ(calc(var(--u) / 2));
+}
+
+.petit i[data-cote="4"] {
+  --teinte: #12a85a;
+  transform: translateZ(calc(var(--u) / 2));
+}
+
+.petit i[data-cote="5"] {
+  --teinte: #1f5fe0;
+  transform: rotateY(180deg) translateZ(calc(var(--u) / 2));
+}
+
+.faces {
+  display: grid;
+  grid-template-columns: repeat(6, auto);
+  gap: 0.35rem;
+}
+
+.faces button {
+  min-width: 2.9rem;
+  min-height: 2.75rem;
+  padding: 0 0.7rem;
+  border: 0;
+  background: #e9dfc8;
+  color: #1c1a17;
+  font: 400 1rem / 1 var(--titre);
+}
+
+.faces button:is(:hover, :focus-visible) {
+  outline: none;
+  background: #1c1a17;
+  color: #fbf8f2;
+}
+
+@media (max-width: 560px) {
+  .faces {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@keyframes surgir {
+  from {
+    scale: 0.3;
+  }
+}

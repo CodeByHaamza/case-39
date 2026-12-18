@@ -222,6 +222,7 @@ export const de: Textes = {
       liege: "An die Tafel treten",
       table: "An den Schreibtisch setzen",
       cafetiere: "Einen Kaffee nehmen",
+      tiroir: "Die unterste Schublade öffnen",
     },
     aPunaiser: (n: number) => `${n} anzuheften`,
     pasDeCafe: "Später. Ich hab noch nicht mal angefangen.",
@@ -235,6 +236,7 @@ export const de: Textes = {
       cafetiere: "die Kaffeekanne",
       classeur: "der Aktenschrank",
       corbeille: "der Papierkorb",
+      tiroir: "die unterste Schublade",
     },
     remarques: {
       manteau: "Mein anderer Mantel. In der Tasche steckt ein Straßenbahnfahrschein von 1932.",
@@ -242,6 +244,22 @@ export const de: Textes = {
       classeur: "Achtunddreißig Fälle liegen da drin. Der neununddreißigste hängt an der Wand, und der legt sich nicht von selbst ab.",
       corbeille: "Meine ersten Theorien. Gut, dass den keiner leert.",
     },
+  },
+  tiroir: {
+    titre: "Die unterste Schublade",
+    recit:
+      "Der Schreibtisch stand schon hier, als ich eingezogen bin, und das Spinnennetz hing auch schon. Die Hausmeisterin sagt, mein Vormieter sei durchs Fenster gegangen. Dritter Stock, und keiner hat ihn landen sehen. Dagelassen hat er mir diese Schublade, zu, mit fünf Ziffern, die ich nie gefunden habe.",
+    chiffres: "Fünf Ziffern",
+    chiffre: (n: number) => `Ziffer ${n}`,
+    plus: (n: number) => `Ziffer ${n}, höher`,
+    moins: (n: number) => `Ziffer ${n}, tiefer`,
+    tirer: "Ziehen",
+    refus: [
+      "Sie rührt sich nicht.",
+      "Immer noch nicht.",
+      "Meinen Geburtstag hab ich probiert. Die von allen anderen auch.",
+      "Nein. Und die Spinne hilft auch nicht.",
+    ],
   },
   sortie: "Ausgang",
   versLaCarte: "Zurück zum Plan des Clubs",

@@ -221,6 +221,7 @@ export const pt: Textes = {
       liege: "Ir até o quadro",
       table: "Sentar à mesa",
       cafetiere: "Pegar um café",
+      tiroir: "Abrir a gaveta de baixo",
     },
     aPunaiser: (n: number) => `${n} para prender`,
     pasDeCafe: "Mais tarde. Eu nem comecei ainda.",
@@ -234,6 +235,7 @@ export const pt: Textes = {
       cafetiere: "a cafeteira",
       classeur: "o arquivo",
       corbeille: "a lixeira",
+      tiroir: "a gaveta de baixo",
     },
     remarques: {
       manteau: "Meu outro casaco. No bolso tem um bilhete de bonde de 1932.",
@@ -241,6 +243,17 @@ export const pt: Textes = {
       classeur: "Trinta e oito casos aí dentro. O trigésimo nono está na parede, e não vai se arquivar sozinho.",
       corbeille: "Minhas primeiras teorias. Ainda bem que ninguém esvazia.",
     },
+  },
+  tiroir: {
+    titre: "A gaveta de baixo",
+    recit:
+      "A mesa já estava aqui quando aluguei, e a teia de aranha também. A zeladora diz que o inquilino de antes saiu pela janela. É o terceiro andar, e ninguém viu ele cair. Me deixou esta gaveta, fechada, com cinco números que eu nunca achei.",
+    chiffres: "Cinco números",
+    chiffre: (n: number) => `Número ${n}`,
+    plus: (n: number) => `Número ${n}, mais`,
+    moins: (n: number) => `Número ${n}, menos`,
+    tirer: "Puxar",
+    refus: ["Nem se mexe.", "Ainda não.", "Já tentei meu aniversário. Já tentei o de todo mundo.", "Não. E a aranha não ajuda."],
   },
   sortie: "Saída",
   versLaCarte: "Voltar à planta da boate",

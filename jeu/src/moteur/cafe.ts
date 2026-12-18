@@ -3,18 +3,30 @@
  * Sur papier, le meneur choisit « le lien dont ils sont le plus proches ». Ici, c'est le moteur.
  */
 import type { Affaire } from "./affaire";
-import type { Partie } from "./partie";
-import { liensOuverts } from "./regles";
+import type { Paire, Partie } from "./partie";
+import { correspond, liensOuverts } from "./regles";
 
 export const GORGEES = 3;
 
 /**
  * Le lien que sert la prochaine gorgee : le meme que la derniere tant qu'il reste ouvert,
  * sinon celui dont le joueur tient le plus de pieces, puis le plus petit numero. Null s'il n'y a plus rien.
+ * Un fil deja tendu n'a pas besoin d'aide, sauf s'il ne reste que ceux-la.
  */
-export function lienPourCafe(a: Affaire, p: Partie): number | null {
+export function lienPourCafe(a: Affaire, p: Partie, tendus: Paire[] = []): number | null {
   const servis = (n: number) => p.indices.filter((i) => i.lien === n).length;
-  const candidats = liensOuverts(a, new Set(p.valides)).filter((n) => servis(n) < 3);
+  const ouverts = liensOuverts(a, new Set(p.valides)).filter((n) => servis(n) < 3);
+  const cherches = ouverts.filter(
+    (n) =>
+      !tendus.some((f) =>
+        correspond(
+          a.liens.find((l) => l.n === n)!,
+          f.de,
+          f.vers,
+        ),
+      ),
+  );
+  const candidats = cherches.length ? cherches : ouverts;
   if (!candidats.length) return null;
 
   const dernier = p.indices.at(-1)?.lien;

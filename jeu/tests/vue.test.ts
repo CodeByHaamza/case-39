@@ -46,6 +46,24 @@ describe("la vue au depart", () => {
   });
 });
 
+describe.each(LANGUES)("le cafe, %s", (langue) => {
+  const a = chargerAffaire(langue);
+
+  it("nomme les cartes par leur titre, jamais par le code du kit papier", () => {
+    let p = joue(a, nouvellePartie(a), { type: "fouiller", lieu: "salle" });
+    for (let i = 0; i < 3; i++) p = joue(a, p, { type: "boire" });
+    const { indices } = vue(a, p).cafe;
+    expect(indices).toHaveLength(3);
+    for (const x of indices) expect(x).not.toMatch(/\b[DITX]\d/);
+    // La troisieme gorgee montre les deux cartes : on doit pouvoir les retrouver.
+    const l = a.liens.find((x) => x.n === p.indices[2].lien)!;
+    const cites = [...l.indices[2].matchAll(/\(([DITX]\d+)\)/g)].map((m) => m[1]);
+    expect(cites).toHaveLength(2);
+    for (const c of vue(a, p).cartes) if (cites.includes(c.id)) expect(indices[2]).toContain(c.titre);
+    expect(p.cartes.filter((c) => cites.includes(c)).length).toBeGreaterThan(0);
+  });
+});
+
 describe("la vue en cours de partie", () => {
   const a = chargerAffaire("en");
 
@@ -85,6 +103,9 @@ describe("la vue en cours de partie", () => {
   it("montre la regie ouverte et les cartes rouges apres le lien 4", () => {
     const v = vue(a, valider(a, [[1, 2, 4]]));
     expect(v.lieux.find((l) => l.id === "regie")!.etat).toBe("ouvert");
+    const regie = (x: typeof v) => x.lieux.find((l) => l.id === "regie")!.texte;
+    expect(regie(vue(a, nouvellePartie(a)))).toContain("Locked");
+    expect(regie(v)).not.toContain("Locked");
     expect(v.cartes.find((c) => c.id === "X4")).toMatchObject({ genre: "confrontation", qui: "perrin" });
     expect(v.liens.trouves).toBe(3);
     expect(v.fils).toHaveLength(3);

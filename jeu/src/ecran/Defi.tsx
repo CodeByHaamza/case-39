@@ -1,6 +1,7 @@
 /** Le defi au lecteur : tout est sur le tableau, il ne reste qu'a le dire. */
 import { Fenetre } from "./Fenetre";
-import styles from "./enquete.module.css";
+import commun from "./commun.module.css";
+import styles from "./fenetre.module.css";
 import type { Textes } from "./textes";
 
 export function Defi({ texte, t, onAccuser, onFermer }: { texte: string[]; t: Textes; onAccuser: () => void; onFermer: () => void }) {
@@ -12,7 +13,7 @@ export function Defi({ texte, t, onAccuser, onFermer }: { texte: string[]; t: Te
           <p key={p}>{p}</p>
         ))}
       </article>
-      <div className={styles.boutons}>
+      <div className={commun.boutons}>
         <button onClick={onAccuser}>{t.accuser}</button>
         <button onClick={onFermer}>{t.retourTableau}</button>
       </div>

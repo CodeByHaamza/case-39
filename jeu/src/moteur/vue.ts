@@ -81,6 +81,12 @@ function carte(a: Affaire, id: string): Carte {
   throw new Error(`carte inconnue : ${id}`);
 }
 
+/** Sur papier, les cartes ont un code : « (X1) ». A l'ecran, elles ont un titre. Celle qu'on n'a pas reste muette. */
+function sansCodes(a: Affaire, p: Partie, indice: string): string {
+  const [ouvre, ferme] = a.langue === "fr" ? ["«\u00a0", "\u00a0»"] : ["“", "”"];
+  return indice.replace(/ \(([DITX]\d+)\)/g, (_, id: string) => (p.cartes.includes(id) ? ` (${ouvre}${carte(a, id).titre}${ferme})` : ""));
+}
+
 export function vue(a: Affaire, p: Partie): VuePartie {
   const ouverts = lieuxOuverts(a, new Set(p.valides));
   const taille = tailleTrio(a, p);
@@ -105,18 +111,21 @@ export function vue(a: Affaire, p: Partie): VuePartie {
         dialogue: dialogue(a, perso, p.cartes),
       };
     }),
-    lieux: a.lieux.map(({ id, nom, court, texte }) => ({
+    lieux: a.lieux.map(({ id, nom, court, texte, texteOuvert }) => ({
       id,
       nom,
       court,
-      texte,
+      texte: (ouverts.has(id) && texteOuvert) || texte,
       etat: p.fouilles.includes(id) ? "fouille" : ouverts.has(id) ? "ouvert" : "ferme",
     })),
     cartes: p.cartes.map((id) => carte(a, id)),
     fils: p.fils,
     liens: { trouves: p.valides.length, total: a.liens.length },
     tailleTrio: taille,
-    cafe: { reste: GORGEES - p.gorgees, indices: p.indices.map(({ lien, rang }) => a.liens.find((l) => l.n === lien)!.indices[rang]) },
+    cafe: {
+      reste: GORGEES - p.gorgees,
+      indices: p.indices.map(({ lien, rang }) => sansCodes(a, p, a.liens.find((l) => l.n === lien)!.indices[rang])),
+    },
     penalites: penalites(p),
     fini: taille === 0,
     soiree: a.soiree,

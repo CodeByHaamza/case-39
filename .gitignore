@@ -1,6 +1,10 @@
 __pycache__/
 atelier/_*.html
 
+# Le kit papier se refait avec `make fabriquer`, et chaque version le joint a sa release.
+imprimer/
+
+
 # Les secrets locaux
 .env
 .env.*

@@ -1,7 +1,7 @@
 "use client";
 /** Une fenetre par-dessus l'ecran : Echap ou un clic a cote la ferme. */
 import type { ReactNode } from "react";
-import styles from "./enquete.module.css";
+import styles from "./fenetre.module.css";
 import { useModale } from "./useModale";
 
 interface Props {

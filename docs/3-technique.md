@@ -46,15 +46,18 @@ v1.<les actions, en base64url>.<signature HMAC-SHA256>
 
 ## Les fichiers de l'écran
 
-`Enquete.tsx` tient l'ensemble, et `usePartie.ts` parle au serveur. Le reste va par écran :
+`Enquete.tsx` tient l'ensemble, `usePartie.ts` parle au serveur, et `useTableau.ts` garde ce que le joueur range lui-même. Chaque écran a sa feuille de style. Le reste va par écran :
 
 | Écran | Fichiers |
 |---|---|
 | Le bureau et les réglages | `Bureau`, `Cigarettes`, `reglages`, `pluie` |
-| L'enquête | `Panneau`, `Club`, `Tableau`, `Lecture`, `ChoixFil` |
+| L'enquête | `Panneau`, `Club`, `Tableau`, `Pile`, `Lecture`, `ChoixFil` |
+| Une pièce trouvée | `Trouvaille`, `Fiche`, `Photo` |
 | Le face-à-face | `Dialogue`, `Boite`, `Portrait`, `useRepliques`, `replique` |
 | Les papiers du joueur | `Carnet`, `Nuit`, `grille`, `memoire` |
 | La fin | `Defi`, `Accusation`, `Finale`, `VisageNoeud` |
+
+Le tableau (React Flow) se charge à part, pendant que le joueur est au bureau : la première page pèse 156 Ko de JavaScript compressé au lieu de 236.
 
 Tous les mots de l'écran sont dans `textes.ts`. Le français doit avoir exactement les mêmes clés que l'anglais : le compilateur le vérifie.
 
@@ -65,6 +68,7 @@ Tous les mots de l'écran sont dans `textes.ts`. Le français doit avoir exactem
 | L'affaire | `atelier/verifier.py` | elle se résout dans tous les ordres, avec un seul coupable, dans les deux langues |
 | Les règles | `jeu/tests/` | le moteur et le vérificateur disent la même chose, dans toutes les parties possibles |
 | Les fuites | `jeu/tests/vue.test.ts`, `secrets.ts` | rien de pas trouvé ne sort du serveur |
+| L'allure | `jeu/e2e/images/` | neuf écrans n'ont pas bougé sans qu'on le veuille |
 | Le jeu entier | `jeu/e2e/` | une vraie partie, dans un vrai navigateur, à la souris, au clavier et au doigt |
 
 C'est la meilleure chose à raconter en entretien : **une affaire qui ne se résout pas ne part pas en ligne.**

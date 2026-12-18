@@ -1,0 +1,86 @@
+/* Les cartes en main, en bas de l'ecran. */
+
+.pile {
+  max-height: 12rem;
+  overflow-y: auto;
+  padding: 0.5rem 1rem 0.8rem;
+  border-top: 1px solid #2a2622;
+  background: #12100e;
+}
+
+.pile h2 {
+  margin: 0 0 0.4rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #a89f91;
+}
+
+.pile ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.petite {
+  composes: papier from "./carte.module.css";
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  max-width: 15rem;
+  padding: 0.25rem 0.6rem 0.25rem 0.25rem;
+  text-align: left;
+  font-size: 0.8rem;
+  cursor: grab;
+  user-select: none;
+}
+
+.petite[data-prise="true"] {
+  opacity: 0.35;
+}
+
+.mini {
+  flex: none;
+  width: 2.9rem;
+  height: 2.4rem;
+  aspect-ratio: auto;
+}
+
+/* La carte qu'on tient, sous le doigt. */
+.tenue {
+  position: fixed;
+  z-index: 50;
+  width: 9rem;
+  padding: 0.4rem 0.4rem 0.6rem;
+  color: #1c1a17;
+  font-size: 0.75rem;
+  box-shadow: 0 1rem 2rem #000000a0;
+  translate: -50% -0.8rem;
+  rotate: 4deg;
+  pointer-events: none;
+}
+
+.tenue .cliche {
+  height: 5.4rem;
+  margin-bottom: 0.4rem;
+}
+
+@media (max-width: 800px) {
+  /* Une main de cartes : on la fait defiler de cote, et on tire une carte vers le haut. */
+  .pile ul {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 0.4rem;
+  }
+
+  .pile li {
+    flex: none;
+  }
+
+  .petite {
+    touch-action: pan-x;
+  }
+}

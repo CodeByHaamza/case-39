@@ -107,7 +107,7 @@ def d3_d10():
 <div class="centre" style="font:15pt 'Limelight'">The Black Velvet</div><div class="centre">BAR, REGISTER No. 1<br>SAT. NOV. 17, 1934<br>FROM INTERMISSION ON</div><div class="centre">------------------------------</div>
 {lignes}<div class="centre">------------------------------</div><div class="l"><span>TOTAL</span><span></span><span>{total:.2f}</span></div>
 <p class="centre" style="margin-top:3mm;font:10.5pt/1.3 'Homemade Apple'">Staff drinks are<br>on the house.<br>Sam</p></div>
-<div style="flex:1"><p class="gris mono" style="font-size:8.6pt;margin-bottom:2mm">D10, cut out. Only hand it over with card X2.</p>
+<div style="flex:1"><p class="gris mono consigne" style="font-size:8.6pt;margin-bottom:2mm">D10, cut out. Only hand it over with card X2.</p>
 <div class="decoupe recu">Received from V. Moretti<br>two hundred dollars.<br><span style="font-size:18pt">Black Velvet alley,<br>Sat. Nov. 17, 11:10 PM.</span><br>Still owed: eight hundred.<br><span style="display:block;margin-top:5mm;font-size:34pt;text-align:right">Lou</span>
 <svg viewBox="0 0 70 100" style="position:absolute;inset:0;width:100%;height:100%" preserveAspectRatio="none"><g fill="#5a6f8c" opacity=".2"><ellipse cx="54" cy="20" rx="6" ry="5"/><ellipse cx="14" cy="64" rx="4" ry="6"/><ellipse cx="46" cy="76" rx="9" ry="5"/><circle cx="26" cy="34" r="2.4"/><circle cx="60" cy="50" r="1.8"/></g></svg></div></div></div>''', ref="D3")
 

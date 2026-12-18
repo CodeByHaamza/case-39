@@ -1,13 +1,17 @@
 "use client";
-/** Ce qu'on vient de trouver, une piece a la fois : la photo tombe, le papier glisse, le trombone les tient. */
+/** Ce qu'on vient de trouver, une piece a la fois : le viseur, le flash, la photo et son papier, puis le dossier. */
 import { useState } from "react";
 import type { Carte } from "../moteur/vue";
 import { Frappe } from "./Boite";
 import { Fiche } from "./Fiche";
+import { Photo } from "./Photo";
 import { useReglages } from "./reglages";
 import { Scene } from "./Scene";
 import type { Textes } from "./textes";
 import styles from "./trouvaille.module.css";
+
+/** Le temps de viser, en ms, avant le flash. Le meme que --visee dans la feuille de style. */
+const VISEE = 750;
 
 interface Props {
   cartes: Carte[];
@@ -18,35 +22,55 @@ interface Props {
 }
 
 export function Trouvaille({ cartes, t, noms, onFin }: Props) {
-  const { ms } = useReglages();
+  const { calme, ms } = useReglages();
   const [{ rang, fini }, setEtat] = useState({ rang: 0, fini: false });
+  /** La piece glisse dans le dossier : seule, ou avec tout ce qui reste. */
+  const [range, setRange] = useState<"une" | "tout" | null>(null);
   const carte = cartes[rang];
   const derniere = rang === cartes.length - 1;
   const origine = carte.qui ?? carte.lieu;
-  const ecrit = fini || !carte.texte;
+  const humeur = carte.genre === "confrontation" ? "d" : "a";
 
-  // Un clic finit la phrase, le suivant passe a la piece d'apres.
-  const suite = () => {
-    if (!ecrit) setEtat({ rang, fini: true });
-    else if (derniere) onFin();
-    else setEtat({ rang: rang + 1, fini: false });
+  const classee = (quoi: "une" | "tout") => {
+    if (quoi === "tout" || derniere) return onFin();
+    setRange(null);
+    setEtat({ rang: rang + 1, fini: false });
   };
+  // Sans mouvement, ou si on insiste, elle est deja dans le dossier.
+  const ranger = (quoi: "une" | "tout") => (calme || range ? classee(range ?? quoi) : setRange(quoi));
+
+  // Un clic finit la phrase, le suivant range la piece et passe a celle d'apres.
+  const suite = () => (fini || !carte.texte ? ranger("une") : setEtat({ rang, fini: true }));
 
   return (
     <Scene titre={t.trouvaille} onFermer={onFin} className={styles.scene}>
-      <div className={styles.plateau} onClick={suite}>
-        <span key={carte.id} className={styles.eclair} aria-hidden="true" />
-        <Fiche
-          key={`fiche-${carte.id}`}
-          carte={carte}
-          t={t}
-          origine={origine && noms.get(origine)}
-          humeur={carte.genre === "confrontation" ? "d" : "a"}
+      <div key={carte.id} className={styles.plateau} data-vite={fini} data-range={range !== null} onClick={suite}>
+        <div className={styles.viseur} data-testid="viseur" aria-hidden="true">
+          <Photo carte={carte} humeur={humeur} className={styles.sujet} />
+        </div>
+        <span className={styles.eclair} aria-hidden="true" />
+        <span className={styles.dos} aria-hidden="true">
+          Case 39
+        </span>
+        <div
+          className={styles.envoi}
+          onAnimationEnd={(e) => {
+            if (range && e.target === e.currentTarget) classee(range);
+          }}
         >
-          {carte.texte && (
-            <Frappe texte={carte.texte} ms={Math.min(ms, 22)} attente={550} fini={fini} onFini={() => setEtat({ rang, fini: true })} />
-          )}
-        </Fiche>
+          <Fiche carte={carte} t={t} origine={origine && noms.get(origine)} humeur={humeur}>
+            {carte.texte && (
+              <Frappe
+                texte={carte.texte}
+                ms={Math.min(ms, 22)}
+                attente={VISEE + 550}
+                fini={fini}
+                onFini={() => setEtat({ rang, fini: true })}
+              />
+            )}
+          </Fiche>
+        </div>
+        <span className={styles.rabat} data-testid="dossier" aria-hidden="true" />
         <footer>
           <button
             autoFocus
@@ -65,7 +89,7 @@ export function Trouvaille({ cartes, t, noms, onFin }: Props) {
               className={styles.tout}
               onClick={(e) => {
                 e.stopPropagation();
-                onFin();
+                ranger("tout");
               }}
             >
               {t.toutRanger}

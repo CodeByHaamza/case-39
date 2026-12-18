@@ -1,11 +1,14 @@
 "use client";
 /** Le tableau en liege : les cartes punaisees, et les fils rouges entre elles. */
 import "@xyflow/react/dist/style.css";
-import { useEffect, useImperativeHandle, useRef, useState, type Ref } from "react";
-import { ConnectionMode, Controls, ReactFlow, useViewport, type Edge, type OnNodesChange, type ReactFlowInstance } from "@xyflow/react";
+import { useEffect, useImperativeHandle, useMemo, useRef, useState, type Ref } from "react";
+import { ConnectionMode, Controls, ReactFlow, useViewport, type Edge, type ReactFlowInstance } from "@xyflow/react";
+import type { Fil } from "../moteur/partie";
 import CarteNoeud from "./CarteNoeud";
 import type { NoeudCarte, NoeudVisage } from "./contexte";
-import styles from "./enquete.module.css";
+import { cleFil } from "./memoire";
+import styles from "./tableau.module.css";
+import type { Textes } from "./textes";
 import VisageNoeud from "./VisageNoeud";
 
 /** React Flow 13 lit un nombre en pixels : la marge se dit en pour cent. */
@@ -27,27 +30,55 @@ export interface PriseTableau {
   sous: (x: number, y: number) => { x: number; y: number } | null;
 }
 
-interface Props {
-  ref?: Ref<PriseTableau>;
-  noeuds: NoeudTableau[];
-  aretes: Edge[];
-  vide: string;
-  onNoeuds: OnNodesChange<NoeudTableau>;
-  onCarte: (id: string) => void;
-  onRelier: (de: string, vers: string) => void;
-  onArete: (id: string) => void;
+/** Les fils en aretes. A la fin, le trait rouge relie les deux visages. */
+function tendre(valides: Fil[], attente: Fil[], visages: NoeudVisage[], t: Textes): Edge[] {
+  const arete = (f: Fil, valide: boolean): Edge => ({
+    id: cleFil(f.de, f.vers),
+    source: f.de,
+    sourceHandle: "s",
+    target: f.vers,
+    targetHandle: "c",
+    type: "straight",
+    label: t.raisons[f.raison],
+    className: valide ? styles.filValide : styles.filAttente,
+    data: { valide },
+  });
+  const fils = [...valides.map((f) => arete(f, true)), ...attente.map((f) => arete(f, false))];
+  if (visages.length < 2) return fils;
+  const [source, target] = visages.map((v) => v.id);
+  return [...fils, { id: "fin", source, sourceHandle: "s", target, targetHandle: "c", type: "straight", className: styles.traitRouge }];
 }
 
-export function Tableau({ ref, noeuds, aretes, vide, onNoeuds, onCarte, onRelier, onArete }: Props) {
+interface Props {
+  prise?: Ref<PriseTableau>;
+  noeuds: NoeudCarte[];
+  /** A la fin seulement : la victime et l'assassin. */
+  visages: NoeudVisage[];
+  /** Les fils prouves, et ceux que le joueur a tendus. */
+  valides: Fil[];
+  attente: Fil[];
+  t: Textes;
+  onNoeuds: (suite: (avant: NoeudCarte[]) => NoeudCarte[]) => void;
+  onCarte: (id: string) => void;
+  onRelier: (de: string, vers: string) => void;
+  onRetirer: (cle: string) => void;
+}
+
+export function Tableau({ prise, noeuds, visages, valides, attente, t, onNoeuds, onCarte, onRelier, onRetirer }: Props) {
+  const tous = useMemo<NoeudTableau[]>(() => [...noeuds, ...visages], [noeuds, visages]);
+  const aretes = useMemo(() => {
+    const sur = new Set(tous.map((n) => n.id));
+    return tendre(valides, attente, visages, t).filter((e) => sur.has(e.source) && sur.has(e.target));
+  }, [tous, visages, valides, attente, t]);
   // Cadrer une seule fois, et seulement si le tableau a deja des cartes au chargement :
   // sinon la vue sauterait a chaque carte punaisee.
-  const [cadrer] = useState(noeuds.length > 0);
+  const [cadrer] = useState(tous.length > 0);
   // Sur un telephone, l'onglet du tableau est cache au chargement : cadrer dans un cadre de taille
   // nulle donnerait n'importe quoi. On attend donc de le voir une premiere fois.
   const cadre = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
   const flux = useRef<ReactFlowInstance<NoeudTableau, Edge> | null>(null);
-  useImperativeHandle(ref, () => ({
+  useImperativeHandle(prise, () => ({
     sous(x, y) {
       const c = cadre.current!.getBoundingClientRect();
       const dedans = x >= c.left && x <= c.right && y >= c.top && y <= c.bottom;
@@ -64,18 +95,21 @@ export function Tableau({ ref, noeuds, aretes, vide, onNoeuds, onCarte, onRelier
 
   return (
     <div ref={cadre} className={styles.liege} data-testid="tableau">
-      {noeuds.length === 0 && <p className={styles.vide}>{vide}</p>}
+      {tous.length === 0 && <p className={styles.vide}>{t.tableauVide}</p>}
       {visible && (
         <ReactFlow<NoeudTableau, Edge>
-          nodes={noeuds}
+          nodes={tous}
           edges={aretes}
           nodeTypes={TYPES}
           onInit={(f) => {
             flux.current = f;
           }}
-          onNodesChange={onNoeuds}
+          onNodesChange={(changes) =>
+            // Les visages de la fin ne bougent pas : seules les cartes se rangent.
+            onNoeuds((n) => changes.applyTo(n).filter((x): x is NoeudCarte => x.type === "carte"))
+          }
           onNodeClick={(_, n) => n.type === "carte" && onCarte(n.id)}
-          onEdgeClick={(_, e) => onArete(e.id)}
+          onEdgeClick={(_, e) => e.data?.valide === false && onRetirer(e.id)}
           onConnect={(c) => onRelier(c.source, c.target)}
           isValidConnection={(c) => c.source !== c.target}
           connectionMode={ConnectionMode.Loose}

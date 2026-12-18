@@ -3,7 +3,8 @@
 import { memo, use } from "react";
 import { Handle, Position, type NodeProps } from "@xyflow/react";
 import { apercu, Contexte, type NoeudCarte } from "./contexte";
-import styles from "./enquete.module.css";
+import carte from "./carte.module.css";
+import styles from "./tableau.module.css";
 import { Photo } from "./Photo";
 
 function CarteNoeud({ id }: NodeProps<NoeudCarte>) {
@@ -11,14 +12,14 @@ function CarteNoeud({ id }: NodeProps<NoeudCarte>) {
   const c = cartes.get(id);
   if (!c) return null;
   return (
-    <div className={`${styles.carte} ${styles[c.genre]} ${tirage === id ? styles.choisie : ""}`} data-genre={c.genre}>
+    <div className={`${styles.carte} ${carte[c.genre]} ${tirage === id ? styles.choisie : ""}`} data-genre={c.genre}>
       <Handle type="target" id="c" position={Position.Top} className={styles.punaise} />
       <Handle type="source" id="s" position={Position.Top} className={styles.punaise} />
       <Photo carte={c} className={styles.cliche} />
       <span className={styles.legende}>
-        <span className={styles.genre}>{t.genres[c.genre]}</span>
-        <strong className={styles.titreCarte}>{c.titre}</strong>
-        {c.qui && <span className={styles.qui}>{noms.get(c.qui)}</span>}
+        <span className={carte.genre}>{t.genres[c.genre]}</span>
+        <strong className={carte.titreCarte}>{c.titre}</strong>
+        {c.qui && <span className={carte.qui}>{noms.get(c.qui)}</span>}
       </span>
       {c.texte && <span className={styles.apercu}>{apercu(c.texte)}</span>}
       <button

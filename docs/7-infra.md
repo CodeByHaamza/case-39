@@ -50,6 +50,13 @@ make check
 
 La commande lance le vérificateur de l'affaire, le format, le lint, les types, les tests, le build et le test de bout en bout. Il faut Python 3 : les tests comparent le moteur à l'atelier.
 
+`make images` compare neuf écrans à leurs images de référence, dans le conteneur de Playwright : les mêmes polices et le même navigateur partout. Si le changement est voulu, `make images-refaire` les reprend, et on les regarde avant de les enregistrer.
+
+### Avant chaque commit
+
+`make install` (ou `make hooks`) branche [.githooks/pre-commit](../.githooks/pre-commit). En quelques secondes, et seulement sur ce qui change, il refuse un fichier `.env`, une affaire qui ne se résout plus, un mauvais format, une erreur de lint ou de type.
+
+
 ## La CI
 
 [.github/workflows/ci.yml](../.github/workflows/ci.yml) tourne à chaque push sur `main` et sur chaque pull request.
@@ -59,12 +66,21 @@ La commande lance le vérificateur de l'affaire, le format, le lint, les types, 
 | `affaire` | l'affaire se résout, avec un seul coupable |
 | `qualite` | format, lint, types, tests, build |
 | `e2e` | une vraie partie dans Chromium |
+| `images` | neuf écrans comparés au pixel ; s'ils diffèrent, les images sont jointes au run |
 | `image` | construit l'image, vérifie qu'elle refuse de jouer sans secret, rejoue le test de bout en bout **contre le conteneur**, puis cherche les failles avec Trivy |
 | `publier` | sur `main` seulement, et si tout le reste est vert : pousse l'image sur GHCR |
 
 Si le test de bout en bout casse, son rapport est joint au run pendant sept jours.
 
 Dependabot propose les mises à jour chaque semaine, et la CI les teste. Deux versions majeures sont bloquées exprès : `@types/node` (le jeu tourne sur Node 24) et TypeScript 7 (le lint ne le suit pas encore).
+
+## Publier une version
+
+```sh
+git tag v0.2.0 && git push origin v0.2.0
+```
+
+[.github/workflows/kit.yml](../.github/workflows/kit.yml) vérifie l'affaire, fabrique les PDF du kit papier et les joint à la release GitHub.
 
 ## L'image
 

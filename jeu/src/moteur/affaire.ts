@@ -39,6 +39,8 @@ export interface Lieu {
   court: string;
   texte: string;
   ferme?: boolean;
+  /** Ce qu'on en dit une fois la porte ouverte. */
+  texteOuvert?: string;
   contient: string[];
 }
 

@@ -192,6 +192,39 @@ describe("le cafe", () => {
     expect(boire(p).retour).toEqual({ type: "cafe", froid: false, lien: 3, rang: 0, reste: 1 });
   });
 
+  it("n'aide pas sur un fil deja tendu : il passe au suivant", () => {
+    const depart = toutJouer(a, nouvellePartie(a));
+    const servi = (p: Partie, tendus?: { de: string; vers: string }[]) => {
+      const r = jouer(a, p, { type: "boire", ...(tendus && { tendus }) }).retour;
+      return r.type === "cafe" && !r.froid ? [r.lien, r.rang] : null;
+    };
+    const premier = servi(depart)![0];
+    const tendu = filDuLien(a, depart, premier);
+    expect(servi(depart, [tendu])![0]).not.toBe(premier);
+    // Tire dans l'autre sens, c'est le meme fil.
+    expect(servi(depart, [{ de: tendu.vers, vers: tendu.de }])![0]).not.toBe(premier);
+    // Meme s'il aidait deja dessus : la gorgee suivante ne le repete pas.
+    const apres = joue(a, depart, { type: "boire" });
+    expect(servi(apres, [tendu])).not.toEqual([premier, 1]);
+    // Un fil faux ne change rien.
+    expect(servi(depart, [{ de: "D1", vers: "D2" }])).toEqual(servi(depart));
+  });
+
+  it("garde les fils tendus dans le journal, pour se rejouer pareil", () => {
+    const depart = toutJouer(a, nouvellePartie(a));
+    const tendu = filDuLien(a, depart, 1);
+    const p = joue(a, depart, { type: "boire", tendus: [{ de: tendu.de, vers: tendu.vers }] });
+    expect(p.actions.at(-1)).toEqual({ type: "boire", tendus: [{ de: tendu.de, vers: tendu.vers }] });
+    expect(rejouer(a, p.actions)).toEqual(p);
+  });
+
+  it("refuse des fils tendus impossibles", () => {
+    const p = nouvellePartie(a);
+    refusee(p, { type: "boire", tendus: [{ de: "D1", vers: "I12" }] }, "carte_absente");
+    refusee(p, { type: "boire", tendus: Array(4).fill({ de: "D1", vers: "D2" }) }, "taille_trio");
+    refusee(p, { type: "boire", tendus: "D1" } as never, "action_inconnue");
+  });
+
   it("ne sert plus rien quand tout est trouve", () => {
     refusee(valider(a, [[1, 2, 3], [6, 7, 8], [4, 5], [9]]), { type: "boire" }, "plus_rien_a_trouver");
   });

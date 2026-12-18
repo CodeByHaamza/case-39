@@ -5,7 +5,8 @@ import type { VuePartie } from "../moteur/vue";
 import { Club } from "./Club";
 import { cleFil, type Notes } from "./memoire";
 import { aDuNouveau } from "./replique";
-import styles from "./enquete.module.css";
+import commun from "./commun.module.css";
+import styles from "./panneau.module.css";
 import type { Textes } from "./textes";
 import { Vignette } from "./Vignette";
 
@@ -41,7 +42,7 @@ export function Panneau(p: Props) {
         <p className={styles.sous}>
           {vue.titre} · {vue.date}
         </p>
-        <div className={styles.boutons}>
+        <div className={commun.boutons}>
           <button onClick={p.onBureau}>{t.bureau}</button>
           <button onClick={p.onCarnet}>{t.objets.carnet[0]}</button>
           <button onClick={p.onNuit}>{t.objets.plan[0]}</button>
@@ -120,7 +121,7 @@ export function Panneau(p: Props) {
         <section>
           <h2>{t.filsPrets(attente.length, vue.tailleTrio)}</h2>
           {attente.length === 0 ? (
-            <p className={styles.discret}>{t.aucunFil}</p>
+            <p className={commun.discret}>{t.aucunFil}</p>
           ) : (
             <ul className={styles.fils}>
               {attente.map((f) => {
@@ -150,7 +151,7 @@ export function Panneau(p: Props) {
           <button className={styles.accuser} data-pret={vue.fini} disabled={occupe} onClick={p.onAccuser}>
             {t.accuser}
           </button>
-          {!vue.fini && <p className={styles.discret}>{t.accuserTot}</p>}
+          {!vue.fini && <p className={commun.discret}>{t.accuserTot}</p>}
         </section>
       )}
 
@@ -158,7 +159,7 @@ export function Panneau(p: Props) {
         <p>
           {t.liens(vue.liens.trouves, vue.liens.total)} · {t.penalites(vue.penalites)}
         </p>
-        <button className={styles.discret} onClick={p.onRecommencer}>
+        <button className={commun.discret} onClick={p.onRecommencer}>
           {t.recommencer}
         </button>
       </footer>

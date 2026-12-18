@@ -106,7 +106,7 @@ def d3_d10():
 <div class="centre" style="font:15pt 'Limelight'">Le Velours Noir</div><div class="centre">BAR, CAISSE N° 1<br>SAM. 17 NOV. 1934<br>À PARTIR DE L'ENTRACTE</div><div class="centre">------------------------------</div>
 {lignes}<div class="centre">------------------------------</div><div class="l"><span>TOTAL</span><span></span><span>{total:.2f}</span></div>
 <p class="centre" style="margin-top:3mm;font:10.5pt/1.3 'Homemade Apple'">Les verres du personnel<br>sont pour la maison.<br>Sam</p></div>
-<div style="flex:1"><p class="gris mono" style="font-size:8.6pt;margin-bottom:2mm">D10, à découper. Ne la donner qu'avec la carte X2.</p>
+<div style="flex:1"><p class="gris mono consigne" style="font-size:8.6pt;margin-bottom:2mm">D10, à découper. Ne la donner qu'avec la carte X2.</p>
 <div class="decoupe recu">Reçu de V. Moretti<br>deux cents dollars.<br><span style="font-size:18pt">Ruelle du Velours Noir,<br>samedi 17 nov., 23 h 10.</span><br>Reste dû : huit cents.<br><span style="display:block;margin-top:5mm;font-size:34pt;text-align:right">Lou</span>
 <svg viewBox="0 0 70 100" style="position:absolute;inset:0;width:100%;height:100%" preserveAspectRatio="none"><g fill="#5a6f8c" opacity=".2"><ellipse cx="54" cy="20" rx="6" ry="5"/><ellipse cx="14" cy="64" rx="4" ry="6"/><ellipse cx="46" cy="76" rx="9" ry="5"/><circle cx="26" cy="34" r="2.4"/><circle cx="60" cy="50" r="1.8"/></g></svg></div></div></div>''', ref="D3")
 

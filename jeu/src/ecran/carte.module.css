@@ -1,0 +1,44 @@
+/* Une carte, ou qu'elle soit : sa matiere, sa couleur selon son genre, et ses mots. */
+
+.papier {
+  color: #1c1a17;
+  border: 1px solid #00000033;
+  box-shadow: 2px 3px 6px #00000066;
+}
+
+.genre {
+  display: block;
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+
+.titreCarte {
+  display: block;
+  margin-top: 0.2rem;
+}
+
+.qui {
+  display: block;
+  margin-top: 0.3rem;
+  font-style: italic;
+  opacity: 0.8;
+}
+
+.indice {
+  background: #d9c79e;
+}
+
+.temoignage {
+  background: #ece6d6;
+}
+
+.confrontation {
+  background: #ecd3cd;
+  border: 2px solid #c8102e;
+}
+
+.document {
+  background: #cfc6b0;
+}

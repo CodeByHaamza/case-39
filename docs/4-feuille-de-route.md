@@ -13,6 +13,21 @@ Case 39 est un projet perso : il avance sur le temps libre, sans date. Une étap
 | 4. La finition | Le son, la fin, les clins d'œil, l'accessibilité | il manque la musique, les voix et le tourne-disque |
 | 5. La mise en ligne | Le jeu en ligne, surveillé, puis dans le portfolio | pas commencé, c'est voulu |
 
+## Le plan en cours
+
+Validé le 17 décembre 2026. Chaque lot est une branche, une PR et un jalon sur [GitHub](https://github.com/CodeByHaamza/case-39/milestones).
+
+| Lot | Ce qu'on obtient | Où on en est |
+| --- | --- | --- |
+| 1. Ce qui se voit | Les cartes avec leur image, le glisser-déposer, les cadres, les réglages à leur place | fait |
+| 3. La ruelle jouable | On marche dans la ruelle, on ramasse les objets un par un. **On s'arrête là pour la tester** | ensuite |
+| 4. Les autres lieux | Quatre lieux, les suspects dedans, la loupe | |
+| 5. L'écran d'enquête | En plein écran, sans la colonne de gauche, téléphone compris | |
+| 6. Les testeurs | Cinq testeurs à l'aveugle, un programme qui joue des milliers de parties, puis les corrections de l'affaire | |
+| 7. Le son et le graphe | Les pas, le papier, le déclencheur, les voix ; Neo4j comme outil d'atelier | |
+
+Les étapes ci-dessous sont le plan d'origine.
+
 ## 0. Le papier
 
 - [x] Écrire l'affaire 1, et vérifier par programme qu'elle se résout d'une seule façon
@@ -20,7 +35,7 @@ Case 39 est un projet perso : il avance sur le temps libre, sans date. Une étap
 - [x] Traduire l'affaire en anglais, refaire les cartes, les fiches et les documents
 - [x] Relire ce que les maîtres du genre en disent : [les leçons](6-les-maitres.md), le 17 décembre 2026
 
-**Le test sur table est abandonné** le 17 décembre 2026. Il passe à l'écran, à la fin de l'étape 1. Le kit reste dans `imprimer/`, si l'envie revient.
+**Le test sur table est abandonné** le 17 décembre 2026. Il passe à l'écran, à la fin de l'étape 1. Le kit se refait avec `make fabriquer`, si l'envie revient.
 
 ## 1. Le prototype jouable
 

@@ -3,7 +3,9 @@
 import { useState } from "react";
 import type { Carte } from "../moteur/vue";
 import { Fenetre } from "./Fenetre";
-import styles from "./enquete.module.css";
+import papier from "./carte.module.css";
+import commun from "./commun.module.css";
+import styles from "./fenetre.module.css";
 import { useImage } from "./images";
 import { Photo } from "./Photo";
 import type { Textes } from "./textes";
@@ -31,9 +33,9 @@ export function Lecture({ carte, t, noms, surTableau, autres, detachable, onFerm
   const origine = carte.qui ?? carte.lieu;
   return (
     <Fenetre titre={carte.titre} onFermer={onFermer}>
-      <p className={styles.genre}>{t.genres[carte.genre]}</p>
+      <p className={papier.genre}>{t.genres[carte.genre]}</p>
       <h2>{carte.titre}</h2>
-      {origine && <p className={styles.qui}>{noms.get(origine)}</p>}
+      {origine && <p className={papier.qui}>{noms.get(origine)}</p>}
       {carte.genre !== "document" && <Photo carte={carte} className={styles.grandCliche} />}
       {carte.texte?.split("\n").map((ligne, i) => (
         <p key={i}>{ligne}</p>
@@ -64,7 +66,7 @@ export function Lecture({ carte, t, noms, surTableau, autres, detachable, onFerm
           </button>
         </div>
       )}
-      <div className={styles.boutons}>
+      <div className={commun.boutons}>
         {!surTableau && <button onClick={onPunaiser}>{t.punaiser}</button>}
         {surTableau && <button onClick={onTirer}>{t.tirer}</button>}
         {surTableau && detachable && <button onClick={onDepunaiser}>{t.depunaiser}</button>}

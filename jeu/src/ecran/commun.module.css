@@ -1,0 +1,37 @@
+/* Ce que partagent le panneau, la pile et les fenetres. */
+
+/* Des boutons sobres : un trait, et du rouge quand on passe dessus. */
+.sobre button {
+  border: 1px solid #4a433b;
+  background: #1d1a17;
+  color: #e9e6df;
+  padding: 0.3rem 0.6rem;
+}
+
+.sobre button:hover:not(:disabled) {
+  border-color: #c8102e;
+}
+
+.sobre button:disabled {
+  opacity: 0.45;
+}
+
+.boutons {
+  composes: sobre;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.8rem;
+}
+
+.discret {
+  color: #8a8175;
+}
+
+.cache {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}

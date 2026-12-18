@@ -12,6 +12,9 @@ export default defineConfig({
   testDir: "./e2e",
   forbidOnly: CI,
   retries: CI ? 1 : 0,
+  // Une seule serie d'images : elles se prennent toujours dans le meme conteneur.
+  snapshotPathTemplate: "e2e/images/{arg}{ext}",
+  expect: { toHaveScreenshot: { maxDiffPixels: 100, animations: "disabled" } },
   reporter: CI ? [["github"], ["html", { open: "never" }]] : "list",
   use: {
     baseURL: DEHORS ?? `http://localhost:${PORT}`,

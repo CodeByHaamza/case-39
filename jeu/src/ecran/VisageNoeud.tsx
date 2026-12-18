@@ -3,7 +3,7 @@
 import { memo } from "react";
 import { Handle, Position, type NodeProps } from "@xyflow/react";
 import type { NoeudVisage } from "./contexte";
-import styles from "./enquete.module.css";
+import styles from "./tableau.module.css";
 import { Vignette } from "./Vignette";
 
 function VisageNoeud({ data }: NodeProps<NoeudVisage>) {

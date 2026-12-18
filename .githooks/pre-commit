@@ -1,0 +1,27 @@
+#!/bin/sh
+# Avant chaque commit : ce qui se verifie en quelques secondes, et seulement sur ce qui change.
+# Le reste (tests, build, navigateur) est dans `make check` et dans la CI.
+# A brancher une fois avec `make hooks`. Pour passer outre : git commit --no-verify.
+set -eu
+cd "$(git rev-parse --show-toplevel)"
+
+change() { git diff --cached --name-only --diff-filter=ACMR -- "$@"; }
+
+if change | grep -E '(^|/)\.env(\.|$)' | grep -qv '\.env\.example$'; then
+  echo "Un fichier .env est dans le commit : il contient le secret des sauvegardes. Retire-le." >&2
+  exit 1
+fi
+
+if [ -n "$(change affaire 'atelier/*.py')" ]; then
+  "${PYTHON:-python}" atelier/verifier.py
+fi
+
+if [ -n "$(change jeu)" ] && [ -d jeu/node_modules ]; then
+  cd jeu
+  change . | sed 's#^jeu/##' | tr '\n' '\0' | xargs -0 npx prettier --check --ignore-unknown --log-level warn
+  code=$(change '*.ts' '*.tsx' | sed 's#^jeu/##')
+  if [ -n "$code" ]; then
+    echo "$code" | tr '\n' '\0' | xargs -0 npx eslint --max-warnings 0 --no-warn-ignored
+    npx tsc --noEmit
+  fi
+fi

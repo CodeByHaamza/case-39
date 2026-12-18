@@ -13,9 +13,13 @@ import { POSTES, RAISONS, suspects, type Affaire, type Poste, type Raison } from
 import { GORGEES, lienPourCafe } from "./cafe";
 import { correspond, liensOuverts, lieuxOuverts } from "./regles";
 
-export interface Fil {
+/** Deux cartes, dans un sens ou dans l'autre. */
+export interface Paire {
   de: string;
   vers: string;
+}
+
+export interface Fil extends Paire {
   raison: Raison;
 }
 
@@ -26,7 +30,8 @@ export type Action =
   | { type: "fouiller"; lieu: string }
   | { type: "interroger"; qui: string }
   | { type: "proposer"; fils: Fil[] }
-  | { type: "boire" }
+  /** `tendus` : les fils du tableau pas encore proposes, pour ne pas aider dessus. */
+  | { type: "boire"; tendus?: Paire[] }
   | ({ type: "accuser" } & Accusation);
 
 export interface Partie {
@@ -100,21 +105,29 @@ export function penalites(p: Partie): number {
 
 const texte = (x: unknown): x is string => typeof x === "string";
 
+function paire(x: unknown): Paire | null {
+  const f = x as Record<string, unknown> | null;
+  return typeof f === "object" && f !== null && texte(f.de) && texte(f.vers) ? { de: f.de, vers: f.vers } : null;
+}
+
 /** Verifie la forme d'une action venue de l'exterieur : une sauvegarde, une requete. */
 function forme(x: unknown): Action {
   const o = x as Record<string, unknown> | null;
   if (typeof o === "object" && o !== null) {
     if (o.type === "fouiller" && texte(o.lieu)) return { type: "fouiller", lieu: o.lieu };
     if (o.type === "interroger" && texte(o.qui)) return { type: "interroger", qui: o.qui };
-    if (o.type === "boire") return { type: "boire" };
+    if (o.type === "boire" && o.tendus === undefined) return { type: "boire" };
+    if (o.type === "boire" && Array.isArray(o.tendus)) {
+      const tendus = o.tendus.map(paire);
+      if (tendus.every((f) => f !== null)) return { type: "boire", tendus };
+    }
     if (o.type === "accuser" && texte(o.qui) && texte(o.arme) && texte(o.ruse) && texte(o.mobile))
       return { type: "accuser", qui: o.qui, arme: o.arme, ruse: o.ruse, mobile: o.mobile };
     if (o.type === "proposer" && Array.isArray(o.fils)) {
-      const fils = o.fils.map((f: Record<string, unknown> | null) =>
-        typeof f === "object" && f !== null && texte(f.de) && texte(f.vers) && texte(f.raison)
-          ? { de: f.de, vers: f.vers, raison: f.raison as Raison }
-          : null,
-      );
+      const fils = o.fils.map((f) => {
+        const p = paire(f);
+        return p && texte(f.raison) ? { ...p, raison: f.raison as Raison } : null;
+      });
       if (fils.every((f) => f !== null)) return { type: "proposer", fils };
     }
   }
@@ -184,9 +197,13 @@ function proposer(a: Affaire, p: Partie, action: { type: "proposer"; fils: Fil[]
   return { partie, retour: { type: "verdict", tient: true, liens: liens as number[], nouvelles, lieux } as Retour };
 }
 
-function boire(a: Affaire, p: Partie, action: { type: "boire" }) {
+function boire(a: Affaire, p: Partie, action: { type: "boire"; tendus?: Paire[] }) {
   if (p.gorgees >= GORGEES) return { partie: p, retour: { type: "cafe", froid: true } as Retour };
-  const lien = lienPourCafe(a, p);
+  // Pas plus de fils qu'un trio : sinon on saurait lesquels sont justes, en les envoyant tous.
+  const tendus = action.tendus ?? [];
+  if (tendus.length > tailleTrio(a, p)) throw new ActionRefusee("taille_trio");
+  if (tendus.some((f) => !p.cartes.includes(f.de) || !p.cartes.includes(f.vers))) throw new ActionRefusee("carte_absente");
+  const lien = lienPourCafe(a, p, tendus);
   if (lien === null) throw new ActionRefusee("plus_rien_a_trouver");
   const rang = p.indices.filter((i) => i.lien === lien).length;
   const gorgees = p.gorgees + 1;

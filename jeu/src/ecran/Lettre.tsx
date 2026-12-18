@@ -1,7 +1,8 @@
 /** La lettre du capitaine, et la regle du jeu en dessous. */
 import type { VuePartie } from "../moteur/vue";
 import { Fenetre } from "./Fenetre";
-import styles from "./enquete.module.css";
+import commun from "./commun.module.css";
+import styles from "./fenetre.module.css";
 import type { Textes } from "./textes";
 
 export function Lettre({ briefing, t, onFermer }: { briefing: VuePartie["briefing"]; t: Textes; onFermer: () => void }) {
@@ -22,7 +23,7 @@ export function Lettre({ briefing, t, onFermer }: { briefing: VuePartie["briefin
           ))}
         </ul>
       </section>
-      <div className={styles.boutons}>
+      <div className={commun.boutons}>
         <button onClick={onFermer}>{t.auTravail}</button>
       </div>
     </Fenetre>

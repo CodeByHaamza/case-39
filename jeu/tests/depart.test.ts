@@ -63,6 +63,12 @@ describe("la place d'une nouvelle carte", () => {
     expect(placeLibre(n)).toEqual(place(1));
   });
 
+  it("ne pose pas une carte par-dessus une autre, lachee entre deux cases", () => {
+    const entre = { x: (place(1).x + place(2).x) / 2, y: place(1).y + 40 };
+    expect(placeLibre([noeud("A", entre)])).toEqual(place(0));
+    expect(placeLibre([noeud("A", place(0)), noeud("B", entre)])).toEqual(place(3));
+  });
+
   it("repunaise les cartes d'un fil valide sans les poser sur une carte deja placee", () => {
     const v = vue(a, valider(a, [[1, 2, 4]]));
     const n = noeudsDepart(v, { D1: place(1) });

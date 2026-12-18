@@ -3,13 +3,14 @@
     python atelier/documents_jeu.py
 
 Memes pages que le kit papier (documents.tous, et documents_fr.tous pour le francais),
-dans le meme gabarit que fabriquer.py.
+dans le meme gabarit que fabriquer.py, sans les codes des cartes (D9, X3) qui ne servent qu'au meneur.
 Quand deux documents partagent une page, on ne garde que le bloc de chacun : D10
 n'arrive qu'avec X2, il ne doit pas se voir sur l'image de D3.
 
 Les images vont dans jeu/documents/en/ et jeu/documents/fr/, hors de jeu/public : le serveur ne les donne
 qu'au joueur qui a trouve la piece.
 """
+import re
 from pathlib import Path
 
 import documents
@@ -44,13 +45,15 @@ def rendre(nav, langue, pages):
     sortie.mkdir(parents=True, exist_ok=True)
     html = ICI / f"_documents_jeu_{langue}.html"
     html.write_text(f'<!DOCTYPE html><html lang="{langue}"><meta charset="utf-8"><title>Case 39, documents</title><link rel="stylesheet" href="style.css">'
-                    f'<style>@page{{size:210mm 297mm;margin:0}}.sans-marge{{padding:0}}.decoupe{{border-color:transparent}}.decoupe::before{{content:none}}</style><body>{"".join(pages)}</body></html>', encoding="utf-8")
+                    f'<style>@page{{size:210mm 297mm;margin:0}}.sans-marge{{padding:0}}.decoupe{{border-color:transparent}}.decoupe::before{{content:none}}.refp,.consigne{{display:none}}</style><body>{"".join(pages)}</body></html>', encoding="utf-8")
     try:
         o = nav.new_page(device_scale_factor=1.6)
         o.goto(html.as_uri())
         o.evaluate("document.fonts.ready")
         manque = o.evaluate("[...document.fonts].filter(f => f.status === 'error').map(f => f.family)")
         assert not manque, f"polices introuvables : {manque}"
+        codes = re.findall(r"\b[DITX]\d{1,2}\b", o.inner_text("body"))
+        assert not codes, f"{langue} : des codes du kit papier se voient a l'ecran : {codes}"
         for id, (n, selecteur) in DECOUPE.items():
             page = o.locator("section.page").nth(n)
             if selecteur:

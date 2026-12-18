@@ -78,6 +78,30 @@ jobs:
           path: jeu/playwright-report/
           retention-days: 7
 
+  images:
+    name: Les ecrans n'ont pas bouge
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: jeu
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: jeu/package-lock.json
+      - run: npm ci
+      - run: sh e2e/images.sh
+      - name: Les images qui different, si ca casse
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: images-differentes
+          path: jeu/test-results/
+          retention-days: 7
+
   image:
     name: L'image Docker
     runs-on: ubuntu-latest
@@ -146,7 +170,7 @@ jobs:
 
   publier:
     name: Publier l'image
-    needs: [affaire, qualite, e2e, image]
+    needs: [affaire, qualite, e2e, images, image]
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 20

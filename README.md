@@ -6,6 +6,13 @@ Un jeu d'enquête en film noir. New York n'est pas loin, on est en 1934, il pleu
 
 **Le style est choisi, et les six personnages sont validés.** [style/index.html](style/index.html) est une maquette qui se joue : le bureau en écran d'accueil et de pause, la ruelle, un dialogue, la carte du club, les réglages. Les cartes et les fiches à imprimer ont les mêmes visages que la maquette.
 
+| | |
+|---|---|
+| ![Le bureau de l'inspecteur](jeu/e2e/images/bureau.png) | ![Le tableau en liège et ses fils rouges](jeu/e2e/images/enquete.png) |
+| ![Une pièce trouvée, sa photo et son papier](jeu/e2e/images/trouvaille.png) | ![Face à un suspect](jeu/e2e/images/dialogue.png) |
+
+Ces captures sont celles que la CI compare à chaque changement : elles sont toujours à jour.
+
 ## Jouer
 
 ```sh
@@ -20,16 +27,16 @@ Pour le lancer avec Docker, comme en production : [l'infra](docs/7-infra.md).
 
 ## Jouer sur papier
 
-Tout est dans [imprimer/](imprimer/), en A4.
+Les PDF ne sont pas dans le dépôt. Ils sont joints à chaque [version](https://github.com/CodeByHaamza/case-39/releases), et `make fabriquer` les refait dans `imprimer/`, en A4.
 
 | Fichier | Feuilles | Pour qui |
 |---|---|---|
-| [0-characters.pdf](imprimer/0-characters.pdf) | 1 | personne en partie : la planche des six personnages (existe aussi en image) |
-| [1-GAME-MASTER-do-not-read-if-you-play.pdf](imprimer/1-GAME-MASTER-do-not-read-if-you-play.pdf) | 9 | le meneur, et lui seul : **il y a le coupable dedans** |
-| [2-investigators.pdf](imprimer/2-investigators.pdf) | 5 | les joueurs : la lettre, les règles, le carnet de liens, le rapport |
-| [3-character-sheets.pdf](imprimer/3-character-sheets.pdf) | 5 | les joueurs |
-| [4-documents.pdf](imprimer/4-documents.pdf) | 9 | le meneur, qui les donne au bon moment |
-| [5-cards.pdf](imprimer/5-cards.pdf) | 5 recto verso | le meneur, qui les donne au bon moment |
+| `0-characters.pdf` | 1 | personne en partie : la planche des six personnages (existe aussi en image) |
+| `1-GAME-MASTER-do-not-read-if-you-play.pdf` | 9 | le meneur, et lui seul : **il y a le coupable dedans** |
+| `2-investigators.pdf` | 5 | les joueurs : la lettre, les règles, le carnet de liens, le rapport |
+| `3-character-sheets.pdf` | 5 | les joueurs |
+| `4-documents.pdf` | 9 | le meneur, qui les donne au bon moment |
+| `5-cards.pdf` | 5 recto verso | le meneur, qui les donne au bon moment |
 
 - Imprimer en **taille réelle** (100 %), pas « ajuster à la page ».
 - Les cartes en **recto verso**, en couleur, sur du papier épais si possible. Les visages ont la ville en fond : ça prend de l'encre rouge. Le dos est le même dans les deux sens : impossible de se tromper de bord.
@@ -67,9 +74,12 @@ Le jeu est dans [jeu/](jeu/) : Next.js et TypeScript.
 | [jeu/src/ecran/](jeu/src/ecran/) | tout ce qu'on voit |
 
 ```sh
+make install      # une fois : les dépendances, le navigateur des tests, le contrôle avant commit
 make check        # tout ce que vérifie la CI, avant de pousser
+make images       # les écrans ont-ils bougé ? (il faut Docker)
 make              # la liste des commandes
 ```
+
 
 ## Les documents
 

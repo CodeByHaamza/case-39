@@ -1,0 +1,186 @@
+/* Le tableau : le liege, les cartes punaisees, et les fils. */
+
+.liege {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  background: #6b4f33;
+  --xy-edge-label-background-color: #171411;
+  --xy-edge-label-color: #f0d9dc;
+  --xy-controls-button-background-color: #1d1a17;
+  --xy-controls-button-background-color-hover: #2a2622;
+  --xy-controls-button-color: #e9e6df;
+  --xy-controls-button-color-hover: #ffffff;
+  --xy-controls-button-border-color: #4a433b;
+  --xy-attribution-background-color: #171411;
+}
+
+.liege :global(.react-flow__attribution) a {
+  color: #a89f91;
+}
+
+/* Il glisse avec la vue : voir Grain, dans Tableau.tsx. */
+.grain {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: url(/img/liege.svg);
+  box-shadow: inset 0 0 90px #00000088;
+  pointer-events: none;
+}
+
+/* On tient une carte de la pile : c'est ici qu'elle se pose. */
+.liege:has(+ [data-tenue="true"]) {
+  outline: 3px solid #c8102e;
+  outline-offset: -3px;
+}
+
+.vide {
+  position: absolute;
+  inset: 40% 0 auto;
+  z-index: 1;
+  margin: 0;
+  text-align: center;
+  color: #e9dcc5;
+  pointer-events: none;
+}
+
+/* Sa largeur est aussi dans depart.ts : LARGEUR_CARTE. */
+.carte {
+  composes: papier from "./carte.module.css";
+  position: relative;
+  width: 200px;
+  padding: 10px 10px 0.7rem;
+  font-size: 0.8rem;
+}
+
+.legende {
+  display: block;
+  padding: 0.5rem 0.1rem 0;
+}
+
+.carte[data-genre="indice"] .cliche {
+  height: 108px;
+}
+
+/* Un document, c'est le papier lui-meme : il prend toute la carte. */
+.carte[data-genre="document"] .cliche {
+  height: 220px;
+}
+
+.carte:is([data-genre="temoignage"], [data-genre="confrontation"]) {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.carte:is([data-genre="temoignage"], [data-genre="confrontation"]) .cliche {
+  flex: none;
+  width: 62px;
+  height: 62px;
+}
+
+.carte:is([data-genre="temoignage"], [data-genre="confrontation"]) .legende {
+  padding-top: 0.2rem;
+}
+
+.apercu {
+  display: none;
+  margin-top: 0.4rem;
+  font-size: 0.72rem;
+  line-height: 1.35;
+  opacity: 0.85;
+}
+
+.carte:hover .apercu,
+.carte:focus-within .apercu {
+  display: block;
+}
+
+.carte:is([data-genre="temoignage"], [data-genre="confrontation"]) {
+  flex-wrap: wrap;
+}
+
+.carte:is([data-genre="temoignage"], [data-genre="confrontation"]) .legende {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Invisible a la souris, il apparait quand on arrive au clavier. */
+.lireClavier {
+  position: absolute;
+  right: 0.3rem;
+  bottom: 0.3rem;
+  opacity: 0;
+  border: 1px solid #1c1a17;
+  background: #f4efe3;
+  font-size: 0.7rem;
+}
+
+.lireClavier:focus-visible {
+  opacity: 1;
+}
+
+.choisie {
+  outline: 3px solid #c8102e;
+  outline-offset: 3px;
+}
+
+.punaise {
+  width: 14px !important;
+  height: 14px !important;
+  border: 2px solid #5e0716 !important;
+  background: #c8102e !important;
+  top: -4px !important;
+}
+
+.filValide path {
+  stroke: #c8102e !important;
+  stroke-width: 3px !important;
+}
+
+.filAttente path {
+  stroke: #e0435a !important;
+  stroke-width: 2px !important;
+  stroke-dasharray: 6 4;
+}
+
+/* La fin : de la victime a celui qui l'a tuee. */
+.traitRouge path {
+  stroke: #e0142a !important;
+  stroke-width: 9px !important;
+  stroke-dasharray: 1200;
+  animation: tendre 1.6s 0.4s cubic-bezier(0.6, 0, 0.2, 1) both;
+}
+
+@keyframes tendre {
+  from {
+    stroke-dashoffset: 1200;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.visage {
+  width: 190px;
+  height: 230px;
+  margin: 0;
+  background: #000;
+  border: 7px solid #ece6d6;
+  box-shadow: 4px 8px 22px #000000aa;
+}
+
+.clou {
+  width: 18px !important;
+  height: 18px !important;
+  border: 3px solid #5e0716 !important;
+  background: #e0142a !important;
+}
+
+.visage figcaption {
+  padding: 0.35rem;
+  background: #ece6d6;
+  color: #1c1a17;
+  font: 400 1.2rem / 1.2 var(--titre);
+  text-align: center;
+}

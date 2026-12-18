@@ -1,0 +1,39 @@
+# Une etiquette v1.2.3 fabrique le kit papier et le joint a la release. Lance a la main, il donne juste les PDF.
+name: Kit papier
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  kit:
+    name: Fabriquer les PDF
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install playwright && playwright install --with-deps chromium
+      - run: python atelier/verifier.py
+      - name: Fabriquer, et refuser ce qui deborde d'une page
+        run: |
+          python atelier/fabriquer.py | tee kit.log
+          ! grep -q DEPASSE kit.log
+      - uses: actions/upload-artifact@v7
+        with:
+          name: kit-papier
+          path: imprimer/
+          retention-days: 7
+      - name: Joindre a la release
+        if: github.ref_type == 'tag'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" imprimer/* --generate-notes

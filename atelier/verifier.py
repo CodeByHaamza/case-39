@@ -45,6 +45,8 @@ def verifier(a):
         for c in (l["a"], *l["b"], l["donne"]):
             dire(c in tous, f"lien {l['n']} : {c} n'existe pas")
         dire(len(l["indices"]) == 3, f"lien {l['n']} : il faut trois pistes")
+    for x in a["lieux"]:
+        dire(bool(x.get("ferme")) == ("texteOuvert" in x), f"{x['id']} : un lieu ferme, et lui seul, a un texte pour quand il s'ouvre")
     places = [c for x in a["lieux"] for c in x["contient"]]
     dire(len(places) == len(set(places)), "une piece est dans deux lieux")
     for x in a["indices"]:

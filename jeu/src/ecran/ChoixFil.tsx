@@ -3,7 +3,8 @@
 import { useState } from "react";
 import { RAISONS, type Raison } from "../moteur/affaire";
 import { Fenetre } from "./Fenetre";
-import styles from "./enquete.module.css";
+import commun from "./commun.module.css";
+import styles from "./fenetre.module.css";
 import type { Textes } from "./textes";
 
 interface Props {
@@ -36,7 +37,7 @@ export function ChoixFil({ titres, t, onPoser, onAnnuler }: Props) {
         {t.note}
         <textarea value={note} maxLength={280} rows={2} onChange={(e) => setNote(e.target.value)} />
       </label>
-      <div className={styles.boutons}>
+      <div className={commun.boutons}>
         <button disabled={!raison} onClick={() => raison && onPoser(raison, note.trim())}>
           {t.poserFil}
         </button>

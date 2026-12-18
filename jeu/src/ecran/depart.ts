@@ -5,19 +5,22 @@ import type { VuePartie } from "../moteur/vue";
 import type { NoeudCarte, NoeudVisage } from "./contexte";
 import { cleFil, type Positions } from "./memoire";
 
-/** En accord avec .carte, dans enquete.module.css. */
+/** En accord avec .carte, dans tableau.module.css. */
 export const LARGEUR_CARTE = 200;
+/** La plus haute, un document. */
+const HAUTEUR_CARTE = 300;
 
 /** Ou poser la n-ieme carte punaisee, faute de mieux. */
 export const place = (n: number) => ({ x: 40 + (n % 4) * 250, y: 60 + Math.floor(n / 4) * 310 });
 
 export const noeud = (id: string, position: { x: number; y: number }): NoeudCarte => ({ id, type: "carte", position, data: {} });
 
-/** La premiere case de la grille ou aucune carte n'est posee (a 60 px pres). */
+/** La premiere case de la grille ou une carte n'en couvre aucune autre. */
 export function placeLibre(noeuds: NoeudCarte[]): { x: number; y: number } {
   for (let i = 0; ; i++) {
     const p = place(i);
-    if (!noeuds.some((n) => Math.abs(n.position.x - p.x) < 60 && Math.abs(n.position.y - p.y) < 60)) return p;
+    const couvre = (n: NoeudCarte) => Math.abs(n.position.x - p.x) < LARGEUR_CARTE && Math.abs(n.position.y - p.y) < HAUTEUR_CARTE;
+    if (!noeuds.some(couvre)) return p;
   }
 }
 

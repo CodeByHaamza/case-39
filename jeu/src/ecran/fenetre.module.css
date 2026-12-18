@@ -1,0 +1,103 @@
+/* Les fenetres posees sur l'enquete : lire une carte, choisir une raison, la lettre du capitaine. */
+
+/* Dans la lecture d'une carte. */
+.grandCliche {
+  float: right;
+  width: min(15rem, 45%);
+  margin: 0 0 0.8rem 1.2rem;
+  border: 8px solid #f6f1e6;
+  box-shadow: 0 4px 14px #00000066;
+  rotate: 2deg;
+}
+
+.fenetre {
+  max-width: min(46rem, 92vw);
+  max-height: 88vh;
+  padding: 0;
+  border: 1px solid #4a433b;
+  background: #171411;
+  color: #e9e6df;
+}
+
+.fenetre::backdrop {
+  background: #000000aa;
+}
+
+.dedans {
+  padding: 1.2rem 1.5rem;
+}
+
+.dedans h2 {
+  margin-top: 0.2rem;
+}
+
+.image {
+  display: block;
+  max-width: 100%;
+  margin: 0.8rem 0;
+  background: none;
+}
+
+.lettre {
+  max-width: 36rem;
+  line-height: 1.5;
+}
+
+.entete {
+  color: #a89f91;
+}
+
+.signature {
+  text-align: right;
+  font-style: italic;
+}
+
+.relierA {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  margin-top: 0.8rem;
+}
+
+.relierA select {
+  font: inherit;
+  background: #0c0b0a;
+  color: #e9e6df;
+  border: 1px solid #4a433b;
+  max-width: 22rem;
+}
+
+.regles {
+  margin: 0.4rem 0 0;
+  padding-left: 1.2rem;
+  line-height: 1.5;
+}
+
+.paire {
+  font-weight: bold;
+}
+
+.raisons {
+  display: flex;
+  gap: 1rem;
+  border: 1px solid #4a433b;
+}
+
+.inspecteur {
+  font-style: italic;
+  color: #d8cfbf;
+}
+
+.note {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  margin-top: 0.8rem;
+}
+
+.note textarea {
+  font: inherit;
+  background: #0c0b0a;
+  color: #e9e6df;
+  border: 1px solid #4a433b;
+}

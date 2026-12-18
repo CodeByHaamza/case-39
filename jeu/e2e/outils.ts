@@ -1,7 +1,7 @@
 /** Ce que les tests de bout en bout partagent : lire l'affaire, entrer dans le jeu, punaiser, tirer un fil, accuser. */
 import { readFileSync } from "node:fs";
 import path from "node:path";
-import { expect, type Locator, type Page } from "@playwright/test";
+import { expect, type APIResponse, type Locator, type Page } from "@playwright/test";
 
 /** Le test connait la solution ; le navigateur, lui, ne doit jamais la voir. */
 export const lireAffaire = (fichier: string) => JSON.parse(readFileSync(path.resolve(__dirname, "../../affaire", fichier), "utf8"));
@@ -96,3 +96,42 @@ export async function changerLangue(page: Page, vers: "Français" | "English") {
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
 }
+
+/** Le fil n de l'affaire, tel que le joueur le tendrait. */
+export function fil(n: number) {
+  const l = en.liens.find((x: { n: number }) => x.n === n);
+  return { de: l.a as string, vers: l.b[0] as string, raison: l.raison as string };
+}
+
+export const FOUILLES = ["salle", "loge", "ruelle", "bureau"].map((lieu) => ({ type: "fouiller", lieu }));
+export const INTERROGATOIRES = ["sam", "victor", "clara", "miles"].map((qui) => ({ type: "interroger", qui }));
+export const trio = (...n: number[]) => ({ type: "proposer", fils: n.map(fil) });
+
+/** Joue par l'API, puis pose la partie dans le navigateur, avec ce que le joueur a range sur son tableau. */
+export async function poser(
+  page: Page,
+  actions: object[],
+  range: { fils?: object[]; tableau?: Record<string, { x: number; y: number }> } = {},
+) {
+  let sauvegarde: string | null = null;
+  for (const action of actions) {
+    const r: APIResponse = await page.request.post("/api/partie", { data: { langue: "en", sauvegarde, action } });
+    expect(r.status(), JSON.stringify(action)).toBe(200);
+    ({ sauvegarde } = await r.json());
+  }
+  await page.addInitScript(
+    ([s, f, t]) => {
+      if (sessionStorage.getItem("pose")) return;
+      localStorage.setItem("case39-sauvegarde", JSON.stringify(s));
+      localStorage.setItem("case39-fils", JSON.stringify(f));
+      localStorage.setItem("case39-tableau", JSON.stringify(t));
+      sessionStorage.setItem("pose", "1");
+    },
+    [sauvegarde, range.fils ?? [], range.tableau ?? {}] as const,
+  );
+}
+
+export const JUSQU_A_LA_REGIE = [...FOUILLES, ...INTERROGATOIRES, trio(1, 2, 3), trio(4, 7, 8), { type: "fouiller", lieu: "regie" }];
+
+/** Jusqu'au dernier trio, laisse tendu sur le tableau du joueur. */
+export const presqueFini = (page: Page) => poser(page, JUSQU_A_LA_REGIE, { fils: [5, 6, 9].map(fil) });

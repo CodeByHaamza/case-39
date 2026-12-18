@@ -99,6 +99,67 @@ test("le trombone tient la photo et le papier, meme pour un document etroit", as
   }
 });
 
+test.describe("avec les mouvements", () => {
+  test.use({ contextOptions: { reducedMotion: "no-preference" } });
+
+  test("une piece ramassee : le viseur, la photo, puis elle glisse dans le dossier", async ({ page }) => {
+    await page.goto("/");
+    await entrer(page);
+    await page.getByRole("button", { name: "Search: Victor's office" }).click();
+    const trouvaille = page.getByRole("dialog", { name: "What you found" });
+    const bureau = en.lieux.find((l: { id: string }) => l.id === "bureau").contient as string[];
+    const premiere = trouvaille.getByRole("article", { name: titre(en, bureau[0]) });
+    const opacites = () =>
+      trouvaille.evaluate((d) =>
+        ["viseur", "cliche"].map((id) => Number(getComputedStyle(d.querySelector(`[data-testid="${id}"]`)!).opacity)),
+      );
+
+    // D'abord dans le viseur ; la photo ne sort qu'apres le flash.
+    await expect.poll(opacites, { intervals: [30] }).toEqual([1, 0]);
+    await expect.poll(opacites, { intervals: [30] }).toEqual([0, 1]);
+
+    // Un clic finit le texte, le suivant range : la photo descend dans le dossier, et laisse la place.
+    const avant = (await premiere.boundingBox())!;
+    const dossier = (await trouvaille.getByTestId("dossier").boundingBox())!;
+    await page.keyboard.press("Enter");
+    await page.keyboard.press("Enter");
+    let bas = 0;
+    await expect
+      .poll(
+        async () => {
+          const b = await premiere.boundingBox({ timeout: 50 }).catch(() => null);
+          if (b) bas = Math.max(bas, b.y + b.height / 2);
+          return b;
+        },
+        { intervals: [15] },
+      )
+      .toBeNull();
+    expect(bas).toBeGreaterThan(avant.y + avant.height / 2 + 150);
+    expect(bas).toBeGreaterThan(dossier.y - 60);
+    await expect(trouvaille.getByRole("article", { name: titre(en, bureau[1]) })).toBeVisible();
+  });
+
+  test("qui va vite n'a pas de flash : jamais plusieurs eclairs par seconde", async ({ page }) => {
+    await page.goto("/");
+    await entrer(page);
+    await page.evaluate(() => {
+      document.documentElement.dataset.flashs = "0";
+      document.addEventListener("animationstart", (e) => {
+        if (e.animationName.includes("flash")) document.documentElement.dataset.flashs += "!";
+      });
+    });
+    await page.getByRole("button", { name: "Search: The main room" }).click();
+    const trouvaille = page.getByRole("dialog", { name: "What you found" });
+    await expect(trouvaille).toBeVisible();
+    // Entree reste enfoncee : tout defile.
+    while (await trouvaille.count()) {
+      await page.keyboard.press("Enter");
+      await page.waitForTimeout(40);
+    }
+    expect(await page.evaluate(() => document.documentElement.dataset.flashs)).toBe("0");
+  });
+});
+
 test("face a un suspect, sa declaration se note sur une fiche, avec sa photo", async ({ page }) => {
   await page.goto("/");
   await entrer(page);

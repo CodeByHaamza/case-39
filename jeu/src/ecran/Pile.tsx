@@ -2,7 +2,9 @@
 /** Les cartes en main. Un clic les lit ; en les glissant, on les punaise ou l'on veut. */
 import { useRef, useState, type PointerEvent } from "react";
 import type { Carte } from "../moteur/vue";
-import styles from "./enquete.module.css";
+import papier from "./carte.module.css";
+import commun from "./commun.module.css";
+import styles from "./pile.module.css";
 import { Photo } from "./Photo";
 import type { Textes } from "./textes";
 
@@ -51,13 +53,13 @@ export function Pile({ cartes, vide, t, onLire, onPoser }: Props) {
     <section className={styles.pile} aria-label={t.pile} data-tenue={tenue !== null}>
       <h2>{t.pile}</h2>
       {cartes.length === 0 ? (
-        <p className={styles.discret}>{vide && t.pileVide}</p>
+        <p className={commun.discret}>{vide && t.pileVide}</p>
       ) : (
         <ul onDragStart={(e) => e.preventDefault()}>
           {cartes.map((c) => (
             <li key={c.id}>
               <button
-                className={`${styles.petite} ${styles[c.genre]}`}
+                className={`${styles.petite} ${papier[c.genre]}`}
                 data-prise={tenue?.carte.id === c.id}
                 onPointerDown={prendre}
                 onPointerMove={bouger(c)}
@@ -71,7 +73,7 @@ export function Pile({ cartes, vide, t, onLire, onPoser }: Props) {
               >
                 <Photo carte={c} className={styles.mini} />
                 <span>
-                  <span className={styles.genre}>{t.genres[c.genre]}</span>
+                  <span className={papier.genre}>{t.genres[c.genre]}</span>
                   {c.titre}
                 </span>
               </button>
@@ -80,7 +82,7 @@ export function Pile({ cartes, vide, t, onLire, onPoser }: Props) {
         </ul>
       )}
       {tenue && (
-        <div className={`${styles.tenue} ${styles[tenue.carte.genre]}`} style={{ left: tenue.x, top: tenue.y }} aria-hidden="true">
+        <div className={`${styles.tenue} ${papier[tenue.carte.genre]}`} style={{ left: tenue.x, top: tenue.y }} aria-hidden="true">
           <Photo carte={tenue.carte} className={styles.cliche} />
           {tenue.carte.titre}
         </div>

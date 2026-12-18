@@ -6,14 +6,17 @@ NPM := npm --prefix jeu
 COMPOSE := docker compose
 
 .DEFAULT_GOAL := help
-.PHONY: help install dev verifier fabriquer documents test e2e check up down logs reset
+.PHONY: help install hooks dev verifier fabriquer documents test e2e images images-refaire check up down logs reset
 
 help: ## Cette aide
-	@grep -hE '^[a-z0-9-]+:.*## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*## "} {printf "  make %-10s %s\n", $$1, $$2}'
+	@grep -hE '^[a-z0-9-]+:.*## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*## "} {printf "  make %-15s %s\n", $$1, $$2}'
 
-install: ## Installe le jeu et le navigateur des tests
+install: hooks ## Installe le jeu, le navigateur des tests et les hooks git
 	$(NPM) ci
 	cd jeu && npx playwright install chromium
+
+hooks: ## Branche le controle d'avant commit (.githooks)
+	git config core.hooksPath .githooks
 
 dev: ## Lance le jeu en developpement, sur http://localhost:3000
 	$(NPM) run dev
@@ -21,7 +24,7 @@ dev: ## Lance le jeu en developpement, sur http://localhost:3000
 verifier: ## L'affaire se resout-elle encore ?
 	$(PYTHON) atelier/verifier.py
 
-fabriquer: ## Refait le kit a imprimer (PDF) et la fiche de l'affaire
+fabriquer: ## Refait le kit a imprimer (PDF, dans imprimer/) et la fiche de l'affaire
 	$(PYTHON) atelier/fabriquer.py
 
 documents: ## Refait les images des documents pour l'ecran
@@ -33,7 +36,13 @@ test: ## Les tests du jeu (il faut Python : ils comparent le moteur a l'atelier)
 e2e: ## Le test de bout en bout, dans un vrai navigateur
 	$(NPM) run e2e
 
-check: verifier ## Tout, comme la CI, avant de pousser
+images: ## Les ecrans ont-ils change ? Compare a e2e/images (il faut Docker)
+	cd jeu && sh e2e/images.sh
+
+images-refaire: ## Reprend les images de reference, quand le changement est voulu
+	cd jeu && sh e2e/images.sh --update-snapshots
+
+check: verifier ## Tout, comme la CI, avant de pousser (sans les images)
 	$(NPM) run format:check
 	$(NPM) run lint
 	$(NPM) run typecheck

@@ -3,7 +3,7 @@ import { traiterPartie } from "../../../serveur/traiter";
 
 export const dynamic = "force-dynamic";
 
-/** { langue, sauvegarde?, action? } -> { vue, sauvegarde, retour } */
+/** { langue, affaire?, sauvegarde?, avant?, action? } -> { vue, sauvegarde, retour, prologue? } */
 export function POST(requete: Request): Promise<Response> {
   return avecCorps(requete, (corps, cles) => enJson(traiterPartie(corps, cles)));
 }

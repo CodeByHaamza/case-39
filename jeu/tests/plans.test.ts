@@ -3,7 +3,7 @@ import { existsSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { BRUITS } from "../src/ecran/bruits";
-import { cadrer, CIBLE_PLACES, DUEL, filmerFin, LIGNE, RANG } from "../src/ecran/plans";
+import { cadrer, CIBLE_PLACES, DUEL, filmerFin, LIGNES, RANG } from "../src/ecran/plans";
 import { chargerAffaire, LANGUES } from "./outils";
 
 const SUSPECTS = ["clara", "victor", "miles", "sam"];
@@ -40,8 +40,8 @@ describe("les plans de la fin", () => {
 
 describe("la ligne des suspects", () => {
   it("les quatre y sont, a la meme taille et a la meme hauteur : aucun n'est mis a part", () => {
-    expect(Object.keys(LIGNE).sort()).toEqual([...SUSPECTS].sort());
-    const a = RANG(null)
+    expect(Object.keys(LIGNES[1]).sort()).toEqual([...SUSPECTS].sort());
+    const a = RANG(1, null)
       .acteurs(99)
       .filter((x) => x.qui !== "inspecteur");
     expect(new Set(a.map((x) => x.ou[1])).size).toBe(1);
@@ -49,7 +49,7 @@ describe("la ligne des suspects", () => {
   });
 
   it("celui qu'on regarde reste eclaire, les autres s'effacent", () => {
-    const a = RANG("sam").acteurs(99);
+    const a = RANG(1, "sam").acteurs(99);
     const nuit = (q: string) => a.find((x) => x.qui === q)!.nuit ?? 0;
     expect(nuit("sam")).toBe(0);
     expect(nuit("clara")).toBeGreaterThan(0.3);

@@ -31,7 +31,7 @@ Validé le 17 décembre 2026. Chaque lot est une branche, une PR et un jalon sur
 | 11. Le tourne-disque | Dans la régie, on fait tourner le plateau, et un doigt posé dessus ralentit le solo | commencé, mis de côté |
 | 12. Le tiroir | Chez l'inspecteur, un tiroir à cinq chiffres, et la seule chose du jeu qui soit en couleurs | fait |
 | 13. La musique | Un morceau de jazz sombre par affaire, composé pour le jeu et joué par le code : aucun droit à demander | fait |
-| 14. Plusieurs affaires | Le jeu sait en ranger plusieurs : une sauvegarde, un décor et des visages par affaire, et un film qui amène la suivante | à faire |
+| 14. Plusieurs affaires | Le jeu sait en ranger plusieurs : une sauvegarde, une carte et des mots par affaire, et la suivante ne s'ouvre qu'une fois la précédente close | fait |
 | 15. L'affaire 2 | Une enquête aux empreintes, qui finit par une poursuite entre les taxis | à écrire |
 | 16. L'affaire 3 | Un drame de famille dans un petit appartement de Brooklyn : un adultère, un mensonge, un héritage. Elle finit au corps à corps, face à un couteau | à écrire |
 

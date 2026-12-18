@@ -9,9 +9,11 @@
  * - « all three hold » ou « it doesn't hold », sans jamais dire lequel cloche ;
  * - le premier refus est gratuit, les suivants coutent un point, chaque gorgee aussi ;
  * - on n'accuse qu'une fois, quand on veut : l'affaire se ferme ;
- * - a l'ecran seulement : si c'est la bonne personne, il reste un duel, joue une fois. Il change la fin, pas la note.
+ * - une empreinte se releve sur un objet qu'on tient ; on gagne sa carte en disant de qui elle est. La premiere erreur est
+ *   gratuite, les suivantes coutent un point ;
+ * - a l'ecran seulement : si c'est la bonne personne, il reste un face-a-face, joue une fois. Il change la fin, pas la note.
  */
-import { CIBLES, POSTES, RAISONS, suspects, type Affaire, type Cible, type Lieu, type Poste, type Raison } from "./affaire";
+import { ISSUES, POSTES, RAISONS, suspects, type Affaire, type Cible, type Lieu, type Poste, type Raison } from "./affaire";
 import { GORGEES, lienPourCafe } from "./cafe";
 import { correspond, dansPaires, liensOuverts, lieuxOuverts } from "./regles";
 
@@ -32,6 +34,7 @@ export type Action =
   | { type: "fouiller"; lieu: string }
   | { type: "ramasser"; lieu: string; rang: number }
   | { type: "interroger"; qui: string }
+  | { type: "relever"; objet: string; qui: string }
   | { type: "proposer"; fils: Fil[] }
   /** `tendus` : les fils du tableau pas encore proposes, pour ne pas aider dessus. */
   | { type: "boire"; tendus?: Paire[] }
@@ -46,19 +49,23 @@ export interface Partie {
   valides: number[];
   fils: Fil[];
   refus: number;
+  /** Les empreintes donnees a la mauvaise personne. */
+  erreurs: number;
   /** Les refus depuis le dernier trio qui a tenu. */
   suite: number;
   gorgees: number;
   indices: { lien: number; rang: number }[];
   /** Posee, l'affaire est close. */
   accusation?: Accusation;
-  /** Ou le joueur a tire, apres une accusation juste. */
+  /** Comment le face-a-face a fini, apres une accusation juste. */
   duel?: Cible;
 }
 
 export type Retour =
   | { type: "fouille"; lieu: string; nouvelles: string[] }
   | { type: "interrogatoire"; qui: string; nouvelles: string[] }
+  | { type: "empreinte"; objet: string; juste: true; nouvelles: string[] }
+  | { type: "empreinte"; objet: string; juste: false; gratuit: boolean }
   | { type: "verdict"; tient: true; liens: number[]; nouvelles: string[]; lieux: string[] }
   /** `justes` : combien de fils tiennent, dit a partir du deuxieme refus de suite. Jamais lesquels. */
   | { type: "verdict"; tient: false; gratuit: boolean; justes?: number }
@@ -102,6 +109,7 @@ export function nouvellePartie(a: Affaire): Partie {
     valides: [],
     fils: [],
     refus: 0,
+    erreurs: 0,
     suite: 0,
     gorgees: 0,
     indices: [],
@@ -113,10 +121,14 @@ export function tailleTrio(a: Affaire, p: Partie): number {
   return Math.min(3, liensOuverts(a, new Set(p.valides)).length);
 }
 
-/** Un point par gorgee, et un par trio refuse a partir du deuxieme. */
+/** Un point par gorgee, et un par trio refuse ou empreinte mal lue, a partir du deuxieme de chaque. */
 export function penalites(p: Partie): number {
-  return p.gorgees + Math.max(0, p.refus - 1);
+  return p.gorgees + Math.max(0, p.refus - 1) + Math.max(0, p.erreurs - 1);
 }
+
+/** L'affaire est close, et il n'y a plus de face-a-face a jouer. */
+export const finie = (a: Affaire, p: Partie): boolean =>
+  p.accusation !== undefined && (p.accusation.qui !== a.verite.coupable || p.duel !== undefined);
 
 const texte = (x: unknown): x is string => typeof x === "string";
 
@@ -133,6 +145,7 @@ function forme(x: unknown): Action {
     if (o.type === "ramasser" && texte(o.lieu) && Number.isInteger(o.rang))
       return { type: "ramasser", lieu: o.lieu, rang: o.rang as number };
     if (o.type === "interroger" && texte(o.qui)) return { type: "interroger", qui: o.qui };
+    if (o.type === "relever" && texte(o.objet) && texte(o.qui)) return { type: "relever", objet: o.objet, qui: o.qui };
     if (o.type === "boire" && o.tendus === undefined) return { type: "boire" };
     if (o.type === "boire" && Array.isArray(o.tendus)) {
       const tendus = o.tendus.map(paire);
@@ -140,7 +153,8 @@ function forme(x: unknown): Action {
     }
     if (o.type === "accuser" && texte(o.qui) && texte(o.arme) && texte(o.ruse) && texte(o.mobile))
       return { type: "accuser", qui: o.qui, arme: o.arme, ruse: o.ruse, mobile: o.mobile };
-    if (o.type === "degainer" && (CIBLES as readonly unknown[]).includes(o.cible)) return { type: "degainer", cible: o.cible as Cible };
+    if (o.type === "degainer" && Object.values(ISSUES).some((l) => (l as readonly unknown[]).includes(o.cible)))
+      return { type: "degainer", cible: o.cible as Cible };
     if (o.type === "proposer" && Array.isArray(o.fils)) {
       const fils = o.fils.map((f) => {
         const p = paire(f);
@@ -196,6 +210,20 @@ function interroger(a: Affaire, p: Partie, action: { type: "interroger"; qui: st
     partie: avec(p, action, { cartes: [...p.cartes, ...nouvelles], interroges: [...p.interroges, action.qui] }),
     retour: { ...retour, nouvelles },
   };
+}
+
+function relever(a: Affaire, p: Partie, action: { type: "relever"; objet: string; qui: string }) {
+  if (!p.cartes.includes(action.objet)) throw new ActionRefusee("carte_absente");
+  const e = a.empreintes?.find((x) => x.sur === action.objet);
+  if (!e) throw new ActionRefusee("objet_inconnu");
+  if (!a.personnages.some((x) => x.id === action.qui)) throw new ActionRefusee("suspect_inconnu");
+  const retour = { type: "empreinte", objet: e.sur } as const;
+  if (p.cartes.includes(e.id)) return { partie: p, retour: { ...retour, juste: true, nouvelles: [] } as Retour };
+  if (e.qui !== action.qui) {
+    const erreurs = p.erreurs + 1;
+    return { partie: avec(p, action, { erreurs }), retour: { ...retour, juste: false, gratuit: erreurs === 1 } as Retour };
+  }
+  return { partie: avec(p, action, { cartes: [...p.cartes, e.id] }), retour: { ...retour, juste: true, nouvelles: [e.id] } as Retour };
 }
 
 function proposer(a: Affaire, p: Partie, action: { type: "proposer"; fils: Fil[] }) {
@@ -273,7 +301,9 @@ function accuser(a: Affaire, p: Partie, action: { type: "accuser" } & Accusation
 
 function degainer(a: Affaire, p: Partie, action: { type: "degainer"; cible: Cible }) {
   if (!p.accusation) throw new ActionRefusee("pas_de_duel");
-  if (p.duel || p.accusation.qui !== a.verite.coupable) throw new ActionRefusee("partie_close");
+  if (finie(a, p)) throw new ActionRefusee("partie_close");
+  // On ne degaine pas dans une poursuite.
+  if (!Object.hasOwn(a.verite.duel.apres, action.cible)) throw new ActionRefusee("action_inconnue");
   return { partie: avec(p, action, { duel: action.cible }), retour: { type: "duel", cible: action.cible } as Retour };
 }
 
@@ -289,6 +319,8 @@ export function jouer(a: Affaire, p: Partie, brute: Action): { partie: Partie; r
       return ramasser(a, p, action);
     case "interroger":
       return interroger(a, p, action);
+    case "relever":
+      return relever(a, p, action);
     case "proposer":
       return proposer(a, p, action);
     case "boire":

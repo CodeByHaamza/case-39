@@ -25,7 +25,7 @@ describe("la sauvegarde signee", () => {
   const actions: Action[] = [{ type: "fouiller", lieu: "salle" }, { type: "boire" }];
 
   it("se relit a l'identique, avec l'empreinte de l'affaire", () => {
-    expect(lire(signer(actions, CLE, "0123456789abcdef"), CLE)).toEqual({ actions, empreinte: "0123456789abcdef" });
+    expect(lire(signer(actions, CLE, "0123456789abcdef"), CLE)).toEqual({ numero: 1, actions, empreinte: "0123456789abcdef" });
   });
 
   it("se relit avec l'ancien secret pendant une rotation", () => {
@@ -76,7 +76,7 @@ describe("POST /api/partie", () => {
     const r = partie({ langue: "en" });
     expect(r.statut).toBe(200);
     expect(r.corps.vue.cartes.map((c) => c.id)).toEqual(["D1", "D2", "D4"]);
-    expect(lire(r.corps.sauvegarde, CLE)).toEqual({ actions: [], empreinte: empreinte(a) });
+    expect(lire(r.corps.sauvegarde, CLE)).toEqual({ numero: 1, actions: [], empreinte: empreinte(a) });
   });
 
   it("joue une action et rend la partie suivante", () => {

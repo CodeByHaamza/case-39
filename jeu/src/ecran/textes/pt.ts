@@ -167,6 +167,7 @@ export const pt: Textes = {
       },
     },
   },
+  empreinte: { faux: "Essa impressão não é dele nem dela." },
   inspecteur: "Inspetor",
   partir: "Ir embora",
   presser: "Insistir",

@@ -10,11 +10,14 @@ describe("l'appel au serveur", () => {
       "fetch",
       (_: string, init: RequestInit) => new Promise((_ok, ko) => init.signal?.addEventListener("abort", () => ko(new Error("abandon")))),
     );
-    await expect(appeler("en", null, undefined, 50)).resolves.toEqual({ ok: false, erreur: "reseau" });
+    await expect(appeler("en", { sauvegarde: null }, undefined, 50)).resolves.toEqual({ ok: false, erreur: "reseau" });
   });
 
   it("rend le code d'erreur du serveur", async () => {
     vi.stubGlobal("fetch", async () => new Response(JSON.stringify({ erreur: "lieu_ferme" }), { status: 400 }));
-    await expect(appeler("en", null, { type: "fouiller", lieu: "regie" })).resolves.toEqual({ ok: false, erreur: "lieu_ferme" });
+    await expect(appeler("en", { sauvegarde: null }, { type: "fouiller", lieu: "regie" })).resolves.toEqual({
+      ok: false,
+      erreur: "lieu_ferme",
+    });
   });
 });

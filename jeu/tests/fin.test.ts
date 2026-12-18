@@ -155,7 +155,7 @@ describe("le duel", () => {
 
   it("attend le joueur : ni l'issue, ni les autres fins ne sont dans la vue", () => {
     const f = fin(p);
-    expect(f.duel).toEqual({ geste: a.verite.duel.geste });
+    expect(f.duel).toEqual({ genre: "duel", geste: a.verite.duel.geste });
     expect(f.plans).toEqual([]);
     const json = JSON.stringify(f);
     for (const { plans, epilogue } of Object.values(a.verite.fins))
@@ -165,7 +165,7 @@ describe("le duel", () => {
   it.each(["tete", "main", "jambe", "tard"] as const)("%s : son plan, son epilogue, et rien des autres", (cible) => {
     const q = joue(a, p, { type: "degainer", cible });
     const f = fin(q);
-    expect(f.duel).toEqual({ geste: a.verite.duel.geste, cible, apres: a.verite.duel.apres[cible] });
+    expect(f.duel).toEqual({ genre: "duel", geste: a.verite.duel.geste, cible, apres: a.verite.duel.apres[cible] });
     expect(f.conclusion).toEqual(a.verite.fins[cible].epilogue);
     expect(f.plans.map((x) => x.texte)).toEqual(a.verite.fins[cible].plans.map(([, , t]) => t));
     // La note ne juge que l'enquete, pas le tireur.

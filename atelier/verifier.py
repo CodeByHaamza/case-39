@@ -12,13 +12,17 @@ from itertools import combinations
 from pathlib import Path
 
 
-# Les mots qui donneraient la solution. "Meridian Records" est le nom d'une maison de disques : il a le droit.
-INTERDITS = {"fr": ("disque", "enregistr", "belinski", "chantage", "assassin"),
+# Les mots qui donneraient la solution, par affaire et par langue.
+# "Meridian Records" est le nom d'une maison de disques : il a le droit.
+INTERDITS = {1: {"fr": ("disque", "enregistr", "belinski", "chantage", "assassin"),
              "en": (r"(?<!meridian )record", "belinski", "blackmail", "killer", "murderer", "turntable"),
              "es": ("disco", "graba", "belinski", "chantaj", "asesin"),
              "de": ("schallplatte", "aufnahme", "aufgenommen", "belinski", "erpress", "mörder"),
              "it": (r"\bdisc(o|hi)\b", "registra", "belinski", "ricatt", "assassin"),
-             "pt": (r"\bdiscos?\b", r"grava(?!ta)", "belinski", "chantag", "assassin")}
+             "pt": (r"\bdiscos?\b", r"grava(?!ta)", "belinski", "chantag", "assassin")}}
+
+# Comment le dernier face-a-face peut finir, selon son genre (jeu/src/moteur/affaire.ts).
+ISSUES = {"duel": {"tete", "main", "jambe", "tard"}, "poursuite": {"rattrape", "perdu"}, "combat": {"assomme", "blesse"}}
 
 
 # Les decors que l'ecran sait filmer a la fin (jeu/src/ecran/plans.ts).
@@ -38,13 +42,19 @@ def pieces_visibles(a, valides):
     for x in a["lieux"]:
         if x["id"] in ouverts:
             v |= set(x["contient"])
-    return v
+    # Une empreinte se releve sur l'objet qu'on tient.
+    return v | {e["id"] for e in a.get("empreintes", []) if e["sur"] in v}
+
+
+def issues(a):
+    """Toutes les facons dont une affaire finit : celles du face-a-face, et un innocent accuse."""
+    return ISSUES[a["verite"]["duel"].get("genre", "duel")] | {p["id"] for p in a["personnages"] if not p.get("victime")} - {a["verite"]["coupable"]}
 
 
 def verifier(a):
     erreurs = []
     dire = lambda ok, texte: None if ok else erreurs.append(texte)
-    tous = {x["id"] for k in ("indices", "temoignages", "confrontations", "documents") for x in a[k]}
+    tous = {x["id"] for k in ("indices", "temoignages", "confrontations", "documents", "empreintes") for x in a.get(k, [])}
     liens = {l["n"]: l for l in a["liens"]}
     trouvables = lambda val: {n for n, l in liens.items() if n not in val and l["a"] in (v := pieces_visibles(a, val)) and any(b in v for b in l["b"])}
 
@@ -56,11 +66,21 @@ def verifier(a):
     for x in a["lieux"]:
         dire(bool(x.get("ferme")) == ("texteOuvert" in x), f"{x['id']} : un lieu ferme, et lui seul, a un texte pour quand il s'ouvre")
         # Les mots de son decor diraient ce qu'il y a derriere la porte : le serveur les garde jusque-la.
-        dire(bool(x.get("ferme")) == ("decor" in x), f"{x['id']} : les mots du decor vont dans l'affaire pour un lieu ferme, et lui seul")
+        # Le navigateur a les lieux ouverts de la premiere affaire ; pour les autres, tout vient du serveur.
+        dire((a["numero"] > 1 or bool(x.get("ferme"))) == ("decor" in x), f"{x['id']} : les mots du decor sont dans l'affaire, sauf pour un lieu ouvert de la premiere")
     places = [c for x in a["lieux"] for c in x["contient"]]
     dire(len(places) == len(set(places)), "une piece est dans deux lieux")
     for x in a["indices"]:
         dire(x["id"] in next(y for y in a["lieux"] if y["id"] == x["lieu"])["contient"], f"{x['id']} n'est pas dans {x['lieu']}")
+
+    # Une empreinte est sur un objet qui se trouve, a quelqu'un de l'affaire. Une seule par objet : on ne saurait pas laquelle on releve.
+    emp, gens = a.get("empreintes", []), {p["id"] for p in a["personnages"]}
+    for e in emp:
+        dire(e["sur"] in tous and e["qui"] in gens and e.get("nom") and e.get("texte"), f"{e['id']} : une empreinte attend un objet, quelqu'un, un nom et un texte")
+    dire(len({e["sur"] for e in emp}) == len(emp), "empreintes : deux sur le meme objet")
+    if a["numero"] > 1:
+        for p in a["personnages"]:
+            dire(bool(p.get("victime")) != (p.get("lieu") in {x["id"] for x in a["lieux"] if not x.get("ferme")}), f"{p['id']} : il faut dire dans quel lieu ouvert se tient chaque suspect")
 
     # Tout finit par se trouver.
     dire(pieces_visibles(a, set(liens)) == tous, f"introuvables : {sorted(tous - pieces_visibles(a, set(liens)))}")
@@ -137,7 +157,7 @@ def verifier(a):
 
     # La fin a l'ecran : le duel, puis des plans et un epilogue pour chaque issue. Un innocent accuse est une issue.
     duel, fins = a["verite"].get("duel", {}), a["verite"].get("fins", {})
-    cibles = {"tete", "main", "jambe", "tard"}
+    cibles = ISSUES.get(duel.get("genre", "duel"), set())
     dire(replique(duel.get("annonce")) and duel.get("geste") and set(duel.get("apres", {})) == cibles, "duel : il faut l'annonce, le geste, et une phrase par issue")
     dire(set(fins) == cibles | (suspects - {coupable}), "fins : une par issue du duel, et une par innocent")
     for nom, f in fins.items():
@@ -146,7 +166,7 @@ def verifier(a):
 
     # Un fil, une accusation, le carnet ne montrent que le titre : deux cartes du meme nom y sont impossibles a distinguer.
     titres = {}
-    for c in a["indices"] + a["temoignages"] + a["confrontations"] + a["documents"]:
+    for c in a["indices"] + a["temoignages"] + a["confrontations"] + a["documents"] + emp:
         titres.setdefault((c.get("nom") or c["sujet"]).casefold(), []).append(c["id"])
     for titre, ids in titres.items():
         dire(len(ids) == 1, f"{', '.join(ids)} : le meme titre, « {titre} »")
@@ -158,17 +178,24 @@ def verifier(a):
     dire(all(l.get("court") for l in a["lieux"]), "lieux : il manque un nom court")
 
     # Les enqueteurs ne lisent jamais la solution.
-    public = json.dumps([a["briefing"], q.get("questions"), [{k: v for k, v in p.items() if k != "jeu"} for p in a["personnages"]], [{k: v for k, v in x.items() if k != "decor"} for x in a["lieux"]]], ensure_ascii=False).lower()
-    for mot in INTERDITS[a.get("langue", "fr")]:
+    public = json.dumps([a["briefing"], q.get("questions"), a.get("mots"), [{k: v for k, v in p.items() if k != "jeu"} for p in a["personnages"]], [{k: v for k, v in x.items() if k != "decor"} for x in a["lieux"]]], ensure_ascii=False).lower()
+    for mot in INTERDITS.get(a["numero"], {}).get(a.get("langue", "fr"), ()):
         dire(not re.search(mot, public), f"« {mot} » est ecrit dans ce que les enqueteurs ont au depart")
     return erreurs, {"etats": len(vus), "courts": courts, "depart": sorted(trouvables(set()))}
 
 
 if __name__ == "__main__":
     bon = True
-    for f in sorted((Path(__file__).parent.parent / "affaire").rglob("*.json")):
-        a = json.loads(f.read_text(encoding="utf-8"))
+    toutes = [json.loads(f.read_text(encoding="utf-8")) for f in sorted((Path(__file__).parent.parent / "affaire").rglob("*.json"))]
+    for a in sorted(toutes, key=lambda a: a["numero"]):
         erreurs, r = verifier(a)
+        avant = next((x for x in toutes if x["numero"] == a["numero"] - 1 and x["langue"] == a["langue"]), None)
+        if a["numero"] > 1:
+            film = a.get("prologue", {})
+            if not avant or set(film.get("selon", {})) != issues(avant) or not film.get("suite"):
+                erreurs.append("prologue : une phrase pour chaque fin de l'affaire d'avant, puis la suite")
+        if a["numero"] not in INTERDITS:
+            erreurs.append("INTERDITS : il manque les mots qui donneraient la solution de cette affaire")
         bon &= not erreurs
         print(f"{a['titre']} : " + ("se resout, un seul coupable" if not erreurs else "A CORRIGER"))
         print(f"  {len(a['liens'])} liens, {r['etats']} chemins suivis, {r['courts']} fois moins de trois liens a portee, au depart : {r['depart']}")

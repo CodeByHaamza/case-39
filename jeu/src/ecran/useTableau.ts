@@ -38,12 +38,6 @@ export function useTableau(vue: VuePartie | null, t: Textes) {
     setNoeuds(noeudsDepart(v, memoire.positions()));
     setNotes(memoire.notes());
     setAttente(attenteDepart(v, memoire.attente()));
-  }
-
-  function vider() {
-    setNoeuds([]);
-    setAttente([]);
-    setNotes({});
     setTirage(null);
     setChoix(null);
   }
@@ -107,7 +101,6 @@ export function useTableau(vue: VuePartie | null, t: Textes) {
     setTirage,
     choix,
     reprendre,
-    vider,
     punaiser,
     depunaiser,
     deposer,

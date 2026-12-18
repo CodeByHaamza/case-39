@@ -22,6 +22,8 @@ export interface Carte {
   qui?: string;
   /** Ou l'indice a ete trouve. */
   lieu?: string;
+  /** Il y a une trace de doigts dessus, pas encore relevee. */
+  empreinte?: true;
 }
 
 export interface VuePersonnage {
@@ -31,6 +33,7 @@ export interface VuePersonnage {
   metier: string;
   victime: boolean;
   ligne: string;
+  lieu?: string;
   connu: string[];
   signe: string;
   /** Deja interroge : le joueur le sait, rien de cache. */
@@ -51,6 +54,9 @@ export interface VueLieu {
 
 export interface VuePartie {
   langue: Affaire["langue"];
+  numero: number;
+  /** Les mots de l'ecran propres a cette affaire (textes/index.ts les pose par-dessus les autres). */
+  mots?: Affaire["mots"];
   titre: string;
   date: string;
   club: string;
@@ -70,6 +76,8 @@ export interface VuePartie {
   accusation: { questions: Record<Poste, string>; rang: Record<string, string>; defi?: string[] };
   /** Apres l'accusation seulement : la scene, la note, la verite. */
   fin?: VueFin;
+  /** Le numero de l'affaire qui s'ouvre, une fois celle-ci finie. Le serveur l'ajoute : lui seul sait lesquelles il a. */
+  suite?: number;
 }
 
 function carte(a: Affaire, id: string): Carte {
@@ -79,6 +87,8 @@ function carte(a: Affaire, id: string): Carte {
   if (t) return { id, genre: "temoignage", titre: t.sujet, texte: t.texte, qui: t.qui };
   const c = a.confrontations.find((x) => x.id === id);
   if (c) return { id, genre: "confrontation", titre: c.sujet, texte: c.texte, qui: c.qui };
+  const e = a.empreintes?.find((x) => x.id === id);
+  if (e) return { id, genre: "indice", titre: e.nom, texte: e.texte, lieu: carte(a, e.sur).lieu };
   const d = a.documents.find((x) => x.id === id);
   if (d) return { id, genre: "document", titre: d.nom, lieu: a.lieux.find((l) => l.contient.includes(id))?.id };
   throw new Error(`carte inconnue : ${id}`);
@@ -87,20 +97,23 @@ function carte(a: Affaire, id: string): Carte {
 /** Sur papier, les cartes ont un code : « (X1) ». A l'ecran, elles ont un titre. Celle qu'on n'a pas reste muette. */
 function sansCodes(a: Affaire, p: Partie, indice: string): string {
   const [ouvre, ferme] = GUILLEMETS[a.langue];
-  return indice.replace(/ \(([DITX]\d+)\)/g, (_, id: string) => (p.cartes.includes(id) ? ` (${ouvre}${carte(a, id).titre}${ferme})` : ""));
+  return indice.replace(/ \(([DEITX]\d+)\)/g, (_, id: string) => (p.cartes.includes(id) ? ` (${ouvre}${carte(a, id).titre}${ferme})` : ""));
 }
 
 export function vue(a: Affaire, p: Partie): VuePartie {
   const ouverts = lieuxOuverts(a, new Set(p.valides));
   const taille = tailleTrio(a, p);
+  const aRelever = new Set(a.empreintes?.filter((e) => !p.cartes.includes(e.id)).map((e) => e.sur));
   return {
     langue: a.langue,
+    numero: a.numero,
+    ...(a.mots && { mots: a.mots }),
     titre: a.titre,
     date: a.date,
     club: a.club,
     briefing: a.briefing,
     personnages: a.personnages.map((perso) => {
-      const { id, nom, age, metier, victime, ligne, connu, signe } = perso;
+      const { id, nom, age, metier, victime, ligne, lieu, connu, signe } = perso;
       return {
         id,
         nom,
@@ -108,6 +121,7 @@ export function vue(a: Affaire, p: Partie): VuePartie {
         metier,
         victime: Boolean(victime),
         ligne,
+        ...(lieu && { lieu }),
         connu,
         signe,
         interroge: p.interroges.includes(id),
@@ -122,7 +136,7 @@ export function vue(a: Affaire, p: Partie): VuePartie {
       etat: p.fouilles.includes(id) ? "fouille" : ouverts.has(id) ? "ouvert" : "ferme",
       objets: ouverts.has(id) ? contient.map((c) => (p.cartes.includes(c) ? c : null)) : [],
     })),
-    cartes: p.cartes.map((id) => carte(a, id)),
+    cartes: p.cartes.map((id) => ({ ...carte(a, id), ...(aRelever.has(id) && { empreinte: true as const }) })),
     fils: p.fils,
     liens: { trouves: p.valides.length, total: a.liens.length },
     tailleTrio: taille,

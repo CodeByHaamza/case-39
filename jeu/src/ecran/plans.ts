@@ -2,7 +2,7 @@
  * Les plans qu'on filme : la ligne des suspects, le duel, et les decors de la derniere scene.
  * Rien ici ne dit qui est coupable : qui est a l'image, et ce qu'on lit dessous, vient du serveur apres l'accusation.
  */
-import type { Cible, DecorFin } from "../moteur/affaire";
+import type { DecorFin, ISSUES } from "../moteur/affaire";
 import type { Bruit } from "./bruits";
 import { DECORS, HAUTEUR, type Point, type Rectangle } from "./decors";
 import type { Acteur, Pose, Prise } from "./film";
@@ -50,17 +50,17 @@ const SOL: Point[] = [
   [384, 216],
 ];
 
-/** Ou se tient chacun, quand on les reunit. La meme hauteur pour tous : personne n'est mis en avant. */
+/** Ou se tient chacun, quand on les reunit : une ligne par affaire. La meme hauteur pour tous : personne n'est mis en avant. */
 export const PIED = 184;
-export const LIGNE: Record<string, number> = { clara: 130, victor: 172, miles: 216, sam: 256 };
+export const LIGNES: Readonly<Record<number, Record<string, number>>> = { 1: { clara: 130, victor: 172, miles: 216, sam: 256 } };
 
-/** Les quatre, devant le rideau. Les lampes s'allument l'une apres l'autre ; puis on ne voit bien que celui qu'on regarde. */
-export const RANG = (regarde: string | null): Prise => ({
+/** Tous ensemble, devant le rideau. Les lampes s'allument l'une apres l'autre ; puis on ne voit bien que celui qu'on regarde. */
+export const RANG = (numero: number, regarde: string | null): Prise => ({
   ...PLANCHES,
   lueurs: [{ ou: [192, 178], rayon: 120, haut: 0.3, couleur: LAMPE, force: 0.12 }],
   poussiere: [[90, 20, 200, 130]],
   acteurs: (t) => [
-    ...Object.entries(LIGNE).map(([qui, x], i): Acteur => {
+    ...Object.entries(LIGNES[numero]).map(([qui, x], i): Acteur => {
       const allume = t < 0.5 + i * ALLUMAGE ? 1 : 0;
       return { qui, ou: [x, PIED], sens: -1, nuit: Math.max(allume, regarde && regarde !== qui ? 0.62 : 0) };
     }),
@@ -76,7 +76,8 @@ const MOI: Point = [122, 190];
 /** Le bout de chaque canon, la ou sort le feu. */
 export const CANONS: Record<"lui" | "moi", Point> = { lui: [LUI[0] - 42, 127], moi: [MOI[0] + 42, 133] };
 /** Ou en est le duel : il va degainer, il vise, ou le coup est parti. */
-export type Temps = "attend" | "vise" | Cible;
+export type Tir = (typeof ISSUES.duel)[number];
+export type Temps = "attend" | "vise" | Tir;
 const POSE: Record<Temps, Pose> = { attend: "debout", vise: "vise", tete: "terre", main: "main", jambe: "genou", tard: "vise" };
 
 export const DUEL = (qui: string, temps: Temps): Prise => ({
@@ -91,7 +92,7 @@ export const DUEL = (qui: string, temps: Temps): Prise => ({
 const E = (LUI[1] - FILM.fuite) / (FILM.plein - FILM.fuite);
 /** Une zone de sa planche (100 x 100, les pieds au milieu du bas), posee sur le decor. */
 const surLui = (x: number, y: number, l: number, h: number): Rectangle => [LUI[0] + (x - 50) * E, LUI[1] + 1 + (y - 100) * E, l * E, h * E];
-export const CIBLE_PLACES: Record<Exclude<Cible, "tard">, Rectangle> = {
+export const CIBLE_PLACES: Record<Exclude<Tir, "tard">, Rectangle> = {
   tete: surLui(36, 0, 28, 25),
   main: surLui(5, 26, 24, 17),
   jambe: surLui(37, 66, 26, 34),

@@ -2,7 +2,7 @@
  * La fin de l'affaire : la confrontation, le duel, la derniere scene, la note et la verite. Tout part
  * apres l'accusation : la partie est close, il n'y a plus rien a deviner. Sauf la suite du duel, qui attend le tir.
  */
-import { POSTES, type Affaire, type Cible, type DecorFin } from "./affaire";
+import { POSTES, type Affaire, type Cible, type DecorFin, type Finale } from "./affaire";
 import type { Humeur, Replique } from "./dialogue";
 import { penalites, type Partie } from "./partie";
 
@@ -17,8 +17,8 @@ export interface VueFin {
   accuse: string;
   juste: boolean;
   scene: LigneScene[];
-  /** Le bon accuse degaine. Sans `cible`, le joueur n'a pas encore tire. */
-  duel?: { geste: string; cible?: Cible; apres?: string };
+  /** Le bon accuse ne se laisse pas faire. Sans `cible`, le face-a-face n'est pas encore joue. */
+  duel?: { genre: Finale; geste: string; cible?: Cible; apres?: string };
   /** La derniere scene, plan par plan. Vide tant que le duel n'est pas joue. */
   plans: { decor: DecorFin; qui: string | null; texte: string }[];
   /** L'epilogue de cette fin-la. Vide tant que le duel n'est pas joue. */
@@ -65,7 +65,13 @@ export function fin(a: Affaire, p: Partie): VueFin | undefined {
     accuse: accusation.qui,
     juste,
     scene,
-    ...(juste && { duel: { geste: verite.duel.geste, ...(p.duel && { cible: p.duel, apres: verite.duel.apres[p.duel] }) } }),
+    ...(juste && {
+      duel: {
+        genre: verite.duel.genre ?? "duel",
+        geste: verite.duel.geste,
+        ...(p.duel && { cible: p.duel, apres: verite.duel.apres[p.duel] }),
+      },
+    }),
     plans: (suite?.plans ?? []).map(([decor, qui, texte]) => ({ decor, qui, texte })),
     conclusion: suite?.epilogue ?? [],
     postes,

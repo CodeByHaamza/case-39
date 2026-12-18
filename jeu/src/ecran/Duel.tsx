@@ -5,13 +5,12 @@
  * Le serveur note le tir, et dit ce qui suit. On ne le joue qu'une fois.
  */
 import { useEffect, useEffectEvent, useRef, useState, type CSSProperties } from "react";
-import type { Cible } from "../moteur/affaire";
 import type { VueFin } from "../moteur/fin";
 import { Camera, surDecor } from "./Camera";
 import cinema from "./cinema.module.css";
 import { HAUTEUR, type Point } from "./decors";
 import styles from "./duel.module.css";
-import { CANONS, CIBLE_PLACES, DUEL, LARGE, LARGEUR, SERRE, type Temps } from "./plans";
+import { CANONS, CIBLE_PLACES, DUEL, LARGE, LARGEUR, SERRE, type Temps, type Tir } from "./plans";
 import { useReglages } from "./reglages";
 import { jouer, preparer, useBruit } from "./son";
 import type { Textes } from "./textes";
@@ -32,7 +31,7 @@ interface Props {
   t: Textes;
   message: string;
   /** Envoie le tir au serveur. Rend faux si la ligne est coupee. */
-  onTirer: (c: Cible) => Promise<boolean>;
+  onTirer: (c: Tir) => Promise<boolean>;
   onSuite: () => void;
 }
 
@@ -55,12 +54,12 @@ export function Duel({ fin, t, message, onTirer, onSuite }: Props) {
   const vise = temps === "vise";
   useEffect(() => (vise ? jouer("tension", { force: 0.7, boucle: true }) : undefined), [vise]);
 
-  async function envoyer(c: Cible) {
+  async function envoyer(c: Tir) {
     setRate(false);
     setRate(!(await onTirer(c)));
   }
 
-  function tirer(c: Cible) {
+  function tirer(c: Tir) {
     if (temps !== "vise") return;
     jouer("tir");
     if (c !== "tete" && c !== "tard") jouer("arme", { force: 0.5, vite: 0.7, dans: 0.5 });

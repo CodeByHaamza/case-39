@@ -34,6 +34,7 @@ export function piecesVisibles(a: Affaire, valides: Valides): Set<string> {
   }
   const ouverts = lieuxOuverts(a, valides);
   for (const lieu of a.lieux) if (ouverts.has(lieu.id)) for (const c of lieu.contient) v.add(c);
+  for (const e of a.empreintes ?? []) if (v.has(e.sur)) v.add(e.id);
   return v;
 }
 

@@ -7,7 +7,7 @@ import { useEffect, useEffectEvent, useReducer, useRef, useState } from "react";
 import { langueParmi, type Langue } from "../moteur/langues";
 import type { Action } from "../moteur/partie";
 import type { VuePartie } from "../moteur/vue";
-import { appeler, type Reponse } from "./api";
+import { appeler, type Demande, type Reponse } from "./api";
 import { memoire } from "./memoire";
 import { messageErreur, messageRetour, partieIrrecuperable } from "./messages";
 import { TEXTES } from "./textes";
@@ -17,9 +17,16 @@ type Bonne = Extract<Reponse, { ok: true }>;
 interface Suites {
   /** Au chargement : la partie du navigateur est reprise, ou une neuve l'attendait. */
   onReprise: (v: VuePartie) => void;
-  /** Une enquete neuve vient de remplacer celle qui etait a l'ecran. */
-  onNeuve: () => void;
+  /** Une autre partie vient de remplacer celle qui etait a l'ecran. `film` : ce qu'on dit avant une affaire qu'on ouvre pour la premiere fois. */
+  onNeuve: (v: VuePartie, film?: string[]) => void;
 }
+
+/** De quoi reprendre une affaire ou on l'a laissee, ou l'ouvrir si celle d'avant est close. */
+const reprise = (n = memoire.affaire()): Demande => ({
+  affaire: n,
+  sauvegarde: memoire.sauvegarde(n),
+  ...(n > 1 && { avant: memoire.sauvegarde(n - 1) }),
+});
 
 export function usePartie({ onReprise, onNeuve }: Suites) {
   const [langue, setLangue] = useState<Langue>("en");
@@ -34,12 +41,12 @@ export function usePartie({ onReprise, onNeuve }: Suites) {
   const verrou = useRef(false);
   const derniere = useRef<string | null>(null);
 
-  async function demander(l: Langue, s: string | null, action?: Action): Promise<Reponse | null> {
+  async function demander(l: Langue, d: Demande, action?: Action): Promise<Reponse | null> {
     if (verrou.current) return null;
     verrou.current = true;
     setOccupe(true);
     try {
-      return await appeler(l, s, action);
+      return await appeler(l, d, action);
     } finally {
       verrou.current = false;
       setOccupe(false);
@@ -65,12 +72,17 @@ export function usePartie({ onReprise, onNeuve }: Suites) {
     let annule = false;
     (async () => {
       const l = memoire.langue() ?? langueParmi(navigator.languages);
-      let r = await appeler(l, memoire.sauvegarde());
+      let r = await appeler(l, reprise());
       let perdue = "";
       if (!r.ok && partieIrrecuperable(r.erreur)) {
         perdue = messageErreur(r.erreur, TEXTES[l]);
         memoire.effacer();
-        r = await appeler(l, null);
+        r = await appeler(l, reprise());
+        // Plus rien ne dit qu'il y a droit : retour a la premiere.
+        if (!r.ok && memoire.affaire() > 1) {
+          memoire.choisirAffaire(1);
+          r = await appeler(l, reprise());
+        }
       }
       if (annule) return;
       setLangue(l);
@@ -83,20 +95,30 @@ export function usePartie({ onReprise, onNeuve }: Suites) {
     };
   }, []);
 
-  /** Une partie neuve. L'ancienne ne s'efface qu'une fois la nouvelle recue : une coupure ne coute rien. */
+  /** Une partie neuve de la meme affaire. L'ancienne ne s'efface qu'une fois la nouvelle recue : une coupure ne coute rien. */
   async function repartir() {
-    const r = await demander(langue, null);
+    const r = await demander(langue, { affaire: memoire.affaire(), sauvegarde: null, avant: derniere.current });
     if (!r) return;
     if (r.ok) memoire.effacer();
     if (!recevoir(r, langue)) return;
     setMessage("");
-    onNeuve();
+    onNeuve(r.vue);
+  }
+
+  /** Ouvre une autre affaire, ou elle en etait. Celle d'avant reste dans son tiroir. */
+  async function ouvrir(n: number) {
+    const r = await demander(langue, reprise(n));
+    if (!r) return;
+    if (r.ok) memoire.choisirAffaire(n);
+    if (!recevoir(r, langue)) return;
+    setMessage("");
+    onNeuve(r.vue, r.prologue);
   }
 
   /** Joue une action. Rend null si rien n'a change. */
   async function agir(action: Action): Promise<Bonne | null> {
     if (!vue) return null;
-    const r = await demander(langue, derniere.current, action);
+    const r = await demander(langue, { sauvegarde: derniere.current }, action);
     if (!r) return null;
     if (!r.ok && partieIrrecuperable(r.erreur)) {
       await repartir();
@@ -109,12 +131,12 @@ export function usePartie({ onReprise, onNeuve }: Suites) {
   }
 
   async function changerLangue(l: Langue) {
-    const r = await demander(l, derniere.current);
+    const r = await demander(l, { sauvegarde: derniere.current });
     if (!r || !recevoir(r, l)) return;
     memoire.garderLangue(l);
     setLangue(l);
     setMessage("");
   }
 
-  return { langue, vue, sauvegarde, message, setMessage, occupe, agir, repartir, changerLangue };
+  return { langue, vue, sauvegarde, message, setMessage, occupe, agir, repartir, ouvrir, changerLangue };
 }

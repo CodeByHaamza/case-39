@@ -1,66 +1,85 @@
-/**
- * Le plan du club, vu de haut : une zone par lieu, relevee sur la maquette (style/jeu.js).
- * Deux images : club0 tout eteint, club1 tout allume. Chaque zone decoupe sa part de club1.
- */
+/** La carte de chaque affaire, vue de haut : une zone par lieu, relevee sur la maquette (style/jeu.js pour le club). */
 import type { CSSProperties } from "react";
+import type { Lueur } from "./decors";
 
 /** Des points en % de l'image. */
 export type Zone = readonly (readonly [number, number])[];
 
-export const ZONES: Record<string, Zone> = {
-  ruelle: [
-    [75.4, 26.4],
-    [85.7, 35.8],
-    [85.7, 55.3],
-    [56.2, 88.7],
-    [45.9, 79.4],
-    [45.9, 59.9],
-  ],
-  salle: [
-    [33.3, 15.7],
-    [64.3, 43.7],
-    [64.3, 57.2],
-    [45.2, 78.8],
-    [14.3, 50.8],
-    [14.3, 37.3],
-  ],
-  loge: [
-    [43.8, 4.2],
-    [56.1, 15.4],
-    [56.1, 28.5],
-    [45.7, 40.4],
-    [33.3, 29.2],
-    [33.3, 16],
-  ],
-  regie: [
-    [56.1, 15.4],
-    [63.7, 22.2],
-    [63.7, 35.4],
-    [53.3, 47.2],
-    [45.7, 40.4],
-    [45.7, 27.2],
-  ],
-  bureau: [
-    [63.7, 22.2],
-    [74.7, 32.2],
-    [74.7, 45.3],
-    [64.3, 57.2],
-    [53.3, 47.2],
-    [53.3, 34.1],
-  ],
+/** La carte d'une affaire. */
+export interface Carte {
+  /** Deux images de 480 par 270 : tout eteint, et tout allume. Chaque zone decoupe sa part de la seconde. */
+  eteinte: string;
+  allumee: string;
+  zones: Record<string, Zone>;
+  /** Du fond vers le dessus : les murs des pieces passent devant ce qui est derriere. */
+  ordre: readonly string[];
+  /** Ou poser le nom d'un lieu : au milieu de son sol. */
+  reperes: Record<string, readonly [number, number]>;
+  /** Ce qui tombe du ciel, et les zones qui n'ont pas de toit. */
+  ciel?: { tombe: "pluie"; dehors: readonly string[] };
+  lueurs: readonly Lueur[];
+}
+
+const CLUB: Carte = {
+  eteinte: "/img/club0.webp",
+  allumee: "/img/club1.webp",
+  zones: {
+    ruelle: [
+      [75.4, 26.4],
+      [85.7, 35.8],
+      [85.7, 55.3],
+      [56.2, 88.7],
+      [45.9, 79.4],
+      [45.9, 59.9],
+    ],
+    salle: [
+      [33.3, 15.7],
+      [64.3, 43.7],
+      [64.3, 57.2],
+      [45.2, 78.8],
+      [14.3, 50.8],
+      [14.3, 37.3],
+    ],
+    loge: [
+      [43.8, 4.2],
+      [56.1, 15.4],
+      [56.1, 28.5],
+      [45.7, 40.4],
+      [33.3, 29.2],
+      [33.3, 16],
+    ],
+    regie: [
+      [56.1, 15.4],
+      [63.7, 22.2],
+      [63.7, 35.4],
+      [53.3, 47.2],
+      [45.7, 40.4],
+      [45.7, 27.2],
+    ],
+    bureau: [
+      [63.7, 22.2],
+      [74.7, 32.2],
+      [74.7, 45.3],
+      [64.3, 57.2],
+      [53.3, 47.2],
+      [53.3, 34.1],
+    ],
+  },
+  ordre: ["ruelle", "salle", "loge", "regie", "bureau"],
+  reperes: {
+    salle: [36, 56],
+    loge: [40, 22],
+    regie: [54.7, 33.5],
+    bureau: [68, 44.5],
+    ruelle: [68, 70],
+  },
+  ciel: { tombe: "pluie", dehors: ["ruelle"] },
+  // Le reverbere de la ruelle.
+  lueurs: [{ ou: [343, 183], rayon: 46, haut: 0.5, couleur: "255, 240, 208", force: 0.2, neon: true }],
 };
 
-/** Du fond vers le dessus : les murs des pieces passent devant la salle. */
-export const ORDRE = ["ruelle", "salle", "loge", "regie", "bureau"] as const;
-
-/** Ou poser le nom d'un lieu : au milieu de son sol. */
-export const REPERES: Record<string, readonly [number, number]> = {
-  salle: [36, 56],
-  loge: [40, 22],
-  regie: [54.7, 33.5],
-  bureau: [68, 44.5],
-  ruelle: [68, 70],
-};
+/** Les cartes, par numero d'affaire. */
+export const CARTES: Readonly<Record<number, Carte>> = { 1: CLUB };
 
 const arrondi = (n: number) => Math.round(n * 100) / 100;
 

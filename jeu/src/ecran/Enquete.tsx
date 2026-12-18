@@ -1,6 +1,6 @@
 "use client";
 /**
- * L'ecran de l'enquete, un endroit a la fois : le bureau de l'inspecteur, le club, ou le tableau. Il assemble la vue que rend le serveur (usePartie), ce que le joueur range
+ * L'ecran de l'enquete, un endroit a la fois : le bureau de l'inspecteur, la carte, ou le tableau. Il assemble la vue que rend le serveur (usePartie), ce que le joueur range
  * (useTableau), et la fenetre ouverte. Il ne sait rien de la solution.
  */
 import dynamic from "next/dynamic";
@@ -41,7 +41,7 @@ import { Promenade } from "./Promenade";
 import { useReglages } from "./reglages";
 import { aDuNouveau, peutPresser, sujets } from "./replique";
 import { jouer, useBruit } from "./son";
-import { TEXTES } from "./textes";
+import { avecMots, TEXTES } from "./textes";
 import { Trouvaille } from "./Trouvaille";
 import { usePartie } from "./usePartie";
 import { useTableau } from "./useTableau";
@@ -75,9 +75,9 @@ export default function Enquete() {
       setDits(memoire.dits());
       void chargerTableau();
     },
-    onNeuve() {
-      tableau.vider();
-      setDits([]);
+    onNeuve(v) {
+      tableau.reprendre(v);
+      setDits(memoire.dits());
       setFace(null);
       setPromenade(null);
       setLecture(null);
@@ -89,10 +89,10 @@ export default function Enquete() {
       setMoment("cabinet");
       setDepuis("table");
       setBureau(null);
-      setOuvert("lettre");
+      setOuvert(commencee(v) ? null : "lettre");
     },
   });
-  const t = TEXTES[langue];
+  const t = useMemo(() => avecMots(TEXTES[langue], vue?.mots), [langue, vue?.mots]);
   const tableau = useTableau(vue, t);
   const [lecture, setLecture] = useState<string | null>(null);
   const [dits, setDits] = useState<string[]>([]);
@@ -163,7 +163,7 @@ export default function Enquete() {
   const titre = (id: string) => cartes.get(id)?.titre ?? id;
   const { noeuds, tirage, attente } = tableau;
   const contexte = useMemo<ContexteTableau>(() => ({ cartes, noms, tirage, t, ouvrir: setLecture }), [cartes, noms, tirage, t]);
-  const images = useMemo(() => ({ langue, sauvegarde: sauvegarde ?? "" }), [langue, sauvegarde]);
+  const images = useMemo(() => ({ langue, numero: vue?.numero ?? 1, sauvegarde: sauvegarde ?? "" }), [langue, vue?.numero, sauvegarde]);
 
   const visages = useMemo(() => (vue ? visagesFin(vue, noeuds) : []), [vue, noeuds]);
   /** Tend un fil sur le tableau. Le bandeau dit ce qui l'en empeche. */
@@ -265,7 +265,7 @@ export default function Enquete() {
   const ailleurs = moment !== "cabinet";
   return (
     <Images value={images}>
-      <Musique morceau="affaire-1" place={place} />
+      <Musique morceau={`affaire-${vue.numero}`} place={place} />
       <Contexte value={contexte}>
         <div className={styles.ecran} data-moment={moment}>
           {!ailleurs && (

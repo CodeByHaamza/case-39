@@ -167,6 +167,7 @@ export const it: Textes = {
       },
     },
   },
+  empreinte: { faux: "Quell'impronta non è sua." },
   inspecteur: "Ispettore",
   partir: "Vai via",
   presser: "Insisti",

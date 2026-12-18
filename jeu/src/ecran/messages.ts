@@ -23,6 +23,8 @@ export function messageRetour(r: Retour, v: VuePartie, t: Textes): string {
       const lieux = r.lieux.map((id) => t.lieuOuvert(v.lieux.find((l) => l.id === id)?.nom ?? id));
       return [t.tient(r.liens.length), nouveau(r.nouvelles, v, t), ...lieux, v.fini ? t.fini : ""].filter(Boolean).join(" ");
     }
+    case "empreinte":
+      return r.juste ? nouveau(r.nouvelles, v, t) : `${t.empreinte.faux} ${r.gratuit ? t.gratuit : t.penalite}`;
     case "conseil":
       if (r.quoi === "deja") return dejaProuve(r.fil, v, t);
       return r.quoi === "accord" ? t.accord : t.memeLien;

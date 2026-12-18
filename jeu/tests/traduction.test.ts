@@ -45,7 +45,7 @@ describe.each(AUTRES)("la traduction en %s", (langue) => {
   });
 
   it("donne les memes cartes en reponse aux aides du cafe", () => {
-    const codes = (l: Langue) => chargerAffaire(l).liens.map((x) => x.indices.map((i) => i.match(/\(([DITX]\d+)\)/g) ?? []));
+    const codes = (l: Langue) => chargerAffaire(l).liens.map((x) => x.indices.map((i) => i.match(/\(([DEITX]\d+)\)/g) ?? []));
     expect(codes(langue)).toEqual(codes("en"));
   });
 });

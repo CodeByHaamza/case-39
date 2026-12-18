@@ -167,6 +167,7 @@ export const es: Textes = {
       },
     },
   },
+  empreinte: { faux: "Esa huella no es suya." },
   inspecteur: "Inspector",
   partir: "Irse",
   presser: "Insistir",

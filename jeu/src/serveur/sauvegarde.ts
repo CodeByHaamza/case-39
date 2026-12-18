@@ -3,7 +3,7 @@
  *
  *   v1.<payload en base64url>.<HMAC-SHA256 en base64url>
  *
- * Le payload : { affaire: 1, empreinte, actions }. L'empreinte dit de quelle version de l'affaire
+ * Le payload : { affaire: son numero, empreinte, actions }. L'empreinte dit de quelle version de l'affaire
  * vient la partie. Pendant une rotation, CASE39_SECRET_ANCIEN relit les parties en cours.
  *
  * Le joueur peut la lire (il n'y a que ses propres actions), pas la modifier :
@@ -15,7 +15,6 @@ import type { Action } from "../moteur/partie";
 
 export const TAILLE_MAX = 200_000;
 const VERSION = "v1";
-const NUMERO_AFFAIRE = 1;
 const SECRET_DEV = "case39-secret-de-developpement-jamais-en-production";
 
 export class SauvegardeInvalide extends Error {
@@ -52,12 +51,13 @@ export function clesDeSignature(env: Record<string, string | undefined> = proces
 
 const signature = (contenu: string, cle: string) => createHmac("sha256", cle).update(contenu).digest("base64url");
 
-export function signer(actions: Action[], cle: string, empreinte?: string): string {
-  const payload = Buffer.from(JSON.stringify({ affaire: NUMERO_AFFAIRE, empreinte, actions })).toString("base64url");
+export function signer(actions: Action[], cle: string, empreinte?: string, numero = 1): string {
+  const payload = Buffer.from(JSON.stringify({ affaire: numero, empreinte, actions })).toString("base64url");
   return `${VERSION}.${payload}.${signature(`${VERSION}.${payload}`, cle)}`;
 }
 
 export interface Lue {
+  numero: number;
   actions: Action[];
   /** Absente des sauvegardes d'avant l'empreinte. */
   empreinte?: string;
@@ -79,9 +79,9 @@ export function lire(sauvegarde: unknown, cles: string | readonly string[]): Lue
   if (!liste.some((cle) => signeePar(`${version}.${payload}`, recue, cle))) throw new SauvegardeInvalide();
   try {
     const contenu = JSON.parse(Buffer.from(payload, "base64url").toString("utf8"));
-    if (contenu?.affaire === NUMERO_AFFAIRE && Array.isArray(contenu.actions)) {
-      const empreinte = typeof contenu.empreinte === "string" ? contenu.empreinte : undefined;
-      return empreinte ? { actions: contenu.actions as Action[], empreinte } : { actions: contenu.actions as Action[] };
+    if (Number.isInteger(contenu?.affaire) && Array.isArray(contenu.actions)) {
+      const lue = { numero: contenu.affaire as number, actions: contenu.actions as Action[] };
+      return typeof contenu.empreinte === "string" ? { ...lue, empreinte: contenu.empreinte } : lue;
     }
   } catch {
     // Signee mais illisible : traitee comme invalide, juste en dessous.

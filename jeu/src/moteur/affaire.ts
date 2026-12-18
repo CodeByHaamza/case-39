@@ -15,6 +15,8 @@ export interface Personnage {
   metier: string;
   victime?: boolean;
   ligne: string;
+  /** Ou il se tient, pour la carte. La premiere affaire ne le dit pas : ses decors sont dans le navigateur. */
+  lieu?: string;
   connu: string[];
   signe: string;
   /** Pour le meneur : la voix, ce qu'il veut, ce qu'il cache. Jamais envoye tel quel au joueur. */
@@ -80,6 +82,17 @@ export interface Confrontation {
   donne: string[];
 }
 
+/** Une trace de doigts sur un objet. Le joueur la releve, puis cherche a qui elle est. */
+export interface Empreinte {
+  id: string;
+  /** L'indice ou le document ou elle se trouve. */
+  sur: string;
+  /** A qui elle est. Jamais envoye avant qu'on l'ait trouve. */
+  qui: string;
+  nom: string;
+  texte: string;
+}
+
 export interface PieceDocument {
   id: string;
   nom: string;
@@ -103,9 +116,19 @@ export interface Lien {
 export const POSTES = ["arme", "ruse", "mobile"] as const;
 export type Poste = (typeof POSTES)[number];
 
-/** Ce que le joueur vise quand l'accuse degaine. « tard » : il n'a pas tire a temps. */
-export const CIBLES = ["tete", "main", "jambe", "tard"] as const;
-export type Cible = (typeof CIBLES)[number];
+/**
+ * Comment le dernier face-a-face peut finir. La liste est la meme dans atelier/verifier.py.
+ * - un duel : ce que le joueur vise ; « tard », il n'a pas tire a temps ;
+ * - une poursuite : il rattrape l'autre, ou il le perd ;
+ * - un combat : il assomme l'autre, ou il prend un coup de couteau.
+ */
+export const ISSUES = {
+  duel: ["tete", "main", "jambe", "tard"],
+  poursuite: ["rattrape", "perdu"],
+  combat: ["assomme", "blesse"],
+} as const;
+export type Finale = keyof typeof ISSUES;
+export type Cible = (typeof ISSUES)[Finale][number];
 
 /** Les decors que l'ecran sait filmer a la fin. La meme liste est dans atelier/verifier.py. */
 export type DecorFin = "ruelle" | "couloir" | "cellule" | "cimetiere" | "scene";
@@ -119,6 +142,10 @@ export interface Affaire {
   numero: number;
   date: string;
   club: string;
+  /** Les mots de l'ecran que cette affaire change : on n'y va pas dans un club, par exemple. */
+  mots?: Record<string, unknown>;
+  /** Le film entre l'affaire d'avant et celle-ci : une phrase selon la fin qu'on a eue, puis les autres. */
+  prologue?: { selon: Record<string, string>; suite: string[] };
   briefing: { entete: string; texte: string[]; signature: string };
   personnages: Personnage[];
   lieux: Lieu[];
@@ -126,6 +153,7 @@ export interface Affaire {
   temoignages: Temoignage[];
   confrontations: Confrontation[];
   documents: PieceDocument[];
+  empreintes?: Empreinte[];
   liens: Lien[];
   /** Des cartes qui se confirment : une bonne piste, mais pas un mensonge. Le jeu le dit, et ne compte pas de refus. */
   accords?: [string, string][];
@@ -144,8 +172,8 @@ export interface Affaire {
       coupable: Record<Poste, { juste: RepliqueFin; faux: RepliqueFin }> & { accueil: RepliqueFin; aveu: RepliqueFin; doute: RepliqueFin };
       dementis: Record<string, RepliqueFin>;
     };
-    /** Le bon accuse degaine : sa derniere phrase, son geste, et ce qui suit chaque tir. */
-    duel: { annonce: RepliqueFin; geste: string; apres: Record<Cible, string> };
+    /** Le bon accuse ne se laisse pas faire : sa derniere phrase, son geste, et ce qui suit chaque issue. Sans genre, c'est un duel. */
+    duel: { genre?: Finale; annonce: RepliqueFin; geste: string; apres: Partial<Record<Cible, string>> };
     /** Les plans de la derniere scene et l'epilogue : un par issue du duel, un par innocent accuse. */
     fins: Record<string, { plans: [decor: DecorFin, qui: string | null, texte: string][]; epilogue: string[] }>;
   };
@@ -173,7 +201,7 @@ export function suspects(a: Affaire): string[] {
   return a.personnages.filter((p) => !p.victime).map((p) => p.id);
 }
 
-/** Toutes les cartes de l'affaire : indices, declarations, confrontations, documents. */
+/** Toutes les cartes de l'affaire : indices, declarations, confrontations, documents, empreintes. */
 export function toutesLesPieces(a: Affaire): Set<string> {
-  return new Set([...a.indices, ...a.temoignages, ...a.confrontations, ...a.documents].map((x) => x.id));
+  return new Set([...a.indices, ...a.temoignages, ...a.confrontations, ...a.documents, ...(a.empreintes ?? [])].map((x) => x.id));
 }

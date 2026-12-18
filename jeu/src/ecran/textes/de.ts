@@ -168,6 +168,7 @@ export const de: Textes = {
       },
     },
   },
+  empreinte: { faux: "Der Abdruck gehört jemand anderem." },
   inspecteur: "Inspektor",
   partir: "Gehen",
   presser: "Nachhaken",

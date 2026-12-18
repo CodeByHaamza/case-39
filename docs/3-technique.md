@@ -36,6 +36,7 @@ v1.<les actions, en base64url>.<signature HMAC-SHA256>
 ```
 
 - Le joueur peut la lire : il n'y a que ses propres gestes. Il ne peut pas la modifier sans le secret du serveur.
+- Elle porte **le numéro** de son affaire. Le navigateur range chaque enquête à part (`memoire.ts`) : ouvrir la suivante n'efface pas la précédente. Pour ouvrir l'affaire 2, il envoie la sauvegarde de la première, et le serveur vérifie qu'elle est close. Le film du début se souvient de la fin qu'on a eue (`prologue`, dans l'affaire).
 - Elle porte **l'empreinte** de l'affaire (lieux, cartes, liens). Si l'affaire change, le serveur le voit, le dit au joueur et ouvre une partie neuve. Corriger une faute de texte ne casse aucune partie.
 - Ce que le joueur **écrit** (ses phrases, son carnet, la grille de la nuit) reste dans son navigateur et ne part jamais au serveur.
 
@@ -44,7 +45,7 @@ v1.<les actions, en base64url>.<signature HMAC-SHA256>
 1. **Le navigateur ne reçoit jamais ce qui n'est pas trouvé.** Ni carte, ni lien, ni ce que cache un suspect, ni la scène de la fin avant l'accusation. Les fins et le coup de feu suivent la même règle : leurs textes n'arrivent qu'une fois l'accusation, puis le tir, joués. Sinon, F12 donne la solution. Un test cherche ces textes dans la vue de toutes les parties possibles. Un lieu fermé suit la même règle : ni son image ni ses mots ne sont dans le code du navigateur.
 2. **Un trio refusé ne dit pas quel fil est faux.** À partir du deuxième refus de suite, il dit combien tiennent.
 3. **Une erreur de méthode ne coûte rien.** Trois cas s'expliquent au lieu d'être jugés : un fil qui répète un lien déjà prouvé, deux fils qui prouvent la même chose, et deux cartes d'accord entre elles. Le jeu ne montre du doigt que le premier, qui n'est plus un secret.
-4. **Une affaire est un fichier**, séparé du moteur.
+4. **Une affaire est un fichier**, séparé du moteur. La première est à la racine de `affaire/`, les autres dans un dossier à leur numéro (`affaire/2/fr.json`). Elle peut changer quelques mots de l'écran (`mots`) : on ne va pas toujours dans un club. Sa carte est dans `jeu/src/ecran/zones.ts`, sa musique et ses images portent son numéro. Après la première, tous ses décors viennent du serveur.
 5. **On n'accuse qu'une fois, et on ne tire qu'une fois.** Après, le serveur refuse toute autre action. Le duel n'existe que si l'accusation est juste : un innocent ne dégaine pas.
 6. **Rien n'annonce le duel.** Avant qu'il dégaine, l'écran ne parle ni d'arme ni de tir. Un test le vérifie.
 

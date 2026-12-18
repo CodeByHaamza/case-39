@@ -1,6 +1,7 @@
 /**
- * Les decors des lieux fermes au depart. Ils restent ici : dans le code du navigateur, F12 dirait ce qu'il y a
- * derriere la porte. Leurs images sont dans jeu/documents/, et leurs mots dans l'affaire (`lieux[].decor`).
+ * Les decors que le navigateur n'a pas : le lieu ferme de la premiere affaire, et tous ceux des suivantes. Ils restent ici :
+ * dans le code du navigateur, F12 dirait ce qu'il y a derriere la porte. Leurs images sont dans jeu/documents/, et leurs
+ * mots dans l'affaire (`lieux[].decor`).
  */
 import "server-only";
 import { readFileSync } from "node:fs";
@@ -47,12 +48,12 @@ export const DECORS_FERMES: Readonly<Record<string, Decor>> = {
 };
 
 /** L'image dans la reponse elle-meme : elle n'a pas d'adresse a deviner. */
-const enLigne = (image: string) =>
-  `data:image/webp;base64,${readFileSync(path.join(/* turbopackIgnore: true */ dossierDocuments(), image)).toString("base64")}`;
+const enLigne = (image: string, numero: number) =>
+  `data:image/webp;base64,${readFileSync(path.join(/* turbopackIgnore: true */ dossierDocuments(numero), image)).toString("base64")}`;
 
-/** Le decor d'un lieu ferme, pret a partir. A n'appeler qu'une fois la porte ouverte. */
-export function decorServi(id: string): Decor | null {
+/** Le decor d'un lieu, pret a partir. A n'appeler qu'une fois la porte ouverte. */
+export function decorServi(id: string, numero = 1): Decor | null {
   if (!Object.hasOwn(DECORS_FERMES, id)) return null;
   const d = DECORS_FERMES[id];
-  return { ...d, image: enLigne(d.image), ...(d.devant && { devant: { ...d.devant, image: enLigne(d.devant.image) } }) };
+  return { ...d, image: enLigne(d.image, numero), ...(d.devant && { devant: { ...d.devant, image: enLigne(d.devant.image, numero) } }) };
 }

@@ -168,6 +168,7 @@ export const en = {
       },
     } satisfies Record<LieuOuvert, Mots>,
   },
+  empreinte: { faux: "That print isn't theirs." },
   inspecteur: "Inspector",
   partir: "Leave",
   presser: "Press the point",

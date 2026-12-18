@@ -5,11 +5,12 @@
 import "server-only";
 import { readFileSync } from "node:fs";
 import path from "node:path";
+import type { Affaire } from "../moteur/affaire";
 import { estLangue, type Langue } from "../moteur/langues";
-import { ActionRefusee, jouer, rejouer, type Partie, type Retour } from "../moteur/partie";
+import { ActionRefusee, finie, jouer, nouvellePartie, rejouer, type Action, type Partie, type Retour } from "../moteur/partie";
 import { vue } from "../moteur/vue";
 import { lieuxOuverts } from "../moteur/regles";
-import { affaire, dossierDocuments, empreinteCourante } from "./affaires";
+import { affaire, dossierDocuments, empreinteCourante, existe } from "./affaires";
 import { decorServi } from "./decors";
 import { lire, SauvegardeInvalide, signer } from "./sauvegarde";
 
@@ -28,12 +29,16 @@ const courante = (cles: Cles) => (typeof cles === "string" ? cles : cles[0]);
 /** Une sauvegarde d'une autre version de l'affaire : on le dit, on ne la rejoue pas. */
 class AffaireChangee extends Error {}
 
-/** La partie d'une sauvegarde (une nouvelle s'il n'y en a pas). Leve SauvegardeInvalide ou AffaireChangee. */
-function partieDe(langue: Langue, sauvegarde: unknown, cles: Cles): Partie {
-  const lue = sauvegarde === undefined || sauvegarde === null ? { actions: [] } : lire(sauvegarde, cles);
-  if ("empreinte" in lue && lue.empreinte !== empreinteCourante()) throw new AffaireChangee();
+/** On demande une affaire qui n'est pas encore ouverte. */
+class AffaireFermee extends Error {}
+
+/** La partie d'une sauvegarde. Leve SauvegardeInvalide ou AffaireChangee. */
+function partieDe(langue: Langue, sauvegarde: unknown, cles: Cles): { numero: number; p: Partie } {
+  const { numero, empreinte, actions } = lire(sauvegarde, cles);
+  if (!existe(numero)) throw new SauvegardeInvalide();
+  if (empreinte !== undefined && empreinte !== empreinteCourante(numero)) throw new AffaireChangee();
   try {
-    return rejouer(affaire(langue), lue.actions);
+    return { numero, p: rejouer(affaire(langue, numero), actions) };
   } catch (e) {
     // Signee par nous, mais elle ne tient plus : l'affaire a change depuis.
     if (e instanceof ActionRefusee) throw new SauvegardeInvalide();
@@ -41,26 +46,55 @@ function partieDe(langue: Langue, sauvegarde: unknown, cles: Cles): Partie {
   }
 }
 
-/** Ce que toutes les requetes ont en commun : la langue, et la partie. Ou la raison du refus. */
-function ouvrir(corps: unknown, cles: Cles, neuve: boolean) {
+/** Comment une affaire a fini : le bon accuse, par l'issue du face-a-face ; un innocent, par son nom. Faux si elle n'est pas close. */
+function issueDe(a: Affaire, actions: Action[]): string | false {
+  const accusation = actions.find((x) => x.type === "accuser");
+  if (!accusation) return false;
+  return accusation.qui === a.verite.coupable ? (actions.find((x) => x.type === "degainer")?.cible ?? false) : accusation.qui;
+}
+
+/**
+ * Une partie neuve. La premiere affaire est a tout le monde. Pour une autre, il faut une sauvegarde : celle de l'affaire
+ * d'avant, close, ou n'importe laquelle de celle-ci, pour la recommencer. Le film du debut se souvient de la fin d'avant.
+ */
+function neuve(langue: Langue, numero: number, avant: unknown, cles: Cles): { numero: number; p: Partie; prologue?: string[] } {
+  const a = affaire(langue, numero);
+  const p = nouvellePartie(a);
+  if (numero === 1) return { numero, p };
+  if (!avant) throw new AffaireFermee();
+  const passee = lire(avant, cles);
+  if (passee.numero === numero) return { numero, p };
+  // On ne la rejoue pas : elle est signee, et elle compte encore si l'affaire a change depuis.
+  const issue = passee.numero === numero - 1 && issueDe(affaire(langue, numero - 1), passee.actions);
+  if (!issue) throw new AffaireFermee();
+  return { numero, p, ...(a.prologue && { prologue: [a.prologue.selon[issue], ...a.prologue.suite].filter(Boolean) }) };
+}
+
+/** Ce que toutes les requetes ont en commun : la langue, l'affaire, et la partie. Ou la raison du refus. */
+function ouvrir(corps: unknown, cles: Cles, peutCommencer: boolean) {
   if (!estObjet(corps)) return { refus: erreur(400, "requete_invalide") };
-  const { langue, sauvegarde } = corps;
+  const { langue, sauvegarde, affaire: voulue } = corps;
   if (!estLangue(langue)) return { refus: erreur(400, "langue_inconnue") };
-  if (!neuve && (sauvegarde === undefined || sauvegarde === null)) return { refus: erreur(400, "sauvegarde_invalide") };
+  if (voulue !== undefined && !existe(voulue)) return { refus: erreur(400, "affaire_inconnue") };
+  const commence = sauvegarde === undefined || sauvegarde === null;
+  if (commence && !peutCommencer) return { refus: erreur(400, "sauvegarde_invalide") };
   try {
-    return { corps, langue, a: affaire(langue), p: partieDe(langue, sauvegarde, cles) };
+    const o: ReturnType<typeof neuve> = commence ? neuve(langue, voulue ?? 1, corps.avant, cles) : partieDe(langue, sauvegarde, cles);
+    if (voulue !== undefined && voulue !== o.numero) throw new SauvegardeInvalide();
+    return { corps, langue, a: affaire(langue, o.numero), ...o };
   } catch (e) {
     if (e instanceof SauvegardeInvalide) return { refus: erreur(400, "sauvegarde_invalide") };
     if (e instanceof AffaireChangee) return { refus: erreur(409, "affaire_changee") };
+    if (e instanceof AffaireFermee) return { refus: erreur(403, "affaire_fermee") };
     throw e;
   }
 }
 
-/** POST /api/partie : { langue, sauvegarde?, action? } -> { vue, sauvegarde, retour } */
+/** POST /api/partie : { langue, affaire?, sauvegarde?, avant?, action? } -> { vue, sauvegarde, retour, prologue? } */
 export function traiterPartie(recu: unknown, cles: Cles): Reponse {
   const o = ouvrir(recu, cles, true);
   if (o.refus) return o.refus;
-  const { corps, a } = o;
+  const { corps, a, numero, prologue } = o;
   let { p } = o;
   let retour: Retour | null = null;
   if (corps.action !== undefined) {
@@ -71,24 +105,46 @@ export function traiterPartie(recu: unknown, cles: Cles): Reponse {
       throw e;
     }
   }
-  return { statut: 200, corps: { vue: vue(a, p), sauvegarde: signer(p.actions, courante(cles), empreinteCourante()), retour } };
+  return {
+    statut: 200,
+    corps: {
+      vue: { ...vue(a, p), ...(finie(a, p) && existe(numero + 1) && { suite: numero + 1 }) },
+      sauvegarde: signer(p.actions, courante(cles), empreinteCourante(numero), numero),
+      retour,
+      ...(prologue && { prologue }),
+    },
+  };
 }
 
-/** POST /api/document : { langue, sauvegarde, id } -> l'image d'un document ou d'un indice, si le joueur le tient. */
+/**
+ * Le fichier d'une image que le joueur a le droit de voir, sans son extension. Null sinon.
+ * Une carte qu'il tient ; la trace sur un objet qu'il tient (« trace-I3 ») ; la fiche de quelqu'un, pour comparer (« fiche-sam »).
+ */
+function imagePermise(a: Affaire, p: Partie, id: unknown): string | null {
+  if (typeof id !== "string") return null;
+  const cartes = [...a.documents, ...a.indices, ...(a.empreintes ?? [])].map((x) => x.id);
+  const permises = [
+    ...cartes.filter((x) => p.cartes.includes(x)),
+    ...(a.empreintes ?? []).filter((e) => p.cartes.includes(e.sur)).map((e) => `trace-${e.sur}`),
+    ...(a.empreintes ? a.personnages.map((x) => `fiche-${x.id}`) : []),
+  ];
+  return permises.includes(id) ? id : null;
+}
+
+/** POST /api/document : { langue, sauvegarde, id } -> l'image d'un document, d'un indice ou d'une empreinte, si le joueur y a droit. */
 export function traiterDocument(recu: unknown, cles: Cles): Reponse & { image?: Buffer } {
   const o = ouvrir(recu, cles, false);
   if (o.refus) return o.refus;
-  const { corps, a, p } = o;
-  const { id } = corps;
-  // L'id doit etre un document ou un indice que le joueur tient : rien d'autre ne touche au disque.
-  if (typeof id !== "string" || ![...a.documents, ...a.indices].some((x) => x.id === id) || !p.cartes.includes(id))
-    return erreur(404, "document_absent");
+  const { corps, a, p, numero } = o;
+  // L'id est pris dans la liste de ce qu'il a trouve : rien d'autre ne touche au disque.
+  const id = imagePermise(a, p, corps.id);
+  if (!id) return erreur(404, "document_absent");
   for (const langue of [o.langue, "en"]) {
     try {
       return {
         statut: 200,
         corps: {},
-        image: readFileSync(path.join(/* turbopackIgnore: true */ dossierDocuments(), langue, `${id}.jpg`)),
+        image: readFileSync(path.join(/* turbopackIgnore: true */ dossierDocuments(numero), langue, `${id}.jpg`)),
       };
     } catch {
       // Pas d'image dans cette langue : on essaie l'anglais.
@@ -97,14 +153,14 @@ export function traiterDocument(recu: unknown, cles: Cles): Reponse & { image?: 
   return erreur(404, "document_absent");
 }
 
-/** POST /api/lieu : { langue, sauvegarde, lieu } -> { decor, mots } d'un lieu ferme au depart, une fois sa porte ouverte. */
+/** POST /api/lieu : { langue, sauvegarde, lieu } -> { decor, mots } d'un lieu que le navigateur n'a pas, une fois sa porte ouverte. */
 export function traiterLieu(recu: unknown, cles: Cles): Reponse {
   const o = ouvrir(recu, cles, false);
   if (o.refus) return o.refus;
-  const { corps, a, p } = o;
+  const { corps, a, p, numero } = o;
   const lieu = a.lieux.find((l) => l.id === corps.lieu);
   // Fermee ou inconnue, la reponse est la meme : elle ne dit rien de plus que le plan.
   if (!lieu?.decor || !lieuxOuverts(a, new Set(p.valides)).has(lieu.id)) return erreur(404, "lieu_absent");
-  const decor = decorServi(lieu.id);
+  const decor = decorServi(lieu.id, numero);
   return decor ? { statut: 200, corps: { decor, mots: lieu.decor } } : erreur(404, "lieu_absent");
 }

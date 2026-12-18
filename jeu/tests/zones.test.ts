@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { boite, dans, ORDRE, ZONES } from "../src/ecran/zones";
+import { boite, CARTES, dans } from "../src/ecran/zones";
 import { chargerAffaire, LANGUES } from "./outils";
+
+const { zones: ZONES, ordre: ORDRE } = CARTES[1];
 
 describe("la carte du club", () => {
   it.each(LANGUES)("a une zone pour chaque lieu de l'affaire, et pour eux seuls (%s)", (langue) => {

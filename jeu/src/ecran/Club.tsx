@@ -1,5 +1,5 @@
 "use client";
-/** Le club, vu de haut et sous la pluie. On entre dans une piece en la cliquant ; les suspects attendent en bas, en rang. */
+/** La carte de l'affaire, vue de haut : le club sous la pluie, pour la premiere. On entre dans une piece en la cliquant ; les suspects attendent en bas, en rang. */
 import { useState } from "react";
 import type { VueLieu, VuePartie } from "../moteur/vue";
 import { Averse } from "./Averse";
@@ -8,7 +8,7 @@ import { ouEst } from "./decors";
 import { aDuNouveau } from "./replique";
 import type { Textes } from "./textes";
 import { Vignette } from "./Vignette";
-import { boite, ORDRE, REPERES, ZONES } from "./zones";
+import { boite, CARTES } from "./zones";
 
 interface Props {
   vue: VuePartie;
@@ -22,14 +22,18 @@ interface Props {
   onInterroger: (qui: string) => void;
 }
 
+/** Ou il se tient. Le navigateur a les decors de la premiere affaire ; pour les autres, c'est le serveur qui le dit. */
+const chez = (p: VuePartie["personnages"][number]) => p.lieu ?? ouEst(p.id);
+
 export function Club({ vue, dits, t, occupe, actif, onFouiller, onInterroger }: Props) {
+  const carte = CARTES[vue.numero];
   /** Ce qu'on vise : une piece ou quelqu'un. L'un eclaire l'autre. */
   const [vise, setVise] = useState<string | null>(null);
   const parId = new Map(vue.lieux.map((l) => [l.id, l]));
   const suspects = vue.personnages.filter((p) => !p.victime);
   const victime = vue.personnages.find((p) => p.victime);
   const suspect = suspects.find((s) => s.id === vise);
-  const lieu = parId.get((suspect ? ouEst(suspect.id) : vise) ?? "");
+  const lieu = parId.get((suspect ? chez(suspect) : vise) ?? "");
   const etat = (l: VueLieu) => (l.etat === "ferme" ? t.ferme : l.etat === "fouille" ? t.fait : t.aFouiller);
   const compte = (l: VueLieu) => `${l.objets.filter(Boolean).length} / ${l.objets.length}`;
   const viser = (id: string) => ({ onPointerEnter: () => setVise(id), onFocus: () => setVise(id) });
@@ -40,35 +44,37 @@ export function Club({ vue, dits, t, occupe, actif, onFouiller, onInterroger }: 
         <div className={styles.plan}>
           {/* Du pixel art de 480 par 270, agrandi sans lissage. */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/img/club0.webp" alt="" draggable={false} />
-          {ORDRE.map((id) => parId.get(id)).map(
-            (l) =>
-              l && (
-                <button
-                  key={l.id}
-                  className={styles.zone}
-                  style={boite(ZONES[l.id]).style}
-                  data-etat={l.etat}
-                  data-vise={lieu?.id === l.id}
-                  aria-label={l.etat === "ouvert" ? t.fouiller(l.nom) : `${t.fouiller(l.nom)} (${etat(l)})`}
-                  aria-disabled={l.etat === "ferme"}
-                  disabled={occupe}
-                  {...viser(l.id)}
-                  onClick={() => {
-                    setVise(l.id);
-                    if (l.etat !== "ferme") onFouiller(l.id);
-                  }}
-                />
-              ),
-          )}
-          <Averse actif={actif} />
+          <img src={carte.eteinte} alt="" draggable={false} />
+          {carte.ordre
+            .map((id) => parId.get(id))
+            .map(
+              (l) =>
+                l && (
+                  <button
+                    key={l.id}
+                    className={styles.zone}
+                    style={{ ...boite(carte.zones[l.id]).style, backgroundImage: `url(${carte.allumee})` }}
+                    data-etat={l.etat}
+                    data-vise={lieu?.id === l.id}
+                    aria-label={l.etat === "ouvert" ? t.fouiller(l.nom) : `${t.fouiller(l.nom)} (${etat(l)})`}
+                    aria-disabled={l.etat === "ferme"}
+                    disabled={occupe}
+                    {...viser(l.id)}
+                    onClick={() => {
+                      setVise(l.id);
+                      if (l.etat !== "ferme") onFouiller(l.id);
+                    }}
+                  />
+                ),
+            )}
+          <Averse carte={carte} actif={actif} />
           {vue.lieux.map((l) => (
             <span
               key={l.id}
               className={styles.etiquette}
               data-etat={l.etat}
               data-vise={lieu?.id === l.id}
-              style={{ left: `${REPERES[l.id][0]}%`, top: `${REPERES[l.id][1]}%` }}
+              style={{ left: `${carte.reperes[l.id][0]}%`, top: `${carte.reperes[l.id][1]}%` }}
               aria-hidden="true"
             >
               {l.nom}
@@ -113,7 +119,7 @@ export function Club({ vue, dits, t, occupe, actif, onFouiller, onInterroger }: 
           {suspects.map((s) => {
             const neuf = aDuNouveau(vue, s.id, dits);
             return (
-              <li key={s.id} data-vise={vise === s.id || (!suspect && lieu !== undefined && ouEst(s.id) === lieu.id)}>
+              <li key={s.id} data-vise={vise === s.id || (!suspect && lieu !== undefined && chez(s) === lieu.id)}>
                 <button
                   className={styles.photo}
                   aria-label={`${t.interroger(s.nom)}${neuf ? ` (${t.nouveau})` : ""}`}

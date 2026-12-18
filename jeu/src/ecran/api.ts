@@ -5,7 +5,8 @@ import type { MotsCube } from "./Cube";
 import type { LieuServi } from "./decors";
 import type { Langue } from "../moteur/langues";
 
-export type Reponse = { ok: true; vue: VuePartie; sauvegarde: string; retour: Retour | null } | { ok: false; erreur: string };
+export type Reponse =
+  { ok: true; vue: VuePartie; sauvegarde: string; retour: Retour | null; prologue?: string[] } | { ok: false; erreur: string };
 
 /** Au-dela, le serveur est tenu pour injoignable : l'ecran ne reste pas bloque. */
 const DELAI = 15_000;
@@ -18,10 +19,17 @@ const poster = (url: string, corps: unknown, delai = DELAI) =>
     signal: AbortSignal.timeout(delai),
   });
 
+/** La partie qu'on demande : sa sauvegarde, ou une neuve. Pour une autre affaire que la premiere, `avant` prouve qu'on y a droit. */
+export interface Demande {
+  affaire?: number;
+  sauvegarde: string | null;
+  avant?: string | null;
+}
+
 /** Joue une action (ou rien, pour juste lire la partie). */
-export async function appeler(langue: Langue, sauvegarde: string | null, action?: Action, delai = DELAI): Promise<Reponse> {
+export async function appeler(langue: Langue, demande: Demande, action?: Action, delai = DELAI): Promise<Reponse> {
   try {
-    const r = await poster("/api/partie", { langue, sauvegarde, action }, delai);
+    const r = await poster("/api/partie", { langue, ...demande, action }, delai);
     const corps = await r.json();
     return r.ok ? { ok: true, ...corps } : { ok: false, erreur: corps.erreur ?? "serveur" };
   } catch {

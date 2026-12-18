@@ -8,7 +8,7 @@ import { Frappe } from "./Boite";
 import { Camera, surDecor } from "./Camera";
 import cinema from "./cinema.module.css";
 import styles from "./fin.module.css";
-import { ALLUMAGE, LARGE, LIGNE, PIED, RANG } from "./plans";
+import { ALLUMAGE, LARGE, LIGNES, PIED, RANG } from "./plans";
 import { useReglages } from "./reglages";
 import { jouer } from "./son";
 import type { Textes } from "./textes";
@@ -26,6 +26,7 @@ interface Props {
 export function Rang({ vue, t, occupe, choix, onChoisir, onAccuser }: Props) {
   const { calme, ms } = useReglages();
   const [tue, setTue] = useState<string | null>(null);
+  const ligne = LIGNES[vue.numero];
   const suspects = vue.personnages.filter((p) => !p.victime);
   const nomme = suspects.find((s) => s.id === choix.qui);
 
@@ -39,12 +40,12 @@ export function Rang({ vue, t, occupe, choix, onChoisir, onAccuser }: Props) {
   return (
     <section className={styles.rang} aria-label={t.quiATue(vue.personnages.find((p) => p.victime)!.nom)}>
       <div className={styles.plateau}>
-        <Camera prise={RANG(nomme?.id ?? null)} vers={nomme ? { x: LIGNE[nomme.id], y: 124, zoom: 1.22 } : LARGE} duree={0.8}>
+        <Camera prise={RANG(vue.numero, nomme?.id ?? null)} vers={nomme ? { x: ligne[nomme.id], y: 124, zoom: 1.22 } : LARGE} duree={0.8}>
           {suspects.map((s) => (
             <button
               key={s.id}
               className={`${cinema.pose} ${styles.suspect}`}
-              style={surDecor([LIGNE[s.id] - 21, PIED - 88, 42, 92])}
+              style={surDecor([ligne[s.id] - 21, PIED - 88, 42, 92])}
               aria-pressed={choix.qui === s.id}
               aria-label={t.rang.regarder(s.nom)}
               onClick={() => onChoisir(s.id)}

@@ -17,6 +17,8 @@ export function empreinte(a: Affaire): string {
     documents: a.documents.map((d) => d.id),
     liens: a.liens.map((l) => [l.n, l.a, l.b, l.raison, l.donne, l.indices.length, l.aussi ?? []]),
     accords: a.accords ?? [],
+    // Absentes quand l'affaire n'en a pas : les parties commencees avant elles gardent leur empreinte.
+    ...(a.empreintes && { empreintes: a.empreintes.map((e) => [e.id, e.sur, e.qui]) }),
   };
   return createHash("sha256").update(JSON.stringify(structure)).digest("hex").slice(0, 16);
 }

@@ -167,6 +167,7 @@ export const fr: Textes = {
       },
     },
   },
+  empreinte: { faux: "Cette empreinte n'est pas la sienne." },
   inspecteur: "Inspecteur",
   partir: "Partir",
   presser: "Insister",

@@ -7,7 +7,7 @@ export const dynamic = "force-dynamic";
 export function POST(requete: Request): Promise<Response> {
   return avecCorps(requete, (corps, cles) => {
     const r = traiterDocument(corps, cles);
-    if (!r.image) return enJson(r);
-    return new Response(new Uint8Array(r.image), { headers: { "Content-Type": "image/jpeg", ...SANS_CACHE } });
+    if (!r.image || !r.type) return enJson(r);
+    return new Response(new Uint8Array(r.image), { headers: { "Content-Type": r.type, ...SANS_CACHE } });
   });
 }

@@ -12,7 +12,7 @@ const suspects = (numero: number) =>
     .personnages.filter((p) => !p.victime)
     .map((p) => p.id);
 const SUSPECTS = suspects(1);
-const DECORS: DecorFin[] = ["ruelle", "couloir", "cellule", "cimetiere", "scene", "rue", "pont"];
+const DECORS: DecorFin[] = ["ruelle", "couloir", "cellule", "cimetiere", "scene", "rue", "pont", "table"];
 const image = (src: string) => existsSync(path.join(__dirname, "../public", src));
 
 describe("les plans de la fin", () => {

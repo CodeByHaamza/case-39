@@ -19,6 +19,12 @@ export const YEUX: Record<string, [x: number, y: number]> = {
   jo: [0.493, 0.434],
   finch: [0.472, 0.408],
   diner: [0.479, 0.434],
+  erik: [0.477, 0.41],
+  rose: [0.486, 0.44],
+  ingrid: [0.473, 0.437],
+  gunnar: [0.464, 0.395],
+  nils: [0.483, 0.433],
+  cuisine: [0.475, 0.438],
 };
 
 /** Ou s'alignent les yeux d'un portrait en grand. Plus haut que ca, on descend le portrait ; plus bas, on n'y touche pas : son buste decollerait du bas. */

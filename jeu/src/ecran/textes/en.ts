@@ -93,6 +93,7 @@ export const en = {
   promenade: {
     aide: "Pick a spot to walk to, or something to look at.",
     regarder: (quoi: string) => `Look at ${quoi}`,
+    ouvrir: (porte: string) => `Open ${porte}`,
     parler: (qui: string) => `Talk to ${qui}`,
     loupe: "Magnifier",
     loupeAide: "Shows what you haven't found yet (hold L)",
@@ -231,6 +232,19 @@ export const en = {
     droit: "Straight on",
     chocs: (n: number) => `Crashes: ${n} out of 3`,
   },
+  combat: {
+    attends: "Wait for it.",
+    deDroite: "It's coming from the right!",
+    deGauche: "It's coming from the left!",
+    tropTot: "Too soon.",
+    frappe: "Now! Hit!",
+    aide: "Arrow keys to dodge, space bar to hit.",
+    gauche: "Dodge left",
+    droite: "Dodge right",
+    frapper: "Hit",
+    recus: (n: number) => `Hits taken: ${n} out of 3`,
+    donnes: (n: number) => `Hits landed: ${n} out of 3`,
+  },
   epilogue: "Epilogue",
   laFin: "The end",
   leRapport: "The report",
@@ -287,7 +301,7 @@ export const en = {
     ferme: "Sealed. The one before comes first.",
     suite: "Next case",
   },
-  appel: { titre: "The next file", decrocher: "Pick up the phone" },
+  appel: { titre: "The next file", decrocher: "Pick up the phone", ouvrir: "Open the door" },
   tiroir: {
     titre: "The bottom drawer",
     recit:

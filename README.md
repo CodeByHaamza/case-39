@@ -2,7 +2,7 @@
 
 Un jeu d'enquête en film noir. New York n'est pas loin, on est en 1934, il pleut, et cent vingt personnes ont entendu jouer un mort.
 
-**Où on en est, le 18 décembre 2026 :** deux affaires sur trois se jouent en entier à l'écran, de la lettre du capitaine au rapport final, en six langues (anglais, français, espagnol, allemand, italien, portugais du Brésil), sur ordinateur et sur téléphone. Finir la première ouvre la suivante. Seuls les tests automatiques les ont finies pour l'instant : il manque de vrais joueurs. Le jeu n'est pas en ligne.
+**Où on en est, le 18 décembre 2026 :** les trois affaires se jouent en entier à l'écran, de la lettre du capitaine au rapport final, en six langues (anglais, français, espagnol, allemand, italien, portugais du Brésil), sur ordinateur et sur téléphone. Finir une affaire ouvre la suivante. Seuls les tests automatiques les ont finies pour l'instant : il manque de vrais joueurs. Le jeu n'est pas en ligne.
 
 **Le style est choisi, et les six personnages sont validés.** [style/index.html](style/index.html) est une maquette qui se joue : le bureau en écran d'accueil et de pause, la ruelle, un dialogue, la carte du club, les réglages. Les cartes et les fiches à imprimer ont les mêmes visages que la maquette.
 
@@ -13,6 +13,7 @@ Un jeu d'enquête en film noir. New York n'est pas loin, on est en 1934, il pleu
 | ![Le bureau de l'inspecteur](jeu/e2e/images/bureau.png) | ![Le tableau en liège et ses fils rouges](jeu/e2e/images/tableau.png) |
 | ![Le club vu de haut, sous la pluie](jeu/e2e/images/club.png) | ![Deux documents comparés côte à côte](jeu/e2e/images/comparaison.png) |
 | ![Une pièce trouvée, sa photo et son papier](jeu/e2e/images/trouvaille.png) | ![Face à un suspect](jeu/e2e/images/dialogue.png) |
+| ![L'affaire 2, un dépôt de taxis sous la neige](jeu/e2e/images/taxis.png) | ![L'affaire 3, un appartement où l'on passe d'une pièce à l'autre](jeu/e2e/images/appartement.png) |
 
 Ces captures sont celles que la CI compare à chaque changement : elles sont toujours à jour.
 
@@ -92,7 +93,7 @@ make              # la liste des commandes
 ## Les documents
 
 1. [Le concept](docs/1-concept.md) : ce que c'est, à quoi ça ressemble, comment on y joue.
-2. [L'affaire 1](docs/2-affaire-1.md) et [l'affaire 2](docs/8-affaire-2.md) : toute l'enquête, avec la solution.
+2. [L'affaire 1](docs/2-affaire-1.md), [l'affaire 2](docs/8-affaire-2.md) et [l'affaire 3](docs/9-affaire-3.md) : toute l'enquête, avec la solution.
 3. [La technique](docs/3-technique.md) : comment le jeu est fait, ce qu'il ne faut pas rater, et le graphe Neo4j.
 4. [La feuille de route](docs/4-feuille-de-route.md) : quoi faire, dans quel ordre, et quand.
 5. [Les idées](docs/5-idees.md) : ce qui est pris, ce qui attend ta décision, ce qui est écarté.

@@ -98,6 +98,11 @@ const VOIX: Record<string, number> = {
   jo: 1.28,
   finch: 1.08,
   diner: 1.34,
+  rose: 1.46,
+  ingrid: 1.18,
+  gunnar: 0.62,
+  nils: 0.98,
+  cuisine: 1.25,
 };
 export const hauteurVoix = (qui: string) => VOIX[qui] ?? 1;
 

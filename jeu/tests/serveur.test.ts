@@ -200,6 +200,47 @@ describe("POST /api/document", () => {
     expect(traiterDocument({ langue: "en", sauvegarde: depart(), id }, CLE)).toEqual({ statut: 404, corps: { erreur: "document_absent" } });
   });
 
+  describe("les planches du corps a corps, qui diraient a elles seules de qui il s'agit", () => {
+    const trois = chargerAffaire("en", 3);
+    const { pieces, coupable } = trois.verite;
+    const close = valider(trois, [
+      [1, 2, 3],
+      [4, 5, 6],
+      [7, 8, 9],
+    ]);
+    const accuser = (qui: string): Action => ({
+      type: "accuser",
+      qui,
+      arme: pieces.arme[0],
+      ruse: pieces.ruse[0],
+      mobile: pieces.mobile[0],
+    });
+    const demander = (actions: Action[], id: string, numero = 3) =>
+      traiterDocument({ langue: "fr", sauvegarde: signer(actions, CLE, undefined, numero), id }, CLE);
+    const IDS = ["combat-lui", "combat-moi", "combat-assis"];
+
+    it.each(IDS)("%s attend la bonne accusation", (id) => {
+      const absent = { statut: 404, corps: { erreur: "document_absent" } };
+      expect(demander(close.actions, id)).toEqual(absent);
+      const innocent = trois.personnages.find((x) => !x.victime && x.id !== coupable)!.id;
+      expect(demander([...close.actions, accuser(innocent)], id)).toEqual(absent);
+      const r = demander([...close.actions, accuser(coupable)], id);
+      expect(r).toMatchObject({ statut: 200, type: "image/png" });
+      expect([...r.image!.subarray(1, 4)].map((x) => String.fromCharCode(x)).join("")).toBe("PNG");
+    });
+
+    it("n'existent pas dans une affaire ou l'on ne se bat pas", () => {
+      const fini = valider(a, [
+        [1, 2, 3],
+        [4, 7, 8],
+        [5, 6, 9],
+      ]);
+      const { pieces: p1, coupable: qui } = a.verite;
+      const actions: Action[] = [...fini.actions, { type: "accuser", qui, arme: p1.arme[0], ruse: p1.ruse[0], mobile: p1.mobile[0] }];
+      for (const id of IDS) expect(demander(actions, id, 1).statut).toBe(404);
+    });
+  });
+
   it("veut une sauvegarde valide", () => {
     expect(traiterDocument({ langue: "en", id: "D1" }, CLE)).toEqual({ statut: 400, corps: { erreur: "sauvegarde_invalide" } });
   });

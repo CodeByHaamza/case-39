@@ -93,6 +93,7 @@ export const de: Textes = {
   promenade: {
     aide: "Wähl, wohin du gehst oder was du dir ansiehst.",
     regarder: (quoi: string) => `Ansehen: ${quoi}`,
+    ouvrir: (porte: string) => `Öffnen: ${porte}`,
     parler: (qui: string) => `Mit ${qui} reden`,
     loupe: "Lupe",
     loupeAide: "Zeigt, was du noch nicht gefunden hast (L gedrückt halten)",
@@ -233,6 +234,19 @@ export const de: Textes = {
     droit: "Geradeaus",
     chocs: (n: number) => `Zusammenstöße: ${n} von 3`,
   },
+  combat: {
+    attends: "Warte auf den Moment.",
+    deDroite: "Es kommt von rechts!",
+    deGauche: "Es kommt von links!",
+    tropTot: "Zu früh.",
+    frappe: "Schlag zu!",
+    aide: "Pfeiltasten zum Ausweichen, Leertaste zum Schlagen.",
+    gauche: "Nach links ausweichen",
+    droite: "Nach rechts ausweichen",
+    frapper: "Schlagen",
+    recus: (n: number) => `Eingesteckt: ${n} von 3`,
+    donnes: (n: number) => `Ausgeteilt: ${n} von 3`,
+  },
   epilogue: "Epilog",
   laFin: "Das Ende",
   leRapport: "Der Bericht",
@@ -289,7 +303,7 @@ export const de: Textes = {
     ferme: "Versiegelt. Erst muss die davor zu sein.",
     suite: "Nächster Fall",
   },
-  appel: { titre: "Die nächste Akte", decrocher: "Abheben" },
+  appel: { titre: "Die nächste Akte", decrocher: "Abheben", ouvrir: "Die Tür öffnen" },
   tiroir: {
     titre: "Die unterste Schublade",
     recit:

@@ -122,6 +122,15 @@ def vibraphone(n, d, v, h):
     return x * (1 + 0.28 * np.sin(TAU * 4.6 * t)) * np.minimum(1, t / 0.003) * np.where(t < d, 1, np.exp(-(t - d) / 0.4)) * v * 0.3
 
 
+def pendule(n, d, v, h):
+    """Le timbre d'une grande pendule : un ressort d'acier qu'un marteau frappe, et qui sonne longtemps."""
+    t = temps(5)
+    f = hz(n)
+    x = sum(a * np.sin(TAU * f * k * t + h.uniform(0, TAU)) * np.exp(-t / l) for k, a, l in ((1, 1, 1.9), (2.01, 0.55, 1.3), (2.99, 0.4, 0.9), (4.17, 0.3, 0.6), (5.43, 0.2, 0.35), (6.8, 0.1, 0.2)))
+    marteau = filtre(h.normal(0, 1, len(t)) * np.exp(-t / 0.006), 300, 2600) * 0.5
+    return (x + marteau) * np.minimum(1, t / 0.002) * v * 0.3
+
+
 def cymbale(v, h, long=0.9):
     t = temps(long * 2)
     x = sum(np.sin(TAU * f * t + h.uniform(0, TAU)) * np.exp(-t / (long * h.uniform(0.3, 0.8))) for f in h.uniform(2900, 8800, 22)) / 9
@@ -215,6 +224,11 @@ def jouer(p):
             for q, v in p["cymbale"]:
                 larges.pose(cymbale(v * h.uniform(0.75, 1.1), h), quand(m * par + q) + flou(0.004), 0.55, 0.4)
 
+    # Le balancier : tic, tac, un par temps. Dans une valse, il change de cote a chaque mesure.
+    if "tic" in p:
+        for i in range(mesures * par):
+            nets.pose(tape(1, h, 0.007, *((1500, 4200) if i % 2 else (2100, 5600))), i * t1 + flou(0.002), p["tic"], -0.5)
+
     # Ceux qui chantent.
     for quoi, force, cote, phrases in p["voix"]:
         for debut, notes in phrases:
@@ -227,7 +241,7 @@ def jouer(p):
                 t0 = quand(suite[0][0])
                 larges.pose(souffle(quoi, [(quand(b) - t0, quand(b + d) - quand(b), n, 0.62 + h.uniform(-0.05, 0.08) + min(0.16, 0.05 * d), *x) for b, d, n, *x in suite], h), t0 + 0.022 + flou(0.006), force, cote)
             else:
-                f = {"piano": piano, "vibraphone": vibraphone}[quoi]
+                f = {"piano": piano, "vibraphone": vibraphone, "pendule": pendule}[quoi]
                 for b, d, n, *_ in suite:
                     larges.pose(f(n, d * t1 * 0.95, 0.5 + h.uniform(-0.07, 0.09), h), quand(b) + flou(0.009), force, cote)
 
@@ -278,6 +292,14 @@ def filature(m, n, suivante, h):
         return basse_marche([(3, 7), (4, 7), (4, 7), (4, 9), (3, 6), (4, 7), (3, 7), (4, 7)])(m - 20, n, suivante, h)
     tierce, pique = (4, 7) if n in (33, 34) else (3, 6)
     return [(0, 1, n, 0.82), (1.5, 0.5, n, 0.6), (2, 1, n + tierce, 0.72), (3, 0.5, n + pique, 0.66), (3.5, 0.5, n + pique - 1 if m % 2 == 0 else suivante + 1, 0.6)]
+
+
+def valse(m, n, suivante, h):
+    """Le premier temps, et parfois le troisieme, qui mene a la mesure d'apres."""
+    if m % 4 == 3:
+        return [(0, 1.9, n, 0.8), (2, 0.9, suivante + (1 if h.random() < 0.5 else -1), 0.58)]
+    quinte = n + 7 if n + 7 <= 46 else n - 5
+    return [(0, 1.9, n, 0.8), (2, 0.9, quinte, 0.52)] if m % 2 else [(0, 2.8, n, 0.8)]
 
 
 THEME = [(69, 0.5), (74, 0.5), (77, 1.5), (76, 0.5), (74, 0.5), (71, 0.5), (69, 2)]
@@ -366,6 +388,47 @@ PARTITIONS = {
         ],
     ),
 }
+
+# Le Dernier Dimanche : la grille de la valse, huit mesures a la fois, et l'air que la clarinette y chante.
+QUESTION = [("Gm9", 31), ("Gm9", 29), ("Eb", 39), ("D7", 38), ("Gm9", 31), ("C9", 36), ("Am", 33), ("D7", 38)]
+RETOUR = [("Gm9", 31), ("Gm9", 29), ("Eb", 39), ("D7", 38), ("Cm9", 36), (("Am", "D7"), 33), ("Gm6", 31), ("D7", 38)]
+AIR = [(0, [(70, 2), (69, 0.5), (67, 0.5), (69, 1.5), (65, 0.5), (62, 0.9)]), (6, [(63, 0.5), (67, 0.5), (70, 1), (74, 1), (72, 1), (69, 0.5), (66, 1.3)]),
+       (12, [(67, 1), (69, 0.5), (70, 1.5), (76, 1.5), (74, 0.5), (70, 0.9)]), (18, [(72, 1.5), (70, 0.5), (69, 1), (66, 2.6, -1)])]
+SUITE = [(0, [(70, 2), (69, 0.5), (67, 0.5), (69, 1.5), (65, 0.5), (62, 0.9)]), (6, [(63, 0.5), (67, 0.5), (70, 0.5), (74, 1.5), (78, 1), (75, 0.5), (72, 1.3)]),
+         (12, [(74, 1.5), (72, 0.5), (67, 1), (69, 0.5), (72, 0.5), (66, 1), (69, 1), (67, 4.4, -1)])]
+depuis = lambda debut, phrases, saut=0: [(debut + q, [(n and n + saut, *r) for n, *r in notes]) for q, notes in phrases]
+PARTITIONS[3] = dict(
+    graine=41, tempo=86, par=3, basse=valse, swing=0.6, echo=0.6, salle=2.2, balais=0.9, tic=0.5,
+    accords={
+        "Gm9": (53, 58, 62, 69), "Eb": (55, 58, 62, 65), "D7": (54, 60, 63, 69), "C9": (52, 58, 62, 67), "Am": (55, 60, 63, 69), "Cm9": (58, 62, 63, 67),
+        "Gm6": (52, 58, 62, 67), "F13": (57, 62, 63, 67), "Bb": (57, 60, 62, 65), "G7": (53, 59, 63, 68), "Ab13": (54, 60, 65, 70), "Gmj": (54, 58, 62, 69),
+    },
+    # Quatre mesures de balancier, l'air, l'air encore, un milieu qui voudrait partir, et l'air qui revient.
+    grille=[("Gm9", 31)] * 4 + QUESTION + RETOUR + QUESTION + RETOUR[:-1] + [("G7", 31)]
+    + [("Cm9", 36), ("F13", 29), ("Bb", 34), ("Eb", 39), ("Am", 33), ("D7", 38), ("Gm9", 31), ("G7", 31)]
+    + [("Cm9", 36), ("F13", 29), ("Bb", 34), ("Eb", 39), ("Ab13", 32), ("Ab13", 32), ("D7", 38), ("D7", 38)]
+    + QUESTION + RETOUR[:-2] + [("Gm6", 31), ("Gmj", 31), ("Gm6", 31), ("Gmj", 31)],
+    sans_piano=(0, 1), main=[[(1, 0.8), (2, 0.8)], [(1, 1.7)], [(0.5, 2.2)], [(1, 0.4), (2.5, 0.5)], [(1, 0.8), (2, 0.8)]],
+    frappe=[(1, 0.34), (2, 0.46)], cymbale=[(0, 0.6), (1, 0.45), (2, 0.7), (2.5, 0.35)], balais_des=4, cymbale_des=20,
+    voix=[
+        ("clarinette", 0.5, -0.1,
+         depuis(12, AIR) + depuis(36, SUITE)
+         + depuis(60, AIR, -12)
+         + [(132, [(75, 1.5), (74, 0.5), (72, 1), (74, 1.5), (72, 0.5), (69, 0.9)]), (138, [(74, 1), (77, 1), (81, 1), (79, 2.8)]),
+            (144, [(77, 0.5), (78, 0.5), (82, 2), (80, 1), (78, 0.5), (77, 0.5), (72, 0.9)]), (150, [(75, 1), (72, 0.5), (69, 0.5), (66, 1), (62, 2.6)])]
+         + depuis(156, AIR) + [(180, SUITE[0][1]), (186, SUITE[1][1]), (192, [(74, 1.5), (72, 0.5), (67, 1), (69, 0.5), (72, 0.5), (66, 1), (69, 1), (67, 7, -1)])]),
+        ("piano", 0.62, 0.3, [
+            (84, [(82, 1), (81, 0.5), (79, 0.5), (74, 1), (77, 1.5), (74, 0.5), (69, 1)]), (90, [(70, 0.5), (74, 0.5), (79, 1), (77, 1), (75, 0.5), (72, 0.5), (69, 2)]),
+            (97, [(75, 0.5), (79, 0.5), (82, 1), (81, 0.5), (78, 0.5), (75, 1), (74, 2)]), (105.5, [(71, 0.5), (74, 0.5), (77, 0.5), (80, 1)]),
+            (108, [(79, 1.5), (75, 0.5), (74, 1), (72, 1), (69, 1), (74, 1)]), (114, [(77, 0.5), (74, 0.5), (72, 0.5), (69, 0.5), (70, 1), (74, 2), (79, 1)]),
+            (120, [(75, 1), (72, 0.5), (69, 0.5), (67, 1), (66, 1), (69, 0.5), (72, 0.5), (75, 1)]), (126, [(74, 1.5), (70, 0.5), (69, 1), (68, 1), (71, 1), (74, 1)]),
+        ]),
+        ("vibraphone", 0.3, 0.55, [(29.5, [(78, 0.5), (81, 2)]), (57, [(69, 0.5), (72, 0.5), (78, 2)]), (64, [(77, 0.5), (74, 1.5)]), (70, [(75, 0.5), (78, 0.5), (81, 1)]),
+                                   (76.5, [(74, 0.5), (79, 1.5)]), (81, [(78, 1), (84, 2)]), (173.5, [(78, 0.5), (81, 2)]), (203, [(78, 1), (81, 1), (86, 2)])]),
+        # Elle sonne pendant que le piano cherche. Qui a le temps peut compter.
+        ("pendule", 0.34, -0.6, [(84 + 2 * i, [(50, 1)]) for i in range(11)]),
+    ],
+)
 
 if __name__ == "__main__":
     args = sys.argv[1:]

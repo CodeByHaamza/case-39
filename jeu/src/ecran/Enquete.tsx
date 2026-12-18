@@ -109,7 +109,7 @@ export default function Enquete() {
   const [dits, setDits] = useState<string[]>([]);
   const [face, setFace] = useState<string | null>(null);
   // Le lieu ou l'on marche, avec son decor et ses mots.
-  const [promenade, setPromenade] = useState<(LieuServi & { id: string }) | null>(null);
+  const [promenade, setPromenade] = useState<(LieuServi & { id: string; depuis?: string }) | null>(null);
   // Ce qu'on vient de trouver, montre piece par piece.
   const [trouvees, setTrouvees] = useState<string[]>([]);
   /** Les portes qui viennent de s'ouvrir : on le dit une fois le reste montre. */
@@ -214,6 +214,20 @@ export default function Enquete() {
     if ("erreur" in r) return setMessage(messageErreur(r.erreur, t));
     setMessage("");
     setPromenade({ id, ...r });
+  }
+
+  /** Passer dans la piece d'a cote, sans revenir a la carte. Rend faux si la ligne est coupee. */
+  async function passer(id: string, depuis: string) {
+    const n = ++voulu.current;
+    const r = await lieuServi(langue, sauvegarde!, id);
+    if (n !== voulu.current) return true;
+    if ("erreur" in r) {
+      setMessage(messageErreur(r.erreur, t));
+      return false;
+    }
+    setMessage("");
+    setPromenade({ id, depuis, ...r });
+    return true;
   }
 
   async function ramasser(lieu: string, rang: number) {
@@ -407,6 +421,8 @@ export default function Enquete() {
             lieu={ici}
             decor={promenade.decor}
             mots={promenade.mots}
+            depuis={promenade.depuis}
+            fermes={vue.lieux.filter((l) => l.etat === "ferme").map((l) => l.id)}
             noms={noms}
             // Jamais interroge, ou quelque chose a ajouter. Plus rien a entendre quand l'affaire est close.
             neufs={vue.personnages.filter((p) => !vue.fin && !p.victime && (!p.interroge || aDuNouveau(vue, p.id, dits))).map((p) => p.id)}
@@ -415,7 +431,11 @@ export default function Enquete() {
             onRamasser={(rang) => ramasser(ici.id, rang)}
             onParler={parler}
             onRelire={setLecture}
-            onFermer={() => setPromenade(null)}
+            onPasser={(suivante) => passer(suivante, ici.id)}
+            onFermer={() => {
+              voulu.current++;
+              setPromenade(null);
+            }}
           />
         )}
 

@@ -1,12 +1,12 @@
 <!doctype html><meta charset=utf-8><body style="margin:0;background:#000"><canvas id=c></canvas>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js"}}</script>
 <script type=module>
-// Les lieux interieurs, en 3D : lieux.html#salle, #loge, #bureau, #regie, #cabinet (chez l'inspecteur), et ceux de la fin. Puis l'affaire 2 : #garage, #standard, #diner, #compta, #box, #rue, #pont. Rendus et passes en pixels par lieux.py.
+// Les lieux interieurs, en 3D : lieux.html#salle, #loge, #bureau, #regie, #cabinet (chez l'inspecteur), et ceux de la fin. Puis l'affaire 2 : #garage, #standard, #diner, #compta, #box, #rue, #pont. Puis l'affaire 3 : #salon, #cuisine, #chambre, #soupente, #anders, #table. Rendus et passes en pixels par lieux.py.
 // Une seule regle de perspective : la camera est droite, a 1,89 m ; la ligne de fuite est a y=92, et un homme de 1,75 m
 // fait 100 pixels quand ses pieds sont a y=200. Ce sont `fuite` et `plein` de jeu/src/ecran/decors.ts.
 import * as T from "three";
 const lieu=location.hash.slice(1), FUITE=92, PLEIN=200, PX=100/1.75, OEIL=(PLEIN-FUITE)/PX, K=5;
-const L={salle:704,garage:704}[lieu]??384, GAUCHE={salle:64,garage:64}[lieu]??0, H=216, F={salle:330,loge:270,bureau:285,regie:260,cabinet:285,scene:300,couloir:230,cellule:235,cimetiere:300,garage:330,standard:260,diner:275,compta:275,box:265,rue:300,pont:300}[lieu]; // F : plus c'est grand, moins ca fuit
+const L={salle:704,garage:704,salon:480}[lieu]??384, GAUCHE={salle:64,garage:64}[lieu]??0, H=216, F={salle:330,loge:270,bureau:285,regie:260,cabinet:285,scene:300,couloir:230,cellule:235,cimetiere:300,garage:330,standard:260,diner:275,compta:275,box:265,rue:300,pont:300,salon:285,cuisine:275,chambre:280,soupente:250,anders:265,table:300}[lieu]; // F : plus c'est grand, moins ca fuit
 const Z0=F/PX;                                   // a cette distance, il fait sa vraie taille
 const d=e=>Z0/e;                                 // la distance ou il fait e fois sa taille
 c.width=L*K;c.height=H*K;
@@ -86,6 +86,38 @@ const taxi=(x,z,ry,{num='',ouvert=false,blanc=false,feux=0,haut=0,c=tole}={})=>g
   boite(.5,.17,.22,feux?V(0xfff2cf,.9):M(0xd9d2c4),.2,1.81,0);for(const q of [-1,1]){const m=panneau(.46,.13,ecrit('TAXI',184,52,feux?'#fff2cf':'#d9d2c4','#17140f','900 44px "Arial Black"'),.2,1.83,q*.12);if(q>0)m.rotation.y=Math.PI}
   if(blanc){const n=boite(1.9,.07,1.28,neige,.5,1.79,0);n.scale.x=.96;const cp=boite(1.2,.06,1.1,neige,-1.4,1.05,0);cp.rotation.z=.055;for(const w of [-1.42,1.36])for(const q of [-1,1]){const g=pose(new T.Mesh(new T.TorusGeometry(.56,.05,8,18,1.5),neige),w,.36,q*.72);g.rotation.z=.82;g.scale.z=2.4}}
 });
+
+// --- L'affaire 3 : un appartement. Du papier a fleurs, des portes, une table mise. ---
+const fleurs=(a,b,c2)=>peint(1024,512,(g,l,h)=>{g.fillStyle=a;g.fillRect(0,0,l,h);for(let i=0;i<16;i++){const x=i*64;g.fillStyle=c2;g.fillRect(x,0,3,h);for(let j=0;j<8;j++){const y=j*64+(i%2?32:0);g.fillStyle=b;for(let k=0;k<5;k++){g.beginPath();g.arc(x+34+Math.cos(k*1.257)*9,y+26+Math.sin(k*1.257)*9,7,0,7);g.fill()}g.fillStyle=c2;g.beginPath();g.arc(x+34,y+26,5,0,7);g.fill();g.fillRect(x+33,y+36,2,18)}}});
+const nuitNeige=()=>peint(256,256,(g,w,h)=>{const a=g.createLinearGradient(0,0,0,h);a.addColorStop(0,'#1a1c26');a.addColorStop(1,'#6f7686');g.fillStyle=a;g.fillRect(0,0,w,h);for(let i=0;i<6;i++){const y=110+r()*70;g.fillStyle='#14141a';g.fillRect(i*46,y,40,h);g.fillStyle='#e8edf5';g.fillRect(i*46,y,40,6);g.fillStyle='#e9dcae';for(let k=0;k<5;k++)if(r()<.5)g.fillRect(i*46+6+(k%2)*16,y+16+(k/2|0)*22,8,10)}});
+/** Ce qu'on voit de la fenetre : la cour, les briques d'en face, et le palier de fer, tout pres. */
+const cour=()=>peint(456,624,(g,w,h)=>{g.fillStyle='#23242c';g.fillRect(0,0,w,h);for(let j=0;j<26;j++)for(let i=-1;i<10;i++){const v=44+r()*16|0;g.fillStyle=`rgb(${v},${v},${v+6})`;g.fillRect(i*52+(j%2?26:0)+2,j*24+2,48,20)}for(const [x,y,a] of [[60,60,1],[300,60,0],[60,250,0],[300,250,1]]){g.fillStyle='#14141a';g.fillRect(x-8,y-8,106,136);g.fillStyle=a?'#efd9a0':'#2c2f3a';g.fillRect(x,y,90,120);g.fillStyle='#14141a';g.fillRect(x+42,y,6,120);g.fillRect(x,y+56,90,6);g.fillStyle='#e8edf5';g.fillRect(x-10,y+126,110,9)}
+  g.strokeStyle='#08080b';g.lineWidth=13;g.beginPath();g.moveTo(0,430);g.lineTo(w,430);g.stroke();g.lineWidth=7;for(let i=0;i<14;i++){g.beginPath();g.moveTo(16+i*34,430);g.lineTo(16+i*34,560);g.stroke()}g.fillStyle='#08080b';g.fillRect(0,556,w,70);g.fillStyle='#e8edf5';g.fillRect(0,546,w,13);g.fillRect(0,420,w,7);g.lineWidth=11;g.beginPath();g.moveTo(396,0);g.lineTo(300,430);g.moveTo(452,0);g.lineTo(366,430);g.stroke();g.lineWidth=8;for(let i=0;i<9;i++){const t=i/9;g.beginPath();g.moveTo(396-96*t,430*t);g.lineTo(452-86*t,430*t);g.stroke()}});
+/** Une porte a panneaux, dans son cadre. `poussiere` : personne ne l'ouvre. */
+const porteNue=(x,z,m,l=.94,h=2.1,poussiere=false)=>{const s=M(new T.Color(m.color).multiplyScalar(.74)),dev=(o,a)=>{o.position.z=-z+a;return o};dev(boite(l+.2,h+.12,.08,fonce,x,0,z),0);dev(boite(l,h,.06,m,x,0,z),.05);for(const a of [-1,1])for(const [y,k] of [[.14,.7],[.98,.9]])dev(boite(l*.36,k*h/2.1,.02,s,x+a*l*.22,y,z),.085);dev(boule(.045,poussiere?M(0x8f8a80):laiton,x+l*.38,1.0,z),.13);dev(boite(.07,.16,.02,laiton,x+l*.38,.9,z),.09)};
+const porte=(x,fond,m,poussiere)=>porteNue(x,fond-.04,m,.98,2.12,poussiere);
+/** Une porte ouverte : le cadre, et ce qu'on voit de la piece d'apres. Devant les boiseries. */
+const embrasure=(x,fond,l,h,t,force=.3)=>{const f=panneau(l,h,t,x,0,fond-.072,{emissive:0xffffff,emissiveMap:t,emissiveIntensity:force});for(const s of [-1,1])boite(.11,h+.06,.16,fonce,x+s*(l/2+.055),0,fond-.09);boite(l+.22,.12,.16,fonce,x,h,fond-.09);return f};
+/** Le palier : une ampoule nue, la rampe, et une veste blanche a son clou. */
+const palier=()=>peint(224,440,(g,w,h)=>{const a=g.createRadialGradient(w*.5,60,10,w*.5,120,330);a.addColorStop(0,'#b3ab9b');a.addColorStop(1,'#4a4642');g.fillStyle=a;g.fillRect(0,0,w,h);g.fillStyle='#2b2826';g.fillRect(0,268,w,7);g.fillStyle='#3a3634';g.fillRect(0,394,w,h);g.strokeStyle='#1c1a19';g.lineWidth=7;for(let i=0;i<3;i++){g.beginPath();g.moveTo(14+i*20,250);g.lineTo(14+i*20,400);g.stroke()}g.lineWidth=11;g.beginPath();g.moveTo(0,232);g.lineTo(62,262);g.lineTo(62,400);g.stroke();
+  const p=(c2,pts)=>{g.fillStyle=c2;g.beginPath();pts.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.closePath();g.fill()};const N='#17140f';
+  p(N,[[128,96],[92,116],[70,226],[96,236],[98,290],[176,290],[178,236],[204,226],[182,116],[146,96]]);p('#f3eee0',[[130,104],[100,122],[80,220],[96,226],[110,160],[106,282],[168,282],[164,160],[178,226],[194,220],[174,122],[144,104]]);p(N,[[108,166],[104,150],[112,150],[113,282],[107,282]]);p(N,[[166,166],[170,150],[162,150],[161,282],[167,282]]);p('#8f887b',[[126,104],[137,150],[148,104]]);g.fillStyle=N;g.fillRect(135,150,4,132);for(const y of [176,206,236]){g.fillRect(122,y,7,7);g.fillRect(146,y,7,7)}g.fillRect(132,84,10,16);
+  g.fillStyle='#f3eee0';g.beginPath();g.ellipse(140,412,52,11,0,0,7);g.fill()});
+/** La cuisine, de loin : les carreaux, le fourneau, une casserole qui fume. */
+const versCuisine=()=>peint(200,420,(g,w,h)=>{g.fillStyle='#6f6a61';g.fillRect(0,0,w,h);for(let j=0;j<9;j++)for(let i=0;i<5;i++){g.fillStyle=(i+j)%2?'#9a9487':'#868075';g.fillRect(i*40+2,150+j*22+2,37,19)}g.fillStyle='#26252a';g.fillRect(58,210,142,150);g.fillRect(150,0,24,214);g.fillStyle='#3a383e';g.fillRect(50,200,150,14);g.fillStyle='#d8142b';g.fillRect(82,262,44,18);g.fillStyle='#e3dccb';g.fillRect(76,166,56,36);g.fillStyle='#17140f';g.fillRect(72,160,64,8);g.fillRect(100,150,8,10);g.fillStyle='#4a4642';g.fillRect(0,360,w,60);for(let i=0;i<5;i++){g.fillStyle=i%2?'#c9c2b2':'#3a3736';g.fillRect(i*40,364,40,24);g.fillStyle=i%2?'#3a3736':'#c9c2b2';g.fillRect(i*40,388,40,32)}});
+/** Le salon, de loin : le papier a fleurs, la pendule. */
+const versSalon=()=>peint(200,420,(g,w,h)=>{g.fillStyle='#837b70';g.fillRect(0,0,w,h);for(let j=0;j<8;j++)for(let i=0;i<5;i++){g.fillStyle='#a39a8c';g.beginPath();g.arc(22+i*40,24+j*36+(i%2?18:0),9,0,7);g.fill();g.fillStyle='#57514a';g.beginPath();g.arc(22+i*40,24+j*36+(i%2?18:0),4,0,7);g.fill()}g.fillStyle='#4a4038';g.fillRect(0,262,w,120);g.fillStyle='#2b2623';g.fillRect(0,258,w,7);g.fillRect(0,376,w,44);g.fillStyle='#3a3029';g.fillRect(96,70,72,314);g.fillRect(88,60,88,12);g.fillRect(86,150,92,10);g.fillStyle='#e9e2d0';g.beginPath();g.arc(132,110,27,0,7);g.fill();g.strokeStyle='#17140f';g.lineWidth=5;g.beginPath();g.moveTo(132,110);g.lineTo(132,91);g.moveTo(132,110);g.lineTo(146,114);g.stroke();g.fillStyle='#14110f';g.fillRect(114,176,36,130);g.fillStyle='#b3a682';g.beginPath();g.arc(132,282,9,0,7);g.fill()});
+/** La pendule d'Anders. h : l'heure, m : les minutes. */
+const comtoise=(x,z,[h,m])=>groupe(x,z,0,()=>{const b1=M(0x8a7459,{roughness:.5}),b2=M(0x66533f,{roughness:.5});boite(.66,.5,.42,b1,0,0,0);boite(.74,.08,.48,b2,0,0,0);boite(.46,1.16,.34,b1,0,.5,0);const v=boite(.28,.96,.02,M(0x0f0e11,{roughness:.15}),0,.6,0);v.position.z=.18;boite(.62,.66,.42,b1,0,1.66,0);boite(.74,.07,.5,b2,0,1.64,0);boite(.74,.08,.5,b2,0,2.3,0);boite(.56,.1,.44,b1,0,2.38,0);boite(.34,.08,.4,b2,0,2.48,0);boule(.05,laiton,0,2.6,0);
+  const c2=pose(new T.Mesh(new T.CircleGeometry(.235,36),V(0xf6f0df,.95)),0,1.99,0);c2.position.z=.222;c2.castShadow=false;const t=pose(new T.Mesh(new T.TorusGeometry(.245,.022,10,36),laiton),0,1.99,0);t.position.z=.222;for(let i=0;i<12;i++){const q=i*Math.PI/6,u=boite(.014,.04,.004,noir,Math.sin(q)*.2,1.97+Math.cos(q)*.2,0);u.position.z=.226;u.rotation.z=-q}
+  for(const [q,e,w] of [[(h%12+m/60)*Math.PI/6,.13,.03],[m*Math.PI/30,.19,.02]]){const u=boite(w,e,.005,noir,Math.sin(q)*e/2,1.99+Math.cos(q)*e/2-e/2,0);u.position.z=.232;u.rotation.z=-q}
+  const p=cyl(.008,.008,.66,laiton,.03,.82,0,6);p.position.z=.2;const l=pose(new T.Mesh(new T.CylinderGeometry(.085,.085,.02,24),laiton),.03,.84,0);l.rotation.x=Math.PI/2;l.position.z=.2});
+/** La table du dimanche : une nappe, cinq couverts, le cochon en pate d'amandes au milieu. */
+const tableMise=(x,z,l,p)=>groupe(x,z,0,()=>{const nappe=M(0xe9e3d4,{roughness:.95});boite(l,.05,p,bois,0,.72,0);boite(l+.04,.02,p+.04,nappe,0,.77,0);for(const s of [-1,1]){const t=boite(l+.05,.24,.015,nappe,0,.54,0);t.position.z=s*(p/2+.02);boite(.015,.24,p+.05,nappe,s*(l/2+.02),.54,0)}for(const a of [-1,1])for(const b of [-1,1]){const j=boite(.08,.72,.08,bois,a*(l/2-.1),0,0);j.position.z=b*(p/2-.1)}
+  const email=M(0xf6f2e6,{roughness:.25}),bleu=M(0x77747c,{roughness:.3});for(const [a,b] of [[-l*.34,-.28],[0,-.28],[l*.34,-.28],[-l*.2,.28],[l*.2,.28]]){const q=cyl(.15,.12,.02,bleu,a,.79,0,24);q.position.z=b;const w=cyl(.12,.1,.02,email,a,.805,0,24);w.position.z=b;const v=cyl(.032,.026,.1,M(0xcfe0e0,{roughness:.1}),a+.2,.79,0,12);v.position.z=b-.08*Math.sign(b);for(const s of [-.19,.19]){const k=boite(.012,.005,.15,chrome,a+s*.94,.795,0);k.position.z=b}}
+  // le riz au lait, le cochon, une bougie qui a fini
+  cyl(.2,.13,.11,email,-.28,.79,0,26);const c2=M(0xe8b8a8,{roughness:.7});cyl(.17,.17,.012,M(0x8f9296,{metalness:.5,roughness:.3}),.22,.79,0,24);const k=pose(new T.Mesh(new T.CapsuleGeometry(.06,.1,8,14),c2),.22,.87,0);k.rotation.z=Math.PI/2;boule(.045,c2,.11,.885,0);boite(.12,.014,.014,rouge,.2,.93,0);cyl(.016,.016,.2,M(0xf1ebdb),0,.79,0,10);cyl(.05,.06,.03,laiton,0,.79,0,16)});
+const tapis=(x,z,l,p)=>{const t=pose(new T.Mesh(new T.PlaneGeometry(l,p),new T.MeshStandardMaterial({map:peint(640,256,(g,w,h)=>{g.fillStyle='#3a3335';g.fillRect(0,0,w,h);g.strokeStyle='#8a7f72';g.lineWidth=9;g.strokeRect(16,16,w-32,h-32);g.lineWidth=3;g.strokeRect(34,34,w-68,h-68);g.fillStyle='#6b6058';for(let i=0;i<9;i++){g.save();g.translate(80+i*60,h/2);g.rotate(Math.PI/4);g.fillRect(-18,-18,36,36);g.restore()}}),roughness:1})),x,.012,z);t.rotation.x=-Math.PI/2;t.castShadow=false;return t};
 
 const SCENES={
 // --- Les decors de la fin (jeu/src/ecran/plans.ts). On n'y marche pas : on les filme. ---
@@ -372,6 +404,150 @@ pont(){
   spot(0,3.4,1.2,0,.2,6.2,44,.6,.9,0xe6eefc);
   S.add(new T.HemisphereLight(0xaab8d2,0x3a3f4a,.75));
 },
+// --- L'affaire 3 : un petit appartement de Brooklyn, au deuxieme. On passe d'une piece a l'autre. ---
+salon(){
+  // Le salon : toutes les portes donnent ici. De gauche a droite : le palier, la pendule, la chambre, la cuisine, la table, la radio, la porte du fond.
+  const fond=d(.62),l=10.6,h=3.0;
+  piece({l,h,fond,mur:repete(fleurs('#5b554f','#6d665e','#3f3a37'),2.1,1),bas:{h:.92,m:M(0x41382f)},sol:repete(planches(1024,512,9,66,24),1.4,1.5)});
+  // le palier : la porte d'entree est ouverte, une ampoule nue, et la veste a son clou
+  const px=-4.42;embrasure(px,fond,1.12,2.2,palier());point(px-.1,1.9,fond-.6,1.6,2.4);
+  // la pendule d'Anders, plus haute que moi
+  comtoise(-3.22,fond-.26,[10,11]);
+  // la chambre, la cuisine, la piece d'Anders
+  porte(-2.06,fond,bois);embrasure(-.72,fond,1.0,2.1,versCuisine(),.16);point(-.72,1.4,fond-.8,1.6,2.6);
+  // deux gamins au bord d'un lac, et le reste de la famille
+  for(const [x,y,w,k,t] of [[.14,1.5,.5,.4,1],[.64,1.64,.3,.4,2],[2.2,1.78,.34,.42,2],[3.3,1.62,.36,.42,3]]){boite(w+.08,k+.08,.04,noir,x,y-.04,fond-.04);panneau(w,k,peint(160,130,(g,a,b)=>{const q=g.createLinearGradient(0,0,0,b);q.addColorStop(0,'#e9e2d0');q.addColorStop(1,'#9a9488');g.fillStyle=q;g.fillRect(0,0,a,b);g.fillStyle='#2b2827';if(t===1){g.fillStyle='#6f6a62';g.fillRect(0,78,a,52);g.fillStyle='#211f1f';g.fillRect(58,40,18,64);g.beginPath();g.arc(67,32,11,0,7);g.fill();g.fillRect(88,58,16,46);g.beginPath();g.arc(96,50,10,0,7);g.fill()}else{g.beginPath();g.arc(a/2,b*.42,24,0,7);g.fill();g.beginPath();g.ellipse(a/2,b*1.02,46,44,0,0,7);g.fill()}}),x,y,fond-.07)}
+  // la table du dimanche : personne n'a debarrasse
+  const tx=1.2,tz=d(.74);
+  couche('table',tz-.5,()=>{
+    for(const x of [-.62,.62])chaise(tx+x,tz+.62,0,M(0x6a5c4f));tableMise(tx,tz,2.1,.96);
+    for(const x of [-.56,.5])chaise(tx+x,tz-.66,Math.PI,M(0x6a5c4f))});
+  fil([[tx,h,tz],[tx,2.3,tz]],noir,.014);{const a=pose(new T.Mesh(new T.ConeGeometry(.5,.3,10,1,true),M(0xd8cdb4,{side:T.DoubleSide,emissive:0x8a7c58})),tx,2.1,tz);a.castShadow=false}ampoule(tx,1.98,tz,.07);spot(tx,2.06,tz,tx,0,tz,26,1.05,.8);point(tx,1.75,tz-.5,3.2,5);
+  // la radio, sur son buffet, et le fauteuil ou il tape du pied
+  const rx=2.72,rz=fond-.34;boite(.86,.72,.5,fonce,rx,0,rz);boite(.94,.05,.56,bois,rx,.72,rz);for(const a of [-1,1]){boite(.36,.52,.02,bois,rx+a*.2,.1,rz-.26);boule(.02,laiton,rx+a*.06,.4,rz-.28)}
+  groupe(rx,rz-.02,0,()=>{const s=new T.Shape();s.moveTo(-.24,0);s.lineTo(-.24,.34);s.quadraticCurveTo(-.22,.6,0,.64);s.quadraticCurveTo(.22,.6,.24,.34);s.lineTo(.24,0);const k=pose(new T.Mesh(new T.ExtrudeGeometry(s,{depth:.26,bevelEnabled:true,bevelSize:.015,bevelThickness:.015}),M(0x6b5a48,{roughness:.45})),0,.77,0);k.position.z=-.06;const g=panneau(.32,.28,rayures('#8a7c58','#6b5f45','#2a251e',7),0,1.02,0);g.position.z=.225;const q=panneau(.2,.07,peint(100,36,(c2,w,b)=>{c2.fillStyle='#fff0c4';c2.fillRect(0,0,w,b);c2.fillStyle='#1c1712';for(let i=0;i<9;i++)c2.fillRect(8+i*10,16,2,12);c2.fillStyle='#d8142b';c2.fillRect(26,4,3,28)}),0,.9,0,{emissive:0xc9b070});q.position.z=.225;for(const a of [-.15,0,.15]){const b=boule(.022,noir,a,.83,0);b.position.z=.235}});
+  point(rx,1.2,rz-.8,.5,1.8,0xffe2a0);
+  couche('fauteuil',d(.8),()=>groupe(3.34,d(.75),.22,()=>{const c2=M(0x9a8a7a,{roughness:1}),c3=M(0x7d6f62,{roughness:1}),e=(q,z)=>{q.position.z=z;return q};boite(.7,.4,.66,c3,0,.06,0);boite(.56,.1,.56,c2,-.06,.46,0);boite(.2,.98,.64,c2,.32,.08,0);const h1=pose(new T.Mesh(new T.CylinderGeometry(.1,.1,.64,16),c2),.32,1.06,0);h1.rotation.x=Math.PI/2;for(const z of [-.3,.3]){e(boite(.6,.56,.12,c3,-.02,.08,0),z);const q=pose(new T.Mesh(new T.CylinderGeometry(.08,.08,.62,16),c2),-.02,.66,0);q.rotation.z=Math.PI/2;q.position.z=z}boite(.24,.02,.42,clair,.32,1.16,0);boite(.02,.22,.42,clair,.2,.94,0);for(const a of [-.28,.28])e(boite(.05,.07,.05,noir,a,0,0),.28)}));
+  // la porte du fond : fermee depuis octobre, une ligne de jour dessous
+  porte(4.74,fond,M(0x5d5044),true);boite(.9,.018,.02,V(0xfff0c8,.7),4.74,.005,fond-.14).castShadow=false;
+  // un tapis use
+  tapis(1.2,d(.84),4.2,1.5);
+  point(-2.6,2.2,d(.86),4.2,5.5);point(4.1,2.0,d(.84),4.4,4.6);point(-4.2,1.6,d(1.1),1.6,4);point(.6,1.9,d(1.15),2.2,4.5);S.add(new T.HemisphereLight(0x9aa0ad,0x1a1a1c,.4));
+},
+cuisine(){
+  // La cuisine : le fourneau qui ne s'eteint jamais, l'evier, et au fond la porte de la petite chambre.
+  const fond=d(.62),l=8.0,h=2.9;
+  const carreaux=peint(1024,640,(g,w,k)=>{g.fillStyle='#8f8a80';g.fillRect(0,0,w,k*.46);for(let j=0;j<7;j++)for(let i=0;i<20;i++){const a=178+r()*22|0;g.fillStyle=`rgb(${a},${a*.98|0},${a*.93|0})`;g.fillRect(i*51.2+2,k*.46+j*49+2,47,45)}for(let i=0;i<260;i++){g.fillStyle='rgba(40,36,32,.06)';g.fillRect(r()*w,r()*k*.46,20+r()*60,4+r()*20)}});
+  piece({l,h,fond,mur:repete(carreaux,1,1),sol:repete(damier(16,14,'#b7b0a2','#3a3736'),1,1),plafond:0x232225,solO:{roughness:.4}});
+  embrasure(-3.36,fond,1.04,2.12,versSalon());point(-3.36,1.7,fond-.5,1.4,2.2,0xffe2b0);
+  // le carnet des loyers, a son clou
+  boule(.03,fer,-2.5,1.78,fond-.04);groupe(-2.5,fond-.06,0,()=>{const p=boite(.24,.34,.04,noir,0,1.4,0);p.rotation.z=-.05;const q=panneau(.19,.28,peint(64,96,(g,w,k)=>{g.fillStyle='#efe6cd';g.fillRect(0,0,w,k);g.fillStyle='#3a352c';for(let i=0;i<9;i++)g.fillRect(8,12+i*9,44,3)}),0,1.43,0,{emissive:0x3a372f});q.position.z=.03;q.rotation.z=-.05;fil([[0,1.78,0],[0,1.72,0]],noir,.008)});
+  // le fourneau : fonte noire, trois casseroles, la porte du four rouge de braise
+  const sx=-1.42,sz=fond-.46,fonte=M(0x27262b,{metalness:.5,roughness:.35}),email=M(0xd3cfc4,{roughness:.25});
+  boite(1.5,.1,.8,fonte,sx,0,sz);boite(1.46,.78,.76,fonte,sx,.08,sz);boite(1.6,.06,.88,M(0x39373d,{metalness:.5,roughness:.3}),sx,.86,sz);boite(1.5,.34,.16,fonte,sx,.92,sz+.34);boite(1.5,.05,.3,fonte,sx,1.36,sz+.26);
+  for(const x of [-.4,.42]){boite(.6,.5,.03,M(0x35333a,{metalness:.5,roughness:.35}),sx+x,.22,sz-.39);boite(.36,.04,.05,chrome,sx+x,.64,sz-.42)}boite(.34,.1,.02,V(0xff3a2a,.9),sx-.4,.3,sz-.41).castShadow=false;
+  cyl(.1,.1,1.6,fonte,sx+.5,1.4,sz+.22,18);
+  cyl(.25,.23,.34,email,sx-.42,.92,sz-.05,26);cyl(.26,.26,.03,noir,sx-.42,1.26,sz-.05,26);boule(.03,noir,sx-.42,1.31,sz-.05);cyl(.17,.16,.2,M(0x8f9296,{metalness:.6,roughness:.3}),sx+.06,.92,sz-.12,22);cyl(.15,.18,.22,email,sx+.46,.92,sz-.04,22);pose(new T.Mesh(new T.TorusGeometry(.14,.014,8,20,Math.PI),noir),sx+.46,1.14,sz-.04);
+  for(const x of [-.5,-.3,-.12])cyl(.05,.06,.14,x<-.4?laiton:noir,sx+x,1.41,sz+.26,12);
+  
+  // l'etagere et la boite a sucre ; dessous, le plan de travail et les sacs
+  const ex=.42;boite(1.5,.05,.26,bois,ex,1.62,fond-.15);for(const x of [-.6,.6])boite(.05,.2,.2,bois,ex+x,1.44,fond-.12);
+  cyl(.15,.15,.26,M(0xd8142b,{roughness:.4,emissive:0x3a0408}),ex-.36,1.67,fond-.16,22);cyl(.155,.155,.04,clair,ex-.36,1.93,fond-.16,22);for(const [x,a,k,m] of [[-.02,.1,.2,clair],[.22,.08,.16,M(0x8f8a80)],[.42,.07,.22,noir],[.6,.06,.14,laiton]])cyl(a,a,k,m,ex+x,1.67,fond-.16,16);
+  boite(1.7,.86,.6,M(0x6a5f54),ex,0,fond-.32);boite(1.78,.05,.68,M(0xcfc8ba,{roughness:.35}),ex,.86,fond-.33);for(const x of [-.42,.42]){boite(.74,.66,.02,M(0x7a6e61),ex+x,.1,fond-.63);boule(.022,laiton,ex+x-.28*Math.sign(x),.5,fond-.65)}
+  for(let i=0;i<7;i++){const b=boite(.4,.026,.3,M([0xa58a66,0x9a7f5c,0xb0946e][i%3]),ex+.36+Math.sin(i*2)*.02,.91+i*.028,fond-.36);b.rotation.y=Math.sin(i*3)*.1}boite(.3,.02,.2,papier,ex-.3,.91,fond-.4).rotation.y=.3;cyl(.06,.05,.1,clair,ex-.62,.91,fond-.3,14);
+  // l'evier, la petite fenetre, cinq assiettes a secher
+  const vx=2.02;boite(1.0,.2,.56,email,vx,.72,fond-.3);boite(.8,.02,.4,M(0x77736c),vx,.915,fond-.3);for(const x of [-.4,.4])boite(.07,.72,.07,email,vx+x,0,fond-.5);fil([[vx,1.3,fond-.04],[vx,1.34,fond-.2],[vx,1.2,fond-.24]],chrome,.024);
+  boite(.96,1.04,.06,clair,vx,1.46,fond-.03);panneau(.8,.88,nuitNeige(),vx,1.54,fond-.07,{emissive:0x2a303c});boite(.04,.88,.03,clair,vx,1.54,fond-.08);boite(.8,.04,.03,clair,vx,1.96,fond-.08);
+  boite(.62,.04,.34,bois,vx+.86,.92,fond-.34);boite(.6,.9,.5,M(0x6a5f54),vx+.86,0,fond-.3);for(let i=0;i<5;i++){const p=pose(new T.Mesh(new T.CylinderGeometry(.15,.15,.014,24),email),vx+.64+i*.11,1.1,fond-.34);p.rotation.z=Math.PI/2-.14}
+  // la petite chambre : une porte basse, dans le mur de droite
+  groupe(l/2-.05,d(.78),-Math.PI/2,()=>porteNue(0,0,M(0x6a5c4f),.94,2.0));
+  // la table, un chou a moitie coupe
+  couche('table',d(1.1)-.3,()=>{const x=1.9,z=d(1.1);boite(1.7,.06,.66,M(0x9c8f7c),x,.74,z);for(const a of [-1,1])for(const b of [-1,1])boite(.07,.74,.07,bois,x+a*.76,0,z+b*.26);boite(.46,.03,.28,M(0xcbbfa6),x-.36,.8,z).rotation.y=.12;boule(.12,M(0xa9ad9a),x-.42,.9,z).scale.y=.8;boite(.26,.006,.03,chrome,x-.1,.835,z-.06).rotation.y=.5;cyl(.2,.14,.12,email,x+.34,.8,z+.04,24);cyl(.07,.06,.1,clair,x+.64,.8,z-.1,14)});
+  suspension(.2,2.36,d(.82),h);spot(.2,2.26,d(.82),.2,0,d(.82),30,1.1,.8);point(.2,1.9,d(.84),3.4,5.5);point(-2.4,2.0,d(.9),2.6,4);point(2.9,2.0,d(.9),2.6,4);S.add(new T.HemisphereLight(0x9aa0ad,0x1a1a1c,.5));
+},
+chambre(){
+  // La chambre d'Erik et Rose : la machine a coudre, et la fenetre sur l'escalier de secours.
+  const fond=d(.62),l=8.0,h=2.95;
+  piece({l,h,fond,mur:repete(fleurs('#4f4d52','#5f5c62','#38363b'),1.6,1),bas:{h:.2,m:M(0x3a332d)},sol:repete(planches(1024,512,9,60,24),1,1.5)});
+  embrasure(-3.42,fond,1.0,2.1,versSalon());point(-3.42,1.7,fond-.5,1.8,2.4,0xffe2b0);
+  // le manteau de Rose, a la patere
+  boite(.5,.08,.05,bois,-2.5,1.86,fond-.05);{const s=new T.Shape();s.moveTo(-.05,1.84);s.lineTo(-.2,1.7);s.lineTo(-.28,.62);s.quadraticCurveTo(0,.54,.28,.64);s.lineTo(.2,1.7);s.lineTo(.05,1.84);pose(new T.Mesh(new T.ExtrudeGeometry(s,{depth:.12,bevelEnabled:true,bevelSize:.02,bevelThickness:.03}),M(0x3d3a44)),-2.5,0,fond-.04);boite(.24,.1,.08,M(0x8f8378,{roughness:1}),-2.5,1.66,fond-.2);boite(.13,.018,.04,rouge,-2.4,1.06,fond-.21)}
+  // l'armoire d'Erik
+  const ax=-1.5,az=fond-.36;boite(1.1,2.1,.56,M(0x5d5043),ax,0,az);boite(1.22,.1,.64,fonce,ax,2.1,az);boite(1.16,.1,.6,fonce,ax,0,az);for(const s of [-1,1]){boite(.48,1.8,.03,M(0x6e5f50),ax+s*.26,.18,az-.29);boite(.34,.7,.02,M(0x5d5043),ax+s*.26,1.16,az-.31);boite(.34,.7,.02,M(0x5d5043),ax+s*.26,.3,az-.31);boule(.025,laiton,ax+s*.06,1.06,az-.33)}boite(.6,.16,.36,M(0x8f8378),ax-.1,2.2,az);
+  // la machine a coudre, et la robe de mariee sur son mannequin
+  const mx=-.36,mz=fond-.5;boite(.96,.05,.46,bois,mx,.74,mz);for(const s of [-1,1]){boite(.05,.74,.4,fer,mx+s*.38,0,mz);fil([[mx+s*.38,.7,mz-.2],[mx+s*.1,.36,mz-.2],[mx+s*.38,.08,mz-.2]],fer,.016)}boite(.5,.03,.24,fer,mx,.1,mz);
+  groupe(mx-.08,mz,0,()=>{const n=M(0x17161a,{roughness:.2,metalness:.3});boite(.46,.06,.16,n,0,.79,0);boite(.1,.28,.12,n,.18,.84,0);boite(.42,.1,.11,n,.02,1.06,0);boite(.07,.2,.09,n,-.16,.88,0);const v=pose(new T.Mesh(new T.TorusGeometry(.09,.016,8,20),chrome),.27,1.06,0);v.rotation.y=Math.PI/2;boite(.18,.014,.02,laiton,.04,1.1,0).position.z=.06;cyl(.025,.025,.06,rouge,.06,1.16,0,10)});
+  {const x=mx+.84,z=fond-.42;cyl(.02,.02,.6,bois,x,0,z,8);cyl(.16,.2,.03,bois,x,0,z,18);const p=[[0,0],[.42,0],[.36,.3],[.2,.72],[.13,.92],[.17,1.12],[.15,1.28],[.06,1.34],[.05,1.44],[0,1.46]].map(([a,b])=>new T.Vector2(a,b));const g=pose(new T.Mesh(new T.LatheGeometry(p,30),M(0xf6f2e8,{roughness:.9,emissive:0x2a2926})),x,.26,z);g.scale.z=.7}
+  boite(.34,.012,.3,clair,mx+.3,.79,mz-.04).rotation.y=.4;
+  // la fenetre a guillotine, levee d'une main : dehors, le palier de fer, la neige, la nuit
+  const fx=2.06;boite(1.36,1.78,.1,M(0x8f877b),fx,.78,fond-.05);panneau(1.14,1.56,cour(),fx,.88,fond-.11,{emissive:0x39414f});
+  for(const y of [1.86,2.4])boite(1.14,.06,.05,M(0xb9b1a3),fx,y,fond-.15);boite(.05,.56,.05,M(0xb9b1a3),fx,1.86,fond-.15);boite(1.5,.07,.24,M(0x8f877b),fx,.76,fond-.12);boite(1.1,.04,.12,neige,fx,.83,fond-.16);
+  for(const s of [-1,1]){const g=new T.PlaneGeometry(.46,1.72,18,6),p=g.attributes.position;for(let i=0;i<p.count;i++)p.setZ(i,Math.sin(p.getX(i)*38)*.04+(s>0?0:(.86-p.getY(i))*.1));g.computeVertexNormals();pose(new T.Mesh(g,M(0xd9d3c6,{side:T.DoubleSide,roughness:1,emissive:0x1e1d1b})),fx+s*.66,1.66,fond-.24)}boite(1.9,.05,.05,bois,fx,2.56,fond-.22);
+  {const b=new T.SpotLight(0xdfe8ff,16,20,.42,.6,1.2);b.position.set(fx+.5,2.8,-fond+.4);b.target.position.set(fx-1.0,0,-d(.92));S.add(b,b.target)}point(fx,1.6,fond-.7,2.0,2.6,0xdfe8ff);
+  // le lit, la valise dessous ; les papiers sur la table de nuit
+  const lx=3.12,lz=d(.8);couche('lit',lz-.72,()=>groupe(lx,lz,0,()=>{const c3=M(0xb3a682,{metalness:.5,roughness:.35}),cv=M(0x6b6570);boite(1.3,.22,1.5,M(0xcfc8ba),0,.42,0);boite(1.34,.1,1.1,cv,0,.6,0).position.z=.22;boite(1.36,.28,.04,cv,0,.36,0).position.z=.77;for(const s of [-.3,.3]){const o=boite(.5,.12,.3,clair,s,.64,0);o.position.z=-.54}boite(1.3,.06,1.5,fer,0,.36,0);for(const [z,k] of [[-.78,1.16],[.8,.86]]){for(const a of [-.66,.66]){const j=cyl(.03,.03,k,c3,a,0,0,10);j.position.z=z;const b=boule(.05,c3,a,k+.03,0);b.position.z=z}for(let i=-3;i<4;i++){const j=cyl(.012,.012,k-.44,c3,i*.17,.4,0,8);j.position.z=z}const t=pose(new T.Mesh(new T.CylinderGeometry(.022,.022,1.32,10),c3),0,k-.04,0);t.rotation.z=Math.PI/2;t.position.z=z}const v=boite(.74,.26,.4,M(0x8a6f52,{roughness:.6}),-.2,.02,0);v.position.z=.62;for(const a of [-.2,.2]){const q=boite(.04,.27,.42,fonce,-.2+a,.018,0);q.position.z=.62}const m=boite(.16,.03,.04,fonce,-.2,.16,0);m.position.z=.84}));
+  boite(.46,.62,.4,M(0x5d5043),1.1,0,fond-.28);boite(.38,.16,.02,bois,1.1,.4,fond-.49);boite(.3,.03,.24,papier,1.06,.62,fond-.3).rotation.y=.12;boite(.28,.02,.22,M(0xe6dcc4),1.1,.65,fond-.28).rotation.y=-.16;
+  tapis(-.4,d(.9),3.0,1.2);
+  suspension(-.5,2.5,d(.84),h);spot(-.5,2.4,d(.84),-.5,0,d(.84),20,1.0,.85);point(-1.6,2.0,d(.86),4.2,5);point(-2.4,1.5,fond-.8,1.5,1.7);point(1.2,1.2,fond-.8,1.2,2);point(1.6,1.9,d(1.1),1.6,4);S.add(new T.HemisphereLight(0x9aa6c0,0x1a1a1c,.42));
+},
+soupente(){
+  // La petite chambre : un lit pour deux hommes, qui n'y dorment jamais ensemble.
+  const fond=d(.68),l=6.2,h=2.6;
+  piece({l,h,fond,mur:repete(planches(1024,512,12,74,18),1.2,1),sol:repete(planches(1024,512,8,58,22),1,1.2),plafond:0x232124});
+  // la porte de la cuisine, ouverte a gauche ; le plafond descend a droite
+  embrasure(-2.5,fond,.96,2.02,versCuisine(),.16);point(-2.5,1.6,fond-.6,2.2,2.6);
+  {const t=pose(new T.Mesh(new T.BoxGeometry(2.6,.04,fond),new T.MeshStandardMaterial({map:repete(planches(512,512,10,60,16),1,1),roughness:.9})),2.36,2.16,fond/2);t.rotation.z=-.5;t.castShadow=false;for(const z of [fond-.5,fond-1.9]){const p=boite(2.5,.1,.1,fonce,2.3,2.06,z);p.rotation.z=-.5}}
+  // le costume du dimanche
+  boite(.6,.06,.05,bois,-1.52,1.98,fond-.05);{const x=-1.52,z=fond-.06,m=M(0x2c2b31),s=new T.Shape();s.moveTo(-.05,1.88);s.lineTo(-.25,1.76);s.lineTo(-.27,1.0);s.lineTo(.27,1.0);s.lineTo(.25,1.76);s.lineTo(.05,1.88);pose(new T.Mesh(new T.ExtrudeGeometry(s,{depth:.08,bevelEnabled:true,bevelSize:.02,bevelThickness:.02}),m),x,0,z);boite(.36,.7,.05,M(0x232228),x,.36,z-.02);const v=new T.Shape();v.moveTo(-.09,1.82);v.lineTo(0,1.34);v.lineTo(.09,1.82);const c2=pose(new T.Mesh(new T.ShapeGeometry(v),V(0xefe9da,.8)),x,0,z-.14);c2.castShadow=false;boite(.05,.3,.01,noir,x,1.46,z-.15);fil([[x-.2,1.82,z-.08],[x,1.96,z-.04],[x+.2,1.82,z-.08]],fer,.012)}
+  // le lit de fer, deux oreillers, une couverture grise
+  const lx=.2,lz=fond-.86;couche('lit',lz-.62,()=>groupe(lx,lz,0,()=>{const cv=M(0x5d5a63);boite(1.9,.2,1.04,M(0xc9c2b4),0,.4,0);boite(1.2,.1,1.08,cv,.36,.56,0);boite(1.2,.3,.03,cv,.36,.34,0).position.z=.55;boite(.16,.1,1.1,clair,-.2,.58,0);for(const [z,y] of [[-.24,0],[.26,.02]]){const o=boite(.38,.14,.44,z<0?clair:M(0xb3ab9c),-.68,.6+y,0);o.position.z=z;o.rotation.z=.12}for(const [x,k] of [[-.98,1.1],[.98,.82]]){for(const a of [-.52,.52]){const j=cyl(.028,.028,k,fer,x,0,0,10);j.position.z=a}for(let i=-2;i<3;i++){const j=cyl(.012,.012,k-.42,fer,x,.4,0,8);j.position.z=i*.18}const t=pose(new T.Mesh(new T.CylinderGeometry(.024,.024,1.06,10),fer),x,k-.03,0);t.rotation.x=Math.PI/2}boite(1.94,.05,1.04,fer,0,.36,0)}));
+  // deux reveils sur une caisse, qui se tournent le dos
+  const rx=-1.04,rz=fond-.24;boite(.42,.86,.36,M(0x8a6f52),rx,0,rz);for(const [x,m] of [[-.1,laiton],[.11,M(0x8f9296,{metalness:.6,roughness:.3})]]){const c2=pose(new T.Mesh(new T.CylinderGeometry(.085,.085,.07,22),m),rx+x,.98,rz);c2.rotation.x=Math.PI/2;const q=pose(new T.Mesh(new T.CircleGeometry(.068,22),V(0xf6f0df,.95)),rx+x,.98,rz-.04);q.castShadow=false;boite(.008,.05,.004,noir,rx+x,.98,rz-.045);boite(.036,.008,.004,noir,rx+x+.015,.978,rz-.045);for(const a of [-.045,.045])boule(.026,m,rx+x+a,1.07,rz)}
+  // la commode : la carte de pointage, et le bateau dans sa bouteille
+  const cx=2.0,cz=fond-.34;boite(1.0,.86,.5,M(0x5d5043),cx,0,cz);boite(1.08,.04,.56,bois,cx,.86,cz);for(let i=0;i<3;i++){boite(.9,.22,.02,M(0x6e5f50),cx,.08+i*.26,cz-.26);for(const a of [-.26,.26])boule(.02,laiton,cx+a,.2+i*.26,cz-.28)}
+  groupe(cx-.32,cz-.12,0,()=>{const p=panneau(.18,.27,peint(64,96,(g,w,k)=>{g.fillStyle='#efe6cd';g.fillRect(0,0,w,k);g.fillStyle='#3a352c';g.fillRect(8,8,48,8);for(let i=0;i<7;i++)g.fillRect(8,24+i*9,20+i%3*8,4);g.fillStyle='#d8142b';g.fillRect(34,78,20,6)}),0,.9,0,{emissive:0x55503f});p.rotation.x=-.2});
+  groupe(cx+.16,cz,0,()=>{const v=new T.MeshStandardMaterial({color:0xcfe0e0,transparent:true,opacity:.28,roughness:.1,metalness:.2}),b=pose(new T.Mesh(new T.CapsuleGeometry(.12,.3,10,20),v),0,1.06,0);b.rotation.z=Math.PI/2;b.castShadow=false;const g=pose(new T.Mesh(new T.CylinderGeometry(.04,.05,.12,14),v),.33,1.06,0);g.rotation.z=Math.PI/2;const b2=pose(new T.Mesh(new T.CylinderGeometry(.036,.036,.05,12),bois),.4,1.06,0);b2.rotation.z=Math.PI/2;boite(.3,.04,.07,fonce,-.02,.99,0);for(const [x,k] of [[-.1,.11],[0,.14],[.09,.1]]){cyl(.004,.004,k,noir,x,1.02,0,6);const q=boite(.07,k*.7,.004,V(0xf6f0df,.9),x,1.04,0);q.castShadow=false}boule(.012,V(0xff2a38),-.13,1.05,0);for(const a of [-.14,.14])boite(.04,.06,.2,bois,a,.9,0)});
+  // une lucarne, et une ampoule au bout de son fil
+  boite(.7,.74,.06,M(0x8f877b),.3,1.5,fond-.03);panneau(.56,.6,nuitNeige(),.3,1.57,fond-.07,{emissive:0x2a303c});boite(.04,.6,.03,M(0x8f877b),.3,1.57,fond-.08);boite(.56,.04,.03,M(0x8f877b),.3,1.85,fond-.08);
+  fil([[-.3,h,d(.9)],[-.3,2.16,d(.9)]],noir,.012);ampoule(-.3,2.1,d(.9),.065);point(-.3,2.04,d(.9),6.4,6.5,0xfff0d4,true);point(1.7,1.7,fond-1.2,1.8,3);point(-1.4,1.8,fond-1.0,1.6,3);point(2.1,1.2,d(1.0),2.2,3.4);S.add(new T.HemisphereLight(0x9aa0ad,0x1a1a1c,.4));
+},
+anders(){
+  // La piece d'Anders : l'horloger y venait avant le petit dejeuner. Personne n'est entre depuis octobre.
+  const fond=d(.64),l=7.0,h=2.9;
+  piece({l,h,fond,mur:repete(rayures('#4c4844','#555049','#37332f',14),1.2,1),bas:{h:.9,m:M(0x362e28)},sol:repete(planches(1024,512,9,58,22),1,1.4)});
+  // la porte, ouverte vers nous : les deux garcons y ont grandi
+  embrasure(-2.92,fond,1.0,2.1,versSalon());point(-2.92,1.7,fond-.4,1.2,2.2,0xffe2b0);
+  groupe(-2.14,fond-.2,-.5,()=>{boite(.86,2.06,.05,M(0x9c8c76),0,0,0);for(let i=0;i<9;i++){const a=boite(.16+i%2*.07,.016,.01,noir,-.16+i%3*.02,.62+i*.115,0);a.position.z=.035;if(i%2){const q=boite(.08,.03,.01,rouge,.16,.62+i*.115,0);q.position.z=.035}}const b=boule(.04,laiton,.34,1.0,0);b.position.z=.07});
+  // douze pendules, et pas deux a la meme heure
+  let k=0;for(const [x,y,a,f] of [[-1.3,1.9,.16,0],[-.9,2.22,.13,1],[-.86,1.72,.18,2],[-.4,2.04,.2,0],[-.36,1.5,.12,1],[.06,2.34,.14,2],[.1,1.82,.16,1],[.5,2.1,.18,0],[.48,1.56,.13,2],[.9,1.86,.15,1],[-1.3,1.42,.12,2],[.94,2.36,.11,0]]){const m=[bois,laiton,fonce][f];if(f===1){const b=pose(new T.Mesh(new T.CylinderGeometry(a*1.2,a*1.2,.08,26),m),x,y,fond-.06);b.rotation.x=Math.PI/2}else boite(a*2.4,a*(f?3.4:2.6),.1,m,x,y-a*(f?2.1:1.3),fond-.05);const q=pose(new T.Mesh(new T.CircleGeometry(a,26),V(0xf1ebdb,.82)),x,y,fond-.112);q.castShadow=false;const h1=k*1.9+.4,h2=k*2.7+1;k++;for(const [t,e,w] of [[h1,a*.8,.016],[h2,a*.5,.024]]){const b=boite(w,e,.006,noir,x+Math.sin(t)*e/2,y+Math.cos(t)*e/2-e/2,fond-.12);b.rotation.z=-t}if(f===2)boite(.02,a*1.2,.01,laiton,x,y-a*2,fond-.11)}
+  // l'etabli : les loupes, la lampe, le carnet dessous
+  const bx=-.2,bz=fond-.5;boite(2.0,.07,.66,bois,bx,.76,bz);for(const s of [-1,1])boite(.5,.76,.56,fonce,bx+s*.72,0,bz);for(const s of [-1,1])for(const y of [.08,.3,.52]){boite(.42,.18,.02,bois,bx+s*.72,y,bz-.29);boule(.018,laiton,bx+s*.72,y+.09,bz-.31)}
+  for(let i=0;i<6;i++)cyl(.02+i*.007,.022+i*.007,.05+i*.016,i%2?laiton:noir,bx-.86+i*.11,.83,bz+.1,14);boite(.4,.02,.26,M(0x46604a),bx-.42,.83,bz-.12);for(const [x,z,a] of [[-.5,.1,.05],[-.36,.14,.03],[-.44,.2,.024]])cyl(a,a,.012,laiton,bx+x,.85,bz-z,18);
+  groupe(bx+.4,bz-.1,-.14,()=>{boite(.32,.035,.24,noir,0,.83,0);boite(.15,.012,.21,papier,-.076,.865,0);boite(.15,.012,.21,papier,.078,.865,0);boite(.02,.006,.18,rouge,0,.878,0)});
+  cyl(.1,.12,.035,laiton,bx+.74,.83,bz+.06,18);fil([[bx+.74,.86,bz+.06],[bx+.76,1.16,bz+.06],[bx+.56,1.34,bz]],laiton,.014);{const a=pose(new T.Mesh(new T.ConeGeometry(.13,.16,20,1,true),M(0x33443c,{side:T.DoubleSide})),bx+.52,1.3,bz-.02);a.rotation.z=-.4;a.castShadow=false}ampoule(bx+.5,1.25,bz-.02,.035);spot(bx+.5,1.28,bz-.02,bx+.4,.8,bz-.1,5,1.1,.8);point(bx+.4,1.5,bz-.5,2.0,3);
+  // une grande pendule vide : la caisse est restee ici
+  const vx=1.62,vz=fond-.28;boite(.6,2.0,.4,M(0x54473b),vx,0,vz);boite(.42,1.24,.03,M(0x0c0b0d),vx,.28,vz-.2);boite(.7,.1,.48,fonce,vx,0,vz);boite(.7,.1,.48,fonce,vx,1.94,vz);{const q=pose(new T.Mesh(new T.CylinderGeometry(.2,.2,.03,28),M(0x0c0b0d)),vx,1.72,vz-.2);q.rotation.x=Math.PI/2}boite(.2,.02,.14,papier,vx+.02,.3,vz-.22);
+  // le bateau a quai, dans son cadre
+  boite(.74,.56,.05,M(0x6b5a48),2.6,1.52,fond-.04);panneau(.62,.44,peint(310,220,(g,w,h2)=>{const q=g.createLinearGradient(0,0,0,h2);q.addColorStop(0,'#e6dfcd');q.addColorStop(1,'#8d877b');g.fillStyle=q;g.fillRect(0,0,w,h2);g.fillStyle='#3b3734';g.beginPath();g.moveTo(40,128);g.lineTo(270,118);g.lineTo(246,166);g.lineTo(66,168);g.fill();g.fillRect(104,40,7,92);g.fillRect(186,30,7,92);g.fillRect(140,92,32,34);g.strokeStyle='#3b3734';g.lineWidth=3;g.beginPath();g.moveTo(60,126);g.lineTo(108,42);g.lineTo(190,32);g.lineTo(262,118);g.stroke();g.fillStyle='#211f1f';for(const x of [128,158]){g.fillRect(x,150,16,56);g.beginPath();g.arc(x+8,142,10,0,7);g.fill()}}),2.6,1.58,fond-.08,{emissive:0x22211e});
+  // une petite chaise, usee a deux endroits
+  couche('chaise',d(.82),()=>groupe(2.42,d(.82),-.5,()=>{const m=M(0x9c8a72);boite(.38,.05,.34,m,0,.3,0);for(const a of [-1,1])for(const b of [-1,1])boite(.04,.3,.04,m,a*.16,0,0).position.z=b*.14;for(const a of [-1,1])boite(.04,.4,.04,m,a*.16,.32,0).position.z=-.15;for(const y of [.5,.64])boite(.36,.07,.03,m,0,y,0).position.z=-.15}));
+  // des volets mal joints : des lames de jour, et la poussiere dedans
+  {const b=new T.SpotLight(0xe8ecff,90,20,.3,.3,1.2);b.position.set(3.2,2.9,-d(1.0));b.target.position.set(-1.0,.3,-fond+1.0);S.add(b,b.target);const g=document.createElement('canvas');g.width=g.height=128;const x=g.getContext('2d');x.fillStyle='#000';x.fillRect(0,0,128,128);x.fillStyle='#fff';for(let i=0;i<4;i++)x.fillRect(10,24+i*22,108,8);const t=new T.CanvasTexture(g);t.colorSpace=T.SRGBColorSpace;b.map=t;b.castShadow=true;b.shadow.mapSize.set(1024,1024)}
+  tapis(-.2,d(.88),2.8,1.1);point(.4,2.3,d(.86),3.0,5);point(-2.2,1.9,d(.9),1.4,3.4);point(2.2,1.7,d(.86),2.8,3.4);S.add(new T.HemisphereLight(0x9aa0ad,0x1a1a1c,.34));
+},
+table(){
+  // La table du dimanche, le soir : c'est la qu'on reunit la famille (jeu/src/ecran/plans.ts). On n'y marche pas.
+  const fond=d(.56),l=9.0,h=3.1;
+  piece({l,h,fond,mur:repete(fleurs('#4c4641','#5b544c','#34302d'),1.8,1),bas:{h:.95,m:M(0x372f28)},sol:repete(planches(1024,512,9,58,22),1,1.6)});
+  comtoise(-2.5,fond-.26,[8,15]);
+  // la cuisine, ouverte et allumee
+  embrasure(2.6,fond,1.1,2.2,versCuisine(),.16);point(2.6,1.2,fond-1.0,4,5);
+  for(const [x,y,w,k] of [[-1.2,1.7,.46,.56],[1.2,1.66,.5,.42]]){boite(w+.08,k+.08,.04,noir,x,y-.04,fond-.04);panneau(w,k,peint(100,110,(g,a,b)=>{g.fillStyle='#a8a193';g.fillRect(0,0,a,b);g.fillStyle='#262322';g.beginPath();g.arc(a/2,b*.4,20,0,7);g.fill();g.beginPath();g.ellipse(a/2,b*1.02,38,40,0,0,7);g.fill()}),x,y,fond-.07)}
+  const tz=d(.66);for(const x of [-.8,0,.8])chaise(x,tz+.6,0,M(0x6a5c4f));tableMise(0,tz,2.6,1.0);chaise(-1.75,tz,-1.5,M(0x6a5c4f));chaise(1.75,tz,1.5,M(0x6a5c4f));
+  fil([[0,h,tz],[0,2.4,tz]],noir,.014);{const a=pose(new T.Mesh(new T.ConeGeometry(.6,.34,10,1,true),M(0xd8cdb4,{side:T.DoubleSide,emissive:0x8a7c58})),0,2.2,tz);a.castShadow=false}ampoule(0,2.06,tz,.08);spot(0,2.14,tz,0,0,tz-.4,60,1.1,.7);point(0,1.8,tz-.6,4.2,6);
+  tapis(0,d(.84),5.2,1.9);point(-2.6,2.0,d(.8),1.6,4);point(0,2.6,d(1.1),3.4,5);S.add(new T.HemisphereLight(0x9aa0ad,0x1a1a1c,.34));
+},
+// --- Chez l'inspecteur, puis le club. ---
 cabinet(){
   // Chez l'inspecteur : la porte a gauche, le liege au milieu, la fenetre et le bureau a droite.
   const fond=d(.62),l=8.6;

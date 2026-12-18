@@ -5,6 +5,7 @@
  */
 import { expect, test, type Page } from "@playwright/test";
 import {
+  ACCUSEE_3,
   aller,
   auClub,
   auTableau,
@@ -16,12 +17,14 @@ import {
   INTERROGATOIRES,
   ouvrir,
   JUSQU_A_LA_REGIE,
-  lireAffaire,
+  deux,
   poser,
   poserApres,
   presqueFini,
   titre,
+  tourDe,
   trio,
+  trois,
 } from "./outils";
 
 test.skip(!process.env.IMAGES, "dans le conteneur seulement : make images");
@@ -262,12 +265,8 @@ test.describe("sur un telephone", () => {
 });
 
 test("les taxis : la carte sous la neige, le garage, et la mallette a empreintes", async ({ page }) => {
-  const deux = lireAffaire("2/en.json");
-  await poserApres(
-    page,
-    2,
-    ["garage", "standard", "diner", "compta"].map((lieu) => ({ type: "fouiller", lieu })),
-  );
+  const fouilles = tourDe(deux).filter(({ type }) => type === "fouiller");
+  await poserApres(page, 2, fouilles);
   await page.goto("/");
   await ouvrir(page);
   await auClub(page);
@@ -288,4 +287,31 @@ test("les taxis : la carte sous la neige, le garage, et la mallette a empreintes
   }).toPass();
   await fiches.first().click();
   await comparer(page, "labo");
+});
+
+test("l'appartement : le plan, et le salon", async ({ page }) => {
+  await poserApres(page, 3, tourDe(trois));
+  await page.goto("/");
+  await ouvrir(page);
+  await auClub(page);
+  await comparer(page, "appartement");
+  await aller(page, "The living room");
+  await comparer(page, "salon");
+});
+
+test("le corps a corps : il leve le bras, et une fleche s'allume", async ({ page }) => {
+  await poserApres(page, 3, ACCUSEE_3);
+  await page.goto("/");
+  await entrer(page);
+  await auTableau(page);
+  await page.getByRole("button", { name: "Read the report" }).click();
+  const combat = page.getByTestId("combat");
+  await expect(async () => {
+    await page.keyboard.press("Enter");
+    await expect(combat).toBeVisible({ timeout: 100 });
+  }).toPass();
+  await combat.getByRole("button", { name: "Next" }).click();
+  await expect(combat).toHaveAttribute("data-etat", "arme");
+  await page.mouse.move(600, 5);
+  await comparer(page, "combat");
 });

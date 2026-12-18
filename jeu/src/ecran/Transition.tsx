@@ -1,13 +1,14 @@
 "use client";
 /**
- * Entre deux affaires : l'inspecteur, quelques semaines plus tard, et ce qui vient le chercher. Pour la deuxieme, le telephone.
+ * Entre deux affaires : l'inspecteur, quelques semaines plus tard, et ce qui vient le chercher. Pour la deuxieme, le telephone ; pour la troisieme, trois coups a la porte.
  * Les mots viennent du serveur, et la premiere phrase se souvient de la fin d'avant.
  */
 import { useMemo } from "react";
 import { Camera } from "./Camera";
 import { Cinema, type Plan } from "./Cinema";
 import cinema from "./cinema.module.css";
-import { CHEZ_LUI, IL_SORT } from "./plans";
+import { Frappe } from "./Frappe";
+import { CHEZ_LUI, ELLE_ENTRE, IL_SORT } from "./plans";
 import { Portrait } from "./Portrait";
 import { useReglages } from "./reglages";
 import { Scene } from "./Scene";
@@ -92,16 +93,29 @@ function AuBout({ qui }: { qui: string }) {
   );
 }
 
+/** Elle, de pres, avec l'ombre du store. Elle releve la tete a la fin. */
+function EnFace({ qui }: { qui: string }) {
+  const { calme } = useReglages();
+  return (
+    <div className={cinema.portrait}>
+      <span className={cinema.lames} aria-hidden="true" />
+      <Portrait qui={qui} humeur="a" parle calme={calme} className={cinema.visage} />
+    </div>
+  );
+}
+
+/** Les phrases qui se souviennent de la fin d'avant : il est chez lui, et il neige. */
+const chezLui = (texte: string): Plan => ({
+  texte,
+  image: <Camera prise={CHEZ_LUI(true)} de={{ x: 250, y: 100, zoom: 2.1 }} vers={{ x: 244, y: 118, zoom: 1.35 }} duree={8} />,
+  bruits: [[0.4, "theme", 0.55]],
+});
+
 const FILMS: Readonly<Record<number, (lignes: string[], t: Textes) => Plan[]>> = {
   2(lignes, t) {
     const [sonne, voix, dehors] = lignes.slice(-3);
-    const avant = lignes.slice(0, -3);
     return [
-      ...avant.map((texte): Plan => ({
-        texte,
-        image: <Camera prise={CHEZ_LUI(true)} de={{ x: 250, y: 100, zoom: 2.1 }} vers={{ x: 244, y: 118, zoom: 1.35 }} duree={8} />,
-        bruits: [[0.4, "theme", 0.55]],
-      })),
+      ...lignes.slice(0, -3).map(chezLui),
       {
         texte: sonne,
         image: <Telephone dossier={t.tamponJuste} />,
@@ -121,6 +135,31 @@ const FILMS: Readonly<Record<number, (lignes: string[], t: Textes) => Plan[]>> =
           [5.3, "porte", 0.9],
         ],
       },
+    ];
+  },
+  3(lignes, t) {
+    const [coups, entre, parle] = lignes.slice(-3);
+    const frappe = (debut: number) => [0, 0.3, 0.62].map((d) => [debut + d, "toc", 0.9, 0.62] as const);
+    return [
+      ...lignes.slice(0, -3).map(chezLui),
+      {
+        texte: coups,
+        image: <Frappe titre={t.inspecteur} />,
+        bruits: [...frappe(0.85), ...frappe(3.45)],
+        attend: t.appel.ouvrir,
+      },
+      {
+        texte: entre,
+        image: (
+          <Camera prise={ELLE_ENTRE(true, "rose")} de={{ x: 130, y: 122, zoom: 1.9 }} vers={{ x: 176, y: 116, zoom: 1.35 }} duree={7} />
+        ),
+        bruits: [
+          [0.05, "porte", 0.9],
+          ...Array.from({ length: 4 }, (_, i) => [0.5 + i * 0.5, "pasBois", 0.45, 1.25 + (i % 2) * 0.08] as const),
+        ],
+        duree: 11000,
+      },
+      { texte: parle, image: <EnFace qui="rose" />, duree: 11000 },
     ];
   },
 };

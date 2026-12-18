@@ -33,7 +33,7 @@ Validé le 17 décembre 2026. Chaque lot est une branche, une PR et un jalon sur
 | 13. La musique | Un morceau de jazz sombre par affaire, composé pour le jeu et joué par le code : aucun droit à demander | fait |
 | 14. Plusieurs affaires | Le jeu sait en ranger plusieurs : une sauvegarde, une carte et des mots par affaire, et la suivante ne s'ouvre qu'une fois la précédente close | fait |
 | 15. L'affaire 2 | « La Dernière Course », dans un dépôt de taxis sous la neige : on relève des empreintes à la poudre, et ça finit par une poursuite | fait |
-| 16. L'affaire 3 | Un drame de famille dans un petit appartement de Brooklyn : un adultère, un mensonge, un héritage. Elle finit au corps à corps, face à un couteau | à écrire |
+| 16. L'affaire 3 | « Le Dernier Dimanche », un drame de famille dans un petit appartement de Brooklyn : on passe d'une pièce à l'autre par les portes, et ça finit au corps à corps, face à un couteau | fait |
 
 Demandé et validé le 18 décembre 2026 : trois affaires en tout, et un face-à-face différent à la fin de chacune. À la fin de la première, selon ce que le joueur a décidé, un coup de téléphone amène la deuxième. À la fin de la deuxième, une jeune veuve pousse la porte du bureau. La règle du duel vaut pour les trois : rien ne l'annonce, et un innocent ne s'en prend jamais à l'inspecteur.
 
@@ -142,7 +142,7 @@ Quatre lots, et chacun finit par quelque chose à voir ou à tester.
 ## 5. La mise en ligne
 
 - [ ] Revérifier le nom : « Case 39 » est aussi un film d'horreur de 2009
-- [ ] Vérifier les droits de tout : les polices sont libres, la musique est à composer ou à choisir libre
+- [ ] Vérifier les droits de tout : les polices sont libres, la musique est composée et jouée par le code
 - [x] Le dépôt sur GitHub, privé d'abord, avec la CI qui refuse une affaire sans solution
 - [ ] Le déploiement automatique : l'image Docker est prête et publiée en privé, l'hébergement reste à choisir
 - [ ] Une supervision simple : le jeu répond, les erreurs remontent
@@ -166,11 +166,10 @@ Quatre lots, et chacun finit par quelque chose à voir ou à tester.
 - [ ] Le vrai nom de Clara, Klara Belinski : à garder ?
 - [x] Neo4j : pour l'affaire seulement
 - [ ] Qui dessine les lieux et Perrin : en code, comme les visages, ou avec un outil payant
-- [ ] L'hébergement, et la musique
+- [ ] L'hébergement
 
 ## Plus tard
 
-- **L'affaire 2** : Lou, le prêteur de Victor, ferait un bon point de départ. Perrin revient et monte en grade si le joueur est bon.
 - **Le journal du lendemain**, imprimé d'après le rapport du joueur, qu'il ait juste ou non.
 - **Une vraie boîte** : quarante cartes, une enveloppe scellée pour la régie, un exemplaire chez un imprimeur à la demande.
 

@@ -17,7 +17,7 @@ def main(args):
         b = p.chromium.launch(args=lieux.PUCES)
         page = b.new_page(viewport=dict(width=1920, height=1080))
         page.on("pageerror", lambda e: print("!!", e))
-        for nom in args or ["depot"]:
+        for nom in args or ["depot", "appart"]:
             page.goto("about:blank")
             page.goto("file:///" + os.path.join(lieux.ICI, "cartes.html").replace("\\", "/") + "#" + nom)
             page.wait_for_function("document.title=='pret'", timeout=280_000)

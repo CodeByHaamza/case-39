@@ -21,6 +21,12 @@ const LETTRE: Record<string, string> = {
   jo: "j",
   finch: "f",
   diner: "w",
+  erik: "e",
+  rose: "r",
+  ingrid: "d",
+  gunnar: "u",
+  nils: "l",
+  cuisine: "p",
 };
 
 type Etat = "a" | "b" | "d" | "c" | "bc" | "dc";

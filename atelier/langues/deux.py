@@ -187,9 +187,9 @@ MOTS = {
 }
 
 
-def dire(langue):
+def dire(langue, mots=None):
     """Une fonction qui donne la phrase dans cette langue, avec ses heures : {2130} devient 9:30, 21 h 30, 21:30 ou 21h30."""
-    rang = ORDRE.index(langue)
+    rang, mots = ORDRE.index(langue), mots or MOTS
 
     def heure(hhmm):
         h, m = int(hhmm[:2]), hhmm[2:]
@@ -199,7 +199,7 @@ def dire(langue):
 
     def phrase(cle):
         import re
-        s = re.sub(r"\{(\d{4})\}", lambda m: heure(m[1]), MOTS[cle][rang])
+        s = re.sub(r"\{(\d{4})\}", lambda m: heure(m[1]), mots[cle][rang])
         return re.sub(r" (?=[:;!?»])|(?<=«) ", "\u00a0", s) if langue == "fr" else s
 
     return phrase, heure

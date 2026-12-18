@@ -290,18 +290,54 @@ export const CLOSE = [
   { type: "degainer", cible: "main" },
 ];
 
-/** Pose une partie d'une autre affaire, avec la precedente close dans le classeur. */
+export const deux = lireAffaire("2/en.json");
+export const trois = lireAffaire("3/en.json");
+
+/** Tout ce qui est ouvert au depart : chaque lieu, chaque personne. */
+export const tourDe = (affaire: typeof en) => [
+  ...affaire.lieux.filter((l: { ferme?: boolean }) => !l.ferme).map((l: { id: string }) => ({ type: "fouiller", lieu: l.id })),
+  ...affaire.personnages.filter((p: { victime?: boolean }) => !p.victime).map((p: { id: string }) => ({ type: "interroger", qui: p.id })),
+];
+export const trioDe = (affaire: typeof en, ...n: number[]) => ({ type: "proposer", fils: n.map(filDe(affaire)) });
+const accuserDans = ({ verite }: typeof en) => ({
+  type: "accuser",
+  qui: verite.coupable,
+  ...Object.fromEntries(Object.entries<string[]>(verite.pieces).map(([piece, [id]]) => [piece, id])),
+});
+
+/** La deuxieme et la troisieme, jusqu'a la bonne accusation : il reste a conduire, ou a se battre. */
+export const ACCUSEE_2 = [
+  ...tourDe(deux),
+  ...deux.empreintes.map(({ sur, qui }: { sur: string; qui: string }) => ({ type: "relever", objet: sur, qui })),
+  trioDe(deux, 1, 2, 3),
+  trioDe(deux, 4, 5, 6),
+  { type: "fouiller", lieu: "box" },
+  trioDe(deux, 7, 8, 9),
+  accuserDans(deux),
+];
+export const ACCUSEE_3 = [
+  ...tourDe(trois),
+  trioDe(trois, 1, 2, 3),
+  { type: "fouiller", lieu: "anders" },
+  trioDe(trois, 4, 5, 6),
+  trioDe(trois, 7, 8, 9),
+  accuserDans(trois),
+];
+export const CLOSE_2 = [...ACCUSEE_2, { type: "degainer", cible: "rattrape" }];
+
+/** Pose une partie d'une autre affaire, avec les precedentes closes dans le classeur. */
 export async function poserApres(page: Page, numero: number, actions: object[]) {
-  const avant = await jouer(page, CLOSE);
-  const ici = await jouer(page, actions, { numero, avant });
+  const parties: Record<string, string> = { "case39-sauvegarde": await jouer(page, CLOSE) };
+  let avant = parties["case39-sauvegarde"];
+  if (numero > 2) parties["case39-2-sauvegarde"] = avant = await jouer(page, CLOSE_2, { numero: 2, avant });
+  parties[`case39-${numero}-sauvegarde`] = await jouer(page, actions, { numero, avant });
   await page.addInitScript(
-    ([n, une, autre]) => {
+    ([n, toutes]) => {
       if (sessionStorage.getItem("pose")) return;
       localStorage.setItem("case39-affaire", n);
-      localStorage.setItem("case39-sauvegarde", JSON.stringify(une));
-      localStorage.setItem(`case39-${n}-sauvegarde`, JSON.stringify(autre));
+      for (const [cle, partie] of Object.entries(toutes)) localStorage.setItem(cle, JSON.stringify(partie));
       sessionStorage.setItem("pose", "1");
     },
-    [String(numero), avant, ici] as const,
+    [String(numero), parties] as const,
   );
 }

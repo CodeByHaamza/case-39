@@ -27,8 +27,8 @@ interface Pose {
   sens: Sens;
   /** Il nous tourne le dos pour le regarder : c'est au mur, droit devant lui. */
   dos?: true;
-  /** Une vraie porte : elle mene dehors, comme le panneau de la sortie. */
-  mene?: true;
+  /** Une vraie porte : `true` mene dehors, comme le panneau de la sortie ; sinon, c'est le lieu d'a cote. */
+  mene?: true | string;
 }
 
 /** Rien d'utile : l'inspecteur fait une remarque. */

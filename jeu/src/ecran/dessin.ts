@@ -29,6 +29,12 @@ export const GENS: Record<string, { ligne: number; souffle: number; cigarette?: 
   finch: { ligne: 7, souffle: 3.5 },
   // Dot, du diner. Sur les cartes, elle s'appelle comme son comptoir.
   diner: { ligne: 8, souffle: 2.2 },
+  rose: { ligne: 9, souffle: 0.9 },
+  ingrid: { ligne: 10, souffle: 2.4 },
+  gunnar: { ligne: 11, souffle: 3.2 },
+  nils: { ligne: 12, souffle: 1.7 },
+  // La voisine du premier. Elle aussi s'appelle comme la piece ou on la trouve.
+  cuisine: { ligne: 13, souffle: 0.3 },
 };
 
 /** Les images du decor, chargees ou pas encore. */

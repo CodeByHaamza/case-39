@@ -1,24 +1,11 @@
 /** La deuxieme affaire : le telephone qui l'ouvre, le classeur, les empreintes, et la poursuite. */
 import { expect, test, type Page } from "@playwright/test";
 import { COURSE } from "../src/ecran/course";
-import { auBureau, auTableau, cabinet, CLOSE, en, entrer, filDe, lireAffaire, ouvrir, poser, poserApres, ranger } from "./outils";
+import { ACCUSEE_2, auBureau, auTableau, cabinet, CLOSE, deux, en, entrer, ouvrir, poser, poserApres, ranger } from "./outils";
 
-const deux = lireAffaire("2/en.json");
 const nom = (id: string) => deux.indices.find((i: { id: string }) => i.id === id).nom as string;
 const lieux = (...ids: string[]) => ids.map((lieu) => ({ type: "fouiller", lieu }));
-const trio = (...n: number[]) => ({ type: "proposer", fils: n.map(filDe(deux)) });
 const FOUILLE = lieux("garage", "standard", "diner", "compta");
-const [arme, ruse, mobile] = ["arme", "ruse", "mobile"].map((p) => deux.verite.pieces[p][0]);
-const ACCUSEE = [
-  ...FOUILLE,
-  ...["nora", "otis", "jo", "finch"].map((qui) => ({ type: "interroger", qui })),
-  ...deux.empreintes.map(({ sur, qui }: { sur: string; qui: string }) => ({ type: "relever", objet: sur, qui })),
-  trio(1, 2, 3),
-  trio(4, 5, 6),
-  ...lieux("box"),
-  trio(7, 8, 9),
-  { type: "accuser", qui: deux.verite.coupable, arme, ruse, mobile },
-];
 
 /** Relit le rapport, tourne les pages de la confrontation, et prend le volant. */
 async function auVolant(page: Page) {
@@ -192,7 +179,7 @@ test("un objet qui porte une empreinte le dit des qu'on le ramasse, et la poudre
 });
 
 test("la poursuite : rien ne previent, une voie libre a chaque taxi, et elle est rattrapee", async ({ page }) => {
-  await poserApres(page, 2, ACCUSEE);
+  await poserApres(page, 2, ACCUSEE_2);
   const poursuite = await auVolant(page);
   // Avant de partir, l'ecran ne parle ni de conduire, ni d'eviter quoi que ce soit.
   await expect(poursuite).toContainText(deux.verite.duel.geste);
@@ -205,7 +192,7 @@ test("la poursuite : rien ne previent, une voie libre a chaque taxi, et elle est
 });
 
 test("trois chocs, et la voiture ne repart pas", async ({ page }) => {
-  await poserApres(page, 2, ACCUSEE);
+  await poserApres(page, 2, ACCUSEE_2);
   const poursuite = await auVolant(page);
   await courir(page);
   await expect(async () => {

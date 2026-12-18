@@ -92,6 +92,7 @@ export const fr: Textes = {
   promenade: {
     aide: "Choisis où marcher, ou quoi regarder.",
     regarder: (quoi: string) => `Regarder ${quoi}`,
+    ouvrir: (porte: string) => `Ouvrir ${porte}`,
     parler: (qui: string) => `Parler à ${qui}`,
     loupe: "Loupe",
     loupeAide: "Montre ce qu'il te reste à trouver (garde L appuyé)",
@@ -232,6 +233,19 @@ export const fr: Textes = {
     droit: "Tout droit",
     chocs: (n: number) => `Chocs : ${n} sur 3`,
   },
+  combat: {
+    attends: "Attends le bon moment.",
+    deDroite: "Ça vient de droite !",
+    deGauche: "Ça vient de gauche !",
+    tropTot: "Trop tôt.",
+    frappe: "Frappe !",
+    aide: "Les flèches pour esquiver, la barre d'espace pour frapper.",
+    gauche: "Esquiver à gauche",
+    droite: "Esquiver à droite",
+    frapper: "Frapper",
+    recus: (n: number) => `Coups reçus : ${n} sur 3`,
+    donnes: (n: number) => `Coups portés : ${n} sur 3`,
+  },
   epilogue: "Épilogue",
   laFin: "La fin",
   leRapport: "Le rapport",
@@ -288,7 +302,7 @@ export const fr: Textes = {
     ferme: "Scellé. Il faut d'abord finir celui d'avant.",
     suite: "Dossier suivant",
   },
-  appel: { titre: "Le dossier suivant", decrocher: "Décrocher" },
+  appel: { titre: "Le dossier suivant", decrocher: "Décrocher", ouvrir: "Ouvrir la porte" },
   tiroir: {
     titre: "Le tiroir du bas",
     recit:

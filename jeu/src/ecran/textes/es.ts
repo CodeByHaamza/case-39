@@ -92,6 +92,7 @@ export const es: Textes = {
   promenade: {
     aide: "Elige adónde ir, o qué mirar.",
     regarder: (quoi: string) => `Mirar ${quoi}`,
+    ouvrir: (porte: string) => `Abrir ${porte}`,
     parler: (qui: string) => `Hablar con ${qui}`,
     loupe: "Lupa",
     loupeAide: "Muestra lo que te falta por encontrar (mantén L)",
@@ -230,6 +231,19 @@ export const es: Textes = {
     droit: "Todo recto",
     chocs: (n: number) => `Golpes: ${n} de 3`,
   },
+  combat: {
+    attends: "Espera el momento.",
+    deDroite: "¡Viene por la derecha!",
+    deGauche: "¡Viene por la izquierda!",
+    tropTot: "Demasiado pronto.",
+    frappe: "¡Pega!",
+    aide: "Flechas para esquivar, barra espaciadora para pegar.",
+    gauche: "Esquivar a la izquierda",
+    droite: "Esquivar a la derecha",
+    frapper: "Pegar",
+    recus: (n: number) => `Golpes recibidos: ${n} de 3`,
+    donnes: (n: number) => `Golpes dados: ${n} de 3`,
+  },
   epilogue: "Epílogo",
   laFin: "El final",
   leRapport: "El informe",
@@ -286,7 +300,7 @@ export const es: Textes = {
     ferme: "Sellado. Primero hay que cerrar el anterior.",
     suite: "Siguiente caso",
   },
-  appel: { titre: "El siguiente caso", decrocher: "Descolgar" },
+  appel: { titre: "El siguiente caso", decrocher: "Descolgar", ouvrir: "Abrir la puerta" },
   tiroir: {
     titre: "El cajón de abajo",
     recit:

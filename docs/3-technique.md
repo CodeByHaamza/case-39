@@ -68,7 +68,7 @@ v1.<les actions, en base64url>.<signature HMAC-SHA256>
 | Le face-à-face | `Dialogue`, `Boite`, `Portrait`, `useRepliques`, `replique` |
 | Les fenêtres | `Fenetre`, `Lettre`, `Carnet`, `Nuit`, `Cafe`, `ChoixFil`, `Defi`, `Allumettes` |
 | Les papiers du joueur | `grille`, `memoire` |
-| La fin | `Accusation`, `Rang`, `Finale`, `Duel`, `Poursuite`, `course`, `route`, `VisageNoeud` |
+| La fin | `Accusation`, `Rang`, `Finale`, `Duel`, `Poursuite`, `course`, `route`, `CorpsACorps`, `combat`, `arene`, `toile`, `VisageNoeud` |
 
 ### L'écran d'enquête
 
@@ -102,7 +102,7 @@ Un clic au sol, et l'inspecteur y va. Un clic sur un objet, et il va le voir. Un
 - **Une fenêtre est un objet posé sur la table.** `Fenetre` donne la table (ou le liège), le centrage, et les boutons, qui restent en bas de l'écran quand l'objet défile. Chaque objet a sa feuille de style. L'inspecteur écrit avec `--main`, la machine avec `--texte`, et ce qui est imprimé est en `--titre`.
 - **Les poses du duel** (`duel.png`) existent pour les quatre suspects, coupable ou non : l'image ne dit rien à qui la trouve.
 - **Tous les bruits sont calculés** au premier besoin par `bruits.ts`. Chaque suspect a sa voix, une note par lettre.
-- **Une affaire a sa musique** (`Musique`). Le morceau est écrit note par note dans [musique.py](../style/sources/musique.py), qui joue le piano, la contrebasse, le saxophone et la trompette bouchée, et passe le tout sur un vieux disque : il n'y a aucun droit à demander. Il est chargé au premier geste du joueur, se tait pendant les films et baisse pendant un interrogatoire. `python -X utf8 musique.py 1`, depuis `style/sources/`, le refait dans `jeu/public/son/`.
+- **Une affaire a sa musique** (`Musique`). Le morceau est écrit note par note dans [musique.py](../style/sources/musique.py), qui joue le piano, la contrebasse, le saxophone, la trompette bouchée, la clarinette et même une pendule, et passe le tout sur un vieux disque : il n'y a aucun droit à demander. Il est chargé au premier geste du joueur, se tait pendant les films et baisse pendant un interrogatoire. `python -X utf8 musique.py 1`, depuis `style/sources/`, le refait dans `jeu/public/son/`.
 - **Un seul éclair par plan**, et aucun sans les mouvements.
 
 ### D'une affaire à l'autre
@@ -110,6 +110,8 @@ Un clic au sol, et l'inspecteur y va. Un clic sur un objet, et il va le voir. Un
 - **Un film les relie** (`Transition`). La première phrase dépend de la fin d'avant : le serveur la choisit dans `prologue.selon`, d'après la sauvegarde close qu'on lui montre. Le classeur du bureau rouvre ensuite n'importe quelle affaire, chacune avec sa partie.
 - **Chaque affaire finit autrement.** `verite.duel.genre` dit comment (`duel`, `poursuite`, `combat`), et `ISSUES` les fins possibles. L'écran joue la scène, le serveur ne reçoit que l'issue et rend alors la suite.
 - **La poursuite** : `course.ts` est la règle, sans une image (trois voies, seize vagues de taxis, trois chocs) ; `route.ts` dessine la rue, ligne par ligne, dans une toile de 216 pixels de haut ; les voitures sont rendues à huit distances par [voitures.py](../style/sources/voitures.py). Sans les mouvements, la rue s'arrête avant chaque taxi et attend un choix. La voiture qu'on suit passe elle aussi entre les taxis : `suivre` choisit sa voie, et un test vérifie qu'elle n'en traverse jamais un. Avant la route, deux plans de film (`verite.duel.course`) : on court, puis on démarre.
+- **Le corps à corps** : `combat.ts` est la règle (il arme d'un côté, on part de l'autre, on frappe pendant qu'il est ouvert ; trois coups portés, ou trois reçus), `arene.ts` dessine la scène vue de derrière l'inspecteur, et les planches viennent de [combat.py](../style/sources/encre/combat.py). Sans les mouvements, le temps saute d'un choix au suivant (`prochain`). Les planches montrent qui attaque : elles sont dans `jeu/documents/`, et `/api/document` ne les rend qu'après la bonne accusation.
+- **D'une pièce à l'autre** : un objet de décor qui porte `mene` est une porte. Elle mène au lieu d'à côté, ou dit qu'elle est fermée. Le panneau rouge, lui, ramène toujours à la carte.
 - **Un lieu qui s'ouvre a son film** (`Porte`) : ses deux phrases, `annonce`, ne partent du serveur qu'une fois la porte ouverte. Le vérificateur les exige pour tout lieu fermé, et pour lui seul.
 - **Les empreintes** (`empreintes` dans l'affaire) : passer la poudre se joue dans le navigateur (`poudre.ts`), mais à qui est le pouce, seul le serveur le sait. La trace et les fiches ont le même cadre et la même taille : dans la mallette (`Labo`), la fiche choisie couvre la moitié de la trace, et les lignes se suivent si c'est le bon pouce. Tant qu'il reste une empreinte à relever, la mallette et son compte sont dans la barre, et une `Marque` rouge est sur la carte de l'objet. Un mauvais nom coûte comme un trio refusé. Les pouces sont tracés par [empreintes.py](../atelier/empreintes.py), à partir des noms : toujours les mêmes, et à personne.
 

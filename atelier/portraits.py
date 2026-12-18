@@ -17,9 +17,10 @@ from visages import temoin, visage
 
 SORTIE = Path(__file__).parent.parent / "jeu" / "public" / "img"
 LETTRE = {"inspecteur": "i", "arthur": "a", "clara": "c", "victor": "v", "miles": "m", "sam": "s",
-          "gus": "g", "nora": "n", "otis": "o", "jo": "j", "finch": "f", "diner": "w"}
+          "gus": "g", "nora": "n", "otis": "o", "jo": "j", "finch": "f", "diner": "w",
+          "erik": "e", "rose": "r", "ingrid": "d", "gunnar": "u", "nils": "l", "cuisine": "p"}
 # Ils sont morts : ils n'ont plus qu'un visage.
-MORTS = {"arthur", "gus"}
+MORTS = {"arthur", "gus", "erik"}
 TOILE, COTE = "-100 0 1200 1200", 960
 
 

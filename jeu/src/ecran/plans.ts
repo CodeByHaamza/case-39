@@ -30,6 +30,20 @@ export const IL_SORT = (ilNeige: boolean): Prise => ({
   },
 });
 
+/** Quelqu'un entre chez lui, fait trois pas, et s'arrete devant la table. */
+export const ELLE_ENTRE = (ilNeige: boolean, qui: string): Prise => ({
+  ...PIECE(ilNeige),
+  poussiere: CABINET.poussiere,
+  devant: CABINET.devant!.image,
+  acteurs: (t) => {
+    const k = Math.min(1, t / 2.2);
+    return [
+      { qui: "inspecteur", ou: [262, 176], sens: -1 },
+      { qui, ou: [88 + 56 * k, 172 + 12 * k - Math.abs(Math.sin(t * 6.3)) * (k < 1 ? 1.6 : 0)], sens: 1 },
+    ];
+  },
+});
+
 /** Ce que voit la camera : le point au milieu, en pixels du decor, et de combien elle s'approche. */
 export interface Cadre {
   x: number;
@@ -81,7 +95,18 @@ const RUE = {
   neige: [[0, 0, LARGEUR, HAUTEUR]],
 } as const;
 
-/** Ou l'on reunit tout le monde : les planches du club, ou la rue du depot. */
+/** Le salon des Dahl, un dimanche soir : la table mise, la pendule d'un cote, la cuisine de l'autre. */
+const TABLE = {
+  ...FILM,
+  image: "/img/lieu-table.webp",
+  sol: [],
+  lueurs: [
+    { ou: [192, 184], rayon: 130, haut: 0.3, couleur: LAMPE, force: 0.12 },
+    { ou: [192, 84], rayon: 40, couleur: LAMPE, force: 0.16 },
+  ],
+} as const;
+
+/** Ou l'on reunit tout le monde : les planches du club, la rue du depot, ou le salon de la famille. */
 const REUNIONS: Readonly<Record<number, Omit<Prise, "acteurs">>> = {
   1: { ...PLANCHES, lueurs: [{ ou: [192, 178], rayon: 120, haut: 0.3, couleur: LAMPE, force: 0.12 }], poussiere: [[90, 20, 200, 130]] },
   2: {
@@ -91,6 +116,7 @@ const REUNIONS: Readonly<Record<number, Omit<Prise, "acteurs">>> = {
       { ou: [192, 52], rayon: 46, couleur: "255, 60, 70", force: 0.14, neon: true },
     ],
   },
+  3: TABLE,
 };
 
 /** Ou se tient chacun, quand on les reunit : une ligne par affaire. La meme hauteur pour tous : personne n'est mis en avant. */
@@ -98,6 +124,7 @@ export const PIED = 184;
 export const LIGNES: Readonly<Record<number, Record<string, number>>> = {
   1: { clara: 130, victor: 172, miles: 216, sam: 256 },
   2: { nora: 130, otis: 172, jo: 216, finch: 256 },
+  3: { rose: 130, ingrid: 172, gunnar: 216, nils: 256 },
 };
 
 /** Tous ensemble. Les lampes s'allument l'une apres l'autre ; puis on ne voit bien que celui qu'on regarde. */
@@ -312,6 +339,18 @@ export function filmerFin(decor: DecorFin, qui: string | null, avecMoi: boolean)
         de: { x: 192, y: 116, zoom: 2.1 },
         vers: { x: 192, y: 112, zoom: 1.05 },
         bruits: [[0.6, "sirene", 0.4]],
+      };
+    case "table":
+      return {
+        prise: { ...TABLE, acteurs: () => [...lui([138, 184]), ...moi([236, 190], { sens: -1 })] },
+        de: { x: 128, y: 126, zoom: 2 },
+        vers: { x: 182, y: 112, zoom: 1.15 },
+        // La pendule.
+        bruits: [
+          [0.8, "toc", 0.5, 0.5],
+          [1.8, "toc", 0.5, 0.45],
+          [2.8, "toc", 0.5, 0.5],
+        ],
       };
   }
 }

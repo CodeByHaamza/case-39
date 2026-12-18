@@ -1,0 +1,903 @@
+{
+  "langue": "es",
+  "titre": "El último domingo",
+  "numero": 3,
+  "date": "Domingo 6 de enero de 1935",
+  "club": "En casa de los Dahl",
+  "mots": {
+    "club": "El piso",
+    "versLaCarte": "Volver al plano del piso",
+    "couloir": "En otra parte",
+    "cabinet": { "gestes": {
+  "porte": "Salir hacia Brooklyn"
+} },
+    "objets": { "dossier": ["Abrir el expediente", "Está helando. Una joven de negro espera en la entrada."], "suite": ["Continuar", "Sigue helando."] }
+  },
+  "prologue": {
+    "selon": {
+      "rattrape": "Tres semanas desde Taxis Cometa. Nora Quill me ha escrito desde la cárcel. Pregunta si ha vuelto a nevar en el puerto.",
+      "perdu": "Tres semanas desde Taxis Cometa. Llamo demasiado por teléfono. Escucho la voz, pido perdón y cuelgo.",
+      "otis": "Tres semanas desde Taxis Cometa. Voy a pie a todas partes. Los taxistas ya no paran por mí.",
+      "jo": "Tres semanas desde Taxis Cometa. Mi coche hace un ruido raro, y ya no conozco a nadie a quien preguntarle.",
+      "finch": "Tres semanas desde Taxis Cometa. He recibido una carta de Finch. Ha encontrado una suma mal hecha en mi informe."
+    },
+    "suite": [
+      "Martes, siete de la mañana. Había decidido no volver a contestar al teléfono. Así que llamaron a la puerta.",
+      "Una joven de negro, con guantes rojos. «Me llamo Rose Dahl. Mi marido se cayó por la ventana el domingo. La policía dice que resbaló. Tenía vértigo, inspector. En el cine nunca sacábamos entradas de palco.»",
+      "«Vivo en casa de su madre, con su hermano y el inquilino. El domingo cenamos todos juntos. Desde entonces ya no nos hablamos, nos pasamos la sal. Creo que uno de ellos sabe algo.» Cogí el sombrero."
+    ]
+  },
+  "briefing": {
+    "entete": "Martes 8 de enero de 1935, 8 de la mañana",
+    "texte": [
+      "Inspector:",
+      "Erik Dahl, empleado de banca, se cayó el domingo por la noche de la escalera de incendios de su cuarto, en un segundo piso de Brooklyn. El informe dice: accidente. Su mujer vino a verme el lunes. Le di un pañuelo y tu dirección.",
+      "Eran cinco a la mesa: la madre, el hermano, la joven esposa, el inquilino y él. Si ella tiene razón, había una persona con él en esa escalera, y solo una. Tres no caben, lo he comprobado.",
+      "El agente Perrin te espera en el rellano. Ya lo han invitado dos veces a comer, y ha dicho que sí dos veces.",
+      "Tienes el día de hoy. Esta noche el expediente baja al archivo, y el archivo nunca devuelve nada."
+    ],
+    "signature": "Capitán Hale"
+  },
+  "personnages": [
+    {
+      "id": "erik",
+      "nom": "Erik Dahl",
+      "age": 32,
+      "metier": "Empleado de banca",
+      "victime": true,
+      "ligne": "Contaba el dinero de los demás toda la semana, y las cucharillas los domingos.",
+      "connu": [
+        "Diez años en el mismo banco, en la misma ventanilla. Los clientes se ponían en su cola aunque fuera la más larga.",
+        "Casado con Rose desde hacía tres años.",
+        "Los jueves volvía tarde. Decía que era el inventario.",
+        "Lo encontraron en el patio a las 20:45 del domingo, en zapatillas."
+      ],
+      "signe": "Una corbata roja, la de los domingos."
+    },
+    {
+      "id": "rose",
+      "nom": "Rose Dahl",
+      "age": 26,
+      "metier": "Costurera",
+      "ligne": "Viuda desde el domingo. Es ella quien llamó a mi puerta.",
+      "lieu": "chambre",
+      "connu": [
+        "Ha cosido la mitad de los vestidos de novia del barrio, y el suyo.",
+        "Vive con los Dahl desde hace tres años. Todavía pide permiso para abrir la nevera.",
+        "Dice que su marido jamás habría salido a esa escalera."
+      ],
+      "signe": "Unos guantes rojos que se cosió ella misma.",
+      "jeu": {
+        "voix": "Suave, enseguida sin aliento. Hace sus preguntas antes de contestar a las de usted.",
+        "veut": "Saber qué le ocultaba Erik, aunque duela.",
+        "cache": "Salió a telefonear a N. Abbott. Creía que Erik tenía a otra, y quería dejarlo.",
+        "accueil": "Cuidado con dónde pone las manos, hay agujas por todas partes.",
+        "avant_indice": "Ha venido. Todo el mundo me decía que no vendría.",
+        "questions": [
+          [
+            "Hábleme de Erik.",
+            "Me leía el periódico mientras yo cosía, y se saltaba las malas noticias. Lo veía pasar dos páginas a la vez. Yo no decía nada."
+          ],
+          ["¿Se llevan bien aquí?", "¿Cinco personas y un solo baño? Nos organizamos."],
+          [
+            "¿Qué hacía los jueves?",
+            "El inventario, en el banco. Todas las semanas. ¿Conoce usted muchos bancos que hagan inventario todas las semanas?",
+            "d"
+          ]
+        ],
+        "presser": ["D5", "Usted estuvo en Feldman el domingo por la noche.", "Necesitaba aspirinas. Una tiene derecho a que le duela la cabeza, ¿no?"],
+        "touche": { "D5": "X1" }
+      }
+    },
+    {
+      "id": "ingrid",
+      "nom": "Ingrid Dahl",
+      "age": 55,
+      "metier": "Ama de casa",
+      "ligne": "Da de comer a cinco personas al día desde hace treinta años. Nadie la ha visto nunca sentada.",
+      "lieu": "cuisine",
+      "connu": [
+        "Llegó de Bergen en 1899, con un baúl y una receta de arroz con leche.",
+        "Viuda de Anders Dahl, relojero, muerto en octubre.",
+        "La casita es de ellos. Alquilan el primer piso a la señora Petrakis."
+      ],
+      "signe": "Un chal rojo, incluso delante del horno.",
+      "jeu": {
+        "voix": "Grave, sin rodeos. Habla mientras hace otra cosa.",
+        "veut": "Conservar la mesa llena, y al hijo que le queda.",
+        "cache": "Gunnar es el padre de Erik. Escondió la llave del cuarto de Anders, por miedo a que él lo hubiera escrito.",
+        "accueil": "Siéntese, está usted flaco. Se habla mejor con un plato delante.",
+        "avant_indice": "Así que usted es el inspector de Rose. Bueno. Límpiese los pies, y siéntese.",
+        "questions": [
+          [
+            "¿Qué se celebraba en esa cena?",
+            "La Epifanía. Un asado, patatas, arroz con leche. Escondo una almendra en el arroz. Quien la encuentra gana un cerdito de mazapán. Este año nadie lo ha reclamado."
+          ],
+          [
+            "¿Sus hijos se llevaban bien?",
+            "Erik enseñó a nadar a Nils sujetándolo por el cuello de la camisa. Nils se bebió medio lago. En Navidad todavía se reían."
+          ],
+          ["¿Y Gunnar, es de la familia?", "Lleva aquí treinta años. Al final, una pone su plato sin contar.", "d"]
+        ],
+        "presser": ["I5", "Hay una llave en su azúcar.", "En una cocina se encuentra de todo, inspector. Coja más arroz."],
+        "touche": { "I5": "X3", "D9": "X8" }
+      }
+    },
+    {
+      "id": "gunnar",
+      "nom": "Gunnar Lund",
+      "age": 61,
+      "metier": "Antiguo marinero",
+      "ligne": "Vino para unas semanas, hace treinta años.",
+      "lieu": "salon",
+      "connu": [
+        "De noche duerme en una cama que Nils ocupa de día.",
+        "Una pierna tiesa. Dice que fue una ballena. Al día siguiente dice que fue una escalera.",
+        "Los domingos a las ocho escucha su programa de acordeón. Mientras dura, no se le habla."
+      ],
+      "signe": "Un gorro rojo, dentro y fuera de casa.",
+      "jeu": {
+        "voix": "Un vozarrón y frases cortas. Da golpes con el pie cuando se emociona.",
+        "veut": "Que nadie le haga daño a Ingrid.",
+        "cache": "Es el padre de Erik. Nunca se lo ha dicho a nadie, ni siquiera a Erik.",
+        "accueil": "Coja la otra silla, inspector. A esta le sobresale un clavo. Lo sé bien, es la mía.",
+        "avant_indice": "Otro policía. Usted, al menos, se ha quitado el sombrero.",
+        "questions": [
+          [
+            "¿Conocía bien a Anders?",
+            "Navegamos juntos. El único marinero que he conocido que llegaba a la hora. Luego se puso con los relojes, y a nadie le extrañó."
+          ],
+          ["¿Y Erik?", "Un buen chico. Tenía mis… tenía buenas manos para los nudos. Nadie le había enseñado.", "d"],
+          [
+            "¿Qué escuchaba el domingo?",
+            "La Hora del Acordeón. Empieza a las ocho, y mi pierna lleva el compás ella sola. La tiesa, además. La buena no tiene oído."
+          ]
+        ],
+        "presser": ["D4", "En su cuaderno de alquiler no hay más que ceros.", "Ah. Ingrid escribe pequeño. ¿Se puso las gafas?"],
+        "touche": { "D4": "X2", "I1": "X6" }
+      }
+    },
+    {
+      "id": "nils",
+      "nom": "Nils Dahl",
+      "age": 29,
+      "metier": "Panadero de noche",
+      "ligne": "Se levanta cuando los demás ponen la mesa, y trae el desayuno.",
+      "lieu": "soupente",
+      "connu": [
+        "En el horno Kessler, en Manhattan, de nueve de la noche a cinco de la mañana.",
+        "Todas las mañanas deja dos panecillos en la puerta de la señora Petrakis.",
+        "El hermano menor de Erik. Tres años menos, y una cabeza más bajo."
+      ],
+      "signe": "Un paño de cocina rojo al hombro.",
+      "jeu": {
+        "voix": "Cálida, un poco cansada. Hace una broma y luego pide perdón por haberla hecho.",
+        "veut": "Que su madre no lo sepa nunca.",
+        "cache": "Adelantó el reloj, volvió a subir por el patio, y Erik se cayó mientras discutían.",
+        "accueil": "Perdone la cara, no he dormido. ¿Quiere un panecillo? Son de ayer. Bueno, de esta mañana.",
+        "avant_indice": "Usted debe de ser el inspector. Rose me dijo: uno alto, con el sombrero mojado.",
+        "questions": [
+          ["¿Trabaja todas las noches?", "Todas menos el sábado. A mi familia la veo los domingos. Por eso comemos tanto, recuperamos."],
+          [
+            "¿Cómo fue crecer con Erik?",
+            "Él me hacía los deberes y yo me comía sus verduras. La maestra nunca entendió por qué yo era tan bueno en cálculo y él estaba tan flaco."
+          ],
+          ["¿Y la casa, ahora?", "Ya veremos después del entierro. Los papeles eran cosa de Erik. Yo solo sé leer recetas.", "d"]
+        ],
+        "presser": ["D7", "Fichó a las 20:58. Muy justo, para entrar a las nueve.", "Dos minutos antes. En Kessler a eso lo llaman entusiasmo."],
+        "touche": { "D7": "X7", "D11": "X9" }
+      }
+    }
+  ],
+  "lieux": [
+    {
+      "id": "salon",
+      "nom": "El salón",
+      "court": "Salón",
+      "texte": "Una mesa para cinco, una radio, un reloj más alto que yo. Todas las puertas dan aquí.",
+      "contient": ["I1", "I2", "I3", "I4"],
+      "decor": {
+        "objets": {
+          "veste": "la chaqueta, en el rellano",
+          "pendule": "el reloj de Anders",
+          "photos": "las fotos de la pared",
+          "radio": "la radio",
+          "table": "la mesa del domingo",
+          "versChambre": "la puerta del dormitorio",
+          "versCuisine": "la puerta de la cocina",
+          "versAnders": "la puerta del fondo"
+        },
+        "remarques": {
+          "photos": "Dos niños a la orilla de un lago. El mayor sujeta al pequeño por el cuello de la camisa. El pequeño se ríe, ha perdido un zapato.",
+          "versAnders": "Cerrada con llave. Hay polvo en el pomo, y huellas de dedos en el polvo."
+        },
+        "vide": "Aquí no queda nada. El reloj sigue sin mí."
+      }
+    },
+    {
+      "id": "cuisine",
+      "nom": "La cocina",
+      "court": "Cocina",
+      "texte": "Un fogón que no se apaga nunca, un fregadero, dos taburetes. Huele a canela y a ropa húmeda.",
+      "contient": ["I5", "I6", "D4", "T9"],
+      "decor": {
+        "objets": {
+          "fourneau": "el fogón",
+          "sucre": "la lata del azúcar",
+          "sacs": "las bolsas de papel",
+          "carnet": "el cuaderno, colgado de un clavo",
+          "evier": "el fregadero",
+          "petrakis": "la señora Petrakis, la vecina del primero",
+          "versSoupente": "la puerta del cuarto pequeño",
+          "versSalon": "la puerta del salón"
+        },
+        "remarques": {
+          "fourneau": "Tres cacerolas. En la más grande hay para doce personas. Son cuatro.",
+          "evier": "Cinco platos secándose. Esta mañana ha vuelto a sacar cinco, por costumbre."
+        },
+        "vide": "Aquí no queda nada, salvo arroz con leche."
+      }
+    },
+    {
+      "id": "chambre",
+      "nom": "El dormitorio de Erik y Rose",
+      "court": "Dormitorio",
+      "texte": "Una cama, una máquina de coser, un armario. La ventana da al patio y a la escalera de incendios.",
+      "contient": ["I7", "I8", "D5", "D6", "D8"],
+      "decor": {
+        "objets": {
+          "manteau": "el abrigo de Rose",
+          "armoire": "el armario de Erik",
+          "machine": "la máquina de coser",
+          "fenetre": "la ventana",
+          "valise": "una maleta, debajo de la cama",
+          "papiers": "los papeles de Erik",
+          "lit": "la cama",
+          "versSalon": "la puerta del salón"
+        },
+        "remarques": {
+          "machine": "Un vestido de novia a medio hacer. La clienta ha mandado decir que no tiene prisa.",
+          "lit": "Solo está deshecho un lado. El de él. Ella ha dormido encima."
+        },
+        "vide": "Aquí no queda nada. Hace frío, siempre hay alguien que vuelve a abrir esa ventana."
+      }
+    },
+    {
+      "id": "soupente",
+      "nom": "El cuarto pequeño",
+      "court": "Cuarto pequeño",
+      "texte": "Detrás de la cocina. Una sola cama para dos hombres: Gunnar duerme de noche, Nils de día.",
+      "contient": ["I9", "I10", "D7"],
+      "decor": {
+        "objets": {
+          "costume": "el traje, en su percha",
+          "lit": "la cama",
+          "reveils": "los dos despertadores",
+          "carte": "la ficha, sobre la cómoda",
+          "bouteille": "el barco en su botella",
+          "versCuisine": "la puerta de la cocina"
+        },
+        "remarques": {
+          "reveils": "Uno para las cinco de la tarde, otro para las seis de la mañana. Seguro que se odian.",
+          "bouteille": "Un barco de tres palos. El capitán lleva un gorro rojo del tamaño de una cabeza de alfiler."
+        },
+        "vide": "Aquí no queda nada. Caben dos, si se ponen de acuerdo antes de respirar."
+      }
+    },
+    {
+      "id": "anders",
+      "nom": "El cuarto de Anders",
+      "court": "Cuarto del fondo",
+      "texte": "Al fondo del salón: una puerta cerrada con llave desde el entierro, en octubre.",
+      "texteOuvert": "Al fondo del salón. Ingrid ha devuelto la llave: está abierto.",
+      "ferme": true,
+      "annonce": ["La llave giró sin ruido. Olía a azúcar.", "Una docena de relojes, todos parados. Y una silla de niño, junto al banco de trabajo."],
+      "contient": ["I11", "I12", "D9", "D10"],
+      "decor": {
+        "objets": {
+          "traits": "las rayas de lápiz de la puerta",
+          "pendules": "los relojes de la pared",
+          "etabli": "el banco de trabajo",
+          "carnet": "el cuaderno, bajo la lámpara",
+          "boitier": "la caja de reloj vacía",
+          "bateau": "la foto del barco",
+          "chaise": "la silla de niño",
+          "versSalon": "la puerta del salón"
+        },
+        "remarques": {
+          "pendules": "Doce relojes, y no hay dos que den la misma hora. Aquello debía de volverlo loco.",
+          "etabli": "Sus lupas están ordenadas de la más pequeña a la más grande. El polvo también, por lo que se ve.",
+          "chaise": "Está gastada en dos sitios. Dos niños, tres años de diferencia."
+        },
+        "vide": "Aquí no queda nada. Cerré la puerta despacio."
+      }
+    }
+  ],
+  "indices": [
+    {
+      "id": "I1",
+      "nom": "El reloj de Anders",
+      "lieu": "salon",
+      "texte": "De roble, más alto que yo. Va en hora, al minuto, lo comparé con el mío. A las diez dio once campanadas."
+    },
+    {
+      "id": "I2",
+      "nom": "La radio",
+      "lieu": "salon",
+      "texte": "La aguja está en la pequeña emisora del puerto. Delante del sillón, el parqué está gastado siempre en el mismo sitio. Alguien lleva años dando golpes con el pie aquí."
+    },
+    {
+      "id": "I3",
+      "nom": "La mesa del domingo",
+      "lieu": "salon",
+      "texte": "Cinco cubiertos. Nadie ha recogido. La almendra está en el borde del plato de Erik. La había encontrado, y no se lo dijo a nadie. El cerdito de mazapán sigue esperando en el centro."
+    },
+    {
+      "id": "I4",
+      "nom": "La chaqueta del horno",
+      "lieu": "salon",
+      "texte": "Colgada de un clavo, fuera, en el rellano. Está blanca hasta los codos, y debajo hay un cerco de harina. Nunca cruza la puerta."
+    },
+    {
+      "id": "I5",
+      "nom": "La llave en el azúcar",
+      "lieu": "cuisine",
+      "texte": "En el fondo de la lata, bajo un kilo de azúcar. Una llave grande de puerta, con una etiqueta: «A.»"
+    },
+    {
+      "id": "I6",
+      "nom": "Las bolsas marrones",
+      "lieu": "cuisine",
+      "texte": "Un montón de bolsas de la panadería Kessler, dobladas en cuatro. Toda la casa escribe en ellas. Ingrid hace sus listas, Gunnar sus apuestas, Rose sus patrones."
+    },
+    {
+      "id": "I7",
+      "nom": "La escalera de incendios",
+      "lieu": "chambre",
+      "texte": "Un rellano de hierro del tamaño de un felpudo, y una barandilla que me llega a la cadera. La escala baja hasta el patio. Aún queda hielo en el primer peldaño. Miré hacia abajo, y me agarré."
+    },
+    {
+      "id": "I8",
+      "nom": "La maleta",
+      "lieu": "chambre",
+      "texte": "Debajo de la cama, del lado de Rose. Dos vestidos, una foto de boda y un billete de tren para Filadelfia. No se ha usado."
+    },
+    {
+      "id": "I9",
+      "nom": "Una cama para dos",
+      "lieu": "soupente",
+      "texte": "Dos almohadas. Una huele a tabaco, la otra a pan. Cuando uno se levanta, el otro se acuesta. Solo se ven los domingos."
+    },
+    {
+      "id": "I10",
+      "nom": "El traje del domingo",
+      "lieu": "soupente",
+      "texte": "El de Nils, en una percha, bien cepillado. Le pasé mi manga negra por encima, y siguió negra. En el bolsillo, una cáscara de naranja."
+    },
+    {
+      "id": "I11",
+      "nom": "Las rayas de la puerta",
+      "lieu": "anders",
+      "texte": "La altura de los dos niños, a lápiz, año tras año. Arriba, Anders apuntó cuándo nacieron: Erik, 12 de febrero de 1902. Nils, 3 de junio de 1905."
+    },
+    {
+      "id": "I12",
+      "nom": "La foto del barco",
+      "lieu": "anders",
+      "texte": "El Solveig, en el muelle. Anders y Gunnar, cogidos del brazo. Detrás: «Salí en marzo de 1901, volví en diciembre. Gunnar se quedó en tierra, con la pierna rota.»"
+    }
+  ],
+  "temoignages": [
+    {
+      "id": "T1",
+      "qui": "rose",
+      "sujet": "La noche de Rose",
+      "texte": "Después del postre me quedé en el salón toda la noche. Tenía que terminar un dobladillo, junto a la lámpara. No me moví. Cuando fui a acostarme, en el dormitorio hacía frío, y la ventana estaba abierta."
+    },
+    {
+      "id": "T2",
+      "qui": "rose",
+      "sujet": "El vértigo de Erik",
+      "texte": "Erik no se subía ni a un taburete. Las bombillas las cambiaba yo, y él me sujetaba los tobillos mirándose los pies. En tres años no salió ni una sola vez a esa escalera. Ni en verano. Y no fumaba."
+    },
+    {
+      "id": "T3",
+      "qui": "ingrid",
+      "sujet": "La noche de Ingrid",
+      "texte": "A Erik le dolía la cabeza, fue a echarse. Yo le bajé un plato a la señora Petrakis. Eran las nueve menos veinte en el reloj. Oímos caer la nieve del tejado, en el patio. Volví a subir a fregar los platos."
+    },
+    {
+      "id": "T4",
+      "qui": "ingrid",
+      "sujet": "El cuarto cerrado",
+      "texte": "Es el cuarto de Anders. Está cerrado desde el entierro. Perdí la llave ese día, en el cementerio o en el tranvía. ¿Qué quiere que haga yo con un cuarto lleno de relojes?"
+    },
+    {
+      "id": "T5",
+      "qui": "gunnar",
+      "sujet": "El alquiler de Gunnar",
+      "texte": "Alquilo media cama, inspector. Doce dólares al mes, pagados el día uno, en mano. Nunca me he retrasado un día. Pregúntele a Ingrid, ella lleva un cuaderno."
+    },
+    {
+      "id": "T6",
+      "qui": "gunnar",
+      "sujet": "Gunnar y el reloj",
+      "texte": "Lo hizo Anders, en 1908. Nunca se ha equivocado en un minuto, ni en una campanada. Se le da cuerda, y nada más. Las agujas no las toca nadie, nos habría cortado los dedos. Está muerto, y seguimos sin tocarlas."
+    },
+    {
+      "id": "T7",
+      "qui": "nils",
+      "sujet": "La noche de Nils",
+      "texte": "Me fui a las ocho y media, por el reloj. Le di un beso a mamá, y Erik se levantó de la mesa al mismo tiempo que yo. Luego, el metro. Veinticinco minutos, de puerta a puerta. Fiché a las 20:58. El pan no espera, ni en domingo."
+    },
+    {
+      "id": "T8",
+      "qui": "nils",
+      "sujet": "El adiós de Nils",
+      "texte": "Le di las buenas noches a Erik de lejos, tenía la taza en la mano. No volví a verlo. Yo todavía iba de traje. Mi chaqueta de trabajo se queda en el rellano, mamá no quiere ni un gramo de harina en su casa."
+    },
+    {
+      "id": "T9",
+      "qui": "cuisine",
+      "sujet": "Lo que oyó la señora Petrakis",
+      "texte": "«A las ocho y cuarto, la señora Dahl me bajó un plato de arroz con leche. Miré la hora, estaba esperando a mi hija. Hubo un ruido grande en el patio. Dijimos: es la nieve del tejado. Y el señor Gunnar, arriba, daba con el pie al son de sus acordeones. No paró ni una vez.»"
+    }
+  ],
+  "confrontations": [
+    {
+      "id": "X1",
+      "qui": "rose",
+      "sujet": "Rose y el número",
+      "texte": "De acuerdo. Nils acababa de irse, y cogí el abrigo. A las ocho y diez estaba en Feldman, en la cabina. Había encontrado un nombre en el bolsillo de Erik: N. Abbott, todos los jueves a las cinco. Llamé, y contestó una mujer. Colgué. El señor Feldman me hizo un café. Yo quería dejar a Erik, inspector. Lo estaba decidiendo.",
+      "donne": []
+    },
+    {
+      "id": "X2",
+      "qui": "gunnar",
+      "sujet": "Gunnar y su silla",
+      "texte": "Todo ceros, sí. En 1904 llegué aquí sin un centavo, con la pierna torcida. Anders puso una silla a la mesa y dijo: «Esa es la tuya.» Nunca quiso mi dinero. Una vez le pregunté por qué. Se puso otra vez la lupa y siguió con su reloj.",
+      "donne": []
+    },
+    {
+      "id": "X3",
+      "qui": "ingrid",
+      "sujet": "Ingrid entrega la llave",
+      "texte": "En el azúcar, dónde si no. En esta casa solo cocino yo. Tómela. Anders lo escribía todo. Desde octubre me pregunto qué escribió. Vaya sin mí, y no toque los relojes.",
+      "donne": ["anders"]
+    },
+    {
+      "id": "X4",
+      "qui": "perrin",
+      "sujet": "Perrin vacía los bolsillos",
+      "texte": "He vuelto a pasar por la comisaría a buscar sus cosas. Les he dado la vuelta a todos los bolsillos, inspector. Ni un cigarrillo, ni una cerilla. No salió ahí fuera a fumar. Y encima en zapatillas, sobre hielo, con vértigo… Yo no saldría ni a buscar mi sombrero. Lo he apuntado todo en una lista.",
+      "donne": ["D11"]
+    },
+    {
+      "id": "X5",
+      "qui": "perrin",
+      "sujet": "El reloj de Perrin",
+      "texte": "Tengo que confesarle algo. El domingo por la noche mi reloj iba veinticinco minutos atrasado respecto a ese reloj suyo tan bonito. Creí que era el mío, así que lo puse en hora. El lunes llegué antes de tiempo a todas partes. El capitán me felicitó. La señora Petrakis se guía por el reloj de la iglesia. Era ella quien tenía razón.",
+      "donne": []
+    },
+    {
+      "id": "X6",
+      "qui": "gunnar",
+      "sujet": "Gunnar culpa a la radio",
+      "texte": "¿Once campanadas a las diez? Entonces alguien ha atrasado las agujas. Anders me lo enseñó cien veces: si se atrasan pasando por la hora, da una campanada de más. Y el domingo… Nils se estaba poniendo el abrigo, y en mi programa sonaba la primera canción. ¡El programa de las ocho! Dije que la radio iba con media hora de retraso. La radio, inspector. Le eché una bronca.",
+      "donne": []
+    },
+    {
+      "id": "X7",
+      "qui": "nils",
+      "sujet": "Nils dio un paseo",
+      "texte": "¿Las ocho y cinco? Me extraña, pero si usted lo dice. Entonces me entretuve. Fui andando hasta el puerto, había comido demasiado. Y si llego pronto, me ponen a barrer. No se lo dije porque no era más que un paseo. Le di un trozo de asado a un perro.",
+      "donne": []
+    },
+    {
+      "id": "X8",
+      "qui": "ingrid",
+      "sujet": "Ingrid y el año 1901",
+      "texte": "Anders estuvo diez meses en el mar. Gunnar tenía la pierna rota, y yo le llevaba la sopa. Ya está. Anders volvió en diciembre, y sabía contar. No gritó, hizo una cuna. En octubre, Erik encontró su testamento. Vino a la cocina, me secó las manos, y dijo que nadie lo leería. Esta carta llegó esta mañana. No me he atrevido a abrirla.",
+      "donne": ["D12"]
+    },
+    {
+      "id": "X9",
+      "qui": "nils",
+      "sujet": "Nils y la bufanda",
+      "texte": "Se me había olvidado la bufanda. Erik me la sacó al rellano, y yo ya llevaba la chaqueta. Lo agarré por el cuello, como cuando éramos pequeños, y le di las buenas noches. Le había dicho que de lejos, es verdad. Es la última vez que lo vi. No tenía ganas de contarla.",
+      "donne": []
+    }
+  ],
+  "documents": [
+    { "id": "D1", "nom": "El Faro, edición del lunes", "ou": "depart" },
+    { "id": "D2", "nom": "El informe de la policía", "ou": "depart" },
+    { "id": "D3", "nom": "El plano del piso", "ou": "depart" },
+    { "id": "D4", "nom": "El cuaderno del alquiler", "ou": "cuisine" },
+    { "id": "D5", "nom": "La cuenta del drugstore", "ou": "chambre" },
+    { "id": "D6", "nom": "La declaración de herencia", "ou": "chambre" },
+    { "id": "D7", "nom": "La ficha de entrada", "ou": "soupente" },
+    { "id": "D8", "nom": "La nota en papel marrón", "ou": "chambre" },
+    { "id": "D9", "nom": "El testamento de Anders", "ou": "anders" },
+    { "id": "D10", "nom": "El cuaderno de Anders", "ou": "anders" },
+    { "id": "D11", "nom": "La lista de sus cosas", "ou": "X4" },
+    { "id": "D12", "nom": "La carta de N. Abbott", "ou": "X8" }
+  ],
+  "liens": [
+    {
+      "n": 1,
+      "a": "T1",
+      "b": ["D5"],
+      "aussi": [["T1", "X1"]],
+      "raison": "lieu",
+      "dire": "Rose dice que no salió del salón. De 20:10 a 20:40, el señor Feldman la tuvo en su cabina telefónica.",
+      "donne": "X1",
+      "indices": [
+        "Alguien tomó el aire esa noche.",
+        "Rose no se habría movido del salón. Registra los bolsillos de su abrigo.",
+        "La noche de Rose (T1) y la cuenta del drugstore (D5)."
+      ]
+    },
+    {
+      "n": 2,
+      "a": "T5",
+      "b": ["D4"],
+      "aussi": [["T5", "X2"]],
+      "raison": "objet",
+      "dire": "Gunnar dice que paga el alquiler todos los meses. El cuaderno de Ingrid pone cero, desde hace treinta años.",
+      "donne": "X2",
+      "indices": [
+        "Alguien no paga lo que dice que paga.",
+        "Gunnar nunca se retrasa un día. Ingrid lleva un cuaderno, en la cocina.",
+        "El alquiler de Gunnar (T5) y el cuaderno del alquiler (D4)."
+      ]
+    },
+    {
+      "n": 3,
+      "a": "T4",
+      "b": ["I5"],
+      "aussi": [["T4", "X3"]],
+      "raison": "objet",
+      "dire": "Ingrid perdió la llave en el cementerio. Está en su lata de azúcar.",
+      "donne": "X3",
+      "indices": [
+        "Una cosa perdida no está tan perdida.",
+        "Ingrid no sabe dónde está la llave del fondo. Mira en su cocina, a la altura de la mano.",
+        "El cuarto cerrado (T4) y la llave en el azúcar (I5)."
+      ]
+    },
+    {
+      "n": 4,
+      "a": "T2",
+      "b": ["D2", "D1"],
+      "aussi": [["D2", "D11"], ["D1", "D11"], ["D2", "X4"], ["D1", "X4"], ["D2", "D8"], ["D1", "D8"]],
+      "raison": "lieu",
+      "dire": "La policía dice que Erik salió a fumar a la escalera. No fumaba, y tenía vértigo en un taburete.",
+      "donne": "X4",
+      "indices": [
+        "El informe habla de un hombre que no es Erik.",
+        "Erik habría salido a fumar. Pregúntale a su mujer qué pensaba él de esa escalera.",
+        "El vértigo de Erik (T2) y el informe de la policía (D2)."
+      ]
+    },
+    {
+      "n": 5,
+      "a": "T9",
+      "b": ["T3", "D2", "T7", "D1"],
+      "aussi": [["T3", "X5"], ["D2", "X5"], ["D1", "X5"], ["T3", "X6"], ["D2", "X6"]],
+      "raison": "heure",
+      "dire": "El mismo plato, el mismo ruido en el patio. Las ocho y cuarto en casa de la señora Petrakis, las nueve menos veinte en casa de los Dahl.",
+      "donne": "X5",
+      "indices": [
+        "Dos mujeres oyeron lo mismo, pero no a la misma hora.",
+        "La señora Petrakis miró la hora. Ingrid también. Compara.",
+        "Lo que oyó la señora Petrakis (T9) y la noche de Ingrid (T3)."
+      ]
+    },
+    {
+      "n": 6,
+      "a": "T6",
+      "b": ["I1", "X5"],
+      "aussi": [["I1", "X5"], ["T6", "X6"]],
+      "raison": "objet",
+      "dire": "Nadie ha tocado el reloj, y nunca se ha equivocado en una campanada. A las diez dio once.",
+      "donne": "X6",
+      "indices": [
+        "Algo, aquí, ya no sabe contar.",
+        "Gunnar dice que ese reloj nunca se equivoca. Quédate al lado cuando dé la hora.",
+        "Gunnar y el reloj (T6) y el reloj de Anders (I1)."
+      ]
+    },
+    {
+      "n": 7,
+      "a": "T7",
+      "b": ["X6", "X5", "X1"],
+      "aussi": [["D7", "X6"], ["D7", "X1"]],
+      "raison": "heure",
+      "dire": "Nils dice que se fue a las ocho y media. Eran las ocho y cinco. El metro tarda veinticinco minutos, y fichó a las 20:58.",
+      "donne": "X7",
+      "indices": [
+        "Un trayecto es más largo de lo que debería.",
+        "Nils se fue a las ocho y media, por el reloj. ¿Qué valía el reloj, el domingo?",
+        "La noche de Nils (T7) y Gunnar culpa a la radio (X6)."
+      ]
+    },
+    {
+      "n": 8,
+      "a": "D6",
+      "b": ["D9"],
+      "aussi": [["D6", "X8"]],
+      "raison": "objet",
+      "dire": "Erik firmó que Anders no había dejado testamento. Está en el cuarto del fondo, abierto.",
+      "donne": "X8",
+      "indices": [
+        "Alguien firmó algo que no es verdad.",
+        "Erik rellenó los papeles de su padre. Ve a ver qué había escrito su padre, detrás de la puerta del fondo.",
+        "La declaración de herencia (D6) y el testamento de Anders (D9)."
+      ]
+    },
+    {
+      "n": 9,
+      "a": "T8",
+      "b": ["D11"],
+      "aussi": [["T8", "X9"]],
+      "raison": "objet",
+      "dire": "Nils no se acercó a Erik, y su chaqueta llena de harina se queda en el rellano. Erik tiene dos marcas de harina en el cuello.",
+      "donne": "X9",
+      "indices": [
+        "Un adiós no fue de tan lejos como dicen.",
+        "Perrin hizo la lista de las cosas de Erik. Lee la línea de la chaqueta.",
+        "El adiós de Nils (T8) y la lista de sus cosas (D11)."
+      ]
+    }
+  ],
+  "accords": [
+    ["D1", "D2"],
+    ["D2", "T3"],
+    ["D1", "T3"],
+    ["D2", "T7"],
+    ["D1", "T7"],
+    ["T3", "T7"],
+    ["D7", "T7"],
+    ["T9", "I2"],
+    ["D1", "I2"],
+    ["D5", "X1"],
+    ["I8", "X1"],
+    ["D4", "X2"],
+    ["I5", "X3"],
+    ["T2", "X4"],
+    ["T2", "D11"],
+    ["D11", "X4"],
+    ["T2", "D8"],
+    ["D8", "I7"],
+    ["D8", "I6"],
+    ["T2", "I7"],
+    ["X4", "I7"],
+    ["D11", "I7"],
+    ["X4", "D8"],
+    ["D11", "D8"],
+    ["X5", "T9"],
+    ["X6", "T9"],
+    ["X5", "X6"],
+    ["X5", "D10"],
+    ["I1", "X6"],
+    ["I1", "D10"],
+    ["X6", "D10"],
+    ["T6", "D10"],
+    ["X6", "D1"],
+    ["X6", "X1"],
+    ["X6", "I2"],
+    ["X6", "X7"],
+    ["X5", "X7"],
+    ["X7", "D7"],
+    ["X7", "X1"],
+    ["D9", "X8"],
+    ["I12", "X8"],
+    ["I11", "X8"],
+    ["I11", "I12"],
+    ["D9", "I12"],
+    ["D9", "I11"],
+    ["D12", "X8"],
+    ["D12", "X1"],
+    ["D12", "D9"],
+    ["X9", "D11"],
+    ["X9", "I4"],
+    ["D11", "I4"],
+    ["D11", "I10"],
+    ["I4", "T8"],
+    ["I10", "T8"],
+    ["I4", "I10"],
+    ["X2", "I12"],
+    ["X2", "D9"],
+    ["X2", "X8"],
+    ["I9", "D7"]
+  ],
+  "soiree": {
+    "consigne": "¿Quién estaba dónde? Escribe a lápiz lo que te cuentan, y a tinta lo que demuestras.",
+    "heures": ["20:00", "20:05", "20:10", "20:15", "20:20", "20:25", "20:30", "20:35", "20:40", "20:45", "20:50", "20:55", "21:00"]
+  },
+  "accusation": {
+    "rang": {
+      "nils": "Entro a trabajar a las nueve. Bueno, por esta noche el jefe lo entenderá.",
+      "rose": "¿Nos sentamos donde queramos? Normalmente cada uno tiene su silla.",
+      "ingrid": "Yo me quedo de pie. Tengo algo en el horno.",
+      "gunnar": "Sea breve, inspector. A mi pierna no le gustan las reuniones."
+    },
+    "defi": [
+      "Ya está, inspector, lo tiene todo. Sus nueve vínculos se sostienen, y en este piso no queda un cajón por abrir.",
+      "Erik Dahl se cayó de su ventana a las ocho y cuarto. Toda su familia le dirá que a las ocho y cuarto estaba sentado a la mesa.",
+      "¿Quién estaba con él, qué lo demuestra y por qué? Tómese su tiempo. Solo podrá decirlo una vez."
+    ],
+    "questions": { "arme": "¿Se cayó solo?", "ruse": "¿Por qué no cuadran las horas?", "mobile": "¿Por qué Erik?" }
+  },
+  "verite": {
+    "coupable": "nils",
+    "resume": "En 1901, mientras Anders Dahl estaba en el mar, su mujer Ingrid amó a Gunnar. De ahí nació Erik. Anders lo sabía, lo crio como cualquier otro padre, y solo habló de ello en su testamento: le dejaba la casa a Nils, «mi único hijo». En octubre, Erik encontró ese testamento. Lo escondió para proteger a su madre, y juró que no existía. Nils, a quien Anders le había prometido la casa, creyó que su hermano le robaba. El domingo adelantó el reloj veinticinco minutos, para hablar con Erik mientras todos lo creían en el metro. Volvió a subir por el patio. Erik salió a la escalera a pesar del vértigo, para que su madre no los oyera. Discutieron, Nils lo agarró por el cuello, y Erik se cayó. Nils se calló, y el lunes por la mañana puso el reloj en hora. La casa era suya desde el jueves: Erik se la había dado.",
+    "chronologie": [
+      ["Marzo de 1901", "Anders se embarca para diez meses. Gunnar se queda en tierra, con la pierna rota."],
+      ["12 de febrero de 1902", "Nace Erik. Anders le ha hecho una cuna."],
+      ["1904", "Gunnar vuelve sin un centavo. Anders le da una silla a la mesa."],
+      ["9 de octubre de 1934", "Muere Anders. En el hospital le dijo a Nils que la casa sería para él."],
+      ["12 de octubre", "Erik encuentra el testamento, lee «mi único hijo» y declara que no hay ninguno."],
+      ["Noviembre", "Todos los jueves, Erik va al despacho de N. Abbott a preparar la donación de la casa a Nils."],
+      ["3 de enero de 1935", "Erik firma. La carta saldrá el lunes."],
+      ["6 de enero, 16:00", "Nils, solo en el salón, adelanta el reloj veinticinco minutos."],
+      ["18:00", "La cena de la Epifanía. Erik encuentra la almendra, y no dice nada."],
+      ["20:05", "Nils se va delante de todos. El reloj marca las ocho y media."],
+      ["20:08", "Se pone la chaqueta en el rellano, da la vuelta por el patio y sube por la escala."],
+      ["20:10", "Rose telefonea desde Feldman. Gunnar lleva el compás con el pie delante de la radio."],
+      ["20:12", "Ingrid le baja un plato a la señora Petrakis."],
+      ["20:15", "Erik se cae. En el primer piso creen que es la nieve del tejado."],
+      ["20:33", "En el andén del metro, Nils ha dejado pasar tres trenes."],
+      ["20:45", "Rose vuelve, y encuentra la ventana abierta."],
+      ["20:58", "Nils ficha en Kessler."],
+      ["21:05", "Llega el agente Perrin, y pone su reloj en hora con el del salón."],
+      ["7 de enero, 6:00", "Nils vuelve del trabajo y atrasa las agujas. El reloj da una campanada de más."]
+    ],
+    "pourquoi_pas": [
+      [
+        "Nils",
+        "Ninguna coartada entre las 20:05 y las 20:58. A su trayecto le sobra media hora, y la harina del cuello de Erik viene de una chaqueta que solo se pone cuando ya ha salido."
+      ],
+      ["Rose", "De 20:10 a 20:40 está en Feldman. La hora está en la cuenta, junto al café invitado."],
+      ["Ingrid", "A las 20:15 está en la puerta de la señora Petrakis, con un plato en la mano. Oyeron el ruido juntas."],
+      ["Gunnar", "La señora Petrakis lo oyó llevar el compás con el pie todo el programa, sin parar ni una vez."]
+    ],
+    "epilogue": [
+      "Nils Dahl lo contó todo en la mesa de la cocina. Su madre se quedó de pie detrás de él.",
+      "Erik le había dado la casa el jueves anterior. La carta llegó el martes.",
+      "El reloj de Anders ya da bien las horas. Gunnar hizo que lo arreglaran."
+    ],
+    "rate": "Tu informe sale para el fiscal, y alguien va a la cárcel por nada. En casa de los Dahl, el reloj sigue dando una campanada de más.",
+    "duel": {
+      "genre": "combat",
+      "annonce": ["Mamá vuelve con el café. No tiene que oír esto, inspector. Por favor.", "a"],
+      "geste": "Coge el cuchillo del pan de la mesa, y se pone entre la puerta y yo.",
+      "apres": {
+        "assomme": "Al tercer golpe se sentó en el suelo, contra el reloj. Ya había soltado el cuchillo.",
+        "blesse": "Retrocedí hasta la pared, con la manga abierta. Miró el cuchillo como si lo tuviera otro en la mano."
+      }
+    },
+    "fins": {
+      "assomme": {
+        "plans": [
+          ["table", "nils", "Se levantó solo, y se quedó contra el reloj. Dio la hora. Conté las campanadas, y él también."],
+          ["couloir", "nils", "Le preguntó la hora al guardia. Luego dijo que no corría prisa."],
+          ["cellule", "nils", "Todavía se despierta a las cinco de la tarde. Dicen que se pasa."]
+        ],
+        "epilogue": [
+          "Nils Dahl lo contó todo en la mesa de la cocina, con un paño lleno de hielo en la mejilla. El hielo lo sujetaba su madre.",
+          "Le leí la carta de N. Abbott. La casa estaba a su nombre desde el jueves. Me pidió que la leyera otra vez, más despacio.",
+          "El juez dijo homicidio, y contó doce años. Rose se fue a Filadelfia. Volvió a la semana, por la máquina de coser. Se quedó.",
+          "Los domingos son tres a la mesa, con cinco sillas. Gunnar hizo arreglar las campanadas del reloj. Cuando lleva el compás con el pie, la señora Petrakis ya no se queja."
+        ]
+      },
+      "blesse": {
+        "plans": [
+          ["table", "ingrid", "Estaba en la puerta, con el café. Dijo: «Nils. Deja eso.» Él lo dejó."],
+          ["couloir", "nils", "Se volvió dos veces para saber si mi brazo iba mejor."],
+          ["table", "gunnar", "Ingrid me cosió la manga. Gunnar sujetó la lámpara. Nadie sabía qué decir, así que comimos."]
+        ],
+        "epilogue": [
+          "Nils Dahl lo contó todo de pie, con la mano en el respaldo de la silla de Erik. Su madre no se movió de la puerta. El café se enfrió.",
+          "No sabía que la casa era suya desde el jueves. Fue Ingrid quien le leyó la carta. Se trababa. Decía que eran las gafas.",
+          "El juez dijo homicidio. Me miró el brazo, y contó catorce años. En el juicio yo había dicho que era un rasguño. Tengo seis puntos.",
+          "En febrero recibí un paquete: mi manga, tan bien zurcida que no se nota nada, y dos panecillos. Rose había bordado mi nombre en el cuello. Le pareció que tenía cara de perder el abrigo."
+        ]
+      },
+      "rose": {
+        "plans": [
+          ["table", "rose", "Dobló su labor, y preguntó quién iba a terminar el vestido."],
+          ["couloir", "rose", "No se había quitado los guantes. El guardia no se atrevió a pedírselos."],
+          ["cellule", "rose", "Le dieron sacos para coser. Rehízo los dobladillos."],
+          ["table", "nils", "Esa misma noche. Le dio cuerda al reloj, se puso el abrigo y se fue a trabajar."]
+        ],
+        "epilogue": [
+          "A Rose Dahl le cayeron veinte años. Estaban la maleta, el billete de tren y la mentira del drugstore. Al jurado le pareció suficiente.",
+          "El señor Feldman llevó su cuenta al juicio. El fiscal le preguntó si invitaba a café a menudo a las mujeres guapas. Se marchó sin contestar.",
+          "En marzo, Ingrid Dahl vino a mi despacho con su lata de azúcar bajo el brazo. Dentro había una carta de Nils. La había dejado en la mesa, con los panecillos. Arriba, donde va la fecha, había escrito: las ocho y cuarto.",
+          "Repasé mi expediente de pie, con el abrigo puesto. El reloj que da una campanada de más, la harina en el cuello, media hora que nadie había contado: lo tenía todo en mi tablero. Fue él, y yo mandé a una inocente a la cárcel. El fiscal me dijo que el caso estaba juzgado. Me ofreció un café."
+        ]
+      },
+      "ingrid": {
+        "plans": [
+          ["table", "ingrid", "Apagó el fogón. Rose me dijo que era la primera vez en treinta años."],
+          ["couloir", "ingrid", "Caminaba delante. Al guardia le costaba seguirla."],
+          ["cellule", "ingrid", "El lunes, los guardias ya tenían su receta de arroz con leche."],
+          ["table", "nils", "Esa misma noche. Le dio cuerda al reloj, se puso el abrigo y se fue a trabajar."]
+        ],
+        "epilogue": [
+          "A Ingrid Dahl le cayeron veinte años. Se negó a hablar de 1901 delante de sus vecinos. El fiscal dijo que su silencio hablaba por ella.",
+          "Gunnar va a verla todos los domingos. Se sienta al otro lado del cristal y lleva el compás con el pie, bajito, para que ella tenga la música.",
+          "En marzo, Gunnar vino a mi despacho con el gorro en la mano. Dentro había una carta de Nils. La había dejado en la mesa, con los panecillos. Arriba, donde va la fecha, había escrito: las ocho y cuarto.",
+          "Repasé mi expediente de pie, con el abrigo puesto. El reloj que da una campanada de más, la harina en el cuello, media hora que nadie había contado: lo tenía todo en mi tablero. Fue él, y yo mandé a una inocente a la cárcel. El fiscal me dijo que el caso estaba juzgado. Me ofreció un café."
+        ]
+      },
+      "gunnar": {
+        "plans": [
+          ["table", "gunnar", "Metió su silla debajo de la mesa. Treinta años, y ni un ruido."],
+          ["couloir", "gunnar", "Con esa pierna, tardamos lo nuestro. Iba pidiendo perdón."],
+          ["cellule", "gunnar", "Preguntó si había radio. Le dijeron que no, pero que al fondo se oía el mar."],
+          ["table", "nils", "Esa misma noche. Le dio cuerda al reloj, se puso el abrigo y se fue a trabajar."]
+        ],
+        "epilogue": [
+          "A Gunnar Lund le cayeron veinte años. Casi no dijo nada. Le había prometido a Ingrid callarse lo de 1901, y se calló todo lo demás.",
+          "El día del veredicto, la señora Petrakis le gritó al juez que ella lo había oído dar con el pie. La echaron de la sala. Ahora su techo está callado, y ella duerme mal.",
+          "En marzo, Ingrid Dahl vino a mi despacho con su lata de azúcar bajo el brazo. Dentro había una carta de Nils. La había dejado en la mesa, con los panecillos. Arriba, donde va la fecha, había escrito: las ocho y cuarto.",
+          "Repasé mi expediente de pie, con el abrigo puesto. El reloj que da una campanada de más, la harina en el cuello, media hora que nadie había contado: lo tenía todo en mi tablero. Fue él, y yo mandé a un inocente a la cárcel. El fiscal me dijo que el caso estaba juzgado. Me ofreció un café."
+        ]
+      }
+    },
+    "pieces": { "arme": ["D11", "D8", "T2"], "ruse": ["I1", "X5", "X6", "D10", "T9"], "mobile": ["D9", "X8", "D6", "D12"] },
+    "confrontation": {
+      "ouverture": "Era usted quien estaba con Erik, en la escalera.",
+      "depose": { "arme": "Esto dice que no estaba solo.", "ruse": "Por esto nadie tiene aquí la misma hora.", "mobile": "Y este es el porqué." },
+      "coupable": {
+        "accueil": ["¿Yo? Estaba en el horno. Esa noche saqué cuatrocientos panecillos. A lo mejor usted se comió uno.", "a"],
+        "arme": {
+          "juste": ["Tenía vértigo, y salió de todos modos, para que mamá no nos oyera. Me tenía cogido del brazo. Yo lo había agarrado por el cuello.", "d"],
+          "faux": ["¿Eso? Eso no dice nada de nada, inspector. Estaba solo, el pobre.", "a"]
+        },
+        "ruse": {
+          "juste": [
+            "Veinticinco minutos. Solo quería hablar con él, sin que mamá me preguntara por qué seguía allí. El lunes volví a poner las agujas. Empezó a dar mal las horas, y yo esperaba que alguien se diera cuenta.",
+            "b"
+          ],
+          "faux": ["Me fui a las ocho y media. Todos miraron el reloj, pregúnteles.", "a"]
+        },
+        "mobile": {
+          "juste": [
+            "Papá me había prometido la casa. En el hospital me dijo que estaba escrito. Erik me juró que no había ningún papel, y se puso todo rojo. Nunca supo mentir.",
+            "d"
+          ],
+          "faux": ["¿Por eso? Me enseñó a nadar, inspector. Nunca nos enfadamos por eso.", "a"]
+        },
+        "aveu": ["Dejé pasar tres trenes. Me decía que alguien iba a gritar, allá arriba, y que yo volvería a subir. Nadie gritó.", "b"],
+        "doute": ["Le falta un trozo, inspector. Pero era yo, en la escalera.", "d"]
+      },
+      "dementis": {
+        "rose": ["Estaba en una cabina de teléfono, llorando. El señor Feldman escribió la hora en la cuenta. La encontró usted mismo, en mi abrigo.", "d"],
+        "ingrid": [
+          "Tenía un plato en la mano, en la puerta de la señora Petrakis. Oí caer a mi hijo, y dije que era la nieve. ¿Cree que me inventaría eso?",
+          "d"
+        ],
+        "gunnar": ["¿Yo, en una escala? ¿Con esta pierna? La señora Petrakis me oyó dar con el pie hasta la última canción. Bastante se queja.", "d"]
+      }
+    }
+  },
+  "bareme": [
+    ["Quién", "Nils Dahl, solo", 4],
+    ["La caída", "alguien esperaba a Erik en la escalera, y lo tenía agarrado por el cuello", 2],
+    ["Las horas", "el reloj iba veinticinco minutos adelantado el domingo, y alguien lo atrasó el lunes", 3],
+    ["El motivo", "Anders le dejaba la casa a Nils, y Erik había escondido el testamento", 3]
+  ],
+  "rangs": [[12, "Capitán"], [9, "Teniente"], [6, "Inspector"], [3, "Novato"], [0, "Al menos el arroz con leche estaba bueno"]],
+  "faits": {
+    "changements": ["20:15"],
+    "mort": ["20:15", "20:15"],
+    "ailleurs": {
+      "rose": { "lieu": "drugstore", "debut": "20:10", "fin": "20:40", "preuves": ["D5", "X1"] },
+      "ingrid": { "lieu": "palier", "debut": "20:12", "fin": "20:20", "preuves": ["T9", "T3"] },
+      "gunnar": { "lieu": "salon", "debut": "20:00", "fin": "20:30", "preuves": ["T9", "I2"] }
+    }
+  }
+}

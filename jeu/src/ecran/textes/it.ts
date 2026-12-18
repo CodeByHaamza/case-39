@@ -92,6 +92,7 @@ export const it: Textes = {
   promenade: {
     aide: "Scegli dove andare, o che cosa guardare.",
     regarder: (quoi: string) => `Guarda ${quoi}`,
+    ouvrir: (porte: string) => `Apri ${porte}`,
     parler: (qui: string) => `Parla con ${qui}`,
     loupe: "Lente",
     loupeAide: "Mostra quello che ti resta da trovare (tieni premuto L)",
@@ -230,6 +231,19 @@ export const it: Textes = {
     droit: "Dritto",
     chocs: (n: number) => `Botte: ${n} su 3`,
   },
+  combat: {
+    attends: "Aspetta il momento.",
+    deDroite: "Arriva da destra!",
+    deGauche: "Arriva da sinistra!",
+    tropTot: "Troppo presto.",
+    frappe: "Colpisci!",
+    aide: "Le frecce per schivare, la barra spaziatrice per colpire.",
+    gauche: "Schiva a sinistra",
+    droite: "Schiva a destra",
+    frapper: "Colpisci",
+    recus: (n: number) => `Colpi presi: ${n} su 3`,
+    donnes: (n: number) => `Colpi dati: ${n} su 3`,
+  },
   epilogue: "Epilogo",
   laFin: "La fine",
   leRapport: "Il rapporto",
@@ -286,7 +300,7 @@ export const it: Textes = {
     ferme: "Sigillato. Prima va chiuso quello di prima.",
     suite: "Prossimo caso",
   },
-  appel: { titre: "Il prossimo caso", decrocher: "Rispondere" },
+  appel: { titre: "Il prossimo caso", decrocher: "Rispondere", ouvrir: "Aprire la porta" },
   tiroir: {
     titre: "L'ultimo cassetto",
     recit:

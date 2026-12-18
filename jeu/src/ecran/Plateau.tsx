@@ -39,8 +39,8 @@ interface Props {
   compte?: ReactNode;
   /** Un petit papier pose sur un objet. */
   papiers?: Readonly<Record<string, string>>;
-  /** Il est arrive devant. */
-  onArrive: (o: Objet) => Dit | Promise<Dit>;
+  /** Il est arrive devant. Si c'est une porte qui s'ouvre, `passer` en joue le bruit et attend le noir. */
+  onArrive: (o: Objet, passer: () => Promise<void>) => Dit | Promise<Dit>;
   onSortir: () => void;
 }
 
@@ -88,19 +88,30 @@ export function Plateau(props: Props) {
     coupe.current = setTimeout(onSortir, NOIR);
   }
 
+  /** D'une piece a l'autre : le meme noir, sans quitter les lieux. */
+  async function ouvrir() {
+    jouer("porte", { force: 0.7 });
+    if (calme) return;
+    setNoir(true);
+    await new Promise((suite) => setTimeout(suite, NOIR));
+  }
+
+  const devant = decor.objets.find((o) => o.cle === depuis);
   const { plan, toile, aller, appuyer, lacher } = useMarche({
     decor,
     calme,
     loupe,
     restes,
     neufs: aDire,
-    depuis: decor.objets.find((o) => o.cle === depuis),
+    // Il vient de passer une porte : il la laisse derriere lui.
+    depuis: devant?.mene ? { ...devant, dos: undefined } : devant,
     async onArrive(o) {
-      if (o === sortie || o.mene) return passer();
+      if (o === sortie || o.mene === true) return passer();
       if (attend.current) return;
       attend.current = true;
-      const reponse = await onArrive(o);
+      const reponse = await onArrive(o, ouvrir);
       attend.current = false;
+      setNoir(false);
       if (reponse) setDit(reponse);
     },
   });

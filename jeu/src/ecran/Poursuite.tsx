@@ -11,13 +11,13 @@ import { Camera } from "./Camera";
 import { Cinema, type Plan } from "./Cinema";
 import cinema from "./cinema.module.css";
 import { AVANCE, CHOCS, COURSE, DEPART, enMetres, FIN, fuite, issue, jusqua, suivre, taxis, tourner, type Etat } from "./course";
-import { HAUTEUR } from "./decors";
 import { COURIR, FACE, LARGE, type Note } from "./plans";
 import styles from "./poursuite.module.css";
 import { useReglages } from "./reglages";
 import { dessinerRoute, MOI, type Voiture } from "./route";
 import { jouer, preparer, useBruit } from "./son";
 import type { Textes } from "./textes";
+import { useToile } from "./toile";
 import { useViser } from "./useViser";
 
 interface Props {
@@ -30,6 +30,7 @@ interface Props {
   onSuite: () => void;
 }
 
+const VOITURES = ["/img/voitures.png"];
 /** La vitesse de la rue, en metres par seconde. */
 const VITESSE = 21;
 /** Combien de temps avant chaque vague la rue s'arrete, sans mouvements. */
@@ -187,7 +188,8 @@ export function Poursuite({ fin, numero, t, message, onTirer, onSuite }: Props) 
   );
 }
 
-function Pret({ t, onPret }: { t: Textes; onPret: () => void }) {
+/** Le bouton qui lance la scene : il a le focus, une touche suffit. */
+export function Pret({ t, onPret }: { t: Textes; onPret: () => void }) {
   const pret = useViser<HTMLButtonElement>();
   return (
     <button ref={pret} data-attend="true" onClick={onPret}>
@@ -196,7 +198,7 @@ function Pret({ t, onPret }: { t: Textes; onPret: () => void }) {
   );
 }
 
-const Fleche = () => (
+export const Fleche = () => (
   <svg viewBox="0 0 40 40" aria-hidden="true">
     <path d="M27 4L8 20l19 16v-10h7V14h-7z" />
   </svg>
@@ -211,43 +213,11 @@ interface PropsRoute {
   onCote: (e: PointerEvent<HTMLCanvasElement>) => void;
 }
 
-/** Une toile qui prend la largeur de l'ecran, et qu'on redessine a chaque image. `dt` et `t` en secondes. */
-function useToile(dessin: (g: CanvasRenderingContext2D, planche: HTMLImageElement, dt: number, t: number) => void) {
-  const toile = useRef<HTMLCanvasElement>(null);
-  const image = useEffectEvent(dessin);
-  useEffect(() => {
-    const c = toile.current!;
-    const g = c.getContext("2d")!;
-    const planche = Object.assign(new Image(), { src: "/img/voitures.png" });
-    const tailler = () => {
-      // Aussi large que l'ecran le veut, sans jamais etirer les pixels.
-      c.width = Math.round(Math.max(190, Math.min(520, (HAUTEUR * c.clientWidth) / Math.max(1, c.clientHeight))));
-      c.height = HAUTEUR;
-    };
-    const guetteur = new ResizeObserver(tailler);
-    guetteur.observe(c);
-    tailler();
-    let avant = performance.now();
-    let id = requestAnimationFrame(function boucle(ms) {
-      // Un onglet qu'on a quitte ne rattrape pas son retard d'un coup.
-      const dt = Math.min(0.05, Math.max(0, ms - avant) / 1000);
-      avant = ms;
-      if (planche.complete && planche.naturalWidth) image(g, planche, dt, ms / 1000);
-      id = requestAnimationFrame(boucle);
-    });
-    return () => {
-      cancelAnimationFrame(id);
-      guetteur.disconnect();
-    };
-  }, []);
-  return toile;
-}
-
 /** Il tourne la cle : l'autre est deja loin, et la rue se met a defiler. */
 function Demarrage() {
   const { calme } = useReglages();
   const film = useRef({ s: 0, fait: 0 });
-  const toile = useToile((g, planche, dt, t) => {
+  const toile = useToile(VOITURES, (g, [planche], dt, t) => {
     const f = film.current;
     f.s = calme ? 2 : Math.min(8, f.s + dt);
     // Une seconde a l'arret, puis le pied au plancher.
@@ -268,7 +238,7 @@ function Route({ etat, calme, onSeconde, onPosee, onCote }: PropsRoute) {
   /** Ce qui bouge entre deux etats : l'heure, la place de la voiture, les metres faits. */
   const film = useRef({ s: 0, x: 0, lui: 0, fait: 0, choc: 0, depuis: 0, chocs: 0, touches: new Set<number>(), posee: false });
 
-  const toile = useToile((g, planche, dt, t) => {
+  const toile = useToile(VOITURES, (g, [planche], dt, t) => {
     const f = film.current;
     const finie = issue(etat);
     if (etat.chocs > f.chocs) {

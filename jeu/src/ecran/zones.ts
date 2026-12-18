@@ -140,8 +140,70 @@ const DEPOT: Carte = {
   ],
 };
 
+/** L'appartement des Dahl, au deuxieme : cinq pieces, sans le toit (style/sources/cartes.html). */
+const APPART: Carte = {
+  eteinte: "/img/carte-appart-0.webp",
+  allumee: "/img/carte-appart-1.webp",
+  zones: {
+    anders: [
+      [27.9, 7.4],
+      [40.5, 19],
+      [40.5, 34.2],
+      [26.5, 50.5],
+      [14, 38.9],
+      [14, 23.7],
+    ],
+    salon: [
+      [40.5, 19],
+      [60.9, 37.9],
+      [60.9, 53.1],
+      [45.6, 71],
+      [25.1, 52.2],
+      [25.1, 37],
+    ],
+    cuisine: [
+      [53.1, 4.3],
+      [68, 18.1],
+      [68, 33.3],
+      [55.4, 48],
+      [40.5, 34.2],
+      [40.5, 19],
+    ],
+    soupente: [
+      [68, 18.1],
+      [78.2, 27.6],
+      [78.2, 42.7],
+      [65.7, 57.4],
+      [55.4, 48],
+      [55.4, 32.8],
+    ],
+    chambre: [
+      [60.9, 37.9],
+      [73.5, 49.5],
+      [73.5, 64.7],
+      [58.1, 82.6],
+      [45.6, 71],
+      [45.6, 55.9],
+    ],
+  },
+  ordre: ["anders", "cuisine", "soupente", "salon", "chambre"],
+  reperes: {
+    anders: [27.2, 35],
+    salon: [43, 51.1],
+    cuisine: [54.3, 32.2],
+    soupente: [66.8, 43.8],
+    chambre: [59.5, 66.3],
+  },
+  ciel: { tombe: "neige", dehors: [] },
+  // Deux fenetres encore allumees, au premier.
+  lueurs: [
+    { ou: [82, 142], rayon: 16, couleur: "255, 226, 170", force: 0.2 },
+    { ou: [232, 221], rayon: 16, couleur: "255, 226, 170", force: 0.2 },
+  ],
+};
+
 /** Les cartes, par numero d'affaire. */
-export const CARTES: Readonly<Record<number, Carte>> = { 1: CLUB, 2: DEPOT };
+export const CARTES: Readonly<Record<number, Carte>> = { 1: CLUB, 2: DEPOT, 3: APPART };
 
 /** Le temps qu'il fait, dans cette affaire. */
 export const ilNeige = (numero: number) => CARTES[numero].ciel?.tombe === "neige";

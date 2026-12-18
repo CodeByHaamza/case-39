@@ -7,6 +7,7 @@ import type { VuePartie } from "../moteur/vue";
 import { ailleurs, Boite, Decoupe } from "./Boite";
 import { Camera } from "./Camera";
 import { Cinema, type Plan } from "./Cinema";
+import { CorpsACorps } from "./CorpsACorps";
 import { Duel } from "./Duel";
 import styles from "./fin.module.css";
 import { filmerFin } from "./plans";
@@ -48,6 +49,16 @@ export function Finale({ vue, t, depart, message, onTirer, onFermer, onRecommenc
       )}
       {acte === "duel" && duel?.genre === "poursuite" && (
         <Poursuite
+          fin={{ ...vue.fin, duel }}
+          numero={vue.numero}
+          t={t}
+          message={message}
+          onTirer={onTirer}
+          onSuite={() => setActe("film")}
+        />
+      )}
+      {acte === "duel" && duel?.genre === "combat" && (
+        <CorpsACorps
           fin={{ ...vue.fin, duel }}
           numero={vue.numero}
           t={t}

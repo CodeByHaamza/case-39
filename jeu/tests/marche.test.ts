@@ -162,6 +162,22 @@ describe("les decors", () => {
       if (p.lieu) expect(DECORS_FERMES[p.lieu].objets.map((o) => o.qui)).toContain(p.id);
   });
 
+  it("ont des portes qui menent dans une piece de la meme affaire, et une porte pour en revenir", () => {
+    let portes = 0;
+    for (const [id, d] of Object.entries(DECORS_FERMES))
+      for (const { mene } of d.objets) {
+        if (typeof mene !== "string") continue;
+        portes++;
+        expect(numeroDe(mene), `${id} mene a ${mene}`).toBe(numeroDe(id));
+        expect(
+          DECORS_FERMES[mene].objets.filter((o) => o.mene === id),
+          `de ${mene} a ${id}`,
+        ).toHaveLength(1);
+      }
+    // L'appartement de l'affaire 3 : cinq pieces, quatre portes, et chacune se passe dans les deux sens.
+    expect(portes).toBe(8);
+  });
+
   it("placent les temoins derriere un indice, et seulement des gens qu'on sait dessiner", () => {
     for (const o of Object.values(TOUS).flatMap((d) => d.objets)) {
       if (o.qui) expect(GENS).toHaveProperty(o.qui);
@@ -187,7 +203,8 @@ describe.each(Object.entries(TOUS))("le decor de %s", (id, d) => {
     expect(Object.keys(objets).sort()).toEqual(choses.map((o) => o.cle).sort());
     expect(Object.keys(remarques).sort()).toEqual(
       choses
-        .filter((o) => o.rang === undefined && !gestes.includes(o.cle))
+        // Une porte ne dit rien : elle s'ouvre. Sauf si la piece est fermee a cle.
+        .filter((o) => o.rang === undefined && !gestes.includes(o.cle) && (typeof o.mene !== "string" || lieu(langue, o.mene)!.ferme))
         .map((o) => o.cle)
         .sort(),
     );

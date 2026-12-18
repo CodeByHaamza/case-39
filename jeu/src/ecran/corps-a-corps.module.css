@@ -1,0 +1,153 @@
+/* Le corps a corps : la piece sur tout l'ecran, les coups de chaque cote en haut, et trois boutons sous les pouces. */
+
+.combat {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  height: 100%;
+  background: #050406;
+  user-select: none;
+}
+
+.arene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: bottom;
+  image-rendering: pixelated;
+  touch-action: manipulation;
+}
+
+.marques {
+  position: absolute;
+  z-index: 2;
+  top: 0.9rem;
+  right: 1.2rem;
+  left: 1.2rem;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.marques p {
+  display: flex;
+  gap: 0.55rem;
+  margin: 0;
+  padding: 0.45rem 0.75rem;
+  background: #0c0b10cc;
+}
+
+.marques span {
+  width: clamp(1.3rem, 2vw, 1.9rem);
+  height: clamp(1.3rem, 2vw, 1.9rem);
+}
+
+/* A gauche, les boutons de l'impermeable : il en saute un a chaque coup recu. */
+.marques [data-genre="recus"] span {
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 36% 40%, #0c0b10 0 9%, #0000 10%), radial-gradient(circle at 64% 40%, #0c0b10 0 9%, #0000 10%),
+    radial-gradient(circle at 36% 64%, #0c0b10 0 9%, #0000 10%), radial-gradient(circle at 64% 64%, #0c0b10 0 9%, #0000 10%), #d3cbb9;
+  box-shadow: inset 0 0 0 3px #9d978f;
+}
+
+.marques [data-genre="recus"] span[data-marque="true"] {
+  background: linear-gradient(62deg, #0000 44%, #9d978f 45% 52%, #0000 53%);
+  box-shadow: inset 0 0 0 2px #3b3844;
+}
+
+/* A droite, un trait a la craie rouge par coup porte. */
+.marques [data-genre="donnes"] span {
+  background: linear-gradient(104deg, #0000 38%, #3b3844 39% 61%, #0000 62%);
+}
+
+.marques [data-genre="donnes"] span[data-marque="true"] {
+  background: linear-gradient(104deg, #0000 34%, #ff4a52 35% 65%, #0000 66%);
+}
+
+/* Le coup : les bords de l'image rougissent, une fois. Pas de flash. */
+.choc {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: radial-gradient(#0000 45%, #8f0c1ecc 100%);
+  opacity: 0;
+  pointer-events: none;
+  animation: rougir 0.8s ease-out;
+}
+
+@keyframes rougir {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+.combat [data-vite="true"] {
+  color: #ff5563;
+  font: 400 clamp(1.4rem, 3vw, 2.4rem) / 1.2 var(--titre);
+}
+
+.gestes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(5.5rem, 11rem));
+  justify-content: center;
+  gap: 0.6rem clamp(0.6rem, 3vw, 2rem);
+  width: 100%;
+}
+
+.gestes button {
+  display: grid;
+  place-items: center;
+  min-height: 4rem;
+  padding: 0 0.8rem;
+  border: 0;
+  background: #3b3844;
+  color: #fff;
+  font: 400 1.25rem / 1.1 var(--titre);
+  clip-path: polygon(0 8%, 98% 0, 100% 90%, 1.5% 100%);
+  touch-action: manipulation;
+}
+
+/* Le bon moment pour celui-la. */
+.gestes button[data-bon="true"] {
+  background: #e0142a;
+}
+
+.gestes button:nth-child(3) svg {
+  transform: scaleX(-1);
+}
+
+.gestes svg {
+  width: 2rem;
+  fill: currentcolor;
+}
+
+.gestes button:is(:hover, :focus-visible) {
+  outline: none;
+  box-shadow: inset 0 -0.35rem 0 #fbf8f2;
+}
+
+.gestes > span {
+  grid-column: 1 / -1;
+  color: #b9b0a2;
+  text-align: center;
+  text-wrap: balance;
+}
+
+/* Au doigt, les boutons suffisent ; et sur un telephone couche, la place est pour l'image. */
+@media (pointer: coarse), (height < 480px) {
+  .gestes > span {
+    display: none;
+  }
+}
+
+@media (height < 480px) {
+  .gestes button {
+    min-height: 3rem;
+  }
+}

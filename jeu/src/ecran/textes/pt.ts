@@ -92,6 +92,7 @@ export const pt: Textes = {
   promenade: {
     aide: "Escolha para onde andar, ou o que olhar.",
     regarder: (quoi: string) => `Olhar ${quoi}`,
+    ouvrir: (porte: string) => `Abrir ${porte}`,
     parler: (qui: string) => `Falar com ${qui}`,
     loupe: "Lupa",
     loupeAide: "Mostra o que falta achar (segure L)",
@@ -230,6 +231,19 @@ export const pt: Textes = {
     droit: "Em frente",
     chocs: (n: number) => `Batidas: ${n} de 3`,
   },
+  combat: {
+    attends: "Espera a hora certa.",
+    deDroite: "Vem pela direita!",
+    deGauche: "Vem pela esquerda!",
+    tropTot: "Cedo demais.",
+    frappe: "Bate!",
+    aide: "As setas para desviar, a barra de espaço para bater.",
+    gauche: "Desviar para a esquerda",
+    droite: "Desviar para a direita",
+    frapper: "Bater",
+    recus: (n: number) => `Golpes levados: ${n} de 3`,
+    donnes: (n: number) => `Golpes dados: ${n} de 3`,
+  },
   epilogue: "Epílogo",
   laFin: "O fim",
   leRapport: "O relatório",
@@ -286,7 +300,7 @@ export const pt: Textes = {
     ferme: "Lacrado. Antes é preciso fechar o anterior.",
     suite: "Próximo caso",
   },
-  appel: { titre: "O próximo caso", decrocher: "Atender" },
+  appel: { titre: "O próximo caso", decrocher: "Atender", ouvrir: "Abrir a porta" },
   tiroir: {
     titre: "A gaveta de baixo",
     recit:

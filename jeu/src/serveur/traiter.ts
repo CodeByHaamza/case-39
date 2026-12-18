@@ -120,38 +120,42 @@ export function traiterPartie(recu: unknown, cles: Cles): Reponse {
   };
 }
 
+/** Les planches du corps a corps : a elles seules, elles diraient de qui il s'agit. Elles attendent la bonne accusation. */
+const PLANCHES: Record<string, string> = {
+  "combat-lui": "combat/lui.png",
+  "combat-moi": "combat/moi.png",
+  "combat-assis": "combat/assis.png",
+};
+
 /**
- * Le fichier d'une image que le joueur a le droit de voir, sans son extension. Null sinon.
+ * Les fichiers ou trouver une image que le joueur a le droit de voir, du meilleur au moins bon. Vide s'il n'y a pas droit.
  * Une carte qu'il tient ; la trace sur un objet qu'il tient (« trace-I3 ») ; la fiche de quelqu'un, pour comparer (« fiche-sam »).
  */
-function imagePermise(a: Affaire, p: Partie, id: unknown): string | null {
-  if (typeof id !== "string") return null;
+function fichiersPermis(a: Affaire, p: Partie, langue: Langue, id: unknown): string[] {
+  if (typeof id !== "string") return [];
+  if (Object.hasOwn(PLANCHES, id)) return a.verite.duel.genre === "combat" && p.accusation?.qui === a.verite.coupable ? [PLANCHES[id]] : [];
   const cartes = [...a.documents, ...a.indices, ...(a.empreintes ?? [])].map((x) => x.id);
   const permises = [
     ...cartes.filter((x) => p.cartes.includes(x)),
     ...(a.empreintes ?? []).filter((e) => p.cartes.includes(e.sur)).map((e) => `trace-${e.sur}`),
     ...(a.empreintes ? a.personnages.map((x) => `fiche-${x.id}`) : []),
   ];
-  return permises.includes(id) ? id : null;
+  // Pas d'image dans cette langue : on prend l'anglaise.
+  return permises.includes(id) ? [`${langue}/${id}.jpg`, `en/${id}.jpg`] : [];
 }
 
 /** POST /api/document : { langue, sauvegarde, id } -> l'image d'un document, d'un indice ou d'une empreinte, si le joueur y a droit. */
-export function traiterDocument(recu: unknown, cles: Cles): Reponse & { image?: Buffer } {
+export function traiterDocument(recu: unknown, cles: Cles): Reponse & { image?: Buffer; type?: string } {
   const o = ouvrir(recu, cles, false);
   if (o.refus) return o.refus;
   const { corps, a, p, numero } = o;
-  // L'id est pris dans la liste de ce qu'il a trouve : rien d'autre ne touche au disque.
-  const id = imagePermise(a, p, corps.id);
-  if (!id) return erreur(404, "document_absent");
-  for (const langue of [o.langue, "en"]) {
+  // Le chemin vient de la liste de ce qu'il a trouve : rien d'autre ne touche au disque.
+  for (const fichier of fichiersPermis(a, p, o.langue, corps.id)) {
     try {
-      return {
-        statut: 200,
-        corps: {},
-        image: readFileSync(path.join(/* turbopackIgnore: true */ dossierDocuments(numero), langue, `${id}.jpg`)),
-      };
+      const image = readFileSync(path.join(/* turbopackIgnore: true */ dossierDocuments(numero), fichier));
+      return { statut: 200, corps: {}, image, type: fichier.endsWith(".png") ? "image/png" : "image/jpeg" };
     } catch {
-      // Pas d'image dans cette langue : on essaie l'anglais.
+      // Elle manque : on essaie la suivante.
     }
   }
   return erreur(404, "document_absent");

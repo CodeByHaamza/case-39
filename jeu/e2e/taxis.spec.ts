@@ -121,10 +121,19 @@ test("les empreintes : la poudre, une mauvaise fiche, puis la bonne", async ({ p
   await page.goto("/");
   await ouvrir(page);
   await auTableau(page);
-  const [{ sur, qui, nom: trouvee }] = deux.empreintes;
-  await page.getByRole("button", { name: nom(sur), exact: true }).click();
-  await page.getByRole("button", { name: "Dust it for prints" }).click();
+  const [{ sur, qui, nom: trouvee }, autre] = deux.empreintes;
+  // Trois objets attendent : la mallette le dit en haut de l'ecran, et chacune de leurs cartes aussi.
+  const mallette = page.getByRole("button", { name: /^The print kit/ });
+  await expect(mallette).toHaveAccessibleName(`The print kit (${deux.empreintes.length} to dust)`);
+  await expect(page.getByRole("button", { name: nom(sur) }).getByTitle("There's a print on it")).toBeVisible();
+  await mallette.click();
   const labo = page.getByRole("dialog", { name: "The print kit" });
+  // On passe d'un objet a l'autre sans refermer la mallette.
+  await labo.getByRole("button", { name: nom(autre.sur), exact: true }).click();
+  await expect(labo.getByRole("button", { name: nom(autre.sur), exact: true })).toHaveAttribute("aria-pressed", "true");
+  await labo.getByRole("button", { name: nom(sur), exact: true }).click();
+  const etape = labo.locator('[aria-current="step"]');
+  await expect(etape).toHaveText(/Dust/);
 
   // Un peu a la souris, le reste au bouton.
   const b = (await labo.getByTestId("metal").boundingBox())!;
@@ -142,15 +151,44 @@ test("les empreintes : la poudre, une mauvaise fiche, puis la bonne", async ({ p
   const carte = (id: string) =>
     labo.getByRole("button", { name: `${deux.personnages.find((p: { id: string }) => p.id === id).nom}'s card` });
   const faux = qui === "jo" ? "otis" : "jo";
+  await expect(etape).toHaveText(/Compare/);
+  const nomme = (id: string) =>
+    labo.getByRole("button", { name: `It's ${deux.personnages.find((p: { id: string }) => p.id === id).nom}'s thumb` });
   await carte(faux).click();
-  await labo.getByRole("button", { name: "Same thumb" }).click();
+  // La fiche couvre la moitie de l'empreinte, et elle glisse au clavier comme a la souris.
+  await expect(labo.getByRole("status")).toContainText("Look where the two halves meet.");
+  const couture = labo.getByRole("slider", { name: "Slide the card" });
+  await expect(couture).toHaveValue("50");
+  await couture.press("ArrowLeft");
+  await expect(labo.getByTestId("moitie")).toHaveAttribute("style", /inset\(0px 0px 0px 4\d%\)/);
+  await nomme(faux).click();
   await expect(labo.getByRole("status")).toContainText("That print isn't theirs.");
   await expect(labo.getByRole("button", { name: /not this one/ })).toBeDisabled();
   await carte(qui).click();
-  await labo.getByRole("button", { name: "Same thumb" }).click();
+  await nomme(qui).click();
   await expect(page.getByText(trouvee).first()).toBeVisible();
   await ranger(page);
+  await expect(mallette).toHaveAccessibleName(`The print kit (${deux.empreintes.length - 1} to dust)`);
   await expect(page.getByRole("button", { name: trouvee, exact: true })).toBeVisible();
+});
+
+test("un objet qui porte une empreinte le dit des qu'on le ramasse, et la poudre est a un clic", async ({ page }) => {
+  await poserApres(page, 2, lieux("standard"));
+  await page.goto("/");
+  await entrer(page);
+  const { sur } = deux.empreintes[0];
+  const lieu = deux.lieux.find((l: { contient: string[] }) => l.contient.includes(sur));
+  await page.getByRole("button", { name: `Search: ${lieu.nom}` }).click();
+  const scene = page.getByRole("dialog", { name: lieu.nom });
+  await scene.getByRole("button", { name: /^Look at the flask/ }).press("Enter");
+  const trouvaille = page.getByRole("dialog", { name: "What you found" });
+  await expect(trouvaille).toContainText("There's a print on it");
+  await trouvaille.getByRole("button", { name: "Dust it for prints" }).click();
+  await expect(trouvaille).toHaveCount(0);
+  const labo = page.getByRole("dialog", { name: "The print kit" });
+  await expect(labo).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(scene).toBeVisible();
 });
 
 test("la poursuite : rien ne previent, une voie libre a chaque taxi, et elle est rattrapee", async ({ page }) => {

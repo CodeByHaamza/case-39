@@ -38,6 +38,31 @@
   outline-offset: -4px;
 }
 
+/* Des empreintes attendent : la mallette rouge de Perrin, et combien. */
+.outils .mallette {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 2.2rem;
+  margin-right: 0.4rem;
+  padding: 0 0.6rem;
+  border-radius: 0.3rem;
+  background: #8f0c1e;
+  color: #f6efdc;
+}
+
+.outils .mallette:hover {
+  background: #d8142b;
+}
+
+.mallette svg {
+  width: 1.5rem;
+}
+
+.mallette b {
+  font-weight: 400;
+}
+
 .cafe svg {
   display: block;
   width: 2.2rem;
@@ -61,5 +86,21 @@
     padding: 0 0.35rem;
     font-size: 0.95rem;
     letter-spacing: 0;
+  }
+}
+
+@media (max-width: 430px) {
+  .outils .mallette {
+    gap: 0.2rem;
+    margin: 0 0.1rem;
+    padding: 0 0.35rem;
+  }
+
+  .mallette svg {
+    width: 1.3rem;
+  }
+
+  .outils button {
+    padding: 0 0.3rem;
   }
 }

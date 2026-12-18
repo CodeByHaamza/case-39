@@ -101,6 +101,7 @@
 
 .petite {
   composes: papier from "./carte.module.css";
+  position: relative;
   display: block;
   width: 7.4rem;
   height: 8.1rem;

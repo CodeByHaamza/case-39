@@ -4,6 +4,7 @@ import { useState } from "react";
 import type { Carte } from "../moteur/vue";
 import { Frappe } from "./Boite";
 import { Fiche } from "./Fiche";
+import { Pouce } from "./Marque";
 import { Photo } from "./Photo";
 import { useReglages } from "./reglages";
 import { Scene } from "./Scene";
@@ -23,9 +24,11 @@ interface Props {
   /** Le numero ecrit sur le dossier. */
   numero: number;
   onFin: () => void;
+  /** La piece porte une empreinte : on ouvre la mallette dessus, tout de suite. */
+  onPoudrer: (id: string) => void;
 }
 
-export function Trouvaille({ cartes, t, noms, numero, onFin }: Props) {
+export function Trouvaille({ cartes, t, noms, numero, onFin, onPoudrer }: Props) {
   const { calme, ms } = useReglages();
   const [{ rang, fini }, setEtat] = useState({ rang: 0, fini: false });
   /** La piece glisse dans le dossier : seule, ou avec tout ce qui reste. */
@@ -80,11 +83,17 @@ export function Trouvaille({ cartes, t, noms, numero, onFin }: Props) {
               />
             )}
           </Fiche>
+          {carte.empreinte && (
+            <p className={styles.marque}>
+              <Pouce /> {t.empreinte.marque}
+            </p>
+          )}
         </div>
         <span className={styles.rabat} data-testid="dossier" aria-hidden="true" />
         <footer>
           <button
             autoFocus
+            data-second={Boolean(carte.empreinte && derniere)}
             onClick={(e) => {
               e.stopPropagation();
               suite();
@@ -92,6 +101,16 @@ export function Trouvaille({ cartes, t, noms, numero, onFin }: Props) {
           >
             {derniere ? t.ranger : t.suivant}
           </button>
+          {carte.empreinte && derniere && (
+            <button
+              onClick={(e) => {
+                e.stopPropagation();
+                onPoudrer(carte.id);
+              }}
+            >
+              {t.empreinte.poudrer}
+            </button>
+          )}
           <span>
             {rang + 1} / {cartes.length}
           </span>

@@ -42,3 +42,24 @@
 .document {
   background: #cfc6b0;
 }
+
+/* Une empreinte attend dessus : un pouce rouge, en coin, comme un coup de tampon. */
+.marque {
+  position: absolute;
+  top: 0.3rem;
+  right: 0.3rem;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 1.9rem;
+  aspect-ratio: 1;
+  border: 2px solid #f6efdc;
+  border-radius: 50%;
+  background: #c8102e;
+  color: #f6efdc;
+  rotate: 12deg;
+}
+
+.marque svg {
+  width: 1.35rem;
+}

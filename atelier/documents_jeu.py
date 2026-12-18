@@ -68,11 +68,10 @@ def rendre_2(nav, langue):
     sortie = SORTIE / "2" / langue
     sortie.mkdir(parents=True, exist_ok=True)
     a = json.loads((ICI.parent / "affaire" / "2" / f"{langue}.json").read_text(encoding="utf-8"))
-    fiches = [documents_2.fiche(langue, p["id"], p["nom"], p["metier"]) for p in a["personnages"]]
     pages = documents_2.tous(langue)
     html = ICI / f"_documents_jeu_2_{langue}.html"
     html.write_text(f'<!DOCTYPE html><html lang="{langue}"><meta charset="utf-8"><title>Case 39, documents</title><link rel="stylesheet" href="style.css">'
-                    f'<style>{documents_2.STYLE}</style><body>{"".join(pages + fiches)}</body></html>', encoding="utf-8")
+                    f'<style>{documents_2.STYLE}</style><body>{"".join(pages)}</body></html>', encoding="utf-8")
     try:
         o = nav.new_page(device_scale_factor=1.6)
         o.goto(html.as_uri())
@@ -81,7 +80,7 @@ def rendre_2(nav, langue):
         assert not manque, f"polices introuvables : {manque}"
         trop = o.evaluate(TENIR)
         assert not trop, f"{langue} : ces pages debordent, leur fin est coupee : {trop}"
-        noms = [f"D{n}" for n in range(1, 13)] + [f"fiche-{p['id']}" for p in a["personnages"]]
+        noms = [f"D{n}" for n in range(1, 13)]
         for n, nom in enumerate(noms):
             o.locator("section.page").nth(n).screenshot(path=str(sortie / f"{nom}.jpg"), type="jpeg", quality=82, animations="disabled")
         for id in (f"I{n}" for n in range(1, 13)):
@@ -94,6 +93,8 @@ def rendre_2(nav, langue):
     for e in a["empreintes"]:
         empreintes.relevee(e["sur"]).save(sortie / f"{e['id']}.jpg", quality=82)
         empreintes.trace(e["sur"]).save(sortie / f"trace-{e['sur']}.jpg", quality=80)
+    for p in a["personnages"]:
+        empreintes.fiche(p["id"]).save(sortie / f"fiche-{p['id']}.jpg", quality=82)
     print(f"2/{langue} : {len(list(sortie.glob('*.jpg')))} images, {sum(f.stat().st_size for f in sortie.glob('*.jpg')) // 1024} Ko")
 
 

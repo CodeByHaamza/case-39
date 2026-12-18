@@ -4,6 +4,7 @@ import { memo, use } from "react";
 import { Handle, Position, type NodeProps } from "@xyflow/react";
 import { apercu, Contexte, type NoeudCarte } from "./contexte";
 import carte from "./carte.module.css";
+import { Marque } from "./Marque";
 import styles from "./tableau.module.css";
 import { Photo } from "./Photo";
 
@@ -16,6 +17,7 @@ function CarteNoeud({ id }: NodeProps<NoeudCarte>) {
       <Handle type="target" id="c" position={Position.Top} className={styles.punaise} />
       <Handle type="source" id="s" position={Position.Top} className={styles.punaise} />
       <Photo carte={c} className={styles.cliche} />
+      {c.empreinte && <Marque dit={t.empreinte.marque} />}
       <span className={styles.legende}>
         <span className={carte.genre}>{t.genres[c.genre]}</span>
         <strong className={carte.titreCarte}>{c.titre}</strong>

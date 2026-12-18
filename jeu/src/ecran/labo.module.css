@@ -30,21 +30,91 @@
   text-wrap: balance;
 }
 
+/* D'un objet a l'autre, sans refermer la mallette. */
+.objets {
+  display: flex;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-top: 0.7rem;
+}
+
+.objets button {
+  position: relative;
+  width: 5.2rem;
+  height: 3.4rem;
+  padding: 0.2rem;
+  border: 0;
+  background: #d9c79e;
+  opacity: 0.65;
+}
+
+.objets button:is(:hover, :focus-visible, [aria-pressed="true"]) {
+  outline: 3px solid #f6efdc;
+  opacity: 1;
+}
+
+.mini {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+}
+
+/* Ou l'on en est : la poudre, puis les fiches. */
+.etapes {
+  display: flex;
+  justify-content: center;
+  gap: 0.4rem 1.6rem;
+  margin: 0.8rem 0 0;
+  padding: 0;
+  list-style: none;
+  color: #f6efdc8c;
+  font: 400 1.15rem / 1.2 var(--titre);
+}
+
+.etapes li {
+  display: flex;
+  align-items: center;
+}
+
+.etapes b {
+  display: inline-grid;
+  place-items: center;
+  width: 1.7rem;
+  aspect-ratio: 1;
+  margin-right: 0.5rem;
+  flex: none;
+  border: 2px solid currentcolor;
+  border-radius: 50%;
+  font-weight: 400;
+}
+
+.etapes [aria-current] {
+  color: #fff;
+}
+
+.etapes [aria-current] b {
+  border-color: #f6efdc;
+  background: #f6efdc;
+  color: #5d1119;
+}
+
 .paillasse {
-  --cote: min(25rem, 78vw, 52dvh);
+  --cote: min(26rem, 78vw, 46dvh);
   display: grid;
   grid-template-columns: var(--cote);
   justify-content: center;
-  gap: 0.8rem clamp(0.8rem, 2.5vw, 1.6rem);
+  justify-items: center;
+  align-items: center;
+  gap: 0.8rem clamp(0.8rem, 3vw, 2rem);
 }
 
+/* La plaque d'un cote, les fiches de l'autre. */
 .paillasse[data-nette="true"] {
-  --cote: min(23rem, 40vw, 40dvh);
-  grid-template-columns: var(--cote) var(--cote);
+  --cote: min(27rem, 46vw, 52dvh);
+  grid-template-columns: var(--cote) minmax(0, 21rem);
 }
 
-.plaque,
-.cote {
+.plaque {
   position: relative;
   width: var(--cote);
   height: var(--cote);
@@ -105,40 +175,105 @@
   filter: drop-shadow(0.4rem 0.5rem 0.3rem #0009);
 }
 
+/* La fiche, posee sur la moitie droite de la trace. L'encre y devient blanche comme la poudre : les lignes se comparent. */
+.plaque[data-prise="true"] {
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+
+.moitie {
+  position: absolute;
+  inset: 0;
+  background: #a01024;
+  animation: poser 0.3s ease-out;
+}
+
+.moitie img {
+  filter: grayscale(1) invert(1) contrast(1.25);
+  mix-blend-mode: screen;
+}
+
+.moitie p {
+  margin: 45% 0 0 50%;
+}
+
+.couture {
+  position: absolute;
+  inset-block: 0;
+  width: 2px;
+  margin-left: -1px;
+  background: #f6efdc;
+  pointer-events: none;
+}
+
+/* La poignee, en bas, la ou il n'y a pas de lignes a lire. */
+.couture::after {
+  content: "\2194";
+  position: absolute;
+  bottom: 0.2rem;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #f6efdc;
+  color: #5d1119;
+  font-size: 1.3rem;
+  translate: -50%;
+}
+
+@keyframes poser {
+  from {
+    translate: 60%;
+    opacity: 0;
+  }
+}
+
+/* Ce que la poudre a decouvert. */
+.jauge {
+  width: 100%;
+  height: 0.7rem;
+  border: 2px solid #f6efdc;
+  background: #2a070c;
+}
+
+.jauge i {
+  display: block;
+  height: 100%;
+  background: #f6efdc;
+  transition: width 0.15s;
+}
+
 .cote {
   display: grid;
-  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
-  place-items: center;
-  border: 2px dashed #f6efdc66;
+  gap: 0.7rem;
+  width: 100%;
   text-align: center;
 }
 
-.cote p {
-  max-width: 14rem;
-  margin: 0;
-  padding: 0.6rem;
-  text-wrap: balance;
+.cote small {
+  color: #f6efdcb8;
+  font-size: 0.82rem;
 }
 
-/* Dans la fiche, le pouce est en bas : on ne cadre que lui. */
-.cote img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 72%;
-}
-
-.tour {
+.glissiere {
   display: flex;
-  grid-column: 1 / -1;
   align-items: center;
   justify-content: center;
   gap: 0.8rem;
   min-height: 2.75rem;
+  font-size: 0.85rem;
+  white-space: nowrap;
+  opacity: 0.4;
 }
 
-.tour input {
-  width: min(20rem, 50vw);
+.glissiere[data-prete="true"] {
+  opacity: 1;
+}
+
+.glissiere input {
+  width: min(8.5rem, 34vw);
   height: 2.75rem;
   accent-color: #e0142a;
   cursor: ew-resize;
@@ -146,7 +281,7 @@
 
 .fiches {
   display: flex;
-  grid-column: 1 / -1;
+  flex-wrap: wrap;
   justify-content: center;
   gap: clamp(0.35rem, 1.4vw, 0.9rem);
   margin: 0;
@@ -156,7 +291,7 @@
 
 .fiches button {
   display: grid;
-  width: clamp(3.6rem, 16vw, 6.4rem);
+  width: clamp(3.5rem, 16vw, 6rem);
   padding: 0.25rem 0.25rem 0.35rem;
   border: 0;
   background: #efe6cf;
@@ -171,7 +306,6 @@
   width: 100%;
   aspect-ratio: 1;
   object-fit: cover;
-  object-position: 50% 72%;
 }
 
 .fiches button:is(:hover, :focus-visible, [aria-pressed="true"]):not(:disabled) {
@@ -194,16 +328,63 @@
   mix-blend-mode: multiply;
 }
 
-/* Tenu droit, un telephone les met l'une sous l'autre : on les voit encore ensemble. */
+/* Tenu droit, un telephone met les fiches dessous : on les voit encore ensemble. */
 @media (max-width: 800px) and (orientation: portrait) {
   .paillasse[data-nette="true"] {
-    --cote: min(74vw, 25dvh);
-    grid-template-columns: var(--cote);
+    --cote: min(84vw, 40dvh);
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .fiches {
+    flex-wrap: nowrap;
+    gap: 0.35rem;
+  }
+
+  .fiches button {
+    width: 14.5vw;
+  }
+
+  .etapes {
+    font-size: 1rem;
+  }
+
+  .cote {
+    gap: 0.4rem;
   }
 
   .aide {
     margin: 0.4rem auto 0.5rem;
     font-size: 0.92rem;
     line-height: 1.35;
+  }
+}
+
+/* Couche : la plaque d'abord, le reste a cote. */
+@media (max-height: 460px) {
+  .mallette h2 {
+    display: none;
+  }
+
+  .objets {
+    margin-top: 0;
+  }
+
+  .objets button {
+    width: 3.6rem;
+    height: 2.4rem;
+  }
+
+  .etapes {
+    margin-top: 0.3rem;
+  }
+
+  .aide {
+    min-height: 0;
+    margin: 0.3rem auto;
+    font-size: 0.85rem;
+  }
+
+  .fiches button {
+    width: 3.4rem;
   }
 }

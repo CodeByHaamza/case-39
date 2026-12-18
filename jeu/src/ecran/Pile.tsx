@@ -5,6 +5,7 @@ import type { Carte, Genre } from "../moteur/vue";
 import papier from "./carte.module.css";
 import { GENRES } from "./contexte";
 import styles from "./pile.module.css";
+import { Marque } from "./Marque";
 import { Photo } from "./Photo";
 import type { Textes } from "./textes";
 
@@ -105,6 +106,7 @@ export function Pile({ cartes, vide, baissee, t, onBaisser, onLire, onPoser }: P
                 }}
               >
                 <Photo carte={c} className={styles.mini} />
+                {c.empreinte && <Marque dit={t.empreinte.marque} />}
                 <span>{c.titre}</span>
               </button>
             </li>

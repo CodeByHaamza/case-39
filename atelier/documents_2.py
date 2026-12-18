@@ -210,8 +210,6 @@ STYLE = """
 .rappel .n { margin-top: 3mm; font: 700 12pt "Courier Prime"; } .rappel .a { margin-top: 1mm; font: 12pt "Courier Prime"; } .rappel .m { margin-top: 3mm; font: 21pt/1.2 "La Belle Aurore"; }
 .addition { flex: 1; padding: 6mm 5mm; background: #f6f0df; font: 10.4pt/1.6 "Courier Prime"; } .addition .c { text-align: center; } .addition hr { margin: 2mm 0; border: 0; border-top: .3mm dashed var(--n); }
 .addition .l { display: flex; justify-content: space-between; gap: 3mm; } .addition p { margin-top: 5mm; text-align: center; font: 11pt/1.5 "Homemade Apple"; }
-.fiche-doigt { width: 92mm; height: auto; padding: 6mm 6mm 5mm; background: #efe6d0; } .fiche-doigt .haut { display: flex; justify-content: space-between; border-bottom: .4mm solid var(--n); padding-bottom: 1.4mm; font: 8.6pt "Courier Prime"; }
-.fiche-doigt h2 { margin: 3.4mm 0 .6mm; font-size: 19pt; } .fiche-doigt .cadre { margin-top: 3mm; padding: 4mm; border: .3mm solid #8a8070; background: #f6efdc; } .fiche-doigt img { display: block; width: 62mm; margin: 0 auto; }
 """
 
 
@@ -219,15 +217,6 @@ def tous(langue):
     """Les douze pages, dans l'ordre."""
     t, h = dire(langue)
     return [d1(t, h), d2(t, h), d3(t, h), d4(t, h, langue), d5(t, h), d6(t, h), d7(t, h, langue), d8(t, h, langue), d9(t, h), d10(t, h), d11(t, h), d12(t, h)]
-
-
-def fiche(langue, qui, nom, metier):
-    """La fiche d'empreintes de quelqu'un."""
-    t, _ = dire(langue)
-    tampon = io.BytesIO()
-    encre(qui).save(tampon, "PNG")
-    return page(f'''<div class="haut"><span>{t("e_titre")}</span><span>39-2</span></div><h2>{nom}</h2><p class="mono" style="font-size:9.6pt">{metier}</p>
-<div class="cadre"><img src="data:image/png;base64,{base64.b64encode(tampon.getvalue()).decode()}" alt=""></div><p class="mono" style="margin-top:2mm;text-align:center;font-size:9.4pt">{t("e_pouce")}</p>''', "fiche-doigt")
 
 
 # ------------------------------------------------------------------ les indices

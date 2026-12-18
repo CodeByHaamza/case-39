@@ -182,8 +182,6 @@ MOTS = {
     "s_bas": ("Everybody stayed until {2310}, when Dot screamed across the street.", "Tout le monde est resté jusqu'à {2310}, quand Dot a crié en face.", "Todos se quedaron hasta las {2310}, cuando Dot gritó enfrente.", "Alle blieben bis {2310} Uhr, als Dot drüben schrie.", "Tutti sono rimasti fino alle {2310}, quando Dot ha gridato di fronte.", "Todos ficaram até {2310}, quando a Dot gritou do outro lado da rua."),
 
     # --- Les fiches d'empreintes, et ce qui est ecrit sur les objets
-    "e_titre": ("FINGERPRINT CARD", "FICHE D'EMPREINTES", "FICHA DE HUELLAS", "FINGERABDRUCKKARTE", "SCHEDA DELLE IMPRONTE", "FICHA DE DIGITAIS"),
-    "e_pouce": ("Right thumb", "Pouce droit", "Pulgar derecho", "Rechter Daumen", "Pollice destro", "Polegar direito"),
     "i_caisse": ("DRIVERS' FUND", "CAISSE DES CHAUFFEURS", "FONDO DE LOS TAXISTAS", "KASSE DER FAHRER", "CASSA DEGLI AUTISTI", "FUNDO DOS MOTORISTAS"),
     "i_chien": ("DOG TRACK", "CYNODROME", "CANÓDROMO", "HUNDERENNEN", "CINODROMO", "CANÓDROMO"),
 }

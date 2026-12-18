@@ -2,7 +2,8 @@
 
 Chaque pouce a son dessin : les cretes suivent un champ de directions (Sherlock et Monro : des boucles et des deltas),
 et poussent toutes seules d'un bruit filtre dans ce sens. C'est ce qui donne de vraies fourches et de vrais arrets.
-La trace laissee sur un objet est le meme pouce, tourne, incomplet et sali : on peut la comparer a l'oeil.
+La trace laissee sur un objet est le meme pouce, incomplet et sali. Elle est droite et a la meme taille que sur la fiche :
+dans le jeu, la fiche se pose sur la moitie de la trace, et les cretes se rejoignent si c'est le bon pouce.
 """
 from functools import lru_cache
 
@@ -87,13 +88,17 @@ def encre(qui):
     return Image.fromarray(im)
 
 
-# Chaque objet : son metal, l'angle du doigt, ce qu'il manque, et un peu de salete.
-TRACES = {
-    "I4": dict(qui="finch", angle=-24, taille=1.32, metal="argent", manque=[(.10, .95, .24), (.97, .12, .18)]),
-    "I5": dict(qui="nora", angle=17, taille=1.36, metal="acier", manque=[(.94, .92, .28), (.02, .28, .12)]),
-    "I9": dict(qui="gus", angle=-9, taille=1.30, metal="tole", manque=[(.06, .10, .22), (.92, .96, .22)]),
-}
 COTE = 720
+# La taille d'un pouce dans ces images, la meme pour la trace et pour la fiche.
+GRAND = (round(L * 1.34), round(H * 1.34))
+COIN = ((COTE - GRAND[0]) // 2, (COTE - GRAND[1]) // 2)
+
+# Chaque objet : son metal, l'angle du ruban sur sa carte, ce qu'il manque, et un peu de salete.
+TRACES = {
+    "I4": dict(qui="finch", angle=-24, metal="argent", manque=[(.10, .95, .24), (.97, .12, .18)]),
+    "I5": dict(qui="nora", angle=17, metal="acier", manque=[(.94, .92, .28), (.02, .28, .12)]),
+    "I9": dict(qui="gus", angle=-9, metal="tole", manque=[(.06, .10, .22), (.92, .96, .22)]),
+}
 
 
 def _metal(nom, hasard):
@@ -123,9 +128,8 @@ def trace(objet, poudre=True):
     tache = np.asarray(Image.fromarray((hasard.random((9, 7)) * 255).astype("uint8")).resize((L, H), Image.BICUBIC)) / 255
     k = k * np.clip(.35 + 1.1 * tache, 0, 1)
     doigt = Image.fromarray((np.clip((k - .26) * 2.6, 0, 1) * 255).astype("uint8"))
-    doigt = doigt.resize((round(L * o["taille"]), round(H * o["taille"])), Image.LANCZOS).rotate(o["angle"], Image.BICUBIC, expand=True)
     toile = Image.new("L", (COTE, COTE))
-    toile.paste(doigt, ((COTE - doigt.width) // 2, (COTE - doigt.height) // 2))
+    toile.paste(doigt.resize(GRAND, Image.LANCZOS), COIN)
     m = np.asarray(toile) / 255
     if poudre:
         poussiere = hasard.random((COTE, COTE))
@@ -135,6 +139,13 @@ def trace(objet, poudre=True):
         f = fond + m * .035
     g = np.clip(f, 0, 1)[..., None]
     return Image.fromarray((g * np.array([255, 248, 236])).astype("uint8"))
+
+
+def fiche(qui):
+    """Le pouce de quelqu'un, a l'encre sur du papier : meme cadre, meme taille que la trace."""
+    papier = Image.new("RGBA", (COTE, COTE), (239, 230, 208, 255))
+    papier.alpha_composite(encre(qui).resize(GRAND, Image.LANCZOS), COIN)
+    return papier.convert("RGB")
 
 
 def relevee(objet):

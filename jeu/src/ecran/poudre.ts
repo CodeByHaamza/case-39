@@ -28,7 +28,8 @@ export function passer(faites: ReadonlySet<number>, x: number, y: number): Reado
 /** De 0 a 1. */
 export const part = (faites: ReadonlySet<number>) => faites.size / POUCE.size;
 /** On n'exige pas le dernier bord. */
-export const assez = (faites: ReadonlySet<number>) => part(faites) >= 0.85;
+export const ASSEZ = 0.85;
+export const assez = (faites: ReadonlySet<number>) => part(faites) >= ASSEZ;
 
 /** Les coups de pinceau tout faits, pour le clavier : du haut vers le bas, un coup a droite, un coup a gauche. */
 export const COUPS = 4;

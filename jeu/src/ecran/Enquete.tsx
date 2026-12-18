@@ -284,10 +284,11 @@ export default function Enquete() {
   const ici = vue.lieux.find((l) => l.id === promenade?.id);
   const lue = lecture ? cartes.get(lecture) : undefined;
   const poudree = labo ? cartes.get(labo) : undefined;
+  const aRelever = vue.fin ? [] : vue.cartes.filter((c) => c.empreinte);
   const trouvaille = trouvees.length > 0 && !verdict;
   const porte = trouvees.length || verdict ? undefined : vue.lieux.find((l) => l.id === portes[0] && l.annonce);
   /** Une fenetre cache l'ecran de l'enquete. */
-  const couvert = !!(bureau || ouvert || promenade || lue || tableau.choix || enFace || acte || trouvaille || porte);
+  const couvert = !!(bureau || ouvert || promenade || lue || labo || tableau.choix || enFace || acte || trouvaille || porte);
 
   /** Ce qu'on laisse a la musique : les films et la confrontation ont leurs propres sons, et on parle par-dessus. */
   const place = ouvert === "film" || ouvert === "appel" || (acte && acte !== "rapport") ? 0 : enFace ? 0.5 : 1;
@@ -320,11 +321,13 @@ export default function Enquete() {
             <Barre
               moment={moment}
               cafe={vue.fin ? undefined : vue.cafe.reste}
+              aRelever={aRelever.length}
               t={t}
               onReculer={() => regarder("cabinet")}
               onCarnet={() => setOuvert("carnet")}
               onNuit={() => setOuvert("nuit")}
               onCafe={() => setOuvert("cafe")}
+              onMallette={() => setLabo(aRelever[0].id)}
             />
           )}
           <p role="status" aria-live="polite" className={styles.annonce}>
@@ -452,6 +455,8 @@ export default function Enquete() {
             // Pas la cle de sa lecture, qui reste ouverte dessous.
             key={`labo-${poudree.id}`}
             objet={poudree}
+            objets={aRelever}
+            onObjet={setLabo}
             gens={vue.personnages}
             t={t}
             occupe={occupe}
@@ -542,6 +547,10 @@ export default function Enquete() {
             noms={noms}
             numero={vue.numero}
             onFin={() => setTrouvees([])}
+            onPoudrer={(id) => {
+              setTrouvees([]);
+              setLabo(id);
+            }}
           />
         )}
 

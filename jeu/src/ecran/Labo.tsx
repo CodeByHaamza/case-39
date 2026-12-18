@@ -1,6 +1,7 @@
 "use client";
 /**
- * La mallette a empreintes : on passe la poudre sur l'objet, la trace sort du metal, et on cherche a l'oeil a qui est ce pouce.
+ * La mallette a empreintes, en deux temps. On passe la poudre sur l'objet, et la trace sort du metal. Puis on choisit une fiche :
+ * elle couvre la moitie de la trace, et les lignes se suivent d'un bord a l'autre si c'est le bon pouce.
  * Le navigateur a la trace et les cinq fiches, jamais la reponse : c'est le serveur qui dit si c'est le bon nom.
  */
 import { useEffect, useRef, useState, type PointerEvent } from "react";
@@ -10,7 +11,9 @@ import type { Point } from "./decors";
 import { Fenetre } from "./Fenetre";
 import { useImage } from "./images";
 import styles from "./labo.module.css";
-import { assez, COTE, coup, COUPS, passer, RAYON } from "./poudre";
+import { Marque } from "./Marque";
+import { Photo } from "./Photo";
+import { ASSEZ, assez, COTE, coup, COUPS, part, passer, RAYON } from "./poudre";
 import { useReglages } from "./reglages";
 import { jouer, preparer } from "./son";
 import type { Textes } from "./textes";
@@ -18,6 +21,9 @@ import { useViser } from "./useViser";
 
 interface Props {
   objet: Carte;
+  /** Tous les objets qui attendent la poudre, celui-ci compris. */
+  objets: Carte[];
+  onObjet: (id: string) => void;
   /** Tous ceux dont on a pris le pouce, la victime comprise. */
   gens: VuePartie["personnages"];
   t: Textes;
@@ -60,7 +66,7 @@ function poudrer(g: CanvasRenderingContext2D, [x, y]: Point) {
   }
 }
 
-export function Labo({ objet, gens, t, occupe, message, onRelever, onFermer }: Props) {
+export function Labo({ objet, objets, onObjet, gens, t, occupe, message, onRelever, onFermer }: Props) {
   const m = t.empreinte;
   const { calme } = useReglages();
   const photo = useImage(`trace-${objet.id}`);
@@ -73,7 +79,10 @@ export function Labo({ objet, gens, t, occupe, message, onRelever, onFermer }: P
   const [nette, setNette] = useState(false);
   const [choisie, setChoisie] = useState<string | null>(null);
   const [ecartees, setEcartees] = useState<string[]>([]);
-  const [tour, setTour] = useState(0);
+  /** Ce que la poudre a decouvert, de 0 a 1, par petits pas. */
+  const [fait, setFait] = useState(0);
+  /** Ou se touchent les deux moities, en pour cent de la largeur. */
+  const [couture, setCouture] = useState(50);
   const nom = (id: string) => gens.find((p) => p.id === id)!.nom;
 
   useEffect(() => preparer("brosse", "accord", "casse"), []);
@@ -98,6 +107,7 @@ export function Labo({ objet, gens, t, occupe, message, onRelever, onFermer }: P
     }
     dernier.current = vers;
     bruit();
+    setFait(Math.floor(part(faites.current) * 20) / 20);
     if (assez(faites.current)) setNette(true);
   }
 
@@ -114,6 +124,13 @@ export function Labo({ objet, gens, t, occupe, message, onRelever, onFermer }: P
     for (const p of coup(coups % COUPS)) brosser(p);
     dernier.current = null;
     setCoups(coups + 1);
+  }
+
+  /** On tire la fiche : la couture suit la souris ou le doigt. */
+  function glisser(e: PointerEvent<HTMLDivElement>) {
+    if (!choisie || !e.buttons) return;
+    const b = e.currentTarget.getBoundingClientRect();
+    setCouture(Math.round(Math.min(90, Math.max(10, ((e.clientX - b.x) / b.width) * 100))));
   }
 
   async function nommer(qui: string) {
@@ -137,9 +154,11 @@ export function Labo({ objet, gens, t, occupe, message, onRelever, onFermer }: P
               {m.coup}
             </button>
           ) : (
-            <button disabled={!choisie || occupe} onClick={() => choisie && nommer(choisie)}>
-              {m.meme}
-            </button>
+            choisie && (
+              <button disabled={occupe} onClick={() => nommer(choisie)}>
+                {m.meme(nom(choisie))}
+              </button>
+            )
           )}
           <button onClick={onFermer}>{t.fermer}</button>
         </>
@@ -148,12 +167,29 @@ export function Labo({ objet, gens, t, occupe, message, onRelever, onFermer }: P
       <h2>
         <Decoupe>{objet.titre}</Decoupe>
       </h2>
+      {objets.length > 1 && (
+        <div className={styles.objets} role="group" aria-label={m.titre}>
+          {objets.map((o) => (
+            <button key={o.id} aria-label={o.titre} title={o.titre} aria-pressed={o.id === objet.id} onClick={() => onObjet(o.id)}>
+              <Photo carte={o} className={styles.mini} />
+              <Marque dit={m.marque} />
+            </button>
+          ))}
+        </div>
+      )}
+      <ol className={styles.etapes}>
+        {m.etapes.map((e, i) => (
+          <li key={e} aria-current={i === Number(nette) ? "step" : undefined} data-fait={i < Number(nette)}>
+            <b>{i < Number(nette) ? "✓" : i + 1}</b> {e}
+          </li>
+        ))}
+      </ol>
       <p role="status" className={styles.aide}>
-        {photo === null ? t.hsServeur : !nette ? m.aidePoudre : ecartees.length > 0 && !choisie ? message || m.choisir : m.aideFiches}
+        {photo === null ? t.hsServeur : !nette ? m.aidePoudre : choisie ? m.aideLignes : (ecartees.length > 0 && message) || m.aideFiches}
       </p>
       <div className={styles.paillasse} data-nette={nette}>
-        <div className={styles.plaque}>
-          <div className={styles.metal} style={{ rotate: `${tour}deg` }}>
+        <div className={styles.plaque} data-prise={choisie !== null} onPointerDown={glisser} onPointerMove={glisser}>
+          <div className={styles.metal}>
             {photo && (
               <>
                 {/* eslint-disable-next-line @next/next/no-img-element -- une image locale (blob:) */}
@@ -176,6 +212,14 @@ export function Labo({ objet, gens, t, occupe, message, onRelever, onFermer }: P
                 />
               </>
             )}
+            {choisie && (
+              <>
+                <div className={styles.moitie} data-testid="moitie" style={{ clipPath: `inset(0px 0px 0px ${couture}%)` }}>
+                  <Encre key={choisie} qui={choisie} alt={m.fiche(nom(choisie))} t={t} />
+                </div>
+                <span className={styles.couture} style={{ left: `${couture}%` }} aria-hidden="true" />
+              </>
+            )}
           </div>
           {!nette && photo && (
             <span ref={pinceau} className={styles.pinceau} aria-hidden="true">
@@ -189,15 +233,12 @@ export function Labo({ objet, gens, t, occupe, message, onRelever, onFermer }: P
             </span>
           )}
         </div>
-        {nette && (
-          <>
-            <div className={styles.cote}>
-              {choisie ? <Pouce key={choisie} qui={choisie} alt={m.fiche(nom(choisie))} t={t} /> : <p>{m.choisir}</p>}
-            </div>
-            <label className={styles.tour}>
-              <span>{m.tourner}</span>
-              <input type="range" min={-60} max={60} value={tour} onChange={(e) => setTour(Number(e.target.value))} />
-            </label>
+        {!nette ? (
+          <span className={styles.jauge} aria-hidden="true">
+            <i style={{ width: `${Math.min(100, (100 * fait) / ASSEZ)}%` }} />
+          </span>
+        ) : (
+          <div className={styles.cote}>
             <ul className={styles.fiches} aria-label={m.fiches}>
               {gens.map((p, i) => (
                 <li key={p.id}>
@@ -216,15 +257,27 @@ export function Labo({ objet, gens, t, occupe, message, onRelever, onFermer }: P
                 </li>
               ))}
             </ul>
-          </>
+            <label className={styles.glissiere} data-prete={choisie !== null}>
+              <span>{m.couture}</span>
+              <input
+                type="range"
+                min={10}
+                max={90}
+                value={couture}
+                disabled={!choisie}
+                onChange={(e) => setCouture(Number(e.target.value))}
+              />
+            </label>
+            <small>{m.prix}</small>
+          </div>
         )}
       </div>
     </Fenetre>
   );
 }
 
-/** Le pouce d'une fiche, en grand, a cote de la trace. */
-function Pouce({ qui, alt, t }: { qui: string; alt: string; t: Textes }) {
+/** Le pouce d'une fiche, en grand, a la taille de la trace. */
+function Encre({ qui, alt, t }: { qui: string; alt: string; t: Textes }) {
   const url = useImage(`fiche-${qui}`);
   // eslint-disable-next-line @next/next/no-img-element -- une image locale (blob:)
   return url ? <img src={url} alt={alt} draggable={false} /> : <p>{url === undefined ? t.chargement : t.hsServeur}</p>;

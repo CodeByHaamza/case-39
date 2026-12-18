@@ -6,9 +6,10 @@
  * - fouiller donne tout ce que contient un lieu ouvert ; interroger donne les declarations ;
  * - on propose trois fils a la fois (moins s'il reste moins de trois liens a trouver) ;
  * - « all three hold » ou « it doesn't hold », sans jamais dire lequel cloche ;
- * - le premier refus est gratuit, les suivants coutent un point, chaque gorgee aussi.
+ * - le premier refus est gratuit, les suivants coutent un point, chaque gorgee aussi ;
+ * - on n'accuse qu'une fois, quand on veut : l'affaire se ferme.
  */
-import { RAISONS, suspects, type Affaire, type Raison } from "./affaire";
+import { POSTES, RAISONS, suspects, type Affaire, type Poste, type Raison } from "./affaire";
 import { GORGEES, lienPourCafe } from "./cafe";
 import { correspond, liensOuverts, lieuxOuverts } from "./regles";
 
@@ -18,8 +19,15 @@ export interface Fil {
   raison: Raison;
 }
 
+/** Une personne, et une carte pour chaque question : l'arme, le trucage, le mobile. */
+export type Accusation = { qui: string } & Record<Poste, string>;
+
 export type Action =
-  { type: "fouiller"; lieu: string } | { type: "interroger"; qui: string } | { type: "proposer"; fils: Fil[] } | { type: "boire" };
+  | { type: "fouiller"; lieu: string }
+  | { type: "interroger"; qui: string }
+  | { type: "proposer"; fils: Fil[] }
+  | { type: "boire" }
+  | ({ type: "accuser" } & Accusation);
 
 export interface Partie {
   actions: Action[];
@@ -31,6 +39,8 @@ export interface Partie {
   refus: number;
   gorgees: number;
   indices: { lien: number; rang: number }[];
+  /** Posee, l'affaire est close. */
+  accusation?: Accusation;
 }
 
 export type Retour =
@@ -39,7 +49,8 @@ export type Retour =
   | { type: "verdict"; tient: true; liens: number[]; nouvelles: string[]; lieux: string[] }
   | { type: "verdict"; tient: false; gratuit: boolean }
   | { type: "cafe"; froid: false; lien: number; rang: number; reste: number }
-  | { type: "cafe"; froid: true };
+  | { type: "cafe"; froid: true }
+  | { type: "accusation" };
 
 export type CodeRefus =
   | "action_inconnue"
@@ -52,7 +63,8 @@ export type CodeRefus =
   | "taille_trio"
   | "fil_en_double"
   | "fil_deja_valide"
-  | "plus_rien_a_trouver";
+  | "plus_rien_a_trouver"
+  | "partie_close";
 
 /** Une action impossible : rien ne change, rien n'est compte. */
 export class ActionRefusee extends Error {
@@ -95,6 +107,8 @@ function forme(x: unknown): Action {
     if (o.type === "fouiller" && texte(o.lieu)) return { type: "fouiller", lieu: o.lieu };
     if (o.type === "interroger" && texte(o.qui)) return { type: "interroger", qui: o.qui };
     if (o.type === "boire") return { type: "boire" };
+    if (o.type === "accuser" && texte(o.qui) && texte(o.arme) && texte(o.ruse) && texte(o.mobile))
+      return { type: "accuser", qui: o.qui, arme: o.arme, ruse: o.ruse, mobile: o.mobile };
     if (o.type === "proposer" && Array.isArray(o.fils)) {
       const fils = o.fils.map((f: Record<string, unknown> | null) =>
         typeof f === "object" && f !== null && texte(f.de) && texte(f.vers) && texte(f.raison)
@@ -180,9 +194,17 @@ function boire(a: Affaire, p: Partie, action: { type: "boire" }) {
   return { partie, retour: { type: "cafe", froid: false, lien, rang, reste: GORGEES - gorgees } as Retour };
 }
 
+function accuser(a: Affaire, p: Partie, action: { type: "accuser" } & Accusation) {
+  if (!suspects(a).includes(action.qui)) throw new ActionRefusee("suspect_inconnu");
+  if (POSTES.some((k) => !p.cartes.includes(action[k]))) throw new ActionRefusee("carte_absente");
+  const { qui, arme, ruse, mobile } = action;
+  return { partie: avec(p, action, { accusation: { qui, arme, ruse, mobile } }), retour: { type: "accusation" } as Retour };
+}
+
 /** Joue une action. Ne modifie jamais `p`. Leve ActionRefusee si l'action est impossible. */
 export function jouer(a: Affaire, p: Partie, brute: Action): { partie: Partie; retour: Retour } {
   const action = forme(brute);
+  if (p.accusation) throw new ActionRefusee("partie_close");
   switch (action.type) {
     case "fouiller":
       return fouiller(a, p, action);
@@ -192,6 +214,8 @@ export function jouer(a: Affaire, p: Partie, brute: Action): { partie: Partie; r
       return proposer(a, p, action);
     case "boire":
       return boire(a, p, action);
+    case "accuser":
+      return accuser(a, p, action);
   }
 }
 

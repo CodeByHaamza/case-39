@@ -17,6 +17,8 @@ export function messageRetour(r: Retour, v: VuePartie, t: Textes): string {
       const lieux = r.lieux.map((id) => t.lieuOuvert(v.lieux.find((l) => l.id === id)?.nom ?? id));
       return [t.tient(r.liens.length), nouveau(r.nouvelles, v, t), ...lieux, v.fini ? t.fini : ""].filter(Boolean).join(" ");
     }
+    case "accusation":
+      return t.affaireClose;
     case "cafe":
       return r.froid ? t.froid : `${t.gorgee} ${v.cafe.indices.at(-1) ?? ""}`.trim();
   }
@@ -24,6 +26,7 @@ export function messageRetour(r: Retour, v: VuePartie, t: Textes): string {
 
 export function messageErreur(code: string, t: Textes): string {
   if (code === "reseau" || code === "serveur" || code === "secret_manquant") return t.hsServeur;
+  if (code === "partie_close") return t.affaireClose;
   if (code === "affaire_changee") return t.affaireChangee;
   if (code === "sauvegarde_invalide") return t.partiePerdue;
   if (code === "fil_deja_valide") return t.dejaValide;

@@ -1,6 +1,19 @@
 import type { Affaire } from "../src/moteur/affaire";
 import type { Partie } from "../src/moteur/partie";
 
+/** Les repliques de la fin : avant l'accusation, elles diraient qui craque. */
+function scene(a: Affaire): string[] {
+  const { ouverture, depose, coupable, dementis } = a.verite.confrontation;
+  const { accueil, aveu, doute, ...postes } = coupable;
+  return [
+    ouverture,
+    ...Object.values(depose),
+    ...[accueil, aveu, doute, ...Object.values(dementis), ...Object.values(postes).flatMap((p) => [p.juste, p.faux])].map(
+      ([texte]) => texte,
+    ),
+  ];
+}
+
 /** Tout ce que le joueur ne doit pas lire dans cette partie. */
 export function secrets(a: Affaire, p: Partie): string[] {
   const recus = new Set(p.indices.map((i) => `${i.lien}:${i.rang}`));
@@ -8,6 +21,8 @@ export function secrets(a: Affaire, p: Partie): string[] {
   return [
     ...a.liens.map((l) => l.dire),
     ...a.liens.flatMap((l) => l.indices.filter((_, rang) => !recus.has(`${l.n}:${rang}`))),
+    ...scene(a),
+    ...(p.valides.length < a.liens.length ? a.accusation.defi : []),
     a.verite.resume,
     a.verite.rate,
     ...a.verite.epilogue,

@@ -202,6 +202,18 @@
     { "n": 9, "a": "D11", "b": ["D6", "D7"], "raison": "objet", "dire": "Le contrat donne Arthur pour seul auteur. La partition est signée M. K., trois ans plus tôt.", "donne": "X9",
       "indices": ["De qui est cette chanson ?", "Comparez ce que dit le contrat et ce qui dormait dans la régie.", "La partition (D11) et le contrat (D6)."] }
   ],
+  "accusation": {
+    "defi": [
+      "Vous avez tout en main, inspecteur. Neuf liens, et tous les mensonges de la maison punaisés à votre tableau. Plus rien d'important ne traîne dans un tiroir.",
+      "Un homme est mort avant 23 h. Il joue jusqu'à 23 h 20. Cent vingt personnes le jureraient.",
+      "Qui, avec quoi, comment, et pourquoi ? Prenez votre temps. Vous ne le direz qu'une fois."
+    ],
+    "questions": {
+      "arme": "Qu'est-ce qui l'a tué ?",
+      "ruse": "Comment un mort joue-t-il jusqu'à 23 h 20 ?",
+      "mobile": "Pourquoi lui, et pourquoi maintenant ?"
+    }
+  },
   "verite": {
     "coupable": "miles",
     "resume": "Miles K. a composé « La Dernière Note ». Arthur la joue depuis trois ans comme si elle était à lui, et lundi il doit signer un contrat qui le dit seul auteur. Miles l'étrangle dans sa loge à l'entracte avec une corde de piano, puis passe le solo depuis la régie, sur des disques gravés deux semaines plus tôt. Rideau fermé, salle éteinte : cent vingt personnes lui donnent un alibi.",
@@ -237,7 +249,42 @@
       "Le contrat n'a jamais été signé. Sur la partition, on lit encore : « À Arthur, qui saura la jouer. »",
       "On n'a jamais su ce que voulait dire K. Cette fois, quelqu'un a demandé."
     ],
-    "rate": "Votre rapport part chez le procureur. Le lendemain, quelqu'un rejoue « La Dernière Note » au Velours Noir. Au piano, cette fois. La salle est debout. Lui regarde ses mains."
+    "rate": "Votre rapport part chez le procureur. Le lendemain, quelqu'un rejoue « La Dernière Note » au Velours Noir. Au piano, cette fois. La salle est debout. Lui regarde ses mains.",
+    "pieces": {
+      "arme": ["I3", "D2"],
+      "ruse": ["I10", "I11", "D12", "X5", "X1", "I4"],
+      "mobile": ["D11", "D6", "X9"]
+    },
+    "confrontation": {
+      "ouverture": "Arthur Vance. C'était vous.",
+      "depose": {
+        "arme": "Voilà ce qui l'a tué.",
+        "ruse": "Voilà qui jouait à 23 h 20.",
+        "mobile": "Et voilà pourquoi."
+      },
+      "coupable": {
+        "accueil": ["Moi ? Je m'occupe du piano, inspecteur. On ne me donne même pas de solo.", "a"],
+        "arme": {
+          "juste": ["Un millimètre d'acier. Bien accordé, ça tient soixante-dix kilos. Personne ne demande jamais.", "a"],
+          "faux": ["Ça n'a jamais fait de mal à personne, inspecteur. Regardez encore. Prenez votre temps.", "a"]
+        },
+        "ruse": {
+          "juste": ["Six faces. Quatre minutes chacune. On compte les mesures, et on retourne. En retard, la salle entend le silence.", "b"],
+          "faux": ["Cent vingt personnes l'ont entendu, inspecteur. Il faudra leur expliquer.", "a"]
+        },
+        "mobile": {
+          "juste": ["Ils se levaient tous les soirs. Tous les soirs, pendant trois ans. Et c'est moi qui refermais le piano.", "d"],
+          "faux": ["Pourquoi j'aurais fait ça ? C'était mon ami, inspecteur. Il me devait tout.", "a"]
+        },
+        "aveu": ["Vous avez écouté. Vous êtes le premier.", "b"],
+        "doute": ["Vous n'avez pas tout, inspecteur. Mais vous avez frappé à la bonne porte.", "d"]
+      },
+      "dementis": {
+        "clara": ["À 22 h 53 j'étais sur ce tabouret. Demandez à la caisse. Demandez à la photo. Et demandez-vous qui vous renvoyez chez lui.", "d"],
+        "victor": ["J'étais dans la boue avec un usurier ! La seule chose honnête que j'ai faite de la nuit ! Ha !", "d"],
+        "sam": ["J'ai servi jusqu'à 23 h 30, inspecteur. Tout est dans la caisse. J'aurais aimé le sauver. Ce n'est pas la même chose que le tuer.", "d"]
+      }
+    }
   },
   "bareme": [
     ["Qui", "Miles K., seul", 4],

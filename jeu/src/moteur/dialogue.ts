@@ -5,8 +5,8 @@
  */
 import type { Affaire, Personnage } from "./affaire";
 
-/** "a" : calme. "d" : il change de visage. Les portraits portent les memes lettres. */
-export type Humeur = "a" | "d";
+/** "a" : calme. "b" : les yeux fermes. "d" : il change de visage. Les portraits portent les memes lettres. */
+export type Humeur = "a" | "b" | "d";
 
 export interface Replique {
   texte: string;

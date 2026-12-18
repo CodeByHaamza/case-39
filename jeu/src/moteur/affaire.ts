@@ -80,6 +80,13 @@ export interface Lien {
   indices: [string, string, string];
 }
 
+/** Les trois questions de l'accusation, en plus de « qui ». */
+export const POSTES = ["arme", "ruse", "mobile"] as const;
+export type Poste = (typeof POSTES)[number];
+
+/** Une replique de la fin, et le visage : "a" calme, "b" les yeux fermes, "d" il change de visage. */
+type RepliqueFin = [texte: string, humeur: string];
+
 export interface Affaire {
   langue: "en" | "fr";
   titre: string;
@@ -101,7 +108,17 @@ export interface Affaire {
     pourquoi_pas: [string, string][];
     epilogue: string[];
     rate: string;
+    /** Les pieces qui repondent a chaque question. */
+    pieces: Record<Poste, string[]>;
+    confrontation: {
+      ouverture: string;
+      depose: Record<Poste, string>;
+      coupable: Record<Poste, { juste: RepliqueFin; faux: RepliqueFin }> & { accueil: RepliqueFin; aveu: RepliqueFin; doute: RepliqueFin };
+      dementis: Record<string, RepliqueFin>;
+    };
   };
+  /** Ce que l'ecran montre pour accuser. Rien de secret, sauf le defi, qui attend que tout soit trouve. */
+  accusation: { defi: string[]; questions: Record<Poste, string> };
   bareme: [string, string, number][];
   rangs: [number, string][];
   faits: {

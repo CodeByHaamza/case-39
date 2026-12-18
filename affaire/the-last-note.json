@@ -202,6 +202,18 @@
     { "n": 9, "a": "D11", "b": ["D6", "D7"], "raison": "objet", "dire": "The contract names Arthur as the sole author. The sheet music is signed M. K., three years earlier.", "donne": "X9",
       "indices": ["Whose song is this?", "Compare what the contract says with what was sleeping in the booth.", "The sheet music (D11) and the contract (D6)."] }
   ],
+  "accusation": {
+    "defi": [
+      "You're holding everything now, Inspector. Nine links, and every lie in the house is pinned to your board. Nothing that matters is still in a drawer.",
+      "A man is dead before eleven. He plays until eleven twenty. A hundred and twenty people would swear to it.",
+      "Who, with what, how, and why? Take your time. You only get to say it once."
+    ],
+    "questions": {
+      "arme": "What killed him?",
+      "ruse": "How does a dead man play until 11:20?",
+      "mobile": "Why him, and why now?"
+    }
+  },
   "verite": {
     "coupable": "miles",
     "resume": "Miles K. wrote “The Last Note”. Arthur has been playing it for three years as if it were his, and on Monday he was to sign a contract that names him as the sole author. During the intermission, Miles strangles him in his dressing room with a piano string. Then he plays the solo from the control booth, on records cut two weeks earlier. Curtain down, lights out: a hundred and twenty people hand him an alibi.",
@@ -237,7 +249,42 @@
       "The contract was never signed. On the sheet music, you can still read: “For Arthur, who will know how to play it.”",
       "Nobody had ever known what the K. stood for. This time, somebody asked."
     ],
-    "rate": "Your report goes to the D.A. The next night, somebody plays “The Last Note” again at the Black Velvet. On the piano, this time. The whole room is on its feet. He looks at his hands."
+    "rate": "Your report goes to the D.A. The next night, somebody plays “The Last Note” again at the Black Velvet. On the piano, this time. The whole room is on its feet. He looks at his hands.",
+    "pieces": {
+      "arme": ["I3", "D2"],
+      "ruse": ["I10", "I11", "D12", "X5", "X1", "I4"],
+      "mobile": ["D11", "D6", "X9"]
+    },
+    "confrontation": {
+      "ouverture": "Arthur Vance. It was you.",
+      "depose": {
+        "arme": "This is what killed him.",
+        "ruse": "This is who was playing at 11:20.",
+        "mobile": "And this is why."
+      },
+      "coupable": {
+        "accueil": ["Me? I look after the piano, Inspector. I don't even get a solo.", "a"],
+        "arme": {
+          "juste": ["One millimeter of steel. In tune, it holds a hundred and sixty pounds. People never ask.", "a"],
+          "faux": ["That never hurt anybody, Inspector. Look again. Take your time.", "a"]
+        },
+        "ruse": {
+          "juste": ["Six sides. Four minutes each. You count the bars, and you turn. If you're late, the room hears the silence.", "b"],
+          "faux": ["A hundred and twenty people heard him, Inspector. You'll have to explain it to them.", "a"]
+        },
+        "mobile": {
+          "juste": ["They stood up every night. Every night, for three years. And I was the one who closed the piano.", "d"],
+          "faux": ["Why would I? He was my friend, Inspector. He owed me everything.", "a"]
+        },
+        "aveu": ["You listened. You're the first.", "b"],
+        "doute": ["You don't have it all, Inspector. But you knocked on the right door.", "d"]
+      },
+      "dementis": {
+        "clara": ["At 10:53 I was on that stool. Ask the register. Ask the photograph. Then ask yourself who you're sending home.", "d"],
+        "victor": ["I was in the mud with a loan shark! The only honest thing I did all night! Ha!", "d"],
+        "sam": ["I poured drinks till eleven thirty, Inspector. It's all on the tape. I'd have liked to save him. That's not the same as killing him.", "d"]
+      }
+    }
   },
   "bareme": [
     ["Who", "Miles K., alone", 4],

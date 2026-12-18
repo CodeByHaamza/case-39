@@ -142,6 +142,22 @@ describe("POST /api/partie", () => {
   });
 });
 
+describe("accuser par l'API", () => {
+  it("rend la fin, et refuse toute action ensuite", () => {
+    const p = valider(a, [[1, 2, 3]]);
+    const action = { type: "accuser", qui: "miles", arme: "D2", ruse: "X1", mobile: "D6" };
+    const r = partie({ langue: "en", sauvegarde: signer(p.actions, CLE, empreinte(a)), action });
+    expect(r.statut).toBe(200);
+    expect(r.corps.vue.fin).toMatchObject({ juste: true, total: 12, grade: "Captain" });
+    expect(partie({ langue: "en", sauvegarde: r.corps.sauvegarde, action: { type: "boire" } })).toEqual({
+      statut: 400,
+      corps: { erreur: "partie_close" },
+    });
+    // Relue, la partie close rend la meme fin.
+    expect(partie({ langue: "en", sauvegarde: r.corps.sauvegarde }).corps.vue.fin).toEqual(r.corps.vue.fin);
+  });
+});
+
 describe("POST /api/document", () => {
   const depart = () => partie({ langue: "en" }).corps.sauvegarde;
 

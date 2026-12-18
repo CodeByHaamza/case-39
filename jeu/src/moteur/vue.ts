@@ -3,9 +3,10 @@
  * Jamais un lien, une verite, ce que cache un personnage, ni une carte pas encore trouvee :
  * sinon F12 donne la solution (docs/3-technique.md). Le test de fuite le verifie sur toutes les parties.
  */
-import type { Affaire } from "./affaire";
+import type { Affaire, Poste } from "./affaire";
 import { GORGEES } from "./cafe";
 import { dialogue, type VueDialogue } from "./dialogue";
+import { fin, type VueFin } from "./fin";
 import { penalites, tailleTrio, type Fil, type Partie } from "./partie";
 import { lieuxOuverts } from "./regles";
 
@@ -59,6 +60,10 @@ export interface VuePartie {
   cafe: { reste: number; indices: string[] };
   penalites: number;
   fini: boolean;
+  /** De quoi accuser : les trois questions, et le defi au lecteur quand tout est trouve. */
+  accusation: { questions: Record<Poste, string>; defi?: string[] };
+  /** Apres l'accusation seulement : la scene, la note, la verite. */
+  fin?: VueFin;
 }
 
 function carte(a: Affaire, id: string): Carte {
@@ -110,5 +115,7 @@ export function vue(a: Affaire, p: Partie): VuePartie {
     cafe: { reste: GORGEES - p.gorgees, indices: p.indices.map(({ lien, rang }) => a.liens.find((l) => l.n === lien)!.indices[rang]) },
     penalites: penalites(p),
     fini: taille === 0,
+    accusation: { questions: a.accusation.questions, ...(taille === 0 && { defi: a.accusation.defi }) },
+    fin: fin(a, p),
   };
 }

@@ -99,8 +99,23 @@ def verifier(a):
         pr = j.get("presser", [])
         dire(len(pr) == 3 and pr[0] in t, f"{p['id']} : jeu.presser attend [piece de jeu.touche, question, reponse]")
 
+    # La fin : des pieces justes pour chaque question, et une replique pour chaque cas.
+    v, fin, postes = a["verite"], a["verite"].get("confrontation", {}), ("arme", "ruse", "mobile")
+    justes = [c for k in postes for c in v.get("pieces", {}).get(k, [])]
+    dire(all(v.get("pieces", {}).get(k) for k in postes) and all(c in tous for c in justes), "verite.pieces : il faut des pieces qui existent pour arme, ruse et mobile")
+    dire(len(justes) == len(set(justes)), "verite.pieces : une piece repond a deux questions")
+    dire(len(a["bareme"]) == 4 and sum(n for *_, n in a["bareme"]) == a["rangs"][0][0], "bareme : quatre lignes (qui, arme, ruse, mobile), dont la somme donne le premier rang")
+    dire(a["rangs"] == sorted(a["rangs"], key=lambda r: -r[0]) and a["rangs"][-1][0] == 0, "rangs : du plus haut au plus bas, jusqu'a zero")
+    replique = lambda r: isinstance(r, list) and len(r) == 2 and r[0] and r[1] in "abd"
+    dire(all(fin.get("depose", {}).get(k) for k in postes) and fin.get("ouverture"), "confrontation : il manque une phrase de l'inspecteur")
+    dire(all(replique(fin.get("coupable", {}).get(k)) for k in ("accueil", "aveu", "doute")), "confrontation : accueil, aveu et doute attendent [texte, humeur]")
+    dire(all(replique(fin.get("coupable", {}).get(k, {}).get(c)) for k in postes for c in ("juste", "faux")), "confrontation : une reponse du coupable manque")
+    dire(set(fin.get("dementis", {})) == suspects - {coupable} and all(replique(r) for r in fin.get("dementis", {}).values()), "confrontation : un dementi par suspect innocent")
+    q = a.get("accusation", {})
+    dire(all(q.get("questions", {}).get(k) for k in postes) and q.get("defi"), "accusation : il faut le defi et trois questions")
+
     # Les enqueteurs ne lisent jamais la solution.
-    public = json.dumps([a["briefing"], [{k: v for k, v in p.items() if k != "jeu"} for p in a["personnages"]], a["lieux"]], ensure_ascii=False).lower()
+    public = json.dumps([a["briefing"], q.get("questions"), [{k: v for k, v in p.items() if k != "jeu"} for p in a["personnages"]], a["lieux"]], ensure_ascii=False).lower()
     for mot in INTERDITS[a.get("langue", "fr")]:
         dire(not re.search(mot, public), f"« {mot} » est ecrit dans ce que les enqueteurs ont au depart")
     return erreurs, {"etats": len(vus), "courts": courts, "depart": sorted(trouvables(set()))}

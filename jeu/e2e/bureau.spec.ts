@@ -122,12 +122,12 @@ test("le carnet et la nuit se remplissent, se gardent, et ne partent jamais au s
   // Recommencer pendant une coupure ne perd rien.
   await fouiller(page, "The back alley");
   await expect(page.getByRole("status")).toContainText("New:");
-  page.on("dialog", (d) => d.accept());
   await page.route("**/api/partie", (r) => r.abort());
   const repartir = async () => {
     await sAsseoir(page);
     await bureau(page).getByRole("button", { name: "Settings" }).click();
     await page.getByRole("button", { name: "Start the case over" }).click();
+    await page.getByRole("button", { name: "Yes, start over" }).click();
   };
   await repartir();
   await expect(page.getByRole("status").filter({ hasText: "The line is dead." })).toBeVisible();

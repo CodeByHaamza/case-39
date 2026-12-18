@@ -1,0 +1,117 @@
+/* Une feuille pliee en trois, et une fiche cartonnee glissee dessous. */
+
+.courrier {
+  display: grid;
+  width: min(36rem, 100%);
+}
+
+.feuille {
+  position: relative;
+  z-index: 1;
+  padding: clamp(1.8rem, 5vw, 3.2rem) clamp(1.3rem, 5vw, 3.4rem) 2rem;
+  /* Deux plis : un creux, puis l'arete qui prend la lumiere. */
+  background:
+    linear-gradient(transparent calc(33% - 10px), #00000014 33%, #fffaf0a0 33% calc(33% + 1px), transparent calc(33% + 14px)),
+    linear-gradient(transparent calc(67% - 10px), #00000014 67%, #fffaf0a0 67% calc(67% + 1px), transparent calc(67% + 14px)),
+    linear-gradient(100deg, #efe7d3, #e4dac1);
+  box-shadow:
+    0 1px 0 #fffaf0 inset,
+    0 1.4rem 2.6rem #000000a0;
+  line-height: 1.55;
+  rotate: -0.8deg;
+}
+
+.feuille p {
+  margin: 0 0 1.1em;
+}
+
+.feuille .entete {
+  max-width: 60%;
+  margin-bottom: 2em;
+  color: #5b5348;
+}
+
+.tampon {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.6rem;
+  padding: 0.15em 0.5em;
+  border: 3px solid currentColor;
+  color: #b3122acc;
+  font: 400 1.35rem / 1.2 var(--titre);
+  letter-spacing: 0.06em;
+  rotate: 7deg;
+  mix-blend-mode: multiply;
+}
+
+.feuille .signature {
+  margin: 0.4rem 0 0;
+  color: #1f2a44;
+  font: 400 1.5rem / 2 var(--plume);
+  text-align: right;
+  rotate: -3deg;
+}
+
+.fiche {
+  position: relative;
+  z-index: 2;
+  margin: -0.6rem 0 0;
+  padding: 0 1.3rem 1.2rem 1.5rem;
+  background:
+    linear-gradient(transparent 3.1rem, #b3122a 3.1rem calc(3.1rem + 2px), transparent calc(3.1rem + 2px)),
+    repeating-linear-gradient(transparent 0 calc(1.5rem - 1px), #7d93a84d calc(1.5rem - 1px) 1.5rem) 0 3.2rem,
+    #f3eee0;
+  box-shadow: 0 1rem 2.2rem #00000090;
+  font-size: 0.92rem;
+  line-height: 1.5rem;
+  rotate: 0.7deg;
+}
+
+.fiche h2 {
+  margin: 0 0 0.5rem;
+  font: 400 1.5rem / 3.1rem var(--titre);
+}
+
+.fiche ul {
+  margin: 0;
+  padding-left: 1rem;
+}
+
+.fiche li {
+  margin-bottom: 0.75rem;
+}
+
+.fiche li::marker {
+  color: #b3122a;
+}
+
+.trombone {
+  position: absolute;
+  top: -1.7rem;
+  right: 2.2rem;
+  width: 1.7rem;
+  rotate: -5deg;
+  filter: drop-shadow(1px 3px 2px #00000066);
+}
+
+/* Cote a cote, des qu'il y a la place : la fiche passe sous le bord de la lettre. */
+@media (min-width: 68rem) {
+  .courrier {
+    grid-template-columns: 35rem 28rem;
+    align-items: start;
+    width: auto;
+  }
+
+  .fiche {
+    z-index: 2;
+    margin: 4.5rem 0 0 -1.4rem;
+    rotate: 1.6deg;
+  }
+
+  .trombone {
+    top: 1.4rem;
+    right: auto;
+    left: -1.1rem;
+    rotate: -84deg;
+  }
+}

@@ -1,0 +1,150 @@
+/* Le carnet ouvert a plat. Toute l'ecriture tombe sur les lignes : --ligne fait la loi. */
+
+.carnet {
+  --ligne: 2rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: min(62rem, 100%);
+  filter: drop-shadow(0 1.3rem 1.8rem #000000a8);
+  rotate: -0.5deg;
+}
+
+/* La spirale, a cheval sur les deux pages. */
+.carnet::before {
+  content: "";
+  position: absolute;
+  inset: 1rem auto 0.6rem 50%;
+  z-index: 1;
+  width: 44px;
+  background: url(/img/spirale.svg) 0 0 / 44px 32px no-repeat round;
+  translate: -50%;
+  pointer-events: none;
+}
+
+.page {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: min(38rem, 72dvh);
+  padding: var(--ligne) 2.6rem calc(var(--ligne) / 2) 4.4rem;
+  border-radius: 0.8rem 0 0 0.8rem;
+  /* La marge rouge, les lignes, et l'ombre du creux pres de la spirale. */
+  background:
+    linear-gradient(90deg, transparent 3.4rem, #b3122a66 3.4rem calc(3.4rem + 2px), transparent calc(3.4rem + 2px)),
+    linear-gradient(90deg, transparent 88%, #0000002e),
+    repeating-linear-gradient(transparent 0 calc(var(--ligne) - 1px), #7d93a880 calc(var(--ligne) - 1px) var(--ligne)), #ece6d6;
+  /* Les feuilles du dessous depassent un peu. */
+  box-shadow:
+    0 3px 0 #cfc6b0,
+    -3px 3px 0 #cfc6b0,
+    0 6px 0 #b9b09a,
+    -5px 6px 0 #b9b09a;
+}
+
+.page + .page {
+  padding: var(--ligne) 2rem calc(var(--ligne) / 2) 3.4rem;
+  border-radius: 0 0.8rem 0.8rem 0;
+  background:
+    linear-gradient(270deg, transparent 88%, #0000002e),
+    repeating-linear-gradient(transparent 0 calc(var(--ligne) - 1px), #7d93a880 calc(var(--ligne) - 1px) var(--ligne)), #ece6d6;
+  box-shadow:
+    0 3px 0 #cfc6b0,
+    3px 3px 0 #cfc6b0,
+    0 6px 0 #b9b09a,
+    5px 6px 0 #b9b09a;
+}
+
+.page h2 {
+  margin: 0 0 var(--ligne);
+  font: 400 1.45rem / var(--ligne) var(--titre);
+}
+
+.page p,
+.liens {
+  margin: 0;
+  color: #1f2a44;
+  font: 400 1.2rem / var(--ligne) var(--main);
+}
+
+.liens {
+  padding-left: 0.4rem;
+  list-style-position: inside;
+}
+
+.liens em {
+  color: #a30d24;
+  font-style: normal;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.liens q {
+  display: block;
+  padding-left: 1.6rem;
+  color: #4d4a46;
+  overflow-wrap: anywhere;
+}
+
+.page textarea {
+  flex: 1;
+  min-height: calc(var(--ligne) * 9);
+  padding: 0;
+  border: 0;
+  /* Le texte defile dans sa page : ses lignes defilent avec lui. */
+  background: repeating-linear-gradient(#ece6d6 0 calc(var(--ligne) - 1px), #7d93a880 calc(var(--ligne) - 1px) var(--ligne)) local;
+  color: #1f2a44;
+  caret-color: #d8142b;
+  font: 400 1.2rem / var(--ligne) var(--main);
+  resize: none;
+}
+
+/* Un trait rouge dans la marge : c'est ici qu'on ecrit. */
+.page textarea:focus-visible {
+  outline: none;
+  box-shadow:
+    -0.6rem 0 0 #ece6d6,
+    -0.85rem 0 0 #d8142b;
+}
+
+.page .clin {
+  min-height: var(--ligne);
+  color: #a30d24;
+}
+
+@media (max-width: 800px) {
+  .carnet {
+    grid-template-columns: 1fr;
+    rotate: none;
+  }
+
+  .carnet::before {
+    inset: -8px 1rem auto;
+    width: auto;
+    height: 36px;
+    background: url(/img/spirale-haut.svg) 0 0 / 28px 36px round no-repeat;
+    translate: none;
+  }
+
+  .page {
+    min-height: 0;
+    padding: calc(var(--ligne) * 1.5) 1.1rem var(--ligne) 2.6rem;
+    border-radius: 0.6rem 0.6rem 0 0;
+    background:
+      linear-gradient(90deg, transparent 1.9rem, #b3122a66 1.9rem calc(1.9rem + 2px), transparent calc(1.9rem + 2px)),
+      repeating-linear-gradient(transparent 0 calc(var(--ligne) - 1px), #7d93a880 calc(var(--ligne) - 1px) var(--ligne)) 0
+        calc(var(--ligne) / 2),
+      #ece6d6;
+    box-shadow: none;
+  }
+
+  .page + .page {
+    padding: var(--ligne) 1.1rem calc(var(--ligne) / 2) 2.6rem;
+    border-radius: 0 0 0.6rem 0.6rem;
+    background:
+      linear-gradient(90deg, transparent 1.9rem, #b3122a66 1.9rem calc(1.9rem + 2px), transparent calc(1.9rem + 2px)),
+      repeating-linear-gradient(transparent 0 calc(var(--ligne) - 1px), #7d93a880 calc(var(--ligne) - 1px) var(--ligne)), #ece6d6;
+    box-shadow:
+      0 3px 0 #cfc6b0,
+      0 6px 0 #b9b09a;
+  }
+}

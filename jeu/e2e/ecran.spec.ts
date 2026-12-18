@@ -246,8 +246,8 @@ test("recommencer est dans les reglages, et seulement si l'enquete a commence", 
   await poser(page, [{ type: "ramasser", lieu: "ruelle", rang: 0 }]);
   await page.goto("/");
   await bureau(page).getByRole("button", { name: "Settings" }).click();
-  page.on("dialog", (d) => d.accept());
   await reglages.getByRole("button", { name: "Start the case over" }).click();
+  await page.getByRole("button", { name: "Yes, start over" }).click();
   await expect(page.getByRole("dialog", { name: "The Captain's letter" })).toBeVisible();
   await page.getByRole("button", { name: "To work" }).click();
   // On se retrouve chez lui, comme au premier jour.

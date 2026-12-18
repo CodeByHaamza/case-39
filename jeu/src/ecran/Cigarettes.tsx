@@ -70,7 +70,7 @@ export function Cigarettes({ t, occupe, onLangue, onRecommencer, onFermer }: Pro
             {choix.map(([cle, valeur]) => (
               <label key={cle}>
                 <input type="radio" name={nom} checked={r.mouvements === valeur} onChange={() => regler({ mouvements: valeur })} />
-                {t.mouvements[cle]}
+                <span>{t.mouvements[cle]}</span>
               </label>
             ))}
           </fieldset>

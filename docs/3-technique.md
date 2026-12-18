@@ -58,14 +58,15 @@ v1.<les actions, en base64url>.<signature HMAC-SHA256>
 | Les films | `Cinema`, `Camera`, `Ouverture`, `film`, `plans` |
 | Le son | `son`, `bruits` |
 | Un lieu où l'on marche | `Promenade`, `Loupe`, `useMarche`, `marche`, `vivant`, `dessin`, `ambiance`, `decors` |
-| L'enquête, partout | `Barre`, `Annonce`, `Tasse`, `Cafe`, `Planche`, `Verdict` |
+| L'enquête, partout | `Barre`, `Annonce`, `Tasse`, `Planche`, `Verdict` |
 | Le club | `Club`, `Averse`, `gouttes`, `decors` |
 | Le tableau | `Tableau`, `CarteNoeud`, `FilRouge`, `corde`, `Fils`, `Pile` |
-| Une carte en grand | `Lecture`, `Piece`, `ChoixFil` |
+| Une carte en grand | `Lecture`, `Piece` |
 | Une pièce trouvée | `Trouvaille`, `Fiche`, `Photo` |
 | Le face-à-face | `Dialogue`, `Boite`, `Portrait`, `useRepliques`, `replique` |
-| Les papiers du joueur | `Carnet`, `Nuit`, `grille`, `memoire` |
-| La fin | `Defi`, `Accusation`, `Rang`, `Finale`, `Duel`, `VisageNoeud` |
+| Les fenêtres | `Fenetre`, `Lettre`, `Carnet`, `Nuit`, `Cafe`, `ChoixFil`, `Defi`, `Allumettes` |
+| Les papiers du joueur | `grille`, `memoire` |
+| La fin | `Accusation`, `Rang`, `Finale`, `Duel`, `VisageNoeud` |
 
 ### L'écran d'enquête
 
@@ -96,6 +97,7 @@ Un clic au sol, et l'inspecteur y va. Un clic sur un objet, et il va le voir. Un
 
 - **Un film est une suite de plans** (`Cinema`) : une image, une phrase, des bruits, parfois un éclair. Il avance seul, au clic ou au clavier, et se passe. Sans les mouvements, il attend le joueur.
 - **`Camera` filme les décors du jeu** au lieu de vidéos : `plans.ts` dit où sont les gens, et d'où à où la caméra glisse. Les quatre décors de la fin sortent de `style/sources/lieux.py`.
+- **Une fenêtre est un objet posé sur la table.** `Fenetre` donne la table (ou le liège), le centrage, et les boutons, qui restent en bas de l'écran quand l'objet défile. Chaque objet a sa feuille de style. L'inspecteur écrit avec `--main`, la machine avec `--texte`, et ce qui est imprimé est en `--titre`.
 - **Les poses du duel** (`duel.png`) existent pour les quatre suspects, coupable ou non : l'image ne dit rien à qui la trouve.
 - **Tous les bruits sont calculés** au premier besoin par `bruits.ts`. Il n'y a aucun fichier de son à télécharger, ni de droits à vérifier. Chaque suspect a sa voix, une note par lettre.
 - **Un seul éclair par plan**, et aucun sans les mouvements.

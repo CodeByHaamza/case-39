@@ -7,6 +7,7 @@ import dynamic from "next/dynamic";
 import { useEffect, useEffectEvent, useMemo, useRef, useState } from "react";
 import type { Accusation as Choix } from "../moteur/partie";
 import { Accusation, type Brouillon } from "./Accusation";
+import { Allumettes } from "./Allumettes";
 import { Annonce } from "./Annonce";
 import { lieuServi } from "./api";
 import { Barre, type Moment } from "./Barre";
@@ -101,6 +102,8 @@ export default function Enquete() {
   // Le jeu s'ouvre sur le bureau, et la pause y ramene.
   const [bureau, setBureau] = useState<"accueil" | "pause" | null>("accueil");
   const [ouvert, setOuvert] = useState<Ouvert | null>(null);
+  /** Il demande a tout reprendre : on lui fait confirmer, par-dessus les reglages ou le rapport. */
+  const [feu, setFeu] = useState(false);
   const [brouillon, setBrouillon] = useState<Brouillon>({});
   const [acte, setActe] = useState<Acte | null>(null);
   const [moment, setMoment] = useState<Moment>("cabinet");
@@ -238,7 +241,7 @@ export default function Enquete() {
 
   const fermer = () => setOuvert(null);
   const recommencer = () => {
-    if (!window.confirm(t.confirmerRecommencer)) return;
+    setFeu(false);
     // Les reglages, le bureau et le rapport cachent le bandeau : on les ferme, pour lire le message si la ligne est coupee.
     setOuvert(null);
     setBureau(null);
@@ -456,7 +459,7 @@ export default function Enquete() {
               setActe(null);
               regarder("tableau");
             }}
-            onRecommencer={recommencer}
+            onRecommencer={() => setFeu(true)}
           />
         )}
 
@@ -519,10 +522,11 @@ export default function Enquete() {
             t={t}
             occupe={occupe}
             onLangue={changerLangue}
-            onRecommencer={commencee(vue) ? recommencer : undefined}
+            onRecommencer={commencee(vue) ? () => setFeu(true) : undefined}
             onFermer={fermer}
           />
         )}
+        {feu && <Allumettes t={t} onBruler={recommencer} onGarder={() => setFeu(false)} />}
         {defi && !couvert && !verdict && !vue.fin && vue.accusation.defi && (
           <Defi
             texte={vue.accusation.defi}

@@ -63,6 +63,7 @@ python style/sources/encre/export.py sprites   # seulement les petits en pixels
 python style/sources/encre/inspecteur.py       # les pas de l'inspecteur, pour le jeu
 python style/sources/encre/gens.py             # les suspects debout dans leurs lieux, pour le jeu
 python style/sources/lieux.py                  # la salle, la loge, le bureau et la régie, rendus en 3D puis mis en pixels
+python style/sources/table.py                  # la table sous la lampe, où se posent les fenêtres
 ```
 
 Les décors viennent des autres fichiers de [style/sources/](style/sources/). La première page, avec les six styles proposés, est dans l'historique git (`d931b58`).

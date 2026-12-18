@@ -25,7 +25,7 @@ Validé le 17 décembre 2026. Chaque lot est une branche, une PR et un jalon sur
 | 5. L'écran d'enquête | Le club ou le tableau en plein écran, sans colonne, téléphone compris. Deux documents se lisent côte à côte | fait |
 | 6. Les testeurs | Cinq testeurs à l'aveugle, un programme qui joue des milliers de parties, puis les corrections de l'affaire ([ce qu'ils ont montré](3-technique.md#les-testeurs-vrais-et-imaginaires)) | fait |
 | 7. Les films et le son | On commence dans son bureau, et on va au tableau à pied. Un film au début et à la fin, la ligne des suspects, le duel, sept épilogues, des bruits et des voix partout, et des dialogues réécrits | codé, **à toi de tester** |
-| 8. Les fenêtres | Chaque fenêtre devient un objet : la lettre, le paquet de cigarettes, le sous-verre | |
+| 8. Les fenêtres | Chaque fenêtre devient un objet posé sur la table : la lettre et son trombone, le carnet à spirale, la feuille quadrillée, la serviette du café, les photos au liège, le télégramme, la pochette d'allumettes | codé, **à toi de tester** |
 | 9. Les langues | L'espagnol, l'allemand, l'italien et le portugais du Brésil | |
 | 10. Le graphe | Neo4j comme outil d'atelier, pour chercher les contradictions de l'affaire | |
 

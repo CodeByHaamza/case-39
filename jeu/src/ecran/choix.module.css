@@ -1,0 +1,197 @@
+/* Deux photos punaisees, un fil entre elles, et les raisons sur des etiquettes. */
+
+.choix {
+  width: min(38rem, 100%);
+}
+
+.paire {
+  --ecart: clamp(1.2rem, 8vw, 5rem);
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--ecart);
+  align-items: start;
+  padding-top: 0.5rem;
+}
+
+.paire figure {
+  position: relative;
+  margin: 0;
+  padding: 0.6rem 0.6rem 0.7rem;
+  background: #f6f1e6;
+  box-shadow: 0 0.6rem 1rem #00000080;
+  text-align: center;
+  rotate: -2.5deg;
+}
+
+.paire figure:nth-child(2) {
+  margin-top: 1rem;
+  rotate: 2deg;
+}
+
+/* La punaise. Le fil part d'elle : voir le svg. */
+.paire figure::before {
+  content: "";
+  position: absolute;
+  top: -0.45rem;
+  left: 50%;
+  z-index: 2;
+  width: 1.15rem;
+  aspect-ratio: 1;
+  border: 2px solid #5e0716;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ff8d92 0 14%, #d8142b 30% 70%, #8f0c1e);
+  box-shadow: 2px 4px 3px #00000070;
+  translate: -50%;
+}
+
+.paire figcaption {
+  margin-top: 0.4rem;
+  color: #1f2a44;
+  font: 400 1.05rem / 1.25 var(--main);
+}
+
+.cliche {
+  width: 100%;
+  height: clamp(5.5rem, 24dvh, 11rem);
+}
+
+.paire svg {
+  position: absolute;
+  top: 0.4rem;
+  left: calc((100% - var(--ecart)) / 4);
+  z-index: 1;
+  width: calc(50% + var(--ecart) / 2);
+  height: 3.6rem;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.paire path {
+  fill: none;
+  stroke: #f0354b;
+  stroke-width: 3.5px;
+  stroke-linecap: round;
+  stroke-dasharray: 9 7;
+  vector-effect: non-scaling-stroke;
+}
+
+.paire path:first-child {
+  stroke: #00000070;
+  stroke-width: 5px;
+  translate: 2px 5px;
+}
+
+.paire svg[data-pret="true"] path {
+  stroke-dasharray: none;
+}
+
+.raisons {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.6rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  border: 0;
+}
+
+/* Une bande de papier noir, comme les etiquettes des fils. */
+.raisons legend {
+  margin: 0 auto 0.7rem;
+  padding: 0.3rem 0.9rem;
+  background: #14120f;
+  color: #f6efdc;
+  font: 400 1.4rem / 1.2 var(--titre);
+  rotate: -1deg;
+}
+
+/* Toute l'etiquette est le bouton : le rond est cache, il garde le clavier. */
+.raisons label {
+  position: relative;
+  filter: drop-shadow(0 4px 4px #00000070);
+  cursor: pointer;
+}
+
+.raisons label:nth-of-type(1) {
+  rotate: -1.6deg;
+}
+
+.raisons label:nth-of-type(3) {
+  rotate: 1.4deg;
+}
+
+.raisons input {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+/* Une etiquette de bagage : deux coins coupes, et le trou cercle de rouge. */
+.raisons span {
+  display: grid;
+  place-items: center;
+  min-height: 3rem;
+  padding: 0.3rem 0.5rem 0.3rem 1.8rem;
+  background: radial-gradient(circle at 1.1rem 50%, #3a2a1a 0 4px, #c8102e 4px 8px, transparent 8.5px), #e8d9b4;
+  clip-path: polygon(0.8rem 0, 100% 0, 100% 100%, 0.8rem 100%, 0 72%, 0 28%);
+  font: 400 1.15rem / 1.15 var(--titre);
+}
+
+.raisons label:hover span {
+  background-color: #f6efdc;
+}
+
+.raisons input:checked + span {
+  background: radial-gradient(circle at 1.1rem 50%, #3a2a1a 0 4px, #f6efdc 4px 8px, transparent 8.5px), #d8142b;
+  color: #fff;
+}
+
+.raisons label:has(:focus-visible) {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}
+
+.fiche {
+  --ligne: 1.8rem;
+  margin-top: 1.1rem;
+  padding: 0.5rem 1.2rem 0.9rem;
+  background:
+    repeating-linear-gradient(transparent 0 calc(var(--ligne) - 1px), #7d93a880 calc(var(--ligne) - 1px) var(--ligne)) 0 0.5rem,
+    #f0ebdc;
+  box-shadow: 0 0.6rem 1.1rem #00000080;
+  line-height: var(--ligne);
+  rotate: 0.6deg;
+}
+
+.fiche p {
+  min-height: var(--ligne);
+  margin: 0;
+  color: #a30d24;
+  font: 400 1.1rem / var(--ligne) var(--main);
+}
+
+.fiche label {
+  display: block;
+  font-size: 0.9rem;
+}
+
+.fiche textarea {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #1f2a44;
+  font: 400 1.1rem / var(--ligne) var(--main);
+  resize: none;
+}
+
+.fiche textarea:focus-visible {
+  outline: 2px solid #c8102e;
+  outline-offset: 2px;
+}

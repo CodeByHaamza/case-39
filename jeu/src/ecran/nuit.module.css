@@ -1,0 +1,260 @@
+/* Une feuille de papier quadrille, scotchee a la table, et de quoi ecrire dessus. */
+
+.feuille {
+  width: min(60rem, 100%);
+  padding: 1.5rem clamp(0.8rem, 3vw, 2.2rem) 1.4rem;
+  background:
+    linear-gradient(#6f8f9c3d 1px, transparent 1px) 0 0 / 1.1rem 1.1rem,
+    linear-gradient(90deg, #6f8f9c3d 1px, transparent 1px) 0 0 / 1.1rem 1.1rem,
+    #e8e5d8;
+  box-shadow: 0 1.3rem 2.4rem #000000a0;
+}
+
+/* Le papier collant. */
+.feuille::before,
+.feuille::after {
+  content: "";
+  position: absolute;
+  top: -0.7rem;
+  left: -1.6rem;
+  width: 6.4rem;
+  height: 1.7rem;
+  background: linear-gradient(90deg, #0000001a, transparent 12% 88%, #0000001a), #d9c894d0;
+  clip-path: polygon(0 0, 2% 20%, 0 40%, 2% 60%, 0 80%, 2% 100%, 98% 100%, 100% 80%, 98% 60%, 100% 40%, 98% 20%, 100% 0);
+  rotate: -34deg;
+  pointer-events: none;
+}
+
+.feuille::after {
+  right: -1.6rem;
+  left: auto;
+  rotate: 33deg;
+}
+
+.feuille h2 {
+  margin: 0 2.5rem;
+  color: #1f2a44;
+  font: 400 clamp(1.5rem, 4.4vw, 2rem) / 1.2 var(--main);
+  text-align: center;
+}
+
+.feuille > p {
+  margin: 0.4rem 2rem 0;
+  font-size: 0.92rem;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.outils {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem 1.5rem;
+  margin: 0.7rem 0;
+}
+
+.outils > div {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.outils label {
+  position: relative;
+  cursor: pointer;
+}
+
+.outils input {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.outils input:focus-visible ~ span {
+  outline: 3px solid #d8142b;
+  outline-offset: -2px;
+}
+
+/* Les lieux : des mots ecrits dans la marge. Celui qu'on tient est entoure au crayon rouge. */
+.lieux span {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 0.75rem;
+  border: 2.5px solid transparent;
+  color: #1f2a44;
+  font: 400 1.15rem / 1 var(--main);
+}
+
+.lieux label:hover span {
+  background: #1f2a4414;
+}
+
+.lieux input:checked + span {
+  border-color: #c8102e;
+  border-radius: 52% 48% 55% 45% / 62% 48% 58% 42%;
+  color: #a30d24;
+}
+
+/* Le plumier : l'outil choisi s'avance, l'autre reste en retrait. */
+.plumier {
+  gap: 0.2rem 1.2rem;
+}
+
+.plumier label {
+  display: grid;
+  align-content: center;
+  min-height: 2.75rem;
+  padding: 0.2rem 0.3rem;
+  opacity: 0.6;
+  transition:
+    translate 0.15s,
+    opacity 0.15s;
+}
+
+.plumier label:has(:checked) {
+  opacity: 1;
+  translate: -0.4rem 0;
+}
+
+.plumier label:hover {
+  opacity: 1;
+}
+
+.plumier svg {
+  width: 8.5rem;
+  overflow: visible;
+  filter: drop-shadow(0 3px 2px #00000066);
+}
+
+.plumier span {
+  padding: 0.25rem 0.1rem 0;
+  font-size: 0.82rem;
+}
+
+.plumier label:has(:checked) span {
+  font-weight: bold;
+  text-decoration: underline 2px #c8102e;
+  text-underline-offset: 0.25em;
+}
+
+.defile {
+  overflow-x: auto;
+}
+
+.feuille table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  user-select: none;
+}
+
+.feuille thead th {
+  padding: 0.2rem 0;
+  border-bottom: 2px solid #1f2a44;
+  color: #1f2a44;
+  font: 400 1.25rem / 1.3 var(--main);
+}
+
+.feuille tr > :first-child {
+  width: 5rem;
+  padding-right: 0.5rem;
+  text-align: right;
+  font-weight: normal;
+  white-space: nowrap;
+}
+
+.feuille thead tr > :first-child {
+  border-bottom: 2px solid #1f2a44;
+}
+
+.feuille tbody td {
+  padding: 0;
+  border: 1px solid #1f2a4459;
+}
+
+.feuille tbody button {
+  display: block;
+  width: 100%;
+  min-height: 2rem;
+  padding: 0 0.2rem;
+  overflow: hidden;
+  border: 0;
+  background: none;
+  font: 400 1.1rem / 1 var(--main);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Au crayon : un gris leger. A l'encre : bleu nuit, appuye, et souligne. */
+.feuille tbody button[data-encre="false"] {
+  color: #55505a;
+}
+
+.feuille tbody button[data-encre="true"] {
+  background: #1f2a4424;
+  color: #14204a;
+  font-weight: bold;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.feuille tbody button:hover {
+  background: #c8102e2b;
+}
+
+.feuille tbody button:focus-visible {
+  outline: 3px solid #d8142b;
+  outline-offset: -3px;
+}
+
+@media (max-width: 800px) {
+  .feuille::before {
+    left: -0.35rem;
+    width: 5rem;
+  }
+
+  .feuille::after {
+    right: -0.35rem;
+    width: 5rem;
+  }
+
+  .feuille > p {
+    margin-inline: 0.6rem;
+  }
+
+  .lieux span {
+    padding: 0 0.55rem;
+    font-size: 1.05rem;
+  }
+
+  .plumier svg {
+    width: 7rem;
+  }
+
+  .feuille tr > :first-child {
+    width: 3.9rem;
+    padding-right: 0.3rem;
+    font-size: 0.8rem;
+  }
+
+  .feuille thead th {
+    font-size: 0.95rem;
+  }
+
+  .feuille tbody button {
+    min-height: 2.4rem;
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .plumier svg {
+    width: 5.5rem;
+  }
+}

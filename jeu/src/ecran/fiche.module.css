@@ -98,8 +98,6 @@
   top: -0.5rem;
   right: -0.6rem;
   width: 2.4rem;
-  fill: none;
-  stroke-linecap: round;
   rotate: 8deg;
   filter: drop-shadow(1px 3px 2px #00000066);
   animation: pincer 0.3s calc(var(--visee, 0s) + 0.5s) cubic-bezier(0.3, 1.6, 0.5, 1) both;

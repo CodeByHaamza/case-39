@@ -1,7 +1,7 @@
 /** La tasse de cafe, en pixels et en coupe : on voit ce qu'il reste de gorgees. */
 
 /** Pleine, elle tient trois gorgees : la regle est dans moteur/cafe.ts, que le navigateur ne charge pas. */
-const PLEINE = 3;
+export const PLEINE = 3;
 
 export function Tasse({ reste, className }: { reste: number; className?: string }) {
   const haut = (9 * reste) / PLEINE;

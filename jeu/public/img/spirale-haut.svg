@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="28" height="36" viewBox="0 0 28 36">
+  <!-- Le meme anneau, en haut du carnet : sur un telephone, il s'ouvre comme un bloc. -->
+  <circle cx="14" cy="28" r="3.6" fill="#1a1512" />
+  <path d="M14 28C5 28 5 3 14 3" fill="none" stroke="#0c0b10" stroke-width="5.4" stroke-linecap="round" />
+  <path d="M14 28C5 28 5 3 14 3" fill="none" stroke="#9d978f" stroke-width="3" stroke-linecap="round" />
+</svg>

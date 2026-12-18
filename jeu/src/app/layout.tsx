@@ -17,6 +17,18 @@ const courier = localFont({
   fallback: ["Courier New", "monospace"],
 });
 
+/** Nothing You Could Do (licence OFL) : la main de l'inspecteur, dans son carnet et partout ou il ecrit. */
+const main = localFont({ src: "../polices/NothingYouCouldDo.woff2", variable: "--main", display: "swap", fallback: ["cursive"] });
+
+/** Homemade Apple (licence Apache 2.0) : la plume du commissaire, juste de quoi signer. */
+const plume = localFont({
+  src: "../polices/HomemadeApple.woff2",
+  variable: "--plume",
+  display: "swap",
+  fallback: ["cursive"],
+  preload: false,
+});
+
 export const metadata: Metadata = {
   title: "Case 39",
   description: "A noir investigation game. 1934, it's raining, and a hundred and twenty people heard a dead man play.",
@@ -24,7 +36,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${anton.variable} ${courier.variable}`}>
+    <html lang="en" className={`${anton.variable} ${courier.variable} ${main.variable} ${plume.variable}`}>
       <body>{children}</body>
     </html>
   );

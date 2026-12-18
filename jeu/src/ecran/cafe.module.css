@@ -1,59 +1,128 @@
+/* Une serviette en papier gaufre, et la tasse posee sur son coin. */
+
 .cafe {
-  width: min(38rem, 94vw);
+  width: min(35rem, 100%);
+  padding-top: 3.2rem;
+  filter: drop-shadow(0 1.1rem 1.6rem #000000a0);
 }
 
-.tete {
-  display: flex;
-  gap: 1.4rem;
-  align-items: center;
+.serviette {
+  position: relative;
+  isolation: isolate;
+  min-height: 21rem;
+  padding: 2.4rem 2.4rem 2rem;
+  rotate: -1.2deg;
 }
 
+/* Le papier : un bord festonne, et un filet de points en relief. */
+.serviette::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: linear-gradient(90deg, transparent 49.7%, #00000012 50%, #ffffff80 50.4%, transparent 51%), #efe9db;
+  mask:
+    linear-gradient(#000 0 0) 50% / calc(100% - 14px) calc(100% - 14px) no-repeat,
+    radial-gradient(circle 7px, #000 96%, transparent) 0 0 / 14px 14px round;
+}
+
+.serviette::after {
+  content: "";
+  position: absolute;
+  inset: 0.9rem;
+  z-index: -1;
+  border: 4px dotted #d3cab5;
+  pointer-events: none;
+}
+
+/* Un rond par gorgee bue, jamais au meme endroit. */
+.rond {
+  position: absolute;
+  top: 1.4rem;
+  right: 1.2rem;
+  z-index: -1;
+  width: 8.2rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(closest-side, transparent 84%, #7a4a2299 88%, #8a5a2b55 93%, #7a4a2288 96%, transparent),
+    radial-gradient(circle 5px at 12% 88%, #7a4a2277 80%, transparent);
+  mask: conic-gradient(from 30deg, #000 0 62%, #0007 74%, #0002 84%, #000);
+}
+
+.rond:nth-of-type(2) {
+  top: auto;
+  right: 3.4rem;
+  bottom: -1.2rem;
+  rotate: 120deg;
+}
+
+.rond:nth-of-type(3) {
+  top: 38%;
+  right: auto;
+  left: -1.6rem;
+  rotate: 230deg;
+}
+
+/* En plein papier clair, la tasse a besoin de son trait noir. */
 .tasse {
-  flex: none;
-  width: clamp(5rem, 22vw, 8.5rem);
+  position: absolute;
+  top: 0;
+  right: clamp(0.6rem, 6vw, 2.4rem);
+  width: clamp(6.2rem, 26vw, 9rem);
+  overflow: visible;
+  filter: drop-shadow(3px 0 #14110f) drop-shadow(-3px 0 #14110f) drop-shadow(0 3px #14110f) drop-shadow(0 -3px #14110f);
 }
 
-.tete h2 {
+.cafe h2 {
   margin: 0;
-  font: 400 2rem / 1.1 var(--titre);
+  font: 400 2.3rem / 1.1 var(--titre);
 }
 
-.tete p {
-  margin: 0.4rem 0;
-  color: #b9b0a2;
-  line-height: 1.4;
+.cafe p {
+  max-width: 19rem;
+  margin: 0.6rem 0;
+  line-height: 1.45;
 }
 
-.tete strong {
-  color: #ff5a68;
-  font: 400 1.15rem / 1.2 var(--titre);
+.cafe strong {
+  color: #a30d24;
+  font: 400 1.25rem / 1.2 var(--titre);
 }
 
 .cafe h3 {
-  margin: 1.2rem 0 0.4rem;
-  color: #b9b0a2;
-  font: 400 1rem / 1.2 var(--titre);
+  margin: 1.6rem 0 0.3rem;
+  font: 400 1.05rem / 1.2 var(--titre);
 }
 
 .cafe ol {
   margin: 0;
-  padding-left: 1.4rem;
-  line-height: 1.45;
+  padding-left: 1.5rem;
+  color: #1f2a44;
+  font: 400 1.25rem / 1.45 var(--main);
 }
 
 .cafe li {
   margin-bottom: 0.5rem;
 }
 
-/* Le dernier servi. */
-.cafe li:last-child {
-  color: #fff;
-}
-
 .message:empty {
   display: none;
 }
 
-.message {
-  color: #ff5a68;
+.cafe .message {
+  max-width: none;
+  color: #a30d24;
+  font-weight: bold;
+}
+
+@media (max-width: 480px) {
+  .serviette {
+    padding: 2.2rem 1.6rem 1.8rem;
+  }
+
+  /* Le texte passe sous la tasse au lieu de se serrer a cote. */
+  .cafe p:first-of-type {
+    margin-top: 2.6rem;
+  }
 }

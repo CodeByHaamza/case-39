@@ -165,6 +165,34 @@ test("une carte lue, puis une autre posee a cote", async ({ page }) => {
   await comparer(page, "comparaison");
 });
 
+test("les objets de la table : la lettre, le carnet, la nuit", async ({ page }) => {
+  await poser(page, [...FOUILLES, ...INTERROGATOIRES, trio(1, 2, 4)]);
+  await page.goto("/");
+  await bureau(page).getByRole("button", { name: "The Captain" }).click();
+  await comparer(page, "lettre");
+  await page.keyboard.press("Escape");
+  await entrer(page);
+  await page.getByRole("button", { name: "The notebook" }).click();
+  await comparer(page, "carnet");
+  await page.keyboard.press("Escape");
+  await page.getByRole("button", { name: "The night" }).click();
+  await comparer(page, "nuit");
+});
+
+test("le choix d'un fil, le nez sur le liege", async ({ page }) => {
+  await poser(page, FOUILLES);
+  await page.goto("/");
+  await entrer(page);
+  await auTableau(page);
+  await page.getByRole("button", { name: titre(en, "D2") }).click();
+  const lecture = page.getByRole("dialog", { name: titre(en, "D2") });
+  await lecture.getByRole("button", { name: "Compare with…" }).click();
+  await lecture.getByRole("button", { name: titre(en, "D1"), exact: true }).click();
+  await lecture.getByRole("button", { name: "Pull a thread between them" }).click();
+  await page.getByRole("radio", { name: "The time" }).check();
+  await comparer(page, "fil");
+});
+
 test("l'accusation", async ({ page }) => {
   await presqueFini(page);
   await page.goto("/");

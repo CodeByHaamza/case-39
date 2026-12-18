@@ -1,0 +1,55 @@
+/* La pochette ouverte : le rabat porte la question, les allumettes dessous, et le frottoir en bas. */
+
+.pochette {
+  width: min(25rem, 100%);
+  filter: drop-shadow(0 1.3rem 1.6rem #000000b0);
+  rotate: -2deg;
+}
+
+.rabat {
+  padding: 1.8rem 1.8rem 2rem;
+  border-radius: 0.4rem 0.4rem 0 0;
+  background: linear-gradient(transparent 80%, #00000030), #ece2c6;
+}
+
+.rabat h2 {
+  margin: 0 0 0.7rem;
+  font: 400 1.9rem / 1.15 var(--titre);
+}
+
+.rabat p {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.pochette svg {
+  display: block;
+  width: 100%;
+  margin-top: -2px;
+  background: linear-gradient(#5e0716, #8f0c1e);
+}
+
+/* L'agrafe, et la bande qui gratte. */
+.frottoir {
+  position: relative;
+  height: 3.4rem;
+  border-radius: 0 0 0.4rem 0.4rem;
+  background:
+    radial-gradient(#4a4038 30%, transparent 32%) 0 1.5rem / 5px 5px repeat-x,
+    linear-gradient(transparent 1.4rem, #241d18 1.4rem 2.7rem, transparent 2.7rem),
+    #b3122a;
+  box-shadow: 0 -4px 6px #00000050;
+}
+
+.frottoir::before {
+  content: "";
+  position: absolute;
+  top: 0.55rem;
+  left: 50%;
+  width: 2.6rem;
+  height: 4px;
+  border-radius: 2px;
+  background: #d3cbb9;
+  box-shadow: 0 1px 1px #00000080;
+  translate: -50%;
+}

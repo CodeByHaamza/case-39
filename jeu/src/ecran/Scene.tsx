@@ -1,7 +1,8 @@
 "use client";
 /** Une scene plein ecran, par-dessus l'enquete. Echap en sort. */
-import { useEffect, useRef, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import styles from "./scene.module.css";
+import { useModale } from "./useModale";
 
 interface Props {
   titre: string;
@@ -11,16 +12,8 @@ interface Props {
 }
 
 export function Scene({ titre, onFermer, children, className }: Props) {
-  const ref = useRef<HTMLDialogElement>(null);
-
-  useEffect(() => {
-    const d = ref.current;
-    if (d && !d.open) d.showModal();
-    return () => d?.close();
-  }, []);
-
   return (
-    <dialog ref={ref} aria-label={titre} className={`${styles.scene} ${className ?? ""}`} onClose={onFermer}>
+    <dialog {...useModale(onFermer)} aria-label={titre} className={`${styles.scene} ${className ?? ""}`}>
       {children}
     </dialog>
   );

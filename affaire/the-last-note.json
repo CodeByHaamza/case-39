@@ -126,11 +126,11 @@
     }
   ],
   "lieux": [
-    { "id": "salle", "nom": "The main room", "texte": "Thirty tables, a bar, a piano. The chairs are just as the crowd left them.", "contient": ["I1", "I2", "I3", "I12", "D3", "D5", "T9"] },
-    { "id": "loge", "nom": "Arthur's dressing room", "texte": "One mirror, one bulb, one chair. The door has no lock.", "contient": ["I4", "I5", "I6"] },
-    { "id": "ruelle", "nom": "The back alley", "texte": "Behind the iron door: a streetlamp, trash cans, mud off the harbor.", "contient": ["I7", "I8"] },
-    { "id": "bureau", "nom": "Victor's office", "texte": "At the end of the hallway. A safe, a typewriter, a smell of cold cigar.", "contient": ["I9", "D6", "D7", "D8"] },
-    { "id": "regie", "nom": "The control booth", "texte": "A small door next to the dressing room. Locked.", "ferme": true, "contient": ["I10", "I11", "D11", "D12"] }
+    { "id": "salle", "nom": "The main room", "court": "Main room", "texte": "Thirty tables, a bar, a piano. The chairs are just as the crowd left them.", "contient": ["I1", "I2", "I3", "I12", "D3", "D5", "T9"] },
+    { "id": "loge", "nom": "Arthur's dressing room", "court": "Dressing room", "texte": "One mirror, one bulb, one chair. The door has no lock.", "contient": ["I4", "I5", "I6"] },
+    { "id": "ruelle", "nom": "The back alley", "court": "Alley", "texte": "Behind the iron door: a streetlamp, trash cans, mud off the harbor.", "contient": ["I7", "I8"] },
+    { "id": "bureau", "nom": "Victor's office", "court": "Office", "texte": "At the end of the hallway. A safe, a typewriter, a smell of cold cigar.", "contient": ["I9", "D6", "D7", "D8"] },
+    { "id": "regie", "nom": "The control booth", "court": "Booth", "texte": "A small door next to the dressing room. Locked.", "ferme": true, "contient": ["I10", "I11", "D11", "D12"] }
   ],
   "indices": [
     { "id": "I1", "nom": "The coat check", "lieu": "salle", "texte": "Three staff coats, checked at 11:40. Victor Moretti's is soaked, with mud along the hem. Clara Bell's is dry. Miles K.'s is dry." },
@@ -202,6 +202,10 @@
     { "n": 9, "a": "D11", "b": ["D6", "D7"], "raison": "objet", "dire": "The contract names Arthur as the sole author. The sheet music is signed M. K., three years earlier.", "donne": "X9",
       "indices": ["Whose song is this?", "Compare what the contract says with what was sleeping in the booth.", "The sheet music (D11) and the contract (D6)."] }
   ],
+  "soiree": {
+    "consigne": "Who was where? Write what you're told in pencil, and what you prove in ink.",
+    "heures": ["10:30", "10:35", "10:40", "10:45", "10:50", "10:55", "11:00", "11:05", "11:10", "11:15", "11:20", "11:25", "11:30"]
+  },
   "accusation": {
     "defi": [
       "You're holding everything now, Inspector. Nine links, and every lie in the house is pinned to your board. Nothing that matters is still in a drawer.",

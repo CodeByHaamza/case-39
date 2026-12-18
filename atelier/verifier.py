@@ -114,6 +114,12 @@ def verifier(a):
     q = a.get("accusation", {})
     dire(all(q.get("questions", {}).get(k) for k in postes) and q.get("defi"), "accusation : il faut le defi et trois questions")
 
+    # La grille de la soiree : une ligne toutes les cinq minutes, et un nom court par lieu pour ses cases.
+    heures = a.get("soiree", {}).get("heures", [])
+    minute = lambda h: (lambda n: n[0] * 60 + n[1])([int(x) for x in re.findall(r"\d+", h)])
+    dire(len(heures) > 1 and all(minute(y) - minute(x) == 5 for x, y in zip(heures, heures[1:])) and a["soiree"].get("consigne"), "soiree : les heures doivent se suivre de cinq en cinq minutes")
+    dire(all(l.get("court") for l in a["lieux"]), "lieux : il manque un nom court")
+
     # Les enqueteurs ne lisent jamais la solution.
     public = json.dumps([a["briefing"], q.get("questions"), [{k: v for k, v in p.items() if k != "jeu"} for p in a["personnages"]], a["lieux"]], ensure_ascii=False).lower()
     for mot in INTERDITS[a.get("langue", "fr")]:

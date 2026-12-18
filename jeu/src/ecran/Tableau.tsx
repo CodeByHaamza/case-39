@@ -2,7 +2,7 @@
 /** Le tableau en liege : les cartes punaisees, et les fils rouges entre elles. */
 import "@xyflow/react/dist/style.css";
 import { useEffect, useRef, useState } from "react";
-import { Background, ConnectionMode, Controls, ReactFlow, type Edge, type OnNodesChange } from "@xyflow/react";
+import { ConnectionMode, Controls, ReactFlow, useViewport, type Edge, type OnNodesChange } from "@xyflow/react";
 import CarteNoeud from "./CarteNoeud";
 import type { NoeudCarte, NoeudVisage } from "./contexte";
 import styles from "./enquete.module.css";
@@ -12,6 +12,12 @@ import VisageNoeud from "./VisageNoeud";
 const CADRAGE = { maxZoom: 1, padding: "6%" } as const;
 
 const TYPES = { carte: CarteNoeud, visage: VisageNoeud };
+
+/** Le grain du liege glisse avec les cartes : c'est le tableau qu'on pousse, pas elles. */
+function Grain() {
+  const { x, y } = useViewport();
+  return <div className={styles.grain} style={{ backgroundPosition: `${x}px ${y}px` }} />;
+}
 
 export type NoeudTableau = NoeudCarte | NoeudVisage;
 
@@ -62,7 +68,7 @@ export function Tableau({ noeuds, aretes, vide, onNoeuds, onCarte, onRelier, onA
           fitView={cadrer}
           fitViewOptions={CADRAGE}
         >
-          <Background color="#4a3520" gap={22} size={2} />
+          <Grain />
           <Controls showInteractive={false} fitViewOptions={CADRAGE} />
         </ReactFlow>
       )}

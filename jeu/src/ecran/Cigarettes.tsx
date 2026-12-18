@@ -1,0 +1,77 @@
+"use client";
+/** Les reglages. Chaque cigarette est un curseur : plus elle est longue, plus c'est fort. */
+import { useId, type CSSProperties } from "react";
+import { Frappe } from "./Boite";
+import styles from "./bureau.module.css";
+import { regler, useReglages } from "./reglages";
+import { Scene } from "./Scene";
+import type { Textes } from "./textes";
+
+function Cigarette({ nom, valeur, onValeur }: { nom: string; valeur: number; onValeur: (v: number) => void }) {
+  return (
+    <label className={styles.cigarette} style={{ "--v": valeur } as CSSProperties}>
+      <span>{nom}</span>
+      <span className={styles.tige}>
+        <i className={styles.cendre} aria-hidden="true" />
+        <i className={styles.braise} aria-hidden="true" />
+        <input
+          type="range"
+          min={0}
+          max={100}
+          step={5}
+          value={Math.round(valeur * 100)}
+          aria-valuetext={`${Math.round(valeur * 100)} %`}
+          onChange={(e) => onValeur(Number(e.target.value) / 100)}
+        />
+      </span>
+    </label>
+  );
+}
+
+interface Props {
+  t: Textes;
+  occupe: boolean;
+  onLangue: () => void;
+  onFermer: () => void;
+}
+
+export function Cigarettes({ t, occupe, onLangue, onFermer }: Props) {
+  const r = useReglages();
+  const nom = useId();
+  const choix = [
+    ["systeme", null],
+    ["oui", true],
+    ["non", false],
+  ] as const;
+  return (
+    <Scene titre={t.objets.clope[0]} onFermer={onFermer} className={styles.scene}>
+      <div className={styles.reglages}>
+        <div>
+          <h2>{t.objets.clope[0]}</h2>
+          <Cigarette nom={t.reglagesTexte} valeur={r.vitesse} onValeur={(vitesse) => regler({ vitesse })} />
+          <p className={styles.essai}>
+            <Frappe key={r.ms} texte={t.reglagesEssai} ms={r.ms} attente={250} fini={r.ms === 0} onFini={() => {}} />
+          </p>
+          <Cigarette nom={t.reglagesPluie} valeur={r.pluie} onValeur={(pluie) => regler({ pluie })} />
+          <fieldset>
+            <legend>{t.reglagesMouvements}</legend>
+            {choix.map(([cle, valeur]) => (
+              <label key={cle}>
+                <input type="radio" name={nom} checked={r.mouvements === valeur} onChange={() => regler({ mouvements: valeur })} />
+                {t.mouvements[cle]}
+              </label>
+            ))}
+          </fieldset>
+          <div className={styles.sortie}>
+            <button className={styles.ecraser} onClick={onFermer}>
+              {t.ecraser}
+            </button>
+            <button onClick={onLangue} disabled={occupe}>
+              {t.autreLangue}
+            </button>
+          </div>
+        </div>
+      </div>
+    </Scene>
+  );
+}

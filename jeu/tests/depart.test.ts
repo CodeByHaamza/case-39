@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { nouvellePartie } from "../src/moteur/partie";
 import { vue } from "../src/moteur/vue";
-import { attenteDepart, noeud, noeudsDepart, place, placeLibre, visagesFin } from "../src/ecran/depart";
+import { attenteDepart, commencee, noeud, noeudsDepart, place, placeLibre, visagesFin } from "../src/ecran/depart";
 import { fil, filDuLien, joue, toutJouer, valider } from "./jouer";
 import { chargerAffaire } from "./outils";
 
@@ -86,5 +86,14 @@ describe("les visages de la fin", () => {
       { qui: "miles", nom: "Miles K." },
     ]);
     for (const x of v) expect(x.position.y + x.height!).toBeLessThan(-500);
+  });
+});
+
+describe("une enquete commencee", () => {
+  it("l'est des la premiere fouille ou le premier suspect, pas avant", () => {
+    const p = nouvellePartie(a);
+    expect(commencee(vue(a, p))).toBe(false);
+    expect(commencee(vue(a, joue(a, p, { type: "fouiller", lieu: "salle" })))).toBe(true);
+    expect(commencee(vue(a, joue(a, p, { type: "interroger", qui: "sam" })))).toBe(true);
   });
 });

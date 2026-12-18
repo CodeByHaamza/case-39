@@ -138,8 +138,8 @@ def enqueteurs():
     rangs = "".join(f'<tr{" class=trio" if i % 3 == 1 else ""}><td style="text-align:center;font:15pt Limelight">{i}</td><td></td><td></td><td style="line-height:1.9"><span class="case"></span>time<br><span class="case"></span>place<br><span class="case"></span>object</td><td></td></tr>' for i in range(1, 10))
     f.append(page(f'''<h1>The link notebook</h1><p style="margin:3mm 0 5mm">Nine links to find. Put them forward three at a time, in any order you like.</p>
 <table class="liens"><tr><th style="width:11mm"></th><th style="width:24mm">One piece</th><th style="width:24mm">Another</th><th style="width:29mm">What doesn't fit</th><th>Why</th></tr>{rangs}</table>'''))
-    minutes = [f"{(22 + m // 60) - 12}:{m % 60:02d}" for m in range(30, 91, 5)]
-    f.append(page(f'''<h1>The night, minute by minute</h1><p style="margin:3mm 0 5mm">Who was where? Write what you're told in pencil, and what you prove in ink.</p>
+    minutes = A["soiree"]["heures"]
+    f.append(page(f'''<h1>The night, minute by minute</h1><p style="margin:3mm 0 5mm">{A["soiree"]["consigne"]}</p>
 <table class="frise"><tr><th></th>{"".join(f"<th>{n}</th>" for n in ("Arthur", "Clara", "Victor", "Miles", "Sam"))}</tr>{"".join(f'<tr{" class=plein" if i % 2 == 0 else ""}><td>{h}</td>{"<td></td>" * 5}</tr>' for i, h in enumerate(minutes))}</table>'''))
     q = [("Who", "The killer's name.", 1), ("How", "With what. And how the whole room could hear Arthur until 11:20.", 5), ("Why", "What this person had to lose, or to take back.", 5)]
     f.append(page(f'''<div class="bandeau"><b>Case 39</b><span>Harbor Homicide Squad</span><span>FINAL REPORT</span></div><div class="rapport"><h1 style="margin-bottom:3mm">To the District Attorney</h1><p style="margin-bottom:8mm">In the matter of Arthur Vance, I, the undersigned, Inspector <span style="display:inline-block;width:62mm;border-bottom:.25mm solid"></span>, conclude as follows.</p>

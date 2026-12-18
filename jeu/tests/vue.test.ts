@@ -49,6 +49,12 @@ describe("la vue au depart", () => {
 describe("la vue en cours de partie", () => {
   const a = chargerAffaire("en");
 
+  it("donne les heures de la grille et le nom court des lieux, que tout le monde connait", () => {
+    const v = vue(a, nouvellePartie(a));
+    expect(v.soiree).toEqual(a.soiree);
+    expect(v.lieux.map((l) => l.court)).toEqual(a.lieux.map((l) => l.court));
+  });
+
   it("marque les lieux fouilles, et montre le texte des cartes trouvees", () => {
     const v = vue(a, joue(a, nouvellePartie(a), { type: "fouiller", lieu: "salle" }));
     expect(v.lieux.find((l) => l.id === "salle")!.etat).toBe("fouille");

@@ -41,6 +41,7 @@ export interface VuePersonnage {
 export interface VueLieu {
   id: string;
   nom: string;
+  court: string;
   texte: string;
   etat: "ferme" | "ouvert" | "fouille";
 }
@@ -60,6 +61,8 @@ export interface VuePartie {
   cafe: { reste: number; indices: string[] };
   penalites: number;
   fini: boolean;
+  /** La grille de la nuit : les heures, jamais les reponses. */
+  soiree: Affaire["soiree"];
   /** De quoi accuser : les trois questions, et le defi au lecteur quand tout est trouve. */
   accusation: { questions: Record<Poste, string>; defi?: string[] };
   /** Apres l'accusation seulement : la scene, la note, la verite. */
@@ -102,9 +105,10 @@ export function vue(a: Affaire, p: Partie): VuePartie {
         dialogue: dialogue(a, perso, p.cartes),
       };
     }),
-    lieux: a.lieux.map(({ id, nom, texte }) => ({
+    lieux: a.lieux.map(({ id, nom, court, texte }) => ({
       id,
       nom,
+      court,
       texte,
       etat: p.fouilles.includes(id) ? "fouille" : ouverts.has(id) ? "ouvert" : "ferme",
     })),
@@ -115,6 +119,7 @@ export function vue(a: Affaire, p: Partie): VuePartie {
     cafe: { reste: GORGEES - p.gorgees, indices: p.indices.map(({ lien, rang }) => a.liens.find((l) => l.n === lien)!.indices[rang]) },
     penalites: penalites(p),
     fini: taille === 0,
+    soiree: a.soiree,
     accusation: { questions: a.accusation.questions, ...(taille === 0 && { defi: a.accusation.defi }) },
     fin: fin(a, p),
   };

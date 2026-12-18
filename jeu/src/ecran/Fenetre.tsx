@@ -1,23 +1,22 @@
 "use client";
 /** Une fenetre par-dessus l'ecran : Echap ou un clic a cote la ferme. */
-import { useEffect, useRef, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import styles from "./enquete.module.css";
+import { useModale } from "./useModale";
 
-export function Fenetre({ titre, onFermer, children }: { titre: string; onFermer: () => void; children: ReactNode }) {
-  const ref = useRef<HTMLDialogElement>(null);
+interface Props {
+  titre: string;
+  onFermer: () => void;
+  children: ReactNode;
+  className?: string;
+}
 
-  useEffect(() => {
-    const d = ref.current;
-    if (d && !d.open) d.showModal();
-    return () => d?.close();
-  }, []);
-
+export function Fenetre({ titre, onFermer, children, className }: Props) {
   return (
     <dialog
-      ref={ref}
+      {...useModale(onFermer)}
       aria-label={titre}
-      className={styles.fenetre}
-      onClose={onFermer}
+      className={`${styles.fenetre} ${className ?? ""}`}
       onClick={(e) => {
         if (e.target === e.currentTarget) onFermer();
       }}

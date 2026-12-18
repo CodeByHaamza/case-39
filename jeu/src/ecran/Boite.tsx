@@ -32,7 +32,8 @@ interface PropsFrappe {
   onFini: () => void;
 }
 
-function Frappe({ texte, ms, attente, fini, onFini }: PropsFrappe) {
+/** Un texte qui se tape lettre par lettre. */
+export function Frappe({ texte, ms, attente, fini, onFini }: PropsFrappe) {
   const [n, setN] = useState(0);
   const finir = useEffectEvent(onFini);
 

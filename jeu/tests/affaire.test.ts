@@ -29,3 +29,15 @@ describe("les dialogues", () => {
     expect(structure("fr")).toEqual(structure("en"));
   });
 });
+
+describe("la grille de la nuit", () => {
+  it("a les memes heures dans les deux langues, et les montre au joueur", () => {
+    const minutes = (langue: "en" | "fr") =>
+      chargerAffaire(langue).soiree.heures.map((h) => {
+        const [heure, minute] = h.match(/\d+/g)!.map(Number);
+        return (heure % 12) * 60 + minute;
+      });
+    expect(minutes("en")).toHaveLength(13);
+    expect(minutes("fr")).toEqual(minutes("en"));
+  });
+});

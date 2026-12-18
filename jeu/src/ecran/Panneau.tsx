@@ -18,7 +18,9 @@ interface Props {
   /** Ce que le joueur a deja entendu dans les dialogues. */
   dits: readonly string[];
   titre: (id: string) => string;
-  onLettre: () => void;
+  onBureau: () => void;
+  onCarnet: () => void;
+  onNuit: () => void;
   onLangue: () => void;
   onFouiller: (lieu: string) => void;
   onInterroger: (qui: string) => void;
@@ -41,7 +43,9 @@ export function Panneau(p: Props) {
           {vue.titre} · {vue.date}
         </p>
         <div className={styles.boutons}>
-          <button onClick={p.onLettre}>{t.lettre}</button>
+          <button onClick={p.onBureau}>{t.bureau}</button>
+          <button onClick={p.onCarnet}>{t.objets.carnet[0]}</button>
+          <button onClick={p.onNuit}>{t.objets.plan[0]}</button>
           <button onClick={p.onLangue} disabled={occupe} lang={vue.langue === "en" ? "fr" : "en"}>
             {t.autreLangue}
           </button>

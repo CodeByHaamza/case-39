@@ -47,6 +47,9 @@ export function visagesFin(v: VuePartie, noeuds: NoeudCarte[]): NoeudVisage[] {
   }));
 }
 
+/** Vrai des la premiere fouille ou le premier suspect : sinon, on ouvre le dossier par la lettre du capitaine. */
+export const commencee = (v: VuePartie) => v.lieux.some((l) => l.etat === "fouille") || v.personnages.some((p) => p.interroge);
+
 /** Les fils en attente qui tiennent encore : deux cartes tenues, une raison connue, pas deja valides. */
 export function attenteDepart(v: VuePartie, fils: unknown): Fil[] {
   if (!Array.isArray(fils)) return [];

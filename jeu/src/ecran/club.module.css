@@ -102,10 +102,3 @@
   text-transform: uppercase;
   color: #e0435a;
 }
-
-@media (prefers-reduced-motion: reduce) {
-  .zone.zone,
-  .repere {
-    transition: none;
-  }
-}

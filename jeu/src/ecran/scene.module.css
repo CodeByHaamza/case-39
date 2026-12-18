@@ -386,17 +386,3 @@
     background: #0a090b;
   }
 }
-
-@media (prefers-reduced-motion: reduce) {
-  .fond,
-  .portrait,
-  .choix {
-    transition: none;
-  }
-
-  .menu,
-  .page,
-  .eclat {
-    animation: none;
-  }
-}

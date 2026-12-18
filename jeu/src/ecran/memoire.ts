@@ -1,8 +1,9 @@
 /**
  * Ce que le navigateur garde entre deux visites : la sauvegarde signee, la langue,
- * la place des cartes sur le tableau, et les phrases du joueur, qui ne partent jamais au serveur.
+ * la place des cartes sur le tableau, et ce que le joueur ecrit, qui ne part jamais au serveur.
  */
 import type { Fil } from "../moteur/partie";
+import type { Grille } from "./grille";
 import type { Langue } from "./textes";
 
 export type Positions = Record<string, { x: number; y: number }>;
@@ -15,6 +16,8 @@ const CLES = {
   notes: "case39-notes",
   attente: "case39-fils",
   dits: "case39-dits",
+  carnet: "case39-carnet",
+  nuit: "case39-nuit",
   reglages: "case39-reglages",
 };
 
@@ -53,11 +56,17 @@ export const memoire = {
   /** Ce que le joueur a deja entendu dans les dialogues. */
   dits: () => lire<string[]>(CLES.dits, []),
   garderDits: (d: string[]) => garder(CLES.dits, d),
+  /** Les notes libres du carnet. */
+  carnet: () => lire<string>(CLES.carnet, ""),
+  garderCarnet: (texte: string) => garder(CLES.carnet, texte),
+  /** La grille de la nuit, telle qu'elle est dans le navigateur : grillePropre la verifie. */
+  nuit: () => lire<unknown>(CLES.nuit, null),
+  garderNuit: (g: Grille) => garder(CLES.nuit, g),
   reglages: () => lire<unknown>(CLES.reglages, null),
   garderReglages: (r: unknown) => garder(CLES.reglages, r),
   /** Efface la partie. La langue et les reglages restent : ils sont au joueur, pas a l'enquete. */
   effacer: () => {
-    for (const cle of [CLES.sauvegarde, CLES.positions, CLES.notes, CLES.attente, CLES.dits]) {
+    for (const cle of [CLES.sauvegarde, CLES.positions, CLES.notes, CLES.attente, CLES.dits, CLES.carnet, CLES.nuit]) {
       try {
         localStorage.removeItem(cle);
       } catch {

@@ -1,116 +1,96 @@
 "use client";
 /**
- * L'ecran de l'enquete. Il ne sait rien de la solution : il montre la vue que rend le serveur,
- * garde la sauvegarde signee, et range le tableau dans le navigateur.
+ * L'ecran de l'enquete. Il ne sait rien de la solution : il montre la vue que rend le serveur
+ * (usePartie), et range le tableau et les notes du joueur dans le navigateur.
  */
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useEffectEvent, useMemo, useState } from "react";
 import type { Edge, NodeChangeset } from "@xyflow/react";
 import type { Raison } from "../moteur/affaire";
-import type { Accusation as Choix, Action, Fil } from "../moteur/partie";
-import type { VuePartie } from "../moteur/vue";
+import type { Accusation as Choix, Fil } from "../moteur/partie";
 import { Accusation, type Brouillon } from "./Accusation";
-import { appeler, type Reponse } from "./api";
+import { Bureau } from "./Bureau";
+import { Carnet } from "./Carnet";
 import { ChoixFil } from "./ChoixFil";
+import { Cigarettes } from "./Cigarettes";
 import { Contexte, type ContexteTableau, type NoeudCarte } from "./contexte";
-import { attenteDepart, noeud, noeudsDepart, placeLibre, visagesFin } from "./depart";
+import { Defi } from "./Defi";
+import { attenteDepart, commencee, noeud, noeudsDepart, placeLibre, visagesFin } from "./depart";
 import { Dialogue } from "./Dialogue";
-import { Fenetre } from "./Fenetre";
 import { Finale, type Acte } from "./Finale";
 import { Lecture } from "./Lecture";
+import { Lettre } from "./Lettre";
 import { cleFil, memoire, type Notes } from "./memoire";
-import { messageErreur, messageRetour, partieIrrecuperable } from "./messages";
+import { Nuit } from "./Nuit";
 import { Panneau } from "./Panneau";
+import { usePluie } from "./pluie";
+import { useReglages } from "./reglages";
 import { sujets } from "./replique";
 import { Tableau, type NoeudTableau } from "./Tableau";
-import { TEXTES, type Langue } from "./textes";
+import { TEXTES } from "./textes";
+import { usePartie } from "./usePartie";
 import styles from "./enquete.module.css";
 
-const langueDuNavigateur = (): Langue => (navigator.language.toLowerCase().startsWith("fr") ? "fr" : "en");
+/** Ce qui s'ouvre par-dessus l'enquete ou le bureau, une chose a la fois. */
+type Ouvert = "lettre" | "carnet" | "nuit" | "reglages" | "defi" | "accusation";
 
 export default function Enquete() {
-  const [langue, setLangue] = useState<Langue>("en");
-  const [vue, setVue] = useState<VuePartie | null>(null);
-  const [sauvegarde, setSauvegarde] = useState<string | null>(null);
-  const [message, setMessage] = useState("");
-  const [occupe, setOccupe] = useState(false);
+  const { langue, vue, sauvegarde, message, setMessage, occupe, agir, repartir, changerLangue } = usePartie({
+    onReprise(v) {
+      setNoeuds(noeudsDepart(v, memoire.positions()));
+      setNotes(memoire.notes());
+      setAttente(attenteDepart(v, memoire.attente()));
+      setDits(memoire.dits());
+    },
+    onNeuve() {
+      setNoeuds([]);
+      setAttente([]);
+      setNotes({});
+      setDits([]);
+      setFace(null);
+      setTirage(null);
+      setLecture(null);
+      setBrouillon({});
+      setActe(null);
+      setBureau(null);
+      setOuvert("lettre");
+    },
+  });
   const [noeuds, setNoeuds] = useState<NoeudCarte[]>([]);
   const [notes, setNotes] = useState<Notes>({});
   const [attente, setAttente] = useState<Fil[]>([]);
   const [lecture, setLecture] = useState<string | null>(null);
-  const [lettre, setLettre] = useState(false);
   const [tirage, setTirage] = useState<string | null>(null);
   const [choix, setChoix] = useState<{ de: string; vers: string } | null>(null);
   const [dits, setDits] = useState<string[]>([]);
   const [face, setFace] = useState<string | null>(null);
-  const [defi, setDefi] = useState(false);
-  const [accuse, setAccuse] = useState(false);
+  // Le jeu s'ouvre sur le bureau, et la pause y ramene.
+  const [bureau, setBureau] = useState<"accueil" | "pause" | null>("accueil");
+  const [ouvert, setOuvert] = useState<Ouvert | null>(null);
   const [brouillon, setBrouillon] = useState<Brouillon>({});
   const [acte, setActe] = useState<Acte | null>(null);
   const [onglet, setOnglet] = useState<"enquete" | "tableau">("enquete");
   const t = TEXTES[langue];
-
-  // Une seule requete a la fois, et toujours avec la derniere sauvegarde : sinon une reponse
-  // en retard (un changement de langue, par exemple) ecraserait celle d'une fouille.
-  const verrou = useRef(false);
-  const derniere = useRef<string | null>(null);
-
-  async function demander(l: Langue, action?: Action): Promise<Reponse | null> {
-    if (verrou.current) return null;
-    verrou.current = true;
-    setOccupe(true);
-    try {
-      return await appeler(l, derniere.current, action);
-    } finally {
-      verrou.current = false;
-      setOccupe(false);
-    }
-  }
-
-  /** Prend une reponse du serveur. Rend faux si c'est une erreur. */
-  function recevoir(r: Reponse, l: Langue): r is Extract<Reponse, { ok: true }> {
-    if (!r.ok) {
-      setMessage(messageErreur(r.erreur, TEXTES[l]));
-      return false;
-    }
-    derniere.current = r.sauvegarde;
-    setVue(r.vue);
-    setSauvegarde(r.sauvegarde);
-    memoire.garderSauvegarde(r.sauvegarde);
-    return true;
-  }
-
-  // Au chargement : reprendre la partie du navigateur, ou en ouvrir une.
-  useEffect(() => {
-    let annule = false;
-    (async () => {
-      const l = memoire.langue() ?? langueDuNavigateur();
-      let s = memoire.sauvegarde();
-      let r = await appeler(l, s);
-      let perdue = "";
-      if (!r.ok && partieIrrecuperable(r.erreur)) {
-        perdue = messageErreur(r.erreur, TEXTES[l]);
-        memoire.effacer();
-        s = null;
-        r = await appeler(l, null);
-      }
-      if (annule) return;
-      setLangue(l);
-      if (!recevoir(r, l)) return;
-      setMessage(perdue);
-      setNoeuds(noeudsDepart(r.vue, memoire.positions()));
-      setNotes(memoire.notes());
-      setAttente(attenteDepart(r.vue, memoire.attente()));
-      setDits(memoire.dits());
-      setLettre(s === null);
-    })();
-    return () => {
-      annule = true;
-    };
-  }, []);
+  const { calme, pluie } = useReglages();
+  usePluie(pluie);
 
   useEffect(() => {
     document.documentElement.lang = langue;
-  }, [langue]);
+    document.documentElement.dataset.calme = String(calme);
+  }, [langue, calme]);
+
+  // Echap lache le fil qu'on tient, ou recule jusqu'au bureau. Une fenetre ouverte passe avant : elle se ferme seule.
+  const echapper = useEffectEvent((e: KeyboardEvent) => {
+    if (e.key !== "Escape" || !vue || document.querySelector("dialog[open]")) return;
+    // Sinon le navigateur finit son Echap sur le bureau qui vient de s'ouvrir, et le referme.
+    e.preventDefault();
+    if (tirage) setTirage(null);
+    else setBureau("pause");
+  });
+  useEffect(() => {
+    const ecouter = (e: KeyboardEvent) => echapper(e);
+    window.addEventListener("keydown", ecouter);
+    return () => window.removeEventListener("keydown", ecouter);
+  }, []);
 
   // Le tableau se range dans le navigateur, une fois la carte posee.
   useEffect(() => {
@@ -149,49 +129,6 @@ export default function Enquete() {
     const [source, target] = visages.map((v) => v.id);
     return [...tenus, { id: "fin", source, sourceHandle: "s", target, targetHandle: "c", type: "straight", className: styles.traitRouge }];
   }, [noeuds, visages, vue, attente, t]);
-
-  async function agir(action: Action) {
-    if (!vue) return null;
-    const r = await demander(langue, action);
-    if (!r) return null;
-    if (!r.ok && partieIrrecuperable(r.erreur)) {
-      const perdue = messageErreur(r.erreur, t);
-      await repartir();
-      setMessage(perdue);
-      return null;
-    }
-    if (!recevoir(r, langue)) return null;
-    if (r.retour) setMessage(messageRetour(r.retour, r.vue, t));
-    return r;
-  }
-
-  /** Une partie neuve : la sauvegarde, le tableau et les notes s'en vont. */
-  async function repartir() {
-    memoire.effacer();
-    setNoeuds([]);
-    setAttente([]);
-    setNotes({});
-    setDits([]);
-    setFace(null);
-    setTirage(null);
-    setLecture(null);
-    setAccuse(false);
-    setBrouillon({});
-    setActe(null);
-    setMessage("");
-    derniere.current = null;
-    const r = await demander(langue);
-    if (r && recevoir(r, langue)) setLettre(true);
-  }
-
-  async function changerLangue() {
-    const l: Langue = langue === "en" ? "fr" : "en";
-    const r = await demander(l);
-    if (!r || !recevoir(r, l)) return;
-    memoire.garderLangue(l);
-    setLangue(l);
-    setMessage("");
-  }
 
   function punaiser(id: string) {
     setNoeuds((n) => (n.some((x) => x.id === id) ? n : [...n, noeud(id, placeLibre(n))]));
@@ -245,13 +182,13 @@ export default function Enquete() {
     const r = await agir({ type: "proposer", fils: attente });
     if (r?.retour?.type !== "verdict" || !r.retour.tient) return;
     setAttente([]);
-    if (r.vue.fini) setDefi(true);
+    if (r.vue.fini) setOuvert("defi");
   }
 
   async function accuser(choix: Choix) {
     const r = await agir({ type: "accuser", ...choix });
     if (!r?.vue.fin) return;
-    setAccuse(false);
+    setOuvert(null);
     setAttente([]);
     setTirage(null);
     setActe("scene");
@@ -266,8 +203,13 @@ export default function Enquete() {
     );
   }
 
+  const fermer = () => setOuvert(null);
   const recommencer = () => {
-    if (window.confirm(t.confirmerRecommencer)) void repartir();
+    if (!window.confirm(t.confirmerRecommencer)) return;
+    // Le bureau et le rapport cachent le bandeau : on les ferme, pour lire le message si la ligne est coupee.
+    setBureau(null);
+    setActe(null);
+    void repartir();
   };
   const pile = vue.cartes.filter((c) => !noeuds.some((n) => n.id === c.id));
   const enFace = face ? vue.personnages.find((p) => p.id === face) : undefined;
@@ -293,7 +235,9 @@ export default function Enquete() {
           notes={notes}
           dits={dits}
           titre={titre}
-          onLettre={() => setLettre(true)}
+          onBureau={() => setBureau("pause")}
+          onCarnet={() => setOuvert("carnet")}
+          onNuit={() => setOuvert("nuit")}
           onLangue={changerLangue}
           onFouiller={(lieu) => agir({ type: "fouiller", lieu })}
           onInterroger={parler}
@@ -301,7 +245,7 @@ export default function Enquete() {
           onRetirerFil={(cle) => setAttente((a) => a.filter((f) => cleFil(f.de, f.vers) !== cle))}
           onProposer={proposer}
           onRecommencer={recommencer}
-          onAccuser={() => setAccuse(true)}
+          onAccuser={() => setOuvert("accusation")}
           onRapport={() => setActe("rapport")}
         />
 
@@ -397,29 +341,7 @@ export default function Enquete() {
         />
       )}
 
-      {defi && vue.accusation.defi && (
-        <Fenetre titre={t.defiTitre} onFermer={() => setDefi(false)}>
-          <h2>{t.defiTitre}</h2>
-          <article className={styles.lettre}>
-            {vue.accusation.defi.map((p) => (
-              <p key={p}>{p}</p>
-            ))}
-          </article>
-          <div className={styles.boutons}>
-            <button
-              onClick={() => {
-                setDefi(false);
-                setAccuse(true);
-              }}
-            >
-              {t.accuser}
-            </button>
-            <button onClick={() => setDefi(false)}>{t.retourTableau}</button>
-          </div>
-        </Fenetre>
-      )}
-
-      {accuse && !vue.fin && (
+      {ouvert === "accusation" && !vue.fin && (
         <Accusation
           vue={vue}
           t={t}
@@ -427,7 +349,7 @@ export default function Enquete() {
           brouillon={brouillon}
           onBrouillon={setBrouillon}
           onAccuser={accuser}
-          onFermer={() => setAccuse(false)}
+          onFermer={fermer}
         />
       )}
 
@@ -445,27 +367,30 @@ export default function Enquete() {
         />
       )}
 
-      {lettre && (
-        <Fenetre titre={t.lettre} onFermer={() => setLettre(false)}>
-          <article className={styles.lettre}>
-            <p className={styles.entete}>{vue.briefing.entete}</p>
-            {vue.briefing.texte.map((p, i) => (
-              <p key={i}>{p}</p>
-            ))}
-            <p className={styles.signature}>{vue.briefing.signature}</p>
-          </article>
-          <section aria-labelledby="regles">
-            <h2 id="regles">{t.regleTitre}</h2>
-            <ul className={styles.regles}>
-              {t.regles.map((r) => (
-                <li key={r}>{r}</li>
-              ))}
-            </ul>
-          </section>
-          <div className={styles.boutons}>
-            <button onClick={() => setLettre(false)}>{t.auTravail}</button>
-          </div>
-        </Fenetre>
+      {bureau && (
+        <Bureau
+          t={t}
+          calme={calme}
+          accueil={bureau === "accueil"}
+          commencee={commencee(vue)}
+          onEntrer={() => {
+            setBureau(null);
+            if (bureau === "accueil" && !commencee(vue)) setOuvert("lettre");
+          }}
+          onObjet={(o) => {
+            if (o === "cafe") recommencer();
+            else setOuvert(({ plan: "nuit", carnet: "carnet", telephone: "lettre", clope: "reglages" } as const)[o]);
+          }}
+        />
+      )}
+
+      {/* Apres le bureau dans la page, pour s'ouvrir par-dessus. */}
+      {ouvert === "lettre" && <Lettre briefing={vue.briefing} t={t} onFermer={fermer} />}
+      {ouvert === "carnet" && <Carnet t={t} fils={vue.fils} phrases={notes} titre={titre} onFermer={fermer} />}
+      {ouvert === "nuit" && <Nuit vue={vue} t={t} onFermer={fermer} />}
+      {ouvert === "reglages" && <Cigarettes t={t} occupe={occupe} onLangue={changerLangue} onFermer={fermer} />}
+      {ouvert === "defi" && vue.accusation.defi && (
+        <Defi texte={vue.accusation.defi} t={t} onAccuser={() => setOuvert("accusation")} onFermer={fermer} />
       )}
     </Contexte>
   );

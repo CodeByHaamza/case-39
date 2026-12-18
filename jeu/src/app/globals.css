@@ -24,3 +24,12 @@ button {
 button:disabled {
   cursor: not-allowed;
 }
+
+/* Moins de mouvements : l'appareil du joueur le demande, ou son reglage (voir ecran/reglages.ts). */
+[data-calme="true"] *,
+[data-calme="true"] *::before,
+[data-calme="true"] *::after,
+[data-calme="true"] *::backdrop {
+  animation: none !important;
+  transition: none !important;
+}

@@ -35,6 +35,8 @@ export interface Personnage {
 export interface Lieu {
   id: string;
   nom: string;
+  /** Un mot, pour les cases de la grille. */
+  court: string;
   texte: string;
   ferme?: boolean;
   contient: string[];
@@ -119,6 +121,8 @@ export interface Affaire {
   };
   /** Ce que l'ecran montre pour accuser. Rien de secret, sauf le defi, qui attend que tout soit trouve. */
   accusation: { defi: string[]; questions: Record<Poste, string> };
+  /** La grille de la nuit, que le joueur remplit lui-meme. */
+  soiree: { consigne: string; heures: string[] };
   bareme: [string, string, number][];
   rangs: [number, string][];
   faits: {

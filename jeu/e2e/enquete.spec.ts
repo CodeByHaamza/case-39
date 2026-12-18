@@ -29,6 +29,19 @@ async function cadree(page: Page, n: Locator) {
   }).toPass({ timeout: 5000 });
 }
 
+const bureau = (page: Page) => page.getByRole("dialog", { name: /^(The desk|Le bureau)$/ });
+
+/** Ouvre le jeu : le bureau, le dossier, et la lettre du capitaine si l'enquete commence. */
+async function entrer(page: Page) {
+  await bureau(page)
+    .getByRole("button", { name: /^(Open the case|Continue|Continuer)$/ })
+    .click();
+  await expect(bureau(page)).toHaveCount(0);
+  const auTravail = page.getByRole("button", { name: "To work" });
+  if (await auTravail.isVisible()) await auTravail.click();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+}
+
 const pile = (page: Page) => page.getByRole("region", { name: "Your cards" });
 const noeud = (page: Page, id: string) => page.locator(`.react-flow__node[data-id="${id}"]`);
 
@@ -63,7 +76,7 @@ test("une enquete, du premier trio au francais, sans rien laisser fuir", async (
 
   const accueil = await page.goto("/");
   expect(accueil!.headers()["content-security-policy"]).toContain("default-src 'self'");
-  await page.getByRole("button", { name: "To work" }).click();
+  await entrer(page);
 
   // Au depart, aucune image de D11, et le texte de X9 n'est nulle part.
   const sauvegarde = await page.evaluate(() => JSON.parse(localStorage.getItem("case39-sauvegarde")!));
@@ -95,6 +108,7 @@ test("une enquete, du premier trio au francais, sans rien laisser fuir", async (
 
   // Rechargee, la partie est toujours la.
   await page.reload();
+  await entrer(page);
   await expect(page.getByText("Links: 3 / 9")).toBeVisible();
   await expect(pile(page).getByRole("button", { name: titre(en, "X1") })).toBeVisible();
   await expect(page.getByRole("dialog")).toHaveCount(0);
@@ -115,7 +129,7 @@ test("une enquete, du premier trio au francais, sans rien laisser fuir", async (
 
 test("changer de langue pendant une fouille ne perd pas la fouille", async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("button", { name: "To work" }).click();
+  await entrer(page);
 
   // La fouille met du temps a revenir, et la langue encore plus : sa reponse arrive en dernier.
   await page.route("**/api/partie", async (route) => {
@@ -133,6 +147,7 @@ test("changer de langue pendant une fouille ne perd pas la fouille", async ({ pa
   await page.unrouteAll();
 
   await page.reload();
+  await entrer(page);
   await expect(
     page.getByRole("region", { name: /Your cards|Tes cartes/ }).getByRole("button", { name: /The coat check|Le vestiaire/ }),
   ).toBeVisible();
@@ -150,13 +165,13 @@ test("une sauvegarde d'une autre version de l'affaire : un message, et une nouve
   }, signee);
   await page.goto("/");
   await expect(page.getByRole("dialog")).toBeVisible();
-  await page.getByRole("button", { name: "To work" }).click();
+  await entrer(page);
   await expect(page.getByRole("status")).toContainText("The case file changed since your last visit.");
 });
 
 test("face a Clara : la perle change son visage, et donne de quoi la presser", async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("button", { name: "To work" }).click();
+  await entrer(page);
   const clara = page.getByRole("dialog", { name: "Clara Bell" });
   const perle = clara.getByRole("button", { name: "You're missing a pearl." });
   const visage = clara.locator('[data-qui="clara"]');
@@ -189,6 +204,7 @@ test("face a Clara : la perle change son visage, et donne de quoi la presser", a
 
   // Ce qu'on a entendu se garde d'une visite a l'autre.
   await page.reload();
+  await entrer(page);
   await expect(page.getByRole("button", { name: "Question: Clara Bell", exact: true })).toBeVisible();
 });
 
@@ -197,7 +213,7 @@ test.describe("avec les animations", () => {
 
   test("la replique se tape lettre par lettre, et Entree la finit", async ({ page }) => {
     await page.goto("/");
-    await page.getByRole("button", { name: "To work" }).click();
+    await entrer(page);
     await page.getByRole("button", { name: "Question: Victor Moretti" }).click();
     const victor = page.getByRole("dialog", { name: "Victor Moretti" });
     const question = victor.getByRole("button", { name: "Who has a master key?" });
@@ -263,6 +279,7 @@ test("la fin : le defi, la confrontation piece par piece, la note, et le trait r
   });
   await presqueFini(page);
   await page.goto("/");
+  await entrer(page);
   await page.getByRole("button", { name: "Put them forward" }).click();
 
   // Tout est trouve : le defi au lecteur. Toujours rien de la solution dans ce que le navigateur a recu.
@@ -305,6 +322,7 @@ test("la fin : le defi, la confrontation piece par piece, la note, et le trait r
 
   // Rechargee, l'affaire reste close, et le rapport se relit.
   await page.reload();
+  await entrer(page);
   await expect(page.getByRole("heading", { name: "The case is closed." })).toBeVisible();
   await expect(page.getByRole("button", { name: "Take a sip" })).toHaveCount(0);
   await page.getByRole("button", { name: "Read the report" }).click();
@@ -314,6 +332,7 @@ test("la fin : le defi, la confrontation piece par piece, la note, et le trait r
 test("accuser la mauvaise personne : un dementi, et la fin ratee", async ({ page }) => {
   await presqueFini(page);
   await page.goto("/");
+  await entrer(page);
   await page.getByRole("button", { name: "Name the killer" }).click();
   await accuser(page, "Clara Bell", ["I3", "I10", "D11"]);
   const fin = page.getByRole("dialog", { name: "The end" });
@@ -326,13 +345,133 @@ test("accuser la mauvaise personne : un dementi, et la fin ratee", async ({ page
   await expect(fin).toContainText("Wrong call");
 });
 
+test("le bureau : on y entre, on y revient avec Echap, et ses reglages tiennent", async ({ page }) => {
+  // On garde les AudioContext ouverts par la page, pour voir si la pluie tombe.
+  await page.addInitScript(() => {
+    const sons: AudioContext[] = [];
+    Object.assign(window, { sons });
+    window.AudioContext = class extends AudioContext {
+      constructor() {
+        super();
+        sons.push(this);
+      }
+    };
+  });
+  const sons = () => page.evaluate(() => (window as unknown as { sons: AudioContext[] }).sons.map((s) => s.state));
+  const html = page.locator("html");
+
+  await page.goto("/");
+  await expect(bureau(page).getByRole("button", { name: "Open the case" })).toBeVisible();
+  await expect(bureau(page).getByRole("button", { name: "Start over" })).toHaveCount(0);
+  await entrer(page);
+  await page.getByRole("button", { name: "Search: The main room" }).click();
+  await expect(page.getByRole("status")).toContainText("New:");
+  expect(await sons()).toEqual([]);
+
+  await page.keyboard.press("Escape");
+  await expect(bureau(page).getByRole("heading", { name: "PAUSED" })).toBeVisible();
+  await expect(bureau(page).getByRole("button", { name: "Start over" })).toBeVisible();
+  await bureau(page).getByRole("button", { name: "Settings" }).click();
+  const reglages = page.getByRole("dialog", { name: "Settings" });
+
+  // La pluie ne tombe que si on la demande, et se tait a zero.
+  await reglages.getByLabel("Rain").fill("60");
+  await expect.poll(sons).toEqual(["running"]);
+  await reglages.getByLabel("Rain").fill("0");
+  await expect.poll(sons).toEqual(["suspended"]);
+
+  // Les mouvements : l'appareil dit non, le joueur dit oui.
+  await expect(html).toHaveAttribute("data-calme", "true");
+  await reglages.getByLabel("On", { exact: true }).check();
+  await expect(html).toHaveAttribute("data-calme", "false");
+  await reglages.getByLabel("Text speed").fill("90");
+  await reglages.getByRole("button", { name: "Stub it out" }).click();
+  await expect(reglages).toHaveCount(0);
+
+  await page.reload();
+  await expect(html).toHaveAttribute("data-calme", "false");
+  await bureau(page).getByRole("button", { name: "Settings" }).click();
+  await expect(reglages.getByLabel("Text speed")).toHaveValue("90");
+  await expect(reglages.getByLabel("On", { exact: true })).toBeChecked();
+  await page.keyboard.press("Escape");
+  await entrer(page);
+});
+
+test("le carnet et la nuit se remplissent, se gardent, et ne partent jamais au serveur", async ({ page }) => {
+  const envois: string[] = [];
+  page.on("request", (r) => r.url().includes("/api/") && envois.push(r.postData() ?? ""));
+  const carnet = page.getByRole("dialog", { name: "The notebook" });
+  const nuit = page.getByRole("dialog", { name: "The night, minute by minute" });
+  const c = (qui: string, heure: string) => nuit.getByRole("button", { name: new RegExp(`^${qui}, ${heure} :`) });
+
+  await page.goto("/");
+  await entrer(page);
+  await page.getByRole("button", { name: "The notebook" }).click();
+  await expect(carnet).toContainText("Nothing yet.");
+  await carnet.getByRole("textbox").fill("Sam ment pour Clara.");
+  await page.keyboard.press("Escape");
+
+  // Au crayon d'un clic, a l'encre au clavier, et plusieurs cases en glissant.
+  await page.getByRole("button", { name: "The night" }).click();
+  await c("Clara Bell", "10:30").click();
+  await expect(c("Clara Bell", "10:30")).toHaveAccessibleName(/Main room\. In pencil/);
+  await nuit.getByLabel("In ink: I can prove it").check();
+  await nuit.getByLabel("Alley", { exact: true }).check();
+  await c("Victor Moretti", "11:00").focus();
+  await page.keyboard.press("Enter");
+  await page.keyboard.press("ArrowDown");
+  await page.keyboard.press("Enter");
+  await expect(c("Victor Moretti", "11:05")).toHaveAccessibleName(/Alley\. In ink/);
+  await c("Sam", "10:30").hover();
+  await page.mouse.down();
+  for (const h of ["10:35", "10:40"]) await c("Sam", h).hover();
+  await page.mouse.up();
+  for (const h of ["10:30", "10:35", "10:40"]) await expect(c("Sam", h)).toHaveAccessibleName(/Alley\. In ink/);
+  // Remettre la meme chose l'efface.
+  await c("Sam", "10:40").click();
+  await expect(c("Sam", "10:40")).toHaveAccessibleName(/nothing$/);
+
+  await page.reload();
+  await entrer(page);
+  await page.getByRole("button", { name: "The night" }).click();
+  await expect(c("Victor Moretti", "11:00")).toHaveAccessibleName(/Alley\. In ink/);
+  await page.keyboard.press("Escape");
+  await page.getByRole("button", { name: "The notebook" }).click();
+  await expect(carnet.getByRole("textbox")).toHaveValue("Sam ment pour Clara.");
+  await page.keyboard.press("Escape");
+  for (const e of envois) expect(e).not.toMatch(/Sam ment|sam@/);
+
+  // Recommencer pendant une coupure ne perd rien.
+  await page.getByRole("button", { name: "Search: The back alley" }).click();
+  await expect(page.getByRole("status")).toContainText("New:");
+  page.on("dialog", (d) => d.accept());
+  await page.route("**/api/partie", (r) => r.abort());
+  await page.getByRole("button", { name: "Start over" }).click();
+  await expect(page.getByRole("status")).toContainText("The line is dead.");
+  await page.unrouteAll();
+  await page.reload();
+  await entrer(page);
+  await expect(page.getByRole("button", { name: "Search: The back alley (done)" })).toBeAttached();
+
+  // Une enquete neuve part d'un carnet vide.
+  await page.getByRole("button", { name: "The desk" }).click();
+  await bureau(page).getByRole("button", { name: "Start over" }).click();
+  await page.getByRole("button", { name: "To work" }).click();
+  await page.getByRole("button", { name: "The notebook" }).click();
+  await expect(carnet.getByRole("textbox")).toHaveValue("");
+});
+
 test("on tire un fil au clavier, sans souris", async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("button", { name: "To work" }).click();
+  await entrer(page);
   await expect(page.getByRole("heading", { name: "How it works" })).toHaveCount(0);
-  await page.getByRole("button", { name: "The Captain's letter" }).click();
+  await page.keyboard.press("Escape");
+  await bureau(page).getByRole("button", { name: "The Captain" }).click();
   await expect(page.getByRole("heading", { name: "How it works" })).toBeVisible();
   await page.keyboard.press("Escape");
+  await expect(bureau(page)).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
 
   for (const id of ["D1", "D2"]) await punaiser(page, id);
   await noeud(page, "D1").getByRole("button", { name: "Read" }).focus();
@@ -349,6 +488,9 @@ test.describe("sur un telephone", () => {
 
   test("on fouille dans un onglet, on tire un fil au doigt dans l'autre", async ({ page }) => {
     await page.goto("/");
+    // La lettre s'ouvre a son debut, pas sur le bouton du bas.
+    await bureau(page).getByRole("button", { name: "Open the case" }).tap();
+    await expect(page.getByText(en.briefing.entete)).toBeInViewport();
     await page.getByRole("button", { name: "To work" }).tap();
     await page.getByRole("button", { name: "Search: The main room" }).tap();
     await expect(page.getByRole("status")).toContainText("New:");
@@ -373,6 +515,7 @@ test.describe("sur un telephone", () => {
 
     // Rechargee sur l'autre onglet, la partie se recadre bien quand on ouvre le tableau.
     await page.reload();
+    await entrer(page);
     await page.getByRole("button", { name: /^Board/ }).tap();
     for (const id of ["T9", "D2"]) await cadree(page, noeud(page, id));
     await page.getByRole("button", { name: "Investigate" }).tap();

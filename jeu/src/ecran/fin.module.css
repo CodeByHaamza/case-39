@@ -525,14 +525,3 @@
     rotate: -2deg;
   }
 }
-
-@media (prefers-reduced-motion: reduce) {
-  .epilogue p,
-  .table li {
-    animation: none;
-  }
-
-  .visages img {
-    transition: none;
-  }
-}

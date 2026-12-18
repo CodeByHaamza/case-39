@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { nouvellePartie } from "../src/moteur/partie";
 import { vue } from "../src/moteur/vue";
-import { attenteDepart, noeud, noeudsDepart, place, placeLibre } from "../src/ecran/depart";
-import { fil, filDuLien, toutJouer, valider } from "./jouer";
+import { attenteDepart, noeud, noeudsDepart, place, placeLibre, visagesFin } from "../src/ecran/depart";
+import { fil, filDuLien, joue, toutJouer, valider } from "./jouer";
 import { chargerAffaire } from "./outils";
 
 const a = chargerAffaire("en");
@@ -68,5 +68,23 @@ describe("la place d'une nouvelle carte", () => {
     const n = noeudsDepart(v, { D1: place(1) });
     const positions = n.map((x) => `${x.position.x},${x.position.y}`);
     expect(new Set(positions).size).toBe(positions.length);
+  });
+});
+
+describe("les visages de la fin", () => {
+  const p = joue(a, toutJouer(a, valider(a, [[1, 2, 3]])), { type: "accuser", qui: "sam", arme: "D2", ruse: "X1", mobile: "D6" });
+
+  it("n'apparaissent qu'une fois l'affaire close", () => {
+    expect(visagesFin(vue(a, nouvellePartie(a)), [])).toEqual([]);
+  });
+
+  it("relient la victime au vrai coupable, au-dessus de toutes les cartes", () => {
+    const cartes = [noeud("D1", { x: 300, y: -500 }), noeud("D2", { x: -80, y: 60 })];
+    const v = visagesFin(vue(a, p), cartes);
+    expect(v.map((x) => x.data)).toEqual([
+      { qui: "arthur", nom: "Arthur Vance" },
+      { qui: "miles", nom: "Miles K." },
+    ]);
+    for (const x of v) expect(x.position.y + x.height!).toBeLessThan(-500);
   });
 });

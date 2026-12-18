@@ -67,7 +67,7 @@ export function Club({ lieux, t, occupe, onFouiller }: Props) {
             {montre.texte}
           </>
         ) : (
-          t.choisirLieu
+          lieux.some((l) => l.etat !== "fouille") && t.choisirLieu
         )}
       </p>
     </div>

@@ -1,7 +1,7 @@
 import { createHmac } from "node:crypto";
 import { readFileSync } from "node:fs";
 import path from "node:path";
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Locator, type Page } from "@playwright/test";
 import { SECRET_E2E } from "../playwright.config";
 
 /** Le test connait la solution ; le navigateur, lui, ne doit jamais la voir. */
@@ -16,6 +16,18 @@ function titre(affaire: typeof en, id: string): string {
   return (c.nom ?? c.sujet)!;
 }
 const texte = (affaire: typeof en, id: string) => affaire.confrontations.find((c: Paquet) => c.id === id).texte as string;
+
+/** La carte tient entiere dans le tableau, avec un peu de marge, et reste lisible : pas reduite dans un coin. */
+async function cadree(page: Page, n: Locator) {
+  await expect(async () => {
+    const [c, t] = [(await n.boundingBox())!, (await page.getByTestId("tableau").boundingBox())!];
+    expect(c.x).toBeGreaterThanOrEqual(t.x + 8);
+    expect(c.y).toBeGreaterThanOrEqual(t.y + 8);
+    expect(c.x + c.width).toBeLessThanOrEqual(t.x + t.width - 8);
+    expect(c.y + c.height).toBeLessThanOrEqual(t.y + t.height - 8);
+    expect(c.width).toBeGreaterThan(70);
+  }).toPass({ timeout: 5000 });
+}
 
 const pile = (page: Page) => page.getByRole("region", { name: "Your cards" });
 const noeud = (page: Page, id: string) => page.locator(`.react-flow__node[data-id="${id}"]`);
@@ -201,6 +213,119 @@ test.describe("avec les animations", () => {
   });
 });
 
+/** Joue par l'API jusqu'au dernier trio, qu'il laisse tendu sur le tableau du joueur. */
+async function presqueFini(page: Page) {
+  let sauvegarde: string | null = null;
+  const agir = async (action: unknown) => {
+    const r = await page.request.post("/api/partie", { data: { langue: "en", sauvegarde, action } });
+    expect(r.status(), JSON.stringify(action)).toBe(200);
+    ({ sauvegarde } = await r.json());
+  };
+  const fil = (n: number) => {
+    const l = en.liens.find((x: { n: number }) => x.n === n);
+    return { de: l.a, vers: l.b[0], raison: l.raison };
+  };
+  for (const lieu of ["salle", "loge", "ruelle", "bureau"]) await agir({ type: "fouiller", lieu });
+  for (const qui of ["sam", "victor", "clara", "miles"]) await agir({ type: "interroger", qui });
+  await agir({ type: "proposer", fils: [1, 2, 3].map(fil) });
+  await agir({ type: "proposer", fils: [4, 7, 8].map(fil) });
+  await agir({ type: "fouiller", lieu: "regie" });
+  await page.addInitScript(
+    ([s, f]) => {
+      if (sessionStorage.getItem("pose")) return;
+      localStorage.setItem("case39-sauvegarde", JSON.stringify(s));
+      localStorage.setItem("case39-fils", JSON.stringify(f));
+      sessionStorage.setItem("pose", "1");
+    },
+    [sauvegarde, [5, 6, 9].map(fil)] as const,
+  );
+}
+
+/** Tourne la page une fois la replique finie : avant, Entree la finirait au lieu d'avancer. */
+async function avancer(page: Page) {
+  await expect(page.locator('[data-fini="true"]')).toBeVisible();
+  await page.keyboard.press("Enter");
+}
+
+/** Choisit les quatre reponses, et accuse. */
+async function accuser(page: Page, nom: string, pieces: string[]) {
+  const scene = page.getByRole("dialog", { name: "Name the killer" });
+  await scene.getByRole("button", { name: new RegExp(`^${nom}`) }).click();
+  for (const id of pieces) await scene.getByRole("button", { name: titre(en, id), exact: true }).click();
+  await expect(scene.getByText("You only get to say it once.")).toBeVisible();
+  await scene.getByRole("button", { name: `It was ${nom}` }).click();
+}
+
+test("la fin : le defi, la confrontation piece par piece, la note, et le trait rouge", async ({ page }) => {
+  const reponses: string[] = [];
+  page.on("response", async (r) => {
+    if (r.url().includes("/api/partie")) reponses.push(await r.text());
+  });
+  await presqueFini(page);
+  await page.goto("/");
+  await page.getByRole("button", { name: "Put them forward" }).click();
+
+  // Tout est trouve : le defi au lecteur. Toujours rien de la solution dans ce que le navigateur a recu.
+  const defi = page.getByRole("dialog", { name: "One more thing" });
+  await expect(defi).toContainText("You only get to say it once.");
+  for (const r of reponses)
+    for (const s of [en.verite.resume, en.verite.confrontation.ouverture]) expect(r).not.toContain(JSON.stringify(s).slice(1, 50));
+  await defi.getByRole("button", { name: "Name the killer" }).click();
+  await accuser(page, "Miles K.", ["I3", "I10", "D11"]);
+
+  const fin = page.getByRole("dialog", { name: "The end" });
+  const { coupable, ouverture } = en.verite.confrontation;
+  await expect(fin.getByRole("button", { name: `Inspector : ${ouverture}` })).toBeVisible();
+  for (const replique of [
+    coupable.accueil,
+    null,
+    coupable.arme.juste,
+    null,
+    coupable.ruse.juste,
+    null,
+    coupable.mobile.juste,
+    coupable.aveu,
+  ]) {
+    await avancer(page);
+    if (replique) await expect(fin.getByRole("button", { name: `Miles K. : ${replique[0]}` })).toBeVisible();
+  }
+  await expect(fin.getByRole("listitem")).toHaveText(["I3", "I10", "D11"].map((id) => titre(en, id)));
+  await avancer(page);
+  await expect(fin).toContainText("This time, somebody asked.");
+  await fin.getByRole("button", { name: "The report" }).click();
+  await expect(fin.getByRole("heading", { name: /^The Last Note/ })).toBeInViewport();
+  await expect(fin).toContainText("12 / 12");
+  await expect(fin.getByText("CAPTAIN", { exact: true })).toBeAttached();
+  await fin.getByRole("button", { name: "See the board" }).click();
+
+  // Sur le tableau : la victime, l'assassin, et le trait entre eux.
+  await expect(page.locator(".react-flow__node-visage")).toHaveCount(2);
+  await expect(page.locator('.react-flow__edge[data-id="fin"]')).toBeAttached();
+  for (const n of await page.locator(".react-flow__node-visage").all()) await cadree(page, n);
+
+  // Rechargee, l'affaire reste close, et le rapport se relit.
+  await page.reload();
+  await expect(page.getByRole("heading", { name: "The case is closed." })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Take a sip" })).toHaveCount(0);
+  await page.getByRole("button", { name: "Read the report" }).click();
+  await expect(fin).toContainText("12 / 12");
+});
+
+test("accuser la mauvaise personne : un dementi, et la fin ratee", async ({ page }) => {
+  await presqueFini(page);
+  await page.goto("/");
+  await page.getByRole("button", { name: "Name the killer" }).click();
+  await accuser(page, "Clara Bell", ["I3", "I10", "D11"]);
+  const fin = page.getByRole("dialog", { name: "The end" });
+  await avancer(page);
+  await expect(fin.getByRole("button", { name: /^Clara Bell : At 10:53 I was on that stool/ })).toBeVisible();
+  await avancer(page);
+  await expect(fin).toContainText("He looks at his hands.");
+  await fin.getByRole("button", { name: "The report" }).click();
+  await expect(fin).toContainText("8 / 12");
+  await expect(fin).toContainText("Wrong call");
+});
+
 test("on tire un fil au clavier, sans souris", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("button", { name: "To work" }).click();
@@ -245,6 +370,12 @@ test.describe("sur un telephone", () => {
 
     await page.getByRole("button", { name: "Investigate" }).tap();
     await expect(page.getByRole("heading", { name: "Threads ready: 1 / 3" })).toBeVisible();
+
+    // Rechargee sur l'autre onglet, la partie se recadre bien quand on ouvre le tableau.
+    await page.reload();
+    await page.getByRole("button", { name: /^Board/ }).tap();
+    for (const id of ["T9", "D2"]) await cadree(page, noeud(page, id));
+    await page.getByRole("button", { name: "Investigate" }).tap();
 
     // Un suspect, au doigt : la replique et les questions tiennent dans l'ecran.
     await page.getByRole("button", { name: "Question: Sam" }).tap();

@@ -6,6 +6,7 @@ import "server-only";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import type { Affaire } from "../moteur/affaire";
+import { insecables, partout } from "../moteur/typo";
 import { empreinte } from "./empreinte";
 
 export const LANGUES = ["en", "fr"] as const;
@@ -32,6 +33,7 @@ export function affaire(langue: Langue): Affaire {
   let a = lues.get(langue);
   if (!a) {
     a = JSON.parse(readFileSync(path.join(/* turbopackIgnore: true */ dossierAffaires(), FICHIERS[langue]), "utf8")) as Affaire;
+    if (langue === "fr") a = partout(a, insecables);
     lues.set(langue, a);
   }
   return a;

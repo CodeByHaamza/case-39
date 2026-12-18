@@ -26,6 +26,8 @@ interface Props {
   onRetirerFil: (cle: string) => void;
   onProposer: () => void;
   onRecommencer: () => void;
+  onAccuser: () => void;
+  onRapport: () => void;
 }
 
 export function Panneau(p: Props) {
@@ -83,29 +85,39 @@ export function Panneau(p: Props) {
         </ul>
       </section>
 
-      <section>
-        <h2>{t.cafe}</h2>
-        <p className={styles.tasses} aria-label={t.tasses(vue.cafe.reste)}>
-          {[0, 1, 2].map((i) => (
-            <span key={i} className={i < vue.cafe.reste ? styles.pleine : styles.videe} aria-hidden="true" />
-          ))}
-        </p>
-        <button disabled={occupe || vue.fini} onClick={p.onBoire}>
-          {t.boire}
-        </button>
-        {vue.cafe.indices.length > 0 && (
-          <>
-            <h3>{t.indices}</h3>
-            <ol className={styles.indices}>
-              {vue.cafe.indices.map((i) => (
-                <li key={i}>{i}</li>
-              ))}
-            </ol>
-          </>
-        )}
-      </section>
+      {vue.fin ? (
+        <section>
+          <h2>{t.affaireClose}</h2>
+          <p className={styles.gradePanneau}>
+            {vue.fin.total} / {vue.fin.max} · {vue.fin.grade}
+          </p>
+          <button onClick={p.onRapport}>{t.relireRapport}</button>
+        </section>
+      ) : (
+        <section>
+          <h2>{t.cafe}</h2>
+          <p className={styles.tasses} aria-label={t.tasses(vue.cafe.reste)}>
+            {[0, 1, 2].map((i) => (
+              <span key={i} className={i < vue.cafe.reste ? styles.pleine : styles.videe} aria-hidden="true" />
+            ))}
+          </p>
+          <button disabled={occupe || vue.fini} onClick={p.onBoire}>
+            {t.boire}
+          </button>
+          {vue.cafe.indices.length > 0 && (
+            <>
+              <h3>{t.indices}</h3>
+              <ol className={styles.indices}>
+                {vue.cafe.indices.map((i) => (
+                  <li key={i}>{i}</li>
+                ))}
+              </ol>
+            </>
+          )}
+        </section>
+      )}
 
-      {!vue.fini && (
+      {!vue.fini && !vue.fin && (
         <section>
           <h2>{t.filsPrets(attente.length, vue.tailleTrio)}</h2>
           {attente.length === 0 ? (
@@ -131,6 +143,15 @@ export function Panneau(p: Props) {
           <button className={styles.proposer} disabled={occupe || vue.fini || attente.length !== vue.tailleTrio} onClick={p.onProposer}>
             {t.proposer}
           </button>
+        </section>
+      )}
+
+      {!vue.fin && vue.liens.trouves > 0 && (
+        <section>
+          <button className={styles.accuser} data-pret={vue.fini} disabled={occupe} onClick={p.onAccuser}>
+            {t.accuser}
+          </button>
+          {!vue.fini && <p className={styles.discret}>{t.accuserTot}</p>}
         </section>
       )}
 

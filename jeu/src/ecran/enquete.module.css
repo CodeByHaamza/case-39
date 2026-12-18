@@ -402,6 +402,74 @@
   stroke-dasharray: 6 4;
 }
 
+/* La fin : de la victime a celui qui l'a tuee. */
+.traitRouge path {
+  stroke: #e0142a !important;
+  stroke-width: 9px !important;
+  stroke-dasharray: 1200;
+  animation: tendre 1.6s 0.4s cubic-bezier(0.6, 0, 0.2, 1) both;
+}
+
+@keyframes tendre {
+  from {
+    stroke-dashoffset: 1200;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.visage {
+  width: 190px;
+  height: 230px;
+  margin: 0;
+  background: #000;
+  border: 7px solid #ece6d6;
+  box-shadow: 4px 8px 22px #000000aa;
+}
+
+.visage img {
+  display: block;
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  object-position: top;
+}
+
+.clou {
+  width: 18px !important;
+  height: 18px !important;
+  border: 3px solid #5e0716 !important;
+  background: #e0142a !important;
+}
+
+.visage figcaption {
+  padding: 0.35rem;
+  background: #ece6d6;
+  color: #1c1a17;
+  font: 400 1.2rem / 1.2 var(--titre);
+  text-align: center;
+}
+
+.accuser {
+  width: 100%;
+  min-height: 2.9rem;
+  font: 400 1.25rem / 1.1 var(--titre);
+  letter-spacing: 0.03em;
+}
+
+.accuser[data-pret="true"] {
+  border-color: #e0142a !important;
+  background: #e0142a !important;
+  color: #fff;
+}
+
+.gradePanneau {
+  margin: 0 0 0.7rem;
+  font: 400 1.5rem / 1.2 var(--titre);
+  color: #f0e7d3;
+}
+
 /* Les fenetres */
 
 .fenetre {
@@ -494,6 +562,12 @@
   background: #0c0b0a;
   color: #e9e6df;
   border: 1px solid #4a433b;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .traitRouge path {
+    animation: none;
+  }
 }
 
 @media (max-width: 800px) {

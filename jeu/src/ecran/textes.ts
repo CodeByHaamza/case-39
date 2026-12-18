@@ -1,5 +1,6 @@
 /** Les mots de l'ecran, en anglais et en francais. Les deux langues ont exactement les memes cles. */
-import type { Raison } from "../moteur/affaire";
+import type { Poste, Raison } from "../moteur/affaire";
+import { insecables, partout } from "../moteur/typo";
 
 export type Langue = "en" | "fr";
 
@@ -79,6 +80,26 @@ const en = {
   questions: "Small talk",
   nouveau: "has something to say",
   affaireClose: "The case is closed.",
+  accuser: "Name the killer",
+  accuserNom: (nom: string) => `It was ${nom}`,
+  accuserTot: "You can name the killer whenever you like. Only once.",
+  retourTableau: "Back to the board",
+  quiATue: (nom: string) => `Who killed ${nom}?`,
+  etapes: { qui: "Who", arme: "The weapon", ruse: "The trick", mobile: "The motive" } satisfies Record<"qui" | Poste, string>,
+  uneFois: "You only get to say it once. After that, the case is closed.",
+  defiTitre: "One more thing",
+  laFin: "The end",
+  leRapport: "The report",
+  relireRapport: "Read the report",
+  tamponJuste: "Case closed",
+  tamponFaux: "Wrong call",
+  penalitesTitre: "Minus",
+  penalitesDetail: "coffee, and refused trios after the first",
+  laVerite: "What really happened",
+  laNuit: "The night, minute by minute",
+  pourquoiPas: "Why them, why not them",
+  voirTableau: "See the board",
+  revoirScene: "Play the confrontation again",
   onglets: "Views",
   ongletEnquete: "Investigate",
   ongletTableau: "Board",
@@ -86,6 +107,7 @@ const en = {
   hsServeur: "The line is dead. Try again.",
   affaireChangee: "The case file changed since your last visit. A new investigation starts.",
   partiePerdue: "Your last investigation couldn't be reopened. A new one starts.",
+  genresPluriel: { indice: "Clues", temoignage: "Statements", confrontation: "Confrontations", document: "Documents" },
   genres: { indice: "Clue", temoignage: "Statement", confrontation: "Confrontation", document: "Document" },
 };
 
@@ -168,6 +190,26 @@ const fr: Textes = {
   questions: "Pour faire parler",
   nouveau: "a quelque chose à dire",
   affaireClose: "L'affaire est close.",
+  accuser: "Nommer le coupable",
+  accuserNom: (nom: string) => `C'était ${nom}`,
+  accuserTot: "Tu peux nommer le coupable quand tu veux. Une seule fois.",
+  retourTableau: "Retour au tableau",
+  quiATue: (nom: string) => `Qui a tué ${nom} ?`,
+  etapes: { qui: "Qui", arme: "L'arme", ruse: "Le trucage", mobile: "Le mobile" } satisfies Record<"qui" | Poste, string>,
+  uneFois: "Tu ne le diras qu'une fois. Après, l'affaire est close.",
+  defiTitre: "Encore une chose",
+  laFin: "La fin",
+  leRapport: "Le rapport",
+  relireRapport: "Relire le rapport",
+  tamponJuste: "Affaire close",
+  tamponFaux: "Erreur",
+  penalitesTitre: "Moins",
+  penalitesDetail: "le café, et les trios refusés après le premier",
+  laVerite: "Ce qui s'est vraiment passé",
+  laNuit: "La nuit, minute par minute",
+  pourquoiPas: "Pourquoi eux, pourquoi pas eux",
+  voirTableau: "Voir le tableau",
+  revoirScene: "Rejouer la confrontation",
   onglets: "Vues",
   ongletEnquete: "Enquête",
   ongletTableau: "Tableau",
@@ -175,7 +217,8 @@ const fr: Textes = {
   hsServeur: "La ligne est coupée. Réessaie.",
   affaireChangee: "Le dossier a changé depuis ta dernière visite. Une nouvelle enquête commence.",
   partiePerdue: "Ta dernière enquête n'a pas pu être rouverte. Une nouvelle commence.",
+  genresPluriel: { indice: "Indices", temoignage: "Déclarations", confrontation: "Confrontations", document: "Documents" },
   genres: { indice: "Indice", temoignage: "Déclaration", confrontation: "Confrontation", document: "Document" },
 };
 
-export const TEXTES: Record<Langue, Textes> = { en, fr };
+export const TEXTES: Record<Langue, Textes> = { en, fr: partout(fr, insecables) };

@@ -14,7 +14,8 @@ export interface Ligne {
 
 const SILENCE = 650;
 
-export function useRepliques(depart: Ligne[]) {
+/** `silence` : le temps avant la replique suivante. null : on attend un clic. */
+export function useRepliques<L extends Ligne>(depart: L[], silence: number | null = SILENCE) {
   const [etat, setEtat] = useState({ lignes: depart, rang: 0, cle: 0, fini: false });
   const { lignes, rang, cle, fini } = etat;
   const derniere = rang === lignes.length - 1;
@@ -23,10 +24,10 @@ export function useRepliques(depart: Ligne[]) {
   const finir = () => setEtat((e) => ({ ...e, fini: true }));
 
   useEffect(() => {
-    if (!fini || derniere) return;
-    const id = setTimeout(passer, SILENCE);
+    if (!fini || derniere || silence === null) return;
+    const id = setTimeout(passer, silence);
     return () => clearTimeout(id);
-  }, [fini, derniere, cle]);
+  }, [fini, derniere, cle, silence]);
 
   return {
     ligne: lignes[rang],
@@ -38,6 +39,6 @@ export function useRepliques(depart: Ligne[]) {
     finir,
     /** Un clic : finir la replique en cours, ou passer a la suivante. */
     suite: () => (fini ? passer() : finir()),
-    dire: (l: Ligne[]) => setEtat((e) => ({ lignes: l, rang: 0, cle: e.cle + 1, fini: false })),
+    dire: (l: L[]) => setEtat((e) => ({ lignes: l, rang: 0, cle: e.cle + 1, fini: false })),
   };
 }

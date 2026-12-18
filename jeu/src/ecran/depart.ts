@@ -2,7 +2,7 @@
 import { RAISONS } from "../moteur/affaire";
 import type { Fil } from "../moteur/partie";
 import type { VuePartie } from "../moteur/vue";
-import type { NoeudCarte } from "./contexte";
+import type { NoeudCarte, NoeudVisage } from "./contexte";
 import { cleFil, type Positions } from "./memoire";
 
 /** Ou poser la n-ieme carte punaisee, faute de mieux. */
@@ -26,6 +26,25 @@ export function noeudsDepart(v: VuePartie, positions: Positions): NoeudCarte[] {
   const tout = [...placees];
   for (const id of filees) tout.push(noeud(id, placeLibre(tout)));
   return tout;
+}
+
+/** Au-dessus des cartes : la victime, et celui qui l'a tuee. Vide tant que personne n'est accuse. */
+export function visagesFin(v: VuePartie, noeuds: NoeudCarte[]): NoeudVisage[] {
+  if (!v.fin) return [];
+  const x = Math.min(...noeuds.map((n) => n.position.x), 40);
+  const y = Math.min(...noeuds.map((n) => n.position.y), 60) - 300;
+  const ids = [v.personnages.find((p) => p.victime)!.id, v.fin.verite.coupable];
+  return ids.map((qui, i) => ({
+    id: `visage-${qui}`,
+    type: "visage",
+    position: { x: x + i * 560, y },
+    data: { qui, nom: v.personnages.find((p) => p.id === qui)!.nom },
+    // Sa taille est connue d'avance. `measured` compte : sans lui, React Flow oublie ou s'accroche le trait.
+    width: 190,
+    height: 230,
+    measured: { width: 190, height: 230 },
+    draggable: false,
+  }));
 }
 
 /** Les fils en attente qui tiennent encore : deux cartes tenues, une raison connue, pas deja valides. */

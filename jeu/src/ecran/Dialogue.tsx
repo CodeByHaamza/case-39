@@ -9,7 +9,7 @@ import { cleQuestion, clePresse } from "./replique";
 import { Scene } from "./Scene";
 import styles from "./scene.module.css";
 import type { Textes } from "./textes";
-import { useRepliques } from "./useRepliques";
+import { useRepliques, type Ligne } from "./useRepliques";
 
 interface Props {
   suspect: VuePersonnage;
@@ -25,7 +25,7 @@ interface Props {
 export function Dialogue({ suspect, sujets, dits, onDit, t, onFermer }: Props) {
   const { calme, ms } = useReglages();
   const { accueil, questions } = suspect.dialogue!;
-  const r = useRepliques([{ qui: "lui", ...accueil }]);
+  const r = useRepliques<Ligne>([{ qui: "lui", ...accueil }]);
   const { ligne } = r;
   const moi = ligne.qui === "moi";
 

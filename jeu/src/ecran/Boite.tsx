@@ -64,21 +64,32 @@ interface Props {
   ms: number;
   attente?: number;
   fini: boolean;
+  /** Une fleche quand c'est au joueur de tourner la page. */
+  page?: boolean;
   onFini: () => void;
   /** Un clic finit la replique, ou passe a la suivante. */
   onSuite: () => void;
 }
 
 /** Un vrai bouton : Entree fait avancer, et son nom dit la replique entiere a un lecteur d'ecran. */
-export function Boite({ nom, texte, cle, cote, ms, attente = 0, fini, onFini, onSuite }: Props) {
+export function Boite({ nom, texte, cle, cote, ms, attente = 0, fini, page, onFini, onSuite }: Props) {
   return (
-    <button type="button" className={styles.boite} data-cote={cote} aria-label={`${nom} : ${texte}`} onClick={onSuite} autoFocus>
+    <button
+      type="button"
+      className={styles.boite}
+      data-cote={cote}
+      data-fini={fini}
+      aria-label={`${nom} : ${texte}`}
+      onClick={onSuite}
+      autoFocus
+    >
       <span className={styles.nom} aria-hidden="true">
         <Decoupe>{nom.toUpperCase()}</Decoupe>
       </span>
       <span className={styles.replique} aria-hidden="true">
         <Frappe key={cle} texte={texte} ms={ms} attente={attente} fini={fini} onFini={onFini} />
       </span>
+      {page && fini && <span className={styles.page} aria-hidden="true" />}
     </button>
   );
 }

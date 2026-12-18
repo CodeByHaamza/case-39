@@ -6,20 +6,22 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { Edge, NodeChangeset } from "@xyflow/react";
 import type { Raison } from "../moteur/affaire";
-import type { Action, Fil } from "../moteur/partie";
+import type { Accusation as Choix, Action, Fil } from "../moteur/partie";
 import type { VuePartie } from "../moteur/vue";
+import { Accusation, type Brouillon } from "./Accusation";
 import { appeler, type Reponse } from "./api";
 import { ChoixFil } from "./ChoixFil";
 import { Contexte, type ContexteTableau, type NoeudCarte } from "./contexte";
-import { attenteDepart, noeud, noeudsDepart, placeLibre } from "./depart";
+import { attenteDepart, noeud, noeudsDepart, placeLibre, visagesFin } from "./depart";
 import { Dialogue } from "./Dialogue";
 import { Fenetre } from "./Fenetre";
+import { Finale, type Acte } from "./Finale";
 import { Lecture } from "./Lecture";
 import { cleFil, memoire, type Notes } from "./memoire";
 import { messageErreur, messageRetour, partieIrrecuperable } from "./messages";
 import { Panneau } from "./Panneau";
 import { sujets } from "./replique";
-import { Tableau } from "./Tableau";
+import { Tableau, type NoeudTableau } from "./Tableau";
 import { TEXTES, type Langue } from "./textes";
 import styles from "./enquete.module.css";
 
@@ -40,6 +42,10 @@ export default function Enquete() {
   const [choix, setChoix] = useState<{ de: string; vers: string } | null>(null);
   const [dits, setDits] = useState<string[]>([]);
   const [face, setFace] = useState<string | null>(null);
+  const [defi, setDefi] = useState(false);
+  const [accuse, setAccuse] = useState(false);
+  const [brouillon, setBrouillon] = useState<Brouillon>({});
+  const [acte, setActe] = useState<Acte | null>(null);
   const [onglet, setOnglet] = useState<"enquete" | "tableau">("enquete");
   const t = TEXTES[langue];
 
@@ -124,6 +130,7 @@ export default function Enquete() {
   const titre = (id: string) => cartes.get(id)?.titre ?? id;
   const contexte = useMemo<ContexteTableau>(() => ({ cartes, noms, tirage, t, ouvrir: setLecture }), [cartes, noms, tirage, t]);
 
+  const visages = useMemo(() => (vue ? visagesFin(vue, noeuds) : []), [vue, noeuds]);
   const aretes = useMemo<Edge[]>(() => {
     const sur = new Set(noeuds.map((n) => n.id));
     const arete = (f: Fil, valide: boolean): Edge => ({
@@ -136,10 +143,12 @@ export default function Enquete() {
       label: t.raisons[f.raison],
       className: valide ? styles.filValide : styles.filAttente,
     });
-    return [...(vue?.fils ?? []).map((f) => arete(f, true)), ...attente.map((f) => arete(f, false))].filter(
-      (e) => sur.has(e.source) && sur.has(e.target),
-    );
-  }, [noeuds, vue, attente, t]);
+    const fils = [...(vue?.fils ?? []).map((f) => arete(f, true)), ...attente.map((f) => arete(f, false))];
+    const tenus = fils.filter((e) => sur.has(e.source) && sur.has(e.target));
+    if (visages.length < 2) return tenus;
+    const [source, target] = visages.map((v) => v.id);
+    return [...tenus, { id: "fin", source, sourceHandle: "s", target, targetHandle: "c", type: "straight", className: styles.traitRouge }];
+  }, [noeuds, visages, vue, attente, t]);
 
   async function agir(action: Action) {
     if (!vue) return null;
@@ -166,6 +175,9 @@ export default function Enquete() {
     setFace(null);
     setTirage(null);
     setLecture(null);
+    setAccuse(false);
+    setBrouillon({});
+    setActe(null);
     setMessage("");
     derniere.current = null;
     const r = await demander(langue);
@@ -231,7 +243,18 @@ export default function Enquete() {
 
   async function proposer() {
     const r = await agir({ type: "proposer", fils: attente });
-    if (r?.retour?.type === "verdict" && r.retour.tient) setAttente([]);
+    if (r?.retour?.type !== "verdict" || !r.retour.tient) return;
+    setAttente([]);
+    if (r.vue.fini) setDefi(true);
+  }
+
+  async function accuser(choix: Choix) {
+    const r = await agir({ type: "accuser", ...choix });
+    if (!r?.vue.fin) return;
+    setAccuse(false);
+    setAttente([]);
+    setTirage(null);
+    setActe("scene");
   }
 
   if (!vue || !sauvegarde) {
@@ -243,6 +266,9 @@ export default function Enquete() {
     );
   }
 
+  const recommencer = () => {
+    if (window.confirm(t.confirmerRecommencer)) void repartir();
+  };
   const pile = vue.cartes.filter((c) => !noeuds.some((n) => n.id === c.id));
   const enFace = face ? vue.personnages.find((p) => p.id === face) : undefined;
   const lue = lecture ? cartes.get(lecture) : undefined;
@@ -274,16 +300,23 @@ export default function Enquete() {
           onBoire={() => agir({ type: "boire" })}
           onRetirerFil={(cle) => setAttente((a) => a.filter((f) => cleFil(f.de, f.vers) !== cle))}
           onProposer={proposer}
-          onRecommencer={() => window.confirm(t.confirmerRecommencer) && repartir()}
+          onRecommencer={recommencer}
+          onAccuser={() => setAccuse(true)}
+          onRapport={() => setActe("rapport")}
         />
 
         <main className={styles.centre}>
           <h2 className={styles.cache}>{t.tableau}</h2>
           <Tableau
-            noeuds={noeuds}
+            // A la sortie de la fin, un tableau neuf : il se cadre sur les deux visages et le trait.
+            key={vue.fin && !acte ? "close" : "ouverte"}
+            noeuds={[...noeuds, ...visages]}
             aretes={aretes}
             vide={t.tableauVide}
-            onNoeuds={(changes: NodeChangeset<NoeudCarte>) => setNoeuds((n) => changes.applyTo(n))}
+            onNoeuds={(changes: NodeChangeset<NoeudTableau>) =>
+              // Les visages de la fin ne bougent pas : seules les cartes se rangent.
+              setNoeuds((n) => changes.applyTo(n).filter((x): x is NoeudCarte => x.type === "carte"))
+            }
             onCarte={cliquerCarte}
             onRelier={relier}
             onArete={(id) => id.startsWith("a:") && setAttente((a) => a.filter((f) => `a:${cleFil(f.de, f.vers)}` !== id))}
@@ -361,6 +394,54 @@ export default function Enquete() {
           onDit={entendre}
           t={t}
           onFermer={() => setFace(null)}
+        />
+      )}
+
+      {defi && vue.accusation.defi && (
+        <Fenetre titre={t.defiTitre} onFermer={() => setDefi(false)}>
+          <h2>{t.defiTitre}</h2>
+          <article className={styles.lettre}>
+            {vue.accusation.defi.map((p) => (
+              <p key={p}>{p}</p>
+            ))}
+          </article>
+          <div className={styles.boutons}>
+            <button
+              onClick={() => {
+                setDefi(false);
+                setAccuse(true);
+              }}
+            >
+              {t.accuser}
+            </button>
+            <button onClick={() => setDefi(false)}>{t.retourTableau}</button>
+          </div>
+        </Fenetre>
+      )}
+
+      {accuse && !vue.fin && (
+        <Accusation
+          vue={vue}
+          t={t}
+          occupe={occupe}
+          brouillon={brouillon}
+          onBrouillon={setBrouillon}
+          onAccuser={accuser}
+          onFermer={() => setAccuse(false)}
+        />
+      )}
+
+      {acte && vue.fin && (
+        <Finale
+          key={acte}
+          vue={{ ...vue, fin: vue.fin }}
+          t={t}
+          depart={acte}
+          onFermer={() => {
+            setActe(null);
+            setOnglet("tableau");
+          }}
+          onRecommencer={recommencer}
         />
       )}
 

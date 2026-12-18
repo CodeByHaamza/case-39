@@ -147,6 +147,24 @@
   line-height: 1.4;
 }
 
+/* Une fleche : a toi de tourner la page. */
+.page {
+  position: absolute;
+  right: 2.2rem;
+  bottom: 1.3rem;
+  width: 0.9rem;
+  height: 0.9rem;
+  background: #e0142a;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+  animation: battre 0.9s infinite alternate;
+}
+
+@keyframes battre {
+  to {
+    transform: translateX(0.35rem);
+  }
+}
+
 .aVenir {
   visibility: hidden;
 }
@@ -377,6 +395,7 @@
   }
 
   .menu,
+  .page,
   .eclat {
     animation: none;
   }

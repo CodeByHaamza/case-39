@@ -1,0 +1,538 @@
+/* La fin : l'accusation, la table de la confrontation, l'epilogue, le rapport. */
+
+.accusation {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  height: 100%;
+}
+
+.accusation header {
+  display: flex;
+  align-items: stretch;
+  border-bottom: 1px solid #37322f;
+}
+
+.accusation header > button {
+  position: static;
+}
+
+.etapes {
+  display: flex;
+  flex: 1;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.etapes li {
+  flex: 1;
+  min-width: 0;
+}
+
+.etapes button {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0.7rem 1rem;
+  border: 0;
+  border-left: 1px solid #37322f;
+  background: none;
+  color: #b9b0a2;
+  text-align: left;
+}
+
+.etapes button[aria-current="step"] {
+  color: #fff;
+  box-shadow: inset 0 -4px 0 #e0142a;
+}
+
+.etapes span {
+  display: block;
+  font: 400 1.05rem / 1.2 var(--titre);
+  letter-spacing: 0.03em;
+}
+
+.etapes em {
+  display: block;
+  overflow: hidden;
+  font-size: 0.8rem;
+  font-style: normal;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.choisir,
+.relire {
+  overflow-y: auto;
+  padding: 1.6rem clamp(1rem, 5vw, 5rem) 3rem;
+}
+
+.choisir > h2 {
+  margin: 0 0 1.2rem;
+  font: 400 clamp(1.6rem, 3.6vw, 3rem) / 1.1 var(--titre);
+  color: #fbf8f2;
+}
+
+.choisir h3 {
+  margin: 1.2rem 0 0.5rem;
+  font: 400 0.95rem / 1 var(--titre);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #b9b0a2;
+}
+
+.visages {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.visages button {
+  display: block;
+  width: 100%;
+  padding: 0 0 0.9rem;
+  border: 0;
+  background: #000;
+  color: #b9b0a2;
+  text-align: center;
+}
+
+.visages img {
+  display: block;
+  width: 100%;
+  max-height: 56dvh;
+  object-fit: contain;
+  object-position: bottom;
+  filter: brightness(0.55);
+  transition: filter 0.25s;
+}
+
+.visages strong {
+  display: block;
+  padding-top: 0.6rem;
+  font: 400 1.5rem / 1.2 var(--titre);
+  color: #fbf8f2;
+}
+
+.visages button:is(:focus-visible, [aria-pressed="true"]) {
+  outline: 3px solid #e0142a;
+}
+
+.visages button:is(:focus-visible, [aria-pressed="true"]) img {
+  filter: none;
+}
+
+.cartes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cartes button {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0.6rem 0.8rem;
+  border: 0;
+  color: #1c1a17;
+  font-size: 0.8rem;
+  line-height: 1.35;
+  text-align: left;
+}
+
+.cartes strong {
+  display: block;
+  font-size: 0.95rem;
+}
+
+.cartes button,
+.table li {
+  background: #ece6d6;
+}
+
+.cartes button[data-genre="document"],
+.table li[data-genre="document"] {
+  background: #cfc6b0;
+}
+
+.cartes button[data-genre="indice"],
+.table li[data-genre="indice"] {
+  background: #d9c79e;
+}
+
+.cartes button[data-genre="confrontation"],
+.table li[data-genre="confrontation"] {
+  background: #ecd3cd;
+}
+
+.cartes button:is(:focus-visible, [aria-pressed="true"]) {
+  outline: 3px solid #e0142a;
+  outline-offset: 2px;
+}
+
+/* Au doigt, le survol reste colle la ou on a touche : on le garde pour la souris. */
+@media (hover: hover) {
+  .visages button:hover,
+  .cartes button:hover {
+    outline: 3px solid #e0142a;
+  }
+
+  .visages button:hover img {
+    filter: none;
+  }
+}
+
+.relire {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 1.2rem;
+  text-align: center;
+}
+
+.relire h2 {
+  margin: 0;
+  scale: 1.5;
+}
+
+.relire dl {
+  margin: 1rem 0 0;
+}
+
+.relire dt {
+  color: #b9b0a2;
+}
+
+.relire dd {
+  margin: 0.2rem 0 1.1rem;
+  font: 400 1.5rem / 1.2 var(--titre);
+}
+
+.relire p {
+  max-width: 34rem;
+  margin: 0;
+}
+
+.grand {
+  min-height: 3.2rem;
+  padding: 0.6rem 2rem 0.7rem;
+  border: 0;
+  background: #e0142a;
+  color: #fff;
+  font: 400 1.5rem / 1.1 var(--titre);
+  letter-spacing: 0.03em;
+  clip-path: polygon(0 8%, 98% 0, 100% 90%, 1.5% 100%);
+}
+
+.grand:is(:hover, :focus-visible):not(:disabled) {
+  background: #fbf8f2;
+  color: #0a090b;
+}
+
+/* Les pieces sur la table */
+
+.table {
+  position: absolute;
+  z-index: 3;
+  left: 4vw;
+  top: 9vh;
+  display: flex;
+  gap: 1.2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.table li {
+  width: min(13rem, 27vw);
+  min-height: 8.5rem;
+  padding: 1.6rem 1rem 1rem;
+  color: #1c1a17;
+  font-size: clamp(0.85rem, 1.3vw, 1.1rem);
+  box-shadow: 4px 8px 22px #000000aa;
+  rotate: -4deg;
+  animation: poser 0.35s cubic-bezier(0.2, 1.5, 0.4, 1) both;
+}
+
+.table li::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -7px;
+  width: 15px;
+  height: 15px;
+  border: 2px solid #5e0716;
+  border-radius: 50%;
+  background: #e0142a;
+}
+
+.table li:nth-child(2) {
+  rotate: 2deg;
+}
+
+.table li:nth-child(3) {
+  rotate: -2deg;
+}
+
+@keyframes poser {
+  from {
+    opacity: 0;
+    scale: 1.7;
+  }
+}
+
+/* L'epilogue */
+
+.epilogue {
+  display: grid;
+  height: 100%;
+  overflow-y: auto;
+  padding: 3rem 1.5rem;
+  background:
+    linear-gradient(#0b0a0cd9, #0b0a0cf2),
+    url(/img/ville-g.webp) 50% 30% / cover;
+}
+
+.epilogue > div {
+  max-width: 40rem;
+  margin: auto;
+}
+
+.epilogue p {
+  margin: 0 0 1.6rem;
+  font-size: clamp(1.05rem, 1.7vw, 1.4rem);
+  line-height: 1.6;
+  animation: venir 1.2s both;
+}
+
+@keyframes venir {
+  from {
+    opacity: 0;
+    transform: translateY(0.6rem);
+  }
+}
+
+/* Le rapport, sur du papier */
+
+.rapport {
+  height: 100%;
+  overflow-y: auto;
+  padding: clamp(0.5rem, 4vh, 3rem) 0.5rem;
+}
+
+.rapport article {
+  position: relative;
+  max-width: 52rem;
+  margin: 0 auto;
+  padding: clamp(1.2rem, 4vw, 3rem);
+  background: #ece6d6;
+  color: #1c1a17;
+  line-height: 1.5;
+  box-shadow: 0 10px 50px #000;
+}
+
+.rapport article:focus {
+  outline: none;
+}
+
+.rapport h2 {
+  margin: 0 0 1.2rem;
+  font: 400 clamp(1.7rem, 3.5vw, 2.6rem) / 1.1 var(--titre);
+}
+
+.rapport h2 span {
+  display: block;
+  margin-top: 0.3rem;
+  font: 400 0.95rem / 1.3 var(--texte);
+}
+
+.rapport h3 {
+  margin: 2rem 0 0.5rem;
+  padding-bottom: 0.2rem;
+  border-bottom: 2px solid #1c1a17;
+  font: 400 1.25rem / 1.2 var(--titre);
+}
+
+.tampon {
+  position: absolute;
+  right: clamp(1rem, 4vw, 3rem);
+  top: clamp(0.5rem, 2vw, 2rem);
+  margin: 0;
+  padding: 0.3rem 0.8rem;
+  border: 4px double #b01020;
+  color: #b01020;
+  font: 400 clamp(1rem, 2vw, 1.5rem) / 1.2 var(--titre);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  rotate: 7deg;
+}
+
+.tampon[data-juste="false"] {
+  border-color: #55504a;
+  color: #55504a;
+}
+
+.rapport table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.rapport :is(th, td) {
+  padding: 0.5rem 0.6rem 0.5rem 0;
+  border-bottom: 1px dashed #8f877b;
+  text-align: left;
+  vertical-align: top;
+}
+
+.rapport td:last-child {
+  padding-right: 0;
+  font-weight: bold;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.rapport tr[data-juste="false"] td:last-child {
+  color: #b01020;
+}
+
+.grade {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem 1.5rem;
+  margin: 1.4rem 0 0;
+}
+
+.grade > span:first-child {
+  font: 400 clamp(2.4rem, 6vw, 4rem) / 1 var(--titre);
+}
+
+.rapport ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rapport li {
+  display: grid;
+  grid-template-columns: 11rem 1fr;
+  gap: 0.5rem;
+  padding: 0.25rem 0;
+}
+
+.rapport dl {
+  margin: 0;
+}
+
+.rapport dl div {
+  margin-bottom: 0.7rem;
+}
+
+.rapport dt {
+  font-weight: bold;
+}
+
+.rapport dd {
+  margin: 0;
+}
+
+.rapport dl div[data-coupable="true"] dt {
+  color: #b01020;
+}
+
+.rapport footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 2rem;
+}
+
+.rapport footer button {
+  min-height: 2.75rem;
+  padding: 0.4rem 1.1rem;
+  border: 2px solid #1c1a17;
+  background: none;
+  color: #1c1a17;
+}
+
+.rapport footer button:is(:hover, :focus-visible) {
+  background: #1c1a17;
+  color: #ece6d6;
+}
+
+@media (max-width: 800px) {
+  .accusation header {
+    flex-direction: column;
+  }
+
+  .etapes button {
+    padding: 0.5rem 0.4rem;
+  }
+
+  .etapes span {
+    font-size: 0.9rem;
+  }
+
+  .etapes em {
+    font-size: 0.7rem;
+  }
+
+  .visages {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .visages img {
+    max-height: 26dvh;
+    filter: none;
+  }
+
+  .cartes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .relire h2 {
+    scale: 1;
+  }
+
+  .table {
+    top: 3.6rem;
+    gap: 0.6rem;
+  }
+
+  .table li {
+    min-height: 6rem;
+    padding: 1rem 0.6rem 0.6rem;
+  }
+
+  .rapport li {
+    grid-template-columns: 1fr;
+    gap: 0;
+    padding-bottom: 0.6rem;
+  }
+
+  .tampon {
+    position: static;
+    width: fit-content;
+    margin-bottom: 1rem;
+    rotate: -2deg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .epilogue p,
+  .table li {
+    animation: none;
+  }
+
+  .visages img {
+    transition: none;
+  }
+}

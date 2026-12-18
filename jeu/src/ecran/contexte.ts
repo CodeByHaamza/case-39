@@ -5,6 +5,8 @@ import type { Carte } from "../moteur/vue";
 import type { Textes } from "./textes";
 
 export type NoeudCarte = Node<Record<string, never>, "carte">;
+/** A la fin : la victime et son assassin, relies par le trait rouge. */
+export type NoeudVisage = Node<{ qui: string; nom: string }, "visage">;
 
 export interface ContexteTableau {
   cartes: Map<string, Carte>;

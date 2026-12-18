@@ -8,10 +8,10 @@ export const sujets = (v: VuePartie, qui: string): Carte[] =>
 export const cleQuestion = (qui: string, rang: number) => `${qui}:${rang}`;
 export const clePresse = (qui: string) => `${qui}:presse`;
 
-/** Vrai s'il reste une declaration a ecouter, ou de quoi le presser. Les bavardages ne comptent pas. */
+/** Vrai s'il reste une declaration a ecouter, ou de quoi le presser. Les bavardages ne comptent pas, ni une affaire close. */
 export function aDuNouveau(v: VuePartie, qui: string, dits: readonly string[]): boolean {
   const s = v.personnages.find((p) => p.id === qui);
-  if (!s?.interroge) return false;
+  if (!s?.interroge || v.fin) return false;
   const presse = s.dialogue?.questions.some((q) => q.presse) ?? false;
   return sujets(v, qui).some((c) => !dits.includes(c.id)) || (presse && !dits.includes(clePresse(qui)));
 }

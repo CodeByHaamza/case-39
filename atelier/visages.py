@@ -9,14 +9,16 @@ from itertools import count
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent.parent / "style" / "sources" / "encre"))
-import arthur, clara, corps, insp, miles, outils, sam, victor, ville  # noqa: E402
+import arthur, clara, corps, dot, finch, gus, insp, jo, miles, nora, otis, outils, sam, victor, ville  # noqa: E402
 
-DESSIN = {"inspecteur": insp.insp, "arthur": arthur.arthur, "clara": clara.clara, "victor": victor.victor, "miles": miles.miles, "sam": sam.sam}
+DESSIN = {"inspecteur": insp.insp, "arthur": arthur.arthur, "clara": clara.clara, "victor": victor.victor, "miles": miles.miles, "sam": sam.sam,
+          "gus": gus.gus, "nora": nora.nora, "otis": otis.otis, "jo": jo.jo, "finch": finch.finch, "diner": dot.dot}
 CORPS = {"inspecteur": corps.insp, "arthur": corps.arthur, "clara": corps.clara, "victor": corps.victor, "miles": corps.miles, "sam": corps.sam}
 # La ville grise pour ceux qu'on ne soupconne pas, rouge pour les quatre suspects.
-FOND = {"inspecteur": "g", "arthur": "g"}
+FOND = {"inspecteur": "g", "arthur": "g", "gus": "g", "diner": "g"}
 # Le milieu du visage sur la toile, entre les yeux et la bouche : pour cadrer serre.
-TETE = {"inspecteur": (600, 520), "arthur": (490, 505), "clara": (480, 550), "victor": (450, 515), "miles": (520, 560), "sam": (500, 600)}
+TETE = {"inspecteur": (600, 520), "arthur": (490, 505), "clara": (480, 550), "victor": (450, 515), "miles": (520, 560), "sam": (500, 600),
+        "gus": (460, 560), "nora": (480, 580), "otis": (460, 560), "jo": (480, 570), "finch": (460, 560), "diner": (480, 580)}
 _n = count()
 _vu = {}
 

@@ -123,6 +123,12 @@ describe("le serveur a deux affaires", () => {
     expect(appel({ langue: "fr", sauvegarde: close }).corps.vue.suite).toBe(2);
   });
 
+  it("le classeur donne le titre et la date de chaque affaire, et rien d'autre", () => {
+    const dossiers = appel({ langue: "fr" }).corps.vue.dossiers!;
+    expect(dossiers.map((d) => d.numero).slice(0, 2)).toEqual([1, 2]);
+    for (const d of dossiers) expect(Object.keys(d).sort()).toEqual(["date", "numero", "titre"]);
+  });
+
   it("ouvre la deuxieme sur un coup de telephone qui se souvient de la premiere", () => {
     const r = appel({ langue: "fr", affaire: 2, avant: close });
     expect(r.statut).toBe(200);

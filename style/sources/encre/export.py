@@ -3,11 +3,13 @@ import sys,os,io
 import numpy as np
 from PIL import Image
 from playwright.sync_api import sync_playwright
-import outils as o, insp, clara, arthur, victor, miles, sam, corps, ville, pixels as X
+import outils as o, insp, clara, arthur, victor, miles, sam, nora, otis, jo, finch, gus, dot, corps, ville, pixels as X
 S=os.path.dirname(os.path.abspath(__file__)); D=os.path.join(S,'..','..','img'); os.makedirs(D,exist_ok=True)
 PAL=np.array([[int(c[i:i+2],16) for i in (1,3,5)] for c in ('#0c0b10','#1f1d27','#3b3844','#66616a','#9d978f','#d3cbb9','#f6efdc','#8f0c1e','#e0142a')],float)
 # nom : lettre des fichiers, fenetre du sprite dans la toile 1000 x 1500
-EQUIPE={'insp':('i',(180,820)),'clara':('c',(180,820)),'arthur':('a',(180,820)),'victor':('v',(160,840)),'miles':('m',(180,820)),'sam':('s',(160,800))}
+EQUIPE={'insp':('i',(180,820)),'clara':('c',(180,820)),'arthur':('a',(180,820)),'victor':('v',(160,840)),'miles':('m',(180,820)),'sam':('s',(160,800)),
+ # l'affaire 2. Gus est mort : il n'a qu'un buste. Dot ne sort pas de derriere son comptoir.
+ 'nora':('n',(170,830)),'otis':('o',(160,840)),'jo':('j',(170,830)),'finch':('f',(170,830)),'dot':('w',(170,830))}
 H=100
 def sprite(im,h,fenetre):
     a=im.crop((fenetre[0],0,fenetre[1],1470)); w=round(h*a.width/a.height)

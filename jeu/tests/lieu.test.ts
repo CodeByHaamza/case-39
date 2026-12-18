@@ -3,13 +3,14 @@ import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { POST as lieu } from "../src/app/api/lieu/route";
+import { TEXTES } from "../src/ecran/textes";
 import type { Partie } from "../src/moteur/partie";
 import { nouvellePartie } from "../src/moteur/partie";
 import { empreinteCourante } from "../src/serveur/affaires";
 import { clesDeSignature, signer } from "../src/serveur/sauvegarde";
 import { traiterLieu } from "../src/serveur/traiter";
 import { joue, valider } from "./jouer";
-import { chargerAffaire, LANGUES } from "./outils";
+import { AFFAIRES, chargerAffaire, LANGUES } from "./outils";
 
 const CLE = "une-cle-de-test-assez-longue-pour-signer-0123";
 const a = chargerAffaire("en");
@@ -70,17 +71,27 @@ describe("le code envoye au navigateur", () => {
 
   it("ne dit rien de ce qu'il y a dans un lieu ferme : ni les noms, ni les remarques", () => {
     const source = [...fichiers("src/ecran"), ...fichiers("src/moteur")].map((f) => readFileSync(f, "utf8")).join("\n");
-    for (const langue of LANGUES) {
-      const fermes = chargerAffaire(langue).lieux.filter((l) => l.ferme);
+    // Apres la premiere affaire, aucun decor n'est dans le navigateur : le serveur les donne tous.
+    for (const [langue, numero] of LANGUES.flatMap((l) => AFFAIRES.map((n) => [l, n] as const))) {
+      // Une corbeille est une corbeille : le bureau du club en a deja une, et son nom ne dit rien.
+      const dejaLa = new Set(
+        [...Object.values(TEXTES[langue].promenade.lieux), TEXTES[langue].cabinet].flatMap((x) => Object.values(x.objets) as string[]),
+      );
+      const fermes = chargerAffaire(langue, numero).lieux.filter((l) => l.ferme || numero > 1);
       expect(fermes.length).toBeGreaterThan(0);
       for (const l of fermes)
-        for (const mot of [...Object.values(l.decor!.objets), ...Object.values(l.decor!.remarques), l.decor!.vide])
+        for (const mot of [
+          ...Object.values(l.decor!.objets).filter((o) => numero === 1 || !dejaLa.has(o)),
+          ...Object.values(l.decor!.remarques),
+          l.decor!.vide,
+        ])
           expect(source.includes(mot), `« ${mot} » est dans le code du navigateur`).toBe(false);
     }
   });
 
   it("n'a pas l'image d'un lieu ferme dans public/", () => {
     const publics = fichiers("public").map((f) => path.basename(f));
-    for (const l of a.lieux.filter((x) => x.ferme)) expect(publics.filter((f) => f.includes(l.id))).toEqual([]);
+    for (const l of AFFAIRES.flatMap((n) => chargerAffaire("en", n).lieux.filter((x) => x.ferme || n > 1)))
+      expect(publics.filter((f) => f.includes(l.id))).toEqual([]);
   });
 });

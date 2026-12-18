@@ -6,6 +6,7 @@
 import { expect, test, type Page } from "@playwright/test";
 import {
   aller,
+  auClub,
   auTableau,
   bureau,
   en,
@@ -15,7 +16,9 @@ import {
   INTERROGATOIRES,
   ouvrir,
   JUSQU_A_LA_REGIE,
+  lireAffaire,
   poser,
+  poserApres,
   presqueFini,
   titre,
   trio,
@@ -256,4 +259,33 @@ test.describe("sur un telephone", () => {
     await expect(page.locator(".react-flow__edge").first()).toBeAttached();
     await comparer(page, "telephone-tableau");
   });
+});
+
+test("les taxis : la carte sous la neige, le garage, et la mallette a empreintes", async ({ page }) => {
+  const deux = lireAffaire("2/en.json");
+  await poserApres(
+    page,
+    2,
+    ["garage", "standard", "diner", "compta"].map((lieu) => ({ type: "fouiller", lieu })),
+  );
+  await page.goto("/");
+  await ouvrir(page);
+  await auClub(page);
+  await comparer(page, "taxis");
+  const garage = await aller(page, "The garage");
+  await comparer(page, "garage");
+  await garage.getByRole("button", { name: "Exit" }).click();
+  await auTableau(page);
+  const flasque = deux.indices.find((i: { id: string }) => i.id === "I4").nom;
+  await page.getByRole("button", { name: flasque, exact: true }).click();
+  await page.getByRole("button", { name: "Dust it for prints" }).click();
+  const labo = page.getByRole("dialog", { name: "The print kit" });
+  const fiches = labo.getByRole("button", { name: /'s card$/ });
+  await expect(async () => {
+    const coup = labo.getByRole("button", { name: "One stroke of the brush" });
+    if (await coup.isVisible()) await coup.click();
+    await expect(fiches).toHaveCount(5, { timeout: 200 });
+  }).toPass();
+  await fiches.first().click();
+  await comparer(page, "labo");
 });

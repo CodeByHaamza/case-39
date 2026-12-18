@@ -11,6 +11,7 @@ import { Duel } from "./Duel";
 import styles from "./fin.module.css";
 import { filmerFin } from "./plans";
 import { Portrait } from "./Portrait";
+import { Poursuite } from "./Poursuite";
 import { useReglages } from "./reglages";
 import { Scene } from "./Scene";
 import scene from "./scene.module.css";
@@ -21,7 +22,7 @@ import { useViser } from "./useViser";
 
 export type Acte = "scene" | "duel" | "film" | "epilogue" | "rapport";
 
-/** Le bon accuse attend encore la balle du joueur. Tant qu'il attend, il n'y a ni derniere scene, ni rapport. */
+/** Le face-a-face avec le bon accuse n'est pas encore joue. Tant qu'il attend, il n'y a ni derniere scene, ni rapport. */
 export const duelEnAttente = (f: VueFin) => f.duel !== undefined && f.duel.cible === undefined;
 
 interface Props {
@@ -32,21 +33,40 @@ interface Props {
   onTirer: (c: Cible) => Promise<boolean>;
   onFermer: () => void;
   onRecommencer: () => void;
+  /** Ouvrir l'affaire d'apres. Absent si c'etait la derniere. */
+  onAffaire?: () => void;
 }
 
-export function Finale({ vue, t, depart, message, onTirer, onFermer, onRecommencer }: Props) {
+export function Finale({ vue, t, depart, message, onTirer, onFermer, onRecommencer, onAffaire }: Props) {
   const [acte, setActe] = useState<Acte>(depart);
   const { duel } = vue.fin;
   return (
     <Scene titre={t.laFin} onFermer={onFermer}>
       {acte === "scene" && <Confrontation vue={vue} t={t} onSuite={() => setActe(duelEnAttente(vue.fin) ? "duel" : "film")} />}
-      {acte === "duel" && duel && (
+      {acte === "duel" && duel?.genre === "duel" && (
         <Duel fin={{ ...vue.fin, duel }} t={t} message={message} onTirer={onTirer} onSuite={() => setActe("film")} />
+      )}
+      {acte === "duel" && duel?.genre === "poursuite" && (
+        <Poursuite
+          fin={{ ...vue.fin, duel }}
+          numero={vue.numero}
+          t={t}
+          message={message}
+          onTirer={onTirer}
+          onSuite={() => setActe("film")}
+        />
       )}
       {acte === "film" && <Film fin={vue.fin} t={t} onSuite={() => setActe("epilogue")} />}
       {acte === "epilogue" && <Epilogue vue={vue} t={t} onSuite={() => setActe("rapport")} />}
       {acte === "rapport" && (
-        <Rapport vue={vue} t={t} onFermer={onFermer} onRevoir={() => setActe("scene")} onRecommencer={onRecommencer} />
+        <Rapport
+          vue={vue}
+          t={t}
+          onFermer={onFermer}
+          onRevoir={() => setActe("scene")}
+          onRecommencer={onRecommencer}
+          onAffaire={onAffaire}
+        />
       )}
     </Scene>
   );
@@ -137,9 +157,10 @@ interface PropsRapport {
   onFermer: () => void;
   onRevoir: () => void;
   onRecommencer: () => void;
+  onAffaire?: () => void;
 }
 
-function Rapport({ vue, t, onFermer, onRevoir, onRecommencer }: PropsRapport) {
+function Rapport({ vue, t, onFermer, onRevoir, onRecommencer, onAffaire }: PropsRapport) {
   const f = vue.fin;
   const page = useViser<HTMLElement>();
   const coupable = vue.personnages.find((p) => p.id === f.verite.coupable)!;
@@ -197,6 +218,7 @@ function Rapport({ vue, t, onFermer, onRevoir, onRecommencer }: PropsRapport) {
           ))}
         </dl>
         <footer>
+          {onAffaire && <button onClick={onAffaire}>{t.classeur.suite}</button>}
           <button onClick={onFermer}>{t.voirTableau}</button>
           <button onClick={onRevoir}>{t.revoirScene}</button>
           <button onClick={onRecommencer}>{t.recommencer}</button>

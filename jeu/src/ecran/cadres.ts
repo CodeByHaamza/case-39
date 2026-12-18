@@ -13,15 +13,21 @@ export const YEUX: Record<string, [x: number, y: number]> = {
   sam: [0.472, 0.392],
   arthur: [0.477, 0.357],
   inspecteur: [0.607, 0.418],
+  gus: [0.463, 0.389],
+  nora: [0.483, 0.439],
+  otis: [0.472, 0.383],
+  jo: [0.493, 0.434],
+  finch: [0.472, 0.408],
+  diner: [0.479, 0.434],
 };
 
-/** Les yeux les plus bas : en s'alignant sur eux, aucun buste ne decolle du bas de l'ecran. */
-export const BAS = Math.max(...Object.values(YEUX).map(([, y]) => y));
+/** Ou s'alignent les yeux d'un portrait en grand. Plus haut que ca, on descend le portrait ; plus bas, on n'y touche pas : son buste decollerait du bas. */
+const BAS = YEUX.inspecteur[1];
 
 /** Pour un portrait en grand : ses yeux, et de combien le descendre, en parts de sa taille. */
 export function enGrand(qui: string): CSSProperties {
   const [x, y] = YEUX[qui];
-  return { "--x": x, "--descend": BAS - y } as CSSProperties;
+  return { "--x": x, "--descend": Math.max(0, BAS - y) } as CSSProperties;
 }
 
 /** Pour une vignette : la part de la hauteur du portrait qu'on y voit, les yeux aux deux cinquiemes. Carree ou large, la tete garde sa taille. */

@@ -2,7 +2,7 @@
  * Une image d'un lieu ou l'on marche : l'inspecteur, les suspects, ce qui passe devant eux, et la loupe.
  * L'air autour (la pluie, les lumieres) est dans ambiance.ts.
  */
-import { fumee, lumiere, modulo, pluie, poussiere, semelles, vitre } from "./ambiance";
+import { fumee, lumiere, modulo, neige, pluie, poussiere, semelles, vitre } from "./ambiance";
 import { HAUTEUR, type Decor, type Point, type Sens } from "./decors";
 import { echelle } from "./marche";
 import { lueur, reflet, regard } from "./vivant";
@@ -23,6 +23,12 @@ export const GENS: Record<string, { ligne: number; souffle: number; cigarette?: 
   victor: { ligne: 1, souffle: 1.5, cigarette: [7.8, 79] },
   miles: { ligne: 2, souffle: 2.6 },
   sam: { ligne: 3, souffle: 3.1 },
+  nora: { ligne: 4, souffle: 0.7 },
+  otis: { ligne: 5, souffle: 1.9 },
+  jo: { ligne: 6, souffle: 2.9 },
+  finch: { ligne: 7, souffle: 3.5 },
+  // Dot, du diner. Sur les cartes, elle s'appelle comme son comptoir.
+  diner: { ligne: 8, souffle: 2.2 },
 };
 
 /** Les images du decor, chargees ou pas encore. */
@@ -137,8 +143,9 @@ function etoile(g: CanvasRenderingContext2D, [x, y]: Point, bras: number) {
 
 /** Les indices pas ramasses : un eclat de temps en temps, ou une etoile qui reste tant que la loupe est ouverte. */
 function etoiles(g: CanvasRenderingContext2D, d: Decor, s: Scene, t: number) {
-  for (const { rang, eclat } of d.objets) {
-    if (rang === undefined || !s.restes.includes(rang)) continue;
+  for (const { rang, eclat, figure } of d.objets) {
+    // Quelqu'un ne brille pas : il a une bulle au-dessus de la tete.
+    if (rang === undefined || figure || !s.restes.includes(rang)) continue;
     if (s.fixe || s.loupe > 0.5) etoile(g, eclat, 1 + Math.round(1.5 + 1.5 * Math.sin(t * 2.6 + eclat[0])));
     else {
       const age = lueur(rang, t);
@@ -182,7 +189,7 @@ function loupe(g: CanvasRenderingContext2D, d: Decor, s: Scene, toile: HTMLCanva
   const corps = (p: Point): Point => [p[0], p[1] - 62 * echelle(d, p[1])];
   const trous: [Point, number][] = [[corps(s.ou), 34]];
   for (const x of d.objets) {
-    if (x.rang !== undefined && s.restes.includes(x.rang)) trous.push([x.eclat, 19]);
+    if (x.rang !== undefined && s.restes.includes(x.rang)) trous.push(x.figure ? [corps(x.figure.ou), 30] : [x.eclat, 19]);
     if (x.qui && s.neufs.includes(x.qui)) trous.push([corps(x.ou), 34]);
   }
   // Trois cercles, du bord vers le milieu : l'ombre s'ouvre par marches, comme le reste du dessin.
@@ -202,6 +209,7 @@ export function dessiner(g: CanvasRenderingContext2D, d: Decor, s: Scene, p: Pla
   g.imageSmoothingEnabled = false;
   g.clearRect(0, 0, d.largeur, HAUTEUR);
   if (d.vitre) vitre(g, d.vitre, t);
+  if (d.neige) neige(g, d.neige, t);
   if (d.miroir) miroir(g, d, s, p.lui, t);
   for (const l of d.lueurs ?? []) lumiere(g, l, t);
   if (d.semelles) semelles(g, d.semelles);
@@ -209,7 +217,10 @@ export function dessiner(g: CanvasRenderingContext2D, d: Decor, s: Scene, p: Pla
   // Du fond vers nous : chacun passe devant ce qui est plus loin que lui.
   const { devant } = d;
   const plans: [pied: number, dessin: () => void][] = [[s.ou[1], () => inspecteur(g, d, s, p.lui, t)]];
-  for (const o of d.objets) if (o.qui) plans.push([o.ou[1], () => suspect(g, d, o.qui, o.ou, regard(o.ou, s.ou, o.repos), p.gens, t)]);
+  const debout = d.objets.flatMap((o) =>
+    o.qui ? [{ ...o, neuf: s.neufs.includes(o.qui) }] : o.figure ? [{ ...o.figure, neuf: s.restes.includes(o.rang) }] : [],
+  );
+  for (const { qui, ou, repos } of debout) plans.push([ou[1], () => suspect(g, d, qui, ou, regard(ou, s.ou, repos), p.gens, t)]);
   const calque = p.devant;
   if (devant && prete(calque))
     for (const { zone, pied } of devant.morceaux) plans.push([pied, () => g.drawImage(calque, ...zone, ...zone)]);
@@ -218,6 +229,6 @@ export function dessiner(g: CanvasRenderingContext2D, d: Decor, s: Scene, p: Pla
   if (d.poussiere) poussiere(g, d.poussiere, t);
   if (s.loupe > 0) loupe(g, d, s, p.ombre);
   etoiles(g, d, s, t);
-  for (const { qui, ou } of d.objets) if (qui && s.neufs.includes(qui)) bulle(g, [ou[0], ou[1] - 98 * echelle(d, ou[1])], t);
+  for (const { ou, neuf } of debout) if (neuf) bulle(g, [ou[0], ou[1] - 98 * echelle(d, ou[1])], t);
   if (d.pluie) pluie(g, d, t);
 }

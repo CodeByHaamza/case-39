@@ -1,12 +1,12 @@
 <!doctype html><meta charset=utf-8><body style="margin:0;background:#000"><canvas id=c></canvas>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js"}}</script>
 <script type=module>
-// Les lieux interieurs, en 3D : lieux.html#salle, #loge, #bureau, #regie, #cabinet (chez l'inspecteur), et ceux de la fin. Rendus et passes en pixels par lieux.py.
+// Les lieux interieurs, en 3D : lieux.html#salle, #loge, #bureau, #regie, #cabinet (chez l'inspecteur), et ceux de la fin. Puis l'affaire 2 : #garage, #standard, #diner, #compta, #box, #rue, #pont. Rendus et passes en pixels par lieux.py.
 // Une seule regle de perspective : la camera est droite, a 1,89 m ; la ligne de fuite est a y=92, et un homme de 1,75 m
 // fait 100 pixels quand ses pieds sont a y=200. Ce sont `fuite` et `plein` de jeu/src/ecran/decors.ts.
 import * as T from "three";
 const lieu=location.hash.slice(1), FUITE=92, PLEIN=200, PX=100/1.75, OEIL=(PLEIN-FUITE)/PX, K=5;
-const L={salle:704}[lieu]??384, GAUCHE={salle:64}[lieu]??0, H=216, F={salle:330,loge:270,bureau:285,regie:260,cabinet:285,scene:300,couloir:230,cellule:235,cimetiere:300}[lieu]; // F : plus c'est grand, moins ca fuit
+const L={salle:704,garage:704}[lieu]??384, GAUCHE={salle:64,garage:64}[lieu]??0, H=216, F={salle:330,loge:270,bureau:285,regie:260,cabinet:285,scene:300,couloir:230,cellule:235,cimetiere:300,garage:330,standard:260,diner:275,compta:275,box:265,rue:300,pont:300}[lieu]; // F : plus c'est grand, moins ca fuit
 const Z0=F/PX;                                   // a cette distance, il fait sa vraie taille
 const d=e=>Z0/e;                                 // la distance ou il fait e fois sa taille
 c.width=L*K;c.height=H*K;
@@ -54,6 +54,38 @@ const ampoule=(x,y,z,a=.05,f=1)=>{const b=boule(a,V(0xfffbe8,f),x,y,z);b.castSha
 const noir=M(0x141316,{roughness:.3}),bois=M(0x5b5148),fonce=M(0x37312d),clair=M(0xd9d2c4),laiton=M(0xb3a682,{metalness:.5,roughness:.35}),fer=M(0x2a2a2e,{metalness:.4,roughness:.5}),papier=M(0xf1ebdb),rouge=M(0xc00f22,{emissive:0x4a020c}),velours=M(0x9d0d1d,{roughness:.95,emissive:0x2c0208});
 const chaise=(x,z,ry,m=bois,assise=.46)=>groupe(x,z,ry,()=>{boite(.5,.06,.46,m,0,assise-.06,0);for(const a of [-1,1])for(const b of [-1,1])boite(.055,assise-.06,.055,m,a*.21,0,b*.19);for(const a of [-1,1])boite(.055,.54,.055,m,a*.21,assise,.2);boite(.48,.13,.045,m,0,assise+.43,.2);boite(.46,.07,.04,m,0,assise+.2,.2)});
 const bouteille=(x,y,z,h=.28,m=noir,a=.04)=>{cyl(a,a,h*.62,m,x,y,z,10);cyl(a*.35,a,h*.16,m,x,y+h*.62,z,10);cyl(a*.35,a*.35,h*.22,m,x,y+h*.78,z,10)};
+
+// --- L'affaire 2 : une compagnie de taxis, sous la neige ---
+const tole=M(0x8f8b84,{metalness:.35,roughness:.38}),aile=M(0x1a191d,{metalness:.4,roughness:.25}),pneu=M(0x232226,{roughness:.8}),chrome=M(0xc9ccd0,{metalness:.75,roughness:.25}),neige=M(0xe9edf5,{roughness:.95}),verre=M(0x1a2028,{metalness:.5,roughness:.12});
+const ecrit=(t,l,h,fond,encre,police='900 60px "Limelight","Arial Black"')=>peint(l,h,(g,w,k)=>{g.fillStyle=fond;g.fillRect(0,0,w,k);g.fillStyle=encre;g.textAlign='center';g.textBaseline='middle';g.font=police;g.fillText(t,w/2,k/2+3)});
+const beton=(l,h,v=86)=>peint(l,h,(g,w,k)=>{g.fillStyle=`rgb(${v},${v},${v-2})`;g.fillRect(0,0,w,k);for(let i=0;i<900;i++){const a=v-16+r()*30|0;g.fillStyle=`rgba(${a},${a},${a},.5)`;g.fillRect(r()*w,r()*k,3+r()*22,2+r()*7)}for(let i=0;i<9;i++){g.fillStyle='rgba(12,12,14,.28)';g.beginPath();g.ellipse(r()*w,r()*k,18+r()*46,9+r()*16,r(),0,7);g.fill()}g.strokeStyle='rgba(20,20,22,.55)';g.lineWidth=2;for(let i=1;i<4;i++){g.strokeRect(0,i*k/4,w,0);g.strokeRect(i*w/4,0,0,k)}});
+const briques=(v=78,e=30)=>peint(1024,640,(g,w,k)=>{g.fillStyle='#2b2a2b';g.fillRect(0,0,w,k);for(let j=0;j<20;j++)for(let i=-1;i<17;i++){const a=v+r()*e|0;g.fillStyle=`rgb(${a},${a*.97|0},${a*.94|0})`;g.fillRect(i*64+(j%2?32:0)+2,j*32+2,60,28)}});
+const flaque=(x,z,a,b)=>{const m=pose(new T.Mesh(new T.CircleGeometry(1,32),M(0x15171c,{roughness:.06,metalness:.5})),x,.006,z);m.rotation.x=-Math.PI/2;m.scale.set(a,b,1);m.castShadow=false;return m};
+const suspension=(x,y,z,haut,allumee=true)=>{fil([[x,haut,z],[x,y+.1,z]],noir,.012);pose(new T.Mesh(new T.ConeGeometry(.34,.22,28,1,true),M(0x2e2d31,{side:T.DoubleSide})),x,y,z);ampoule(x,y-.09,z,.08,allumee?1:.12)};
+/** Un taxi de 1932, de profil : le capot a gauche. `ouvert` : la portiere arriere l'est. */
+const taxi=(x,z,ry,{num='',ouvert=false,blanc=false,feux=0,haut=0,c=tole}={})=>groupe(x,z,ry,()=>{
+  dans.position.y=haut;
+  const s=new T.Shape();s.moveTo(-2.12,.42);s.lineTo(-2.18,.96);s.quadraticCurveTo(-2.14,1.05,-2.0,1.06);s.lineTo(-.8,1.13);s.lineTo(-.56,1.64);s.quadraticCurveTo(-.5,1.77,-.3,1.78);s.lineTo(1.3,1.78);s.quadraticCurveTo(1.74,1.76,1.82,1.42);s.quadraticCurveTo(1.9,1.0,2.12,.8);s.lineTo(2.12,.42);s.lineTo(-2.12,.42);
+  const t1=new T.Path();t1.moveTo(-.6,1.17);t1.lineTo(-.42,1.6);t1.lineTo(.34,1.6);t1.lineTo(.34,1.17);t1.lineTo(-.6,1.17);s.holes.push(t1);
+  const t2=new T.Path(),b=ouvert?.5:1.17;t2.moveTo(.5,b);t2.lineTo(.5,1.6);t2.lineTo(1.28,1.6);t2.quadraticCurveTo(1.5,1.56,1.52,1.3);t2.lineTo(1.52,b);t2.lineTo(.5,b);s.holes.push(t2);
+  const k=pose(new T.Mesh(new T.ExtrudeGeometry(s,{depth:1.3,bevelEnabled:true,bevelSize:.03,bevelThickness:.04,curveSegments:10}),c),0,0,0);k.position.z=-.65;
+  // dedans : deux banquettes, un volant, un compteur
+  const cuir=M(0x3a3230,{roughness:.6});boite(.13,.66,1.16,cuir,.4,.86,0);if(ouvert){boite(.62,.22,1.16,cuir,1.2,.52,0);boite(.14,.72,1.16,cuir,1.46,.66,0)}else boite(.14,.4,1.16,cuir,1.4,1.0,0);
+  // les ailes, les roues, le marchepied
+  for(const w of [-1.42,1.36])for(const q of [-1,1]){const g=pose(new T.Mesh(new T.TorusGeometry(.46,.12,10,26,Math.PI),aile),w,.36,q*.7);g.scale.z=1.5;const p=pose(new T.Mesh(new T.CylinderGeometry(.37,.37,.17,30),pneu),w,.37,q*.74);p.rotation.x=Math.PI/2;const h=pose(new T.Mesh(new T.CylinderGeometry(.21,.21,.19,24),c),w,.37,q*.75);h.rotation.x=Math.PI/2;const e=pose(new T.Mesh(new T.CylinderGeometry(.08,.08,.21,16),chrome),w,.37,q*.76);e.rotation.x=Math.PI/2}
+  for(const q of [-1,1])boite(1.96,.06,.3,aile,-.03,.3,q*.76);
+  // le nez : la calandre, les phares, les pare-chocs
+  boite(.05,.62,.56,chrome,-2.22,.44,0);for(let i=0;i<6;i++)boite(.02,.54,.03,noir,-2.25,.48,-.22+i*.088);for(const q of [-.56,.56]){const f=boule(.14,feux?V(0xfff6da,feux):chrome,-2.08,.98,q);f.scale.x=.8;if(feux)f.castShadow=false;boite(.04,.3,.04,noir,-2.04,.66,q)}
+  for(const u of [-2.42,2.34])boite(.05,.09,1.74,chrome,u,.36,0);
+  const pb=boite(.03,.52,1.14,verre,-.71,1.12,0);pb.rotation.z=-.44;const ob=boite(.03,.3,.7,verre,1.84,1.2,0);ob.rotation.z=.16;
+  for(const q of [-.5,.5])boite(.04,.1,.08,rouge,2.16,.72,q);
+  // le damier, sur les deux flancs, et le numero
+  const d2=peint(512,32,g=>{for(let i=0;i<32;i++)for(let j=0;j<2;j++){g.fillStyle=(i+j)%2?'#17140f':'#f1ebdb';g.fillRect(i*16,j*16,16,16)}});
+  for(const q of [-1,1]){const l=ouvert&&q<0?1.14:2.5,m=panneau(l,.12,ouvert&&q<0?repete(d2.clone(),.456,1):d2,ouvert&&q<0?-.12:.55,.98,q*.7);if(q>0)m.rotation.y=Math.PI;if(ouvert&&q<0)m.material.map.needsUpdate=true}
+  if(num)for(const q of [-1,1]){const m=panneau(.5,.46,peint(128,118,g=>{g.fillStyle='#17140f';g.fillRect(0,0,128,118);g.fillStyle='#f6f0df';g.font='900 100px "Arial Black",Impact';g.textAlign='center';g.fillText(num,64,96,116)}),-.1,.46,q*.705);if(q>0)m.rotation.y=Math.PI}
+  boite(.5,.17,.22,feux?V(0xfff2cf,.9):M(0xd9d2c4),.2,1.81,0);for(const q of [-1,1]){const m=panneau(.46,.13,ecrit('TAXI',184,52,feux?'#fff2cf':'#d9d2c4','#17140f','900 44px "Arial Black"'),.2,1.83,q*.12);if(q>0)m.rotation.y=Math.PI}
+  if(blanc){const n=boite(1.9,.07,1.28,neige,.5,1.79,0);n.scale.x=.96;const cp=boite(1.2,.06,1.1,neige,-1.4,1.05,0);cp.rotation.z=.055;for(const w of [-1.42,1.36])for(const q of [-1,1]){const g=pose(new T.Mesh(new T.TorusGeometry(.56,.05,8,18,1.5),neige),w,.36,q*.72);g.rotation.z=.82;g.scale.z=2.4}}
+});
 
 const SCENES={
 // --- Les decors de la fin (jeu/src/ecran/plans.ts). On n'y marche pas : on les filme. ---
@@ -139,6 +171,206 @@ cimetiere(){
   {const t=groupe(-1.2,5.3,.5,()=>{const g=boite(.5,.02,.02,M(0x2c3a30),0,.19,0);g.rotation.z=.06;const f=boule(.07,M(0xe0142a,{emissive:0x7a0414}),.27,.22,0);f.scale.set(1.2,.8,.9)})}
   const jour=new T.DirectionalLight(0xe6ebf5,1.7);jour.position.set(5,9,2);jour.target.position.set(-1,0,-7);jour.castShadow=true;jour.shadow.mapSize.set(2048,2048);Object.assign(jour.shadow.camera,{left:-9,right:9,top:9,bottom:-9,far:40});S.add(jour,jour.target);
   S.add(new T.HemisphereLight(0xb9bfcc,0x2a2a2c,1.3));
+},
+garage(){
+  // Le garage : la 27 au milieu, sous la seule lampe qui sert. Derriere, les autres, le nez vers nous, et la cage du standard.
+  const fond=15,l=34,h=4.9;
+  piece({l,h,fond,mur:repete(briques(60,24),4,1.2),sol:repete(beton(1024,1024,82),5,3),plafond:0x1a1a1e,solO:{roughness:.42}});
+  // la verriere : des carreaux, la lune, la neige posee dessus
+  {const t=repete(peint(512,512,(g,w,k)=>{g.fillStyle='#8f9bb3';g.fillRect(0,0,w,k);for(let i=0;i<40;i++){g.fillStyle=r()<.5?'#c5cee0':'#6b7488';g.fillRect((i%8)*64,(i/8|0)*102,64,102)}g.fillStyle='#17181c';for(let i=0;i<9;i++)g.fillRect(i*64-4,0,8,k);for(let j=0;j<6;j++)g.fillRect(0,j*102-4,w,8);g.fillStyle='#08090c';g.fillRect(196,208,56,92);g.fillRect(324,106,56,92)}),4,1);const v=pose(new T.Mesh(new T.PlaneGeometry(l,8),new T.MeshBasicMaterial({map:t,toneMapped:false,color:0x8d95a6})),0,h-.04,11);v.rotation.x=Math.PI/2;v.castShadow=false}
+  for(let i=-4;i<5;i++){boite(.16,.24,9,noir,i*3.4,h-.3,10.6);for(const a of [-.5,.5]){const b=boite(.07,1.0,.07,noir,i*3.4+a*.8,h-1.02,14.5);b.rotation.z=a}}boite(l,.2,.12,noir,0,h-.4,9.6);boite(l,.2,.12,noir,0,h-.4,12.4);
+  // la rangee du fond : le nez vers nous, de la neige fondue dessous
+  for(const [x,n,b] of [[-9.6,'8',1],[-6.7,'31',0],[-3.8,'5',1],[-.9,'12',1],[2.0,'22',0]]){taxi(x,12.6,Math.PI/2,{num:n,blanc:!!b});flaque(x+.3,10.1,1.3,.5);flaque(x-.5,9.7,.5,.2)}
+  // la cage du standard, en haut a droite, et son escalier qui descend derriere la 27
+  boite(5.2,.2,2.4,M(0x2c2b2f),6.6,2.5,13.6);boite(5.2,.8,.08,M(0x3b3733),6.6,2.7,12.42);boite(5.0,1.2,.04,V(0xf7e2ae,.5),6.6,3.5,13.0);ampoule(6.3,4.36,12.8,.09);boite(1.0,.34,.05,V(0xfff2cf,.95),6.1,3.5,12.9);for(let i=0;i<8;i++)boite(.07,1.2,.08,noir,4.1+i*.715,3.5,12.4);boite(5.2,.1,.1,noir,6.6,4.04,12.4);boite(5.2,.12,.14,noir,6.6,4.66,12.4);boite(.5,.9,.06,M(0x2a2622),7.2,3.5,12.8);boite(.7,.26,.06,M(0x2a2622),5.4,3.5,12.8);
+  for(let i=0;i<14;i++){boite(.34,.05,.9,fer,4.0-i*.27,2.46-i*.185,12.0);}{const a=[[4.1,2.5,11.6],[.35,0,11.6]];fil(a,fer,.05);fil(a.map(([x,y,z])=>[x,y+.95,z]),fer,.03);for(let i=0;i<7;i++){const u=i/6;cyl(.018,.018,.95,fer,4.1-3.75*u,2.5-2.5*u,11.6,6)}}
+  point(6.6,3.8,12.0,5,6,0xffe6b4);point(1.9,2.6,10.6,7,4.5);
+  // le box du fond : un rideau de fer baisse
+  boite(3.6,3.0,.2,M(0x1c1c20),11.6,0,14.8);boite(3.2,2.7,.1,M(0x55545a,{metalness:.3,roughness:.5}),11.6,0,14.66);for(let i=0;i<15;i++)boite(3.2,.03,.04,noir,11.6,.12+i*.18,14.58);boite(.16,.2,.08,laiton,11.6,.06,14.52);point(11.4,3.2,13.4,4,5);
+  // l'atelier, a gauche : un pan de mur, l'etabli, les outils ranges, deux crics pousses dessous
+  const mz=8.9;boite(5.6,h,.3,M(0x55514d),-8.1,0,mz+.2);panneau(5.6,h,repete(briques(74,26),.9,1.2),-8.1,0,mz+.03);
+  boite(3.0,.09,.8,bois,-7.3,.82,mz-.46);for(const a of [-8.66,-5.94])boite(.1,.82,.7,fonce,a,0,mz-.46);boite(3.0,.12,.06,fonce,-7.3,.7,mz-.86);
+  boite(2.6,1.0,.04,M(0x3c3834),-7.3,1.34,mz-.04);for(let i=0;i<8;i++){const a=.7-i*.06;const m=boite(.05,a,.03,chrome,-8.4+i*.3,2.26-a,mz-.08);boule(.055,chrome,-8.4+i*.3,2.24,mz-.09)}
+  groupe(-6.1,mz-.5,0,()=>{boite(.34,.2,.22,fer,0,.91,0);boite(.12,.16,.16,chrome,-.2,.95,0)});bouteille(-8.3,.91,mz-.5,.26);cyl(.1,.1,.2,M(0x6a6560),-8.0,.91,mz-.4,16);boite(.5,.02,.3,M(0x8b1420,{roughness:.95}),-7.1,.91,mz-.6).rotation.y=.4;
+  for(const [a,ry] of [[-7.75,.5],[-7.0,-.8]])groupe(a,mz-.62,ry,()=>{const m=M(0xb9bcc0,{metalness:.5,roughness:.4});boite(.46,.06,.3,m,0,0,0);cyl(.09,.13,.3,m,0,.06,0,16);cyl(.05,.05,.12,chrome,0,.36,0,12);cyl(.1,.1,.03,m,0,.48,0,14);const q=boite(.62,.04,.05,m,.34,.2,0);q.rotation.z=.42});
+  // la feuille de route, pincee au mur
+  groupe(-9.7,mz-.08,0,()=>{boite(.62,.84,.03,M(0x6a5c50),0,1.2,0);const p=panneau(.52,.7,peint(156,210,(g,w,k)=>{g.fillStyle='#f6efdc';g.fillRect(0,0,w,k);g.fillStyle='#17140f';g.fillRect(12,12,w-24,10);for(let i=0;i<11;i++){g.fillRect(12,38+i*15,w-24,1.5);g.fillRect(16,30+i*15,20+r()*80,4)}}),0,1.24,0,{emissive:0x4a473c});p.position.z=.03;boite(.16,.07,.05,chrome,0,1.98,0)});
+  spot(-8.2,4.3,6.6,-7.9,.9,mz,70,.5,.7);suspension(-7.6,3.0,mz-1.4,h,true);point(-7.6,2.2,mz-1.8,4.2,4.6);point(-7.4,.7,mz-1.9,2.2,2.6);point(-4.5,1.9,mz-2.0,7,3.4);
+  // les pneus
+  for(let i=0;i<6;i++){const p=pose(new T.Mesh(new T.TorusGeometry(.32,.125,10,28),pneu),-4.72+(i%2)*.05,.13+i*.22,mz-.6);p.rotation.x=Math.PI/2}for(let i=0;i<3;i++){const p=pose(new T.Mesh(new T.TorusGeometry(.32,.125,10,28),pneu),-5.0,.13+i*.22,mz-1.35);p.rotation.x=Math.PI/2}
+  {const c2=M(0xd8d0c2,{roughness:1});const b=boule(.17,c2,-4.7,1.5,mz-.6);b.scale.set(1.35,.6,1);boule(.085,c2,-4.94,1.5,mz-.72);for(const a of [-.05,.05])pose(new T.Mesh(new T.ConeGeometry(.03,.07,6),c2),-4.94+a,1.58,mz-.72)}
+  // la 27 : ses roues sont seches. La flasque brille sur la banquette.
+  const tz=8.1;taxi(.1,tz,0,{num:'27',ouvert:true,c:M(0x8e8a82,{metalness:.3,roughness:.36})});
+  {const v=pose(new T.Mesh(new T.TorusGeometry(.2,.022,8,26),noir),-.08,1.36,tz-.3);v.rotation.y=1.1;boite(.04,.2,.04,noir,-.14,1.16,tz-.3);const c2=boite(.2,.2,.16,M(0x2b2a2e),-.42,1.2,tz-.5);boite(.15,.08,.01,V(0xf6efcf,.95),-.42,1.27,tz-.59);boite(.03,.13,.03,rouge,-.33,1.38,tz-.56)}
+  {const f=cyl(.085,.085,.2,M(0xe9edf2,{metalness:.2,roughness:.15,emissive:0x55585e}),1.1,.74,tz-.42,18);f.scale.z=.5;cyl(.03,.03,.06,chrome,1.1,.94,tz-.42,10)}
+  groupe(1.62,tz-.72,-1.02,()=>{const m=M(0x8e8a82,{metalness:.3,roughness:.36});boite(1.04,.62,.07,m,.52,.5,0);for(const a of [.04,1.0])boite(.06,.5,.06,m,a,1.12,0);boite(1.04,.06,.06,m,.52,1.58,0);boite(.14,.04,.04,chrome,.9,.94,-.07)});
+  spot(-.2,4.4,5.4,.2,.5,tz,52,.52,.75);suspension(.2,3.2,tz-.9,h);point(1.0,1.2,tz-1.5,2.4,2.4);point(-.2,2.3,tz-1.9,2.2,5);faisceau(.2,3.1,tz-.9,3.1,2.2,.75);
+  // a droite : la pompe, un bidon, un seau de sable
+  groupe(5.6,8.5,0,()=>{const m=M(0x7d1420,{roughness:.4,emissive:0x1e0206});boite(.6,.16,.5,M(0x3a393d),0,0,0);boite(.46,1.3,.4,m,0,.16,0);cyl(.2,.22,.1,chrome,0,1.46,0,24);cyl(.17,.17,.56,M(0xc9d2da,{roughness:.1,metalness:.2}),0,1.56,0,24);cyl(.2,.17,.08,chrome,0,2.12,0,24);const b=boule(.2,V(0xf3ecd9,.8),0,2.38,0);b.scale.z=.5;const c2=panneau(.3,.3,peint(96,96,g=>{g.fillStyle='#f1ebdb';g.beginPath();g.arc(48,48,46,0,7);g.fill();g.strokeStyle='#17140f';g.lineWidth=7;g.beginPath();g.arc(48,52,32,3.5,5.9);g.stroke();g.beginPath();g.moveTo(48,66);g.lineTo(66,34);g.stroke()}),0,.95,0,{transparent:true});c2.position.z=.21});
+  fil([[5.86,1.2,8.3],[6.1,.5,8.1],[6.05,.2,8.0],[5.95,.9,8.2]],noir,.03);for(const [a,b] of [[6.6,8.8],[7.15,8.5]]){cyl(.27,.27,.82,M(0x55545a,{metalness:.3,roughness:.5}),a,0,b,24);for(const y of [.26,.54])cyl(.28,.28,.03,fer,a,y,b,24)}
+  spot(5.2,4.4,5.8,5.8,.8,8.5,60,.42,.7);point(6.4,2.2,7.0,3,4.4);
+  // devant : des bidons a gauche, un poteau a droite
+  couche('bidons',5.7,()=>{for(const [a,b,k] of [[-5.9,5.75,.5],[-5.45,5.5,.34]]){cyl(.2,.2,k,M(0x4a484d,{metalness:.3,roughness:.5}),a,0,b,20);cyl(.06,.06,.06,chrome,a,k,b,10)}boite(.5,.34,.4,M(0x6a5c50),-6.4,0,5.7)});
+  couche('poteau',5.6,()=>{boite(.2,5,.12,M(0x3b3a3f,{metalness:.3}),4.72,0,5.6);boite(.07,5,.3,M(0x3b3a3f,{metalness:.3}),4.72,0,5.6);for(let i=0;i<5;i++)boite(.22,.16,.14,i%2?M(0xd9d2c4):noir,4.72,i*.16,5.58)});
+  point(4.4,1.6,4.7,2.4,3);point(-5.4,1.4,4.8,2.4,3);
+  const lune=new T.DirectionalLight(0xbccbe8,.9);lune.position.set(6,12,-4);lune.target.position.set(-3,0,-9);lune.castShadow=true;lune.shadow.mapSize.set(2048,2048);Object.assign(lune.shadow.camera,{left:-18,right:18,top:12,bottom:-12,far:40});S.add(lune,lune.target);
+  for(const x of [-8.4,-2.4,.8])point(x,3.4,10.2,2.2,5.5,0xc8d4ee);
+  S.add(new T.HemisphereLight(0x9aa6bd,0x1c1c20,.62));
+},
+standard(){
+  // La cage vitree, en haut de l'escalier : huit lignes, un casque, un poele. Derriere les vitres, le garage eteint.
+  const fond=d(.62),l=6.7,h=2.75;
+  piece({l,h,fond,mur:repete(planches(1024,512,10,70,14),1,1),bas:{h:.92,m:M(0x3a332d)},sol:repete(planches(1024,512,9,58,20),1,1.5)});
+  // l'escalier : un trou dans le plancher, une rampe, la lumiere qui monte
+  groupe(-2.62,fond-.75,0,()=>{boite(1.1,.02,1.2,M(0x060607),0,.0,0);for(let i=0;i<4;i++)boite(.9,.04,.2,fer,.0,-.02,.4-i*.22);for(const a of [-.56,.56]){cyl(.025,.025,1.0,fer,a,0,-.6,8);cyl(.025,.025,1.0,fer,a,0,.56,8)}boite(1.16,.05,.05,fer,0,.98,.56);boite(1.16,.035,.035,fer,0,.5,.56);for(const a of [-.56,.56]){boite(.05,.05,1.2,fer,a,.98,0);boite(.035,.035,1.2,fer,a,.5,0)}});point(-2.6,.5,fond-.8,2.4,2.2);
+  boite(.86,1.9,.05,fonce,-2.62,.3,fond-.05);boite(.6,.8,.03,V(0x8c98ae,.5),-2.62,1.2,fond-.1);boite(.04,.8,.04,noir,-2.62,1.2,fond-.12);boite(.6,.04,.04,noir,-2.62,1.58,fond-.12);
+  // le poele, son tuyau, et sa porte qui rougeoie
+  groupe(-1.56,fond-.5,0,()=>{const f=M(0x232226,{metalness:.35,roughness:.5});for(let i=0;i<3;i++)cyl(.025,.03,.16,f,Math.cos(i*2.1)*.2,0,Math.sin(i*2.1)*.2,8);cyl(.25,.28,.66,f,0,.16,0,26);cyl(.3,.3,.05,f,0,.8,0,26);boite(.22,.18,.03,V(0xff5a2c,.8),0,.36,-.27);for(let i=0;i<3;i++)boite(.02,.18,.02,f,-.06+i*.06,.36,-.29);cyl(.08,.08,1.96,f,0,.84,.06,16);cyl(.11,.13,.2,chrome,.02,.85,-.06,18);fil([[.12,.98,-.06],[.2,1.0,-.06]],chrome,.02)});point(-1.56,.5,fond-1.1,2.2,1.9,0xff9a66);
+  cyl(.15,.12,.3,fer,-1.08,0,fond-.5,18);for(let i=0;i<7;i++)boule(.05,M(0x0e0e10,{roughness:.6}),-1.14+(i%3)*.06,.31,fond-.5+(i/3|0)*.05-.05);
+  // les fiches de ce matin, sur un clou
+  groupe(-.86,fond-.06,0,()=>{boite(.5,.62,.04,M(0x7a6a58),0,1.3,0);for(let i=0;i<5;i++){const p=boite(.2,.15,.008,papier,-.11+(i%2)*.22,1.68-(i/2|0)*.18,0);p.position.z=.03+i*.004;p.rotation.z=(r()-.5)*.24;const q=boite(.13,.012,.004,noir,-.11+(i%2)*.22,1.77-(i/2|0)*.18,0);q.position.z=.05+i*.004}});
+  // le standard : un meuble, huit lignes, huit voyants, les cordons, et le casque pose
+  groupe(.32,fond-.4,0,()=>{const m=M(0x63503f,{roughness:.5});boite(1.62,1.72,.4,m,0,0,.1);boite(1.7,.06,.5,fonce,0,1.72,.06);boite(1.62,.07,.5,m,0,.78,-.3);boite(1.62,.5,.04,fonce,0,.28,-.12);boite(1.44,.74,.03,M(0x161518),0,.92,-.11);
+    for(let i=0;i<8;i++){const x=-.6+i*.171;const v=boule(.036,i===2?V(0xff2438):i===5?V(0xfff2cf,.95):M(0x6c675f),x,1.56,-.14);v.castShadow=false;for(let j=0;j<3;j++){const t=pose(new T.Mesh(new T.TorusGeometry(.03,.011,6,14),laiton),x,1.4-j*.14,-.135);t.castShadow=false}boite(.1,.035,.01,papier,x,1.46,-.135)}
+    for(const [a,b,e] of [[-.6,-.08,1.4],[.08,-.43,1.26],[.43,.6,1.12]])fil([[a,.9,-.3],[a,e-.28,-.26],[(a+b)/2,e-.22,-.24],[b,e,-.15]],noir,.014);for(let i=0;i<8;i++)cyl(.013,.013,.09,laiton,-.6+i*.171,.85,-.36,8);
+    const t=pose(new T.Mesh(new T.TorusGeometry(.13,.014,8,24,Math.PI),chrome),-.5,.9,-.46);t.rotation.x=-.4;for(const a of [-.13,.13]){const c2=cyl(.05,.05,.04,noir,-.5+a,.86,-.46,14);c2.rotation.z=Math.PI/2}});
+  point(.2,1.7,fond-1.2,2.4,2.4);
+  // le registre, sur son pupitre, sous la lampe verte
+  groupe(1.52,fond-.5,0,()=>{boite(.66,.05,.5,bois,0,.82,0);boite(.06,.82,.4,fonce,-.28,0,0);boite(.06,.82,.4,fonce,.28,0,0);const b=boite(.54,.03,.36,M(0x4a2028),0,.87,-.02);b.rotation.x=.14;for(const a of [-.13,.13]){const p=boite(.25,.02,.33,papier,a,.9,-.02);p.rotation.x=.14;p.rotation.z=-a*.3;for(let i=0;i<5;i++){const q=boite(.18,.004,.012,noir,a,.916+(.1-i*.05)*.13,.08-i*.05);q.rotation.x=.14}}const c2=boite(.2,.014,.02,rouge,.2,.94,-.12);c2.rotation.y=.6;cyl(.07,.09,.03,laiton,-.22,.87,.16,16);cyl(.012,.012,.3,laiton,-.22,.9,.16,8);const a=pose(new T.Mesh(new T.CylinderGeometry(.07,.15,.13,20,1,true),M(0x8f9a90,{side:T.DoubleSide,emissive:0x2c332d})),-.16,1.22,.1);a.rotation.z=.2;ampoule(-.16,1.17,.08,.035)});point(1.4,1.2,fond-.9,2.2,1.8);spot(1.36,2.4,fond-1.0,1.52,.8,fond-.5,9,.5,.8);
+  // la carte de la ville, piquee d'epingles
+  boite(1.06,1.16,.03,fonce,2.04,1.18,fond-.02).position.x=2.08;panneau(.98,1.08,peint(392,432,(g,w,k)=>{g.fillStyle='#d6cfbd';g.fillRect(0,0,w,k);g.strokeStyle='#8a8375';g.lineWidth=3;for(let i=1;i<12;i++){g.beginPath();g.moveTo(i*34-30,0);g.lineTo(i*34+20,k);g.stroke()}for(let j=1;j<12;j++){g.beginPath();g.moveTo(0,j*38);g.lineTo(w,j*38-30);g.stroke()}g.strokeStyle='#5d6470';g.lineWidth=30;g.beginPath();g.moveTo(0,330);g.bezierCurveTo(120,250,220,420,w,300);g.stroke();for(let i=0;i<34;i++){g.fillStyle=i%4?'#17140f':'#d8142b';g.beginPath();g.arc(20+r()*(w-40),20+r()*(k-40),7,0,7);g.fill()}}),2.08,1.22,fond-.05);
+  // les vitres de droite : en bas, des toits de voitures et une lampe
+  {const x=l/2-.02;for(const [a,b] of [[fond-.9,1.5]]){const t=peint(512,256,(g,w,k)=>{const a=g.createLinearGradient(0,0,0,k);a.addColorStop(0,'#10131a');a.addColorStop(1,'#2a303b');g.fillStyle=a;g.fillRect(0,0,w,k);for(const [cx,s] of [[60,1],[210,1],[360,1],[470,1]]){g.fillStyle='#4a5260';g.beginPath();g.ellipse(cx,212,62,24,0,Math.PI,0);g.fill();g.fillStyle='#cfd6e4';g.beginPath();g.ellipse(cx,197,44,9,0,Math.PI,0);g.fill()}const q=g.createRadialGradient(250,60,4,250,120,150);q.addColorStop(0,'rgba(255,240,200,.95)');q.addColorStop(1,'rgba(255,240,200,0)');g.fillStyle=q;g.fillRect(90,20,320,236)});const m=pose(new T.Mesh(new T.PlaneGeometry(2.9,1.5),new T.MeshBasicMaterial({map:t,toneMapped:false})),x-.03,1.72,fond-1.6);m.rotation.y=-Math.PI/2;m.castShadow=false;for(let i=0;i<5;i++)boite(.07,1.6,.06,M(0x3a332d),x-.07,.94,fond-.2-i*.7);boite(.08,.07,3.0,M(0x3a332d),x-.07,1.7,fond-1.6);boite(.1,.08,3.0,M(0x3a332d),x-.07,2.46,fond-1.6)}}
+  // la lampe du plafond, et une tasse
+  suspension(.3,2.22,fond-1.25,h);spot(.3,2.2,fond-1.25,.3,0,fond-1.1,22,1.1,.9);point(.3,1.95,fond-1.5,3.4,6);point(-2.2,1.9,fond-1.6,1.6,3.6);point(2.5,1.8,fond-1.7,1.8,3.4);point(0,1.6,d(1.1),1.6,4);
+  couche('tabouret',fond-1.35,()=>{const z=fond-1.35,x=-.42;cyl(.19,.19,.06,M(0x7d1420,{emissive:0x180205}),x,.6,z,24);cyl(.03,.03,.56,chrome,x,.04,z,10);cyl(.19,.21,.04,fer,x,0,z,22);const t=pose(new T.Mesh(new T.TorusGeometry(.14,.012,6,22),chrome),x,.22,z);t.rotation.x=Math.PI/2});
+  S.add(new T.HemisphereLight(0x9aa0ad,0x1a1a1c,.5));
+},
+diner(){
+  // Le diner d'en face : la vitrine donne sur le portail du garage. Un neon, un comptoir, une tarte.
+  const fond=d(.6),l=7.4,h=2.95;
+  piece({l,h,fond,mur:repete(peint(1024,512,(g,w,k)=>{g.fillStyle='#6f6b66';g.fillRect(0,0,w,k);for(let j=0;j<8;j++)for(let i=0;i<24;i++){const a=112+r()*18|0;g.fillStyle=`rgb(${a},${a-2},${a-6})`;g.fillRect(i*43+1,j*64+1,41,62)}}),1,1),bas:{h:.9,m:M(0x2b2a2e,{roughness:.3})},sol:repete(damier(16,12,'#b9b3a8','#2a292c'),1,1),plafond:0x232226,solO:{roughness:.25}});
+  // la vitrine : la rue, la neige, et le portail ferme d'en face
+  {const vx=-.72,vl=2.2;boite(vl+.2,1.66,.08,chrome,vx,.82,fond-.03);const t=peint(864,480,(g,w,k)=>{const a=g.createLinearGradient(0,0,0,k);a.addColorStop(0,'#1a1f2b');a.addColorStop(1,'#39414f');g.fillStyle=a;g.fillRect(0,0,w,k);g.fillStyle='#262a33';g.fillRect(150,60,560,340);g.fillStyle='#cfd8e8';g.fillRect(140,50,580,14);g.fillStyle='#4b5260';g.fillRect(270,150,320,250);g.fillStyle='#2a2f3a';for(let i=1;i<5;i++)g.fillRect(270+i*64-2,150,4,250);for(let j=1;j<4;j++)g.fillRect(270,150+j*62,320,3);g.fillStyle='#ffe9b8';g.fillRect(408,96,44,26);const q=g.createRadialGradient(430,110,4,430,200,230);q.addColorStop(0,'rgba(255,233,184,.75)');q.addColorStop(1,'rgba(255,233,184,0)');g.fillStyle=q;g.fillRect(200,90,460,320);g.fillStyle='#dfe6f2';g.beginPath();g.moveTo(0,396);g.lineTo(w,390);g.lineTo(w,k);g.lineTo(0,k);g.fill();g.fillStyle='#b4bed0';for(let i=0;i<9;i++)g.fillRect(90+i*22,414+(i%2)*9,9,5);g.fillStyle='#f3f6fb';for(let i=0;i<120;i++)g.fillRect(r()*w,r()*k,4,4)});const m=panneau(vl,1.44,t,vx,.92,fond-.08,{});m.material=new T.MeshBasicMaterial({map:t,toneMapped:false});for(const a of [-vl/2,-vl/6,vl/6,vl/2])boite(.05,1.5,.05,chrome,vx+a,.9,fond-.12);boite(vl,.05,.05,chrome,vx,1.98,fond-.12)}
+  // le neon, a l'envers puisqu'on est dedans
+  {const t=ecrit('EAT',220,96,'#000','#ff2c44','900 84px "Arial Black"');t.wrapS=T.RepeatWrapping;t.repeat.x=-1;const m=pose(new T.Mesh(new T.PlaneGeometry(.78,.34),new T.MeshBasicMaterial({map:t,toneMapped:false,blending:T.AdditiveBlending,transparent:true,depthWrite:false})),-.72,1.5,fond-.16);m.castShadow=false}
+  // la banquette, a gauche, et sa table : sept personnes y ont mange
+  groupe(-2.78,fond-.85,Math.PI/2,()=>{const m=M(0x7d1420,{roughness:.45,emissive:0x1a0206});for(const q of [.74,-.74]){boite(1.1,.44,.5,m,0,0,q);const b=boite(1.1,1.02,.14,m,0,0,q>0?q+.24:q-.24);boite(1.1,.05,.18,chrome,0,1.02,q>0?q+.24:q-.24)}boite(1.0,.05,.8,M(0xd9d4c8,{roughness:.2}),0,.74,0);boite(1.02,.04,.82,chrome,0,.71,0);cyl(.05,.05,.7,chrome,-.3,0,0,12);for(const [a,b] of [[-.3,.14],[.02,-.16],[.3,.1],[.26,-.2]]){cyl(.045,.035,.07,clair,a,.79,b,14);cyl(.075,.07,.012,clair,a,.79,b,18)}for(let i=0;i<9;i++)boite(.015,.008,.012,bois,-.36+r()*.76,.79,-.28+r()*.5);cyl(.04,.04,.12,chrome,-.04,.79,.24,12)});
+  // le comptoir, a droite : chrome, formica, les tabourets
+  const cz=fond-1.25,cx=1.98;
+  // derriere : les etageres, la machine a cafe, la radio, le passe-plat
+  for(const y of [1.42,1.86])boite(2.5,.04,.26,chrome,2.2,y,fond-.16);for(let i=0;i<9;i++)cyl(.045,.035,.09,clair,1.6+i*.15,1.46,fond-.16,12);for(let i=0;i<5;i++)for(let j=0;j<4-(i%2);j++)cyl(.11,.1,.018,clair,1.9+i*.27,1.9+j*.022,fond-.16,18);
+  groupe(1.12,fond-.16,0,()=>{boite(.44,.3,.2,M(0x5b4434,{roughness:.4}),0,1.9,0);const c2=cyl(.09,.09,.02,M(0xb9a98a),-.08,2.05,-.1,20);c2.rotation.x=Math.PI/2;boite(.1,.12,.01,V(0xffe2a4,.9),.12,1.99,-.11);cyl(.02,.02,.02,laiton,.12,1.94,-.11,10).rotation.x=Math.PI/2;const s=boite(.2,.012,.03,chrome,0,2.21,0);s.rotation.y=.3;const b=boule(.03,chrome,-.1,2.22,.03);b.scale.y=.4});
+  groupe(3.1,fond-.5,0,()=>{boite(.9,.9,.4,fonce,0,0,0);cyl(.19,.19,.56,chrome,-.12,.9,0,26);cyl(.06,.19,.12,chrome,-.12,1.46,0,26);cyl(.02,.02,.1,noir,-.12,1.02,-.22,8);boite(.05,.12,.03,noir,-.12,1.06,-.2)});
+  // le comptoir passe devant Dot, qui se tient derriere : avec les additions sur leur pique, la tarte sous sa cloche, le sucre
+  couche('comptoir',cz-.28,()=>{
+    boite(3.1,.98,.56,M(0x3b3a3f,{roughness:.35}),cx,0,cz);for(let i=0;i<6;i++)boite(3.1,.02,.02,chrome,cx,.18+i*.13,cz-.29);boite(3.2,.06,.7,M(0xe3ddd0,{roughness:.16}),cx,.98,cz);boite(3.2,.05,.03,chrome,cx,.98,cz-.36);
+    groupe(2.42,cz-.06,0,()=>{dans.scale.set(1.35,1.35,1.35);dans.position.y=-.36;cyl(.07,.08,.02,fer,0,1.04,0,18);cyl(.006,.006,.26,fer,0,1.05,0,6);for(let i=0;i<6;i++){const p=boite(.17,.006,.12,papier,0,1.08+i*.022,0);p.rotation.y=i*.5}});
+    groupe(3.06,cz-.04,0,()=>{cyl(.05,.12,.12,clair,0,1.04,0,18);cyl(.25,.25,.02,clair,0,1.16,0,30);cyl(.2,.17,.07,M(0xb08a5a,{roughness:.8}),0,1.18,0,28);for(let i=0;i<5;i++){const b=boite(.36,.012,.02,M(0x8f6a3e),0,1.255,-.12+i*.06);b.scale.x=1-Math.abs(i-2)*.16}const v=pose(new T.Mesh(new T.SphereGeometry(.24,28,14,0,Math.PI*2,0,Math.PI/2),new T.MeshStandardMaterial({color:0xe6eef4,transparent:true,opacity:.22,roughness:.05,metalness:.3})),0,1.18,0);v.castShadow=false;boule(.03,chrome,0,1.44,0)});
+    cyl(.05,.06,.16,M(0xdfe4e8,{roughness:.1}),.78,1.04,cz,14);cyl(.02,.05,.05,chrome,.78,1.2,cz,14);cyl(.045,.035,.08,clair,1.12,1.04,cz-.14,14);cyl(.08,.07,.012,clair,1.12,1.04,cz-.14,18);boite(.16,.16,.1,chrome,1.9,1.04,cz+.1);
+  });
+  couche('tabourets',cz-.82,()=>{for(const x of [1.0,1.82,2.64]){const z=cz-.82;cyl(.19,.19,.07,M(0x8b1422,{roughness:.4,emissive:0x1e0206}),x,.6,z,26);cyl(.2,.2,.03,chrome,x,.58,z,26);cyl(.035,.035,.56,chrome,x,.03,z,12);cyl(.19,.21,.03,chrome,x,0,z,24)}});
+  // des globes au plafond
+  for(const x of [-2.2,.4,2.6]){fil([[x,h,fond-1.5],[x,h-.3,fond-1.5]],noir,.012);ampoule(x,h-.42,fond-1.5,.14,.96);point(x,h-.8,fond-1.6,x>0?2.2:3.2,5.5)}spot(2.2,2.8,d(1.0),2.2,.6,cz,9,.8,.9);point(2.2,1.5,fond-.9,.5,2.0);boite(3.0,1.36,.03,M(0x3c3b40,{roughness:.4}),2.2,.9,fond-.04);point(-2.6,1.6,d(.95),2.2,3.6);
+  S.add(new T.HemisphereLight(0xb4b8c2,0x2a2a2c,.6));
+},
+compta(){
+  // Le bureau du patron et du comptable : deux bureaux dos a dos, un store, un coffre ouvert.
+  const fond=d(.62),l=7.2,h=2.95;
+  piece({l,h,fond,mur:repete(rayures('#55524f','#5d5a56','#47443f',16),1.2,1),bas:{h:.96,m:M(0x3d342c)},sol:repete(planches(1024,512,9,56,18),1,1.5)});
+  // la pointeuse et ses fiches, a gauche
+  groupe(-3.0,fond-.14,0,()=>{boite(.5,.98,.24,M(0x5b4434,{roughness:.4}),0,1.04,0);const c2=panneau(.36,.36,peint(128,128,g=>{g.fillStyle='#f3ecd9';g.beginPath();g.arc(64,64,62,0,7);g.fill();g.strokeStyle='#17140f';g.lineWidth=5;g.beginPath();g.arc(64,64,58,0,7);g.stroke();for(let i=0;i<12;i++){g.save();g.translate(64,64);g.rotate(i*Math.PI/6);g.fillStyle='#17140f';g.fillRect(-2,-52,4,9);g.restore()}g.lineWidth=7;g.beginPath();g.moveTo(64,64);g.lineTo(64,24);g.moveTo(64,64);g.lineTo(88,76);g.stroke()}),0,1.58,0,{transparent:true,emissive:0x4a473c});c2.position.z=.13;boite(.2,.05,.02,noir,0,1.3,-.12);boite(.2,.16,.02,papier,0,1.22,-.13)});
+  groupe(-2.44,fond-.08,0,()=>{boite(.4,.86,.06,fonce,0,1.1,0);for(let i=0;i<5;i++)for(let j=0;j<2;j++){boite(.14,.11,.03,papier,-.09+j*.18,1.18+i*.15,-.035);boite(.16,.05,.05,bois,-.09+j*.18,1.14+i*.15,-.04)}});
+  // le classeur : le tiroir des accidents est entrouvert
+  groupe(-1.72,fond-.36,0,()=>{const m=M(0x55565c,{metalness:.35,roughness:.42});boite(.6,1.42,.56,m,0,0,0);for(let i=0;i<4;i++){const o=i===2?.22:0;boite(.52,.31,.03+o,m,0,.06+i*.34,-.29-o/2);boite(.16,.03,.03,chrome,0,.2+i*.34,-.32-o);boite(.14,.06,.01,papier,0,.27+i*.34,-.31-o)}for(let i=0;i<6;i++)boite(.44,.1,.012,i%3?papier:M(0xb7a98c),0,1.04,-.33-i*.03);boite(.34,.12,.3,M(0x7a6a58),-.04,1.42,0);boite(.4,.02,.32,papier,-.02,1.54,-.02).rotation.y=.12});
+  // la photo de 1909
+  groupe(-.78,fond-.05,0,()=>{boite(.72,.56,.04,M(0x2a211b),0,1.52,0);const p=panneau(.62,.46,peint(248,184,(g,w,k)=>{g.fillStyle='#b5ab97';g.fillRect(0,0,w,k);g.fillStyle='#857c6c';g.fillRect(0,128,w,60);g.fillStyle='#3a342c';g.fillRect(70,78,120,44);g.fillRect(104,44,62,38);g.fillStyle='#b5ab97';g.fillRect(112,52,20,24);g.fillRect(140,52,20,24);for(const x of [92,168]){g.fillStyle='#17140f';g.beginPath();g.arc(x,126,17,0,7);g.fill();g.fillStyle='#857c6c';g.beginPath();g.arc(x,126,8,0,7);g.fill()}g.fillStyle='#2a251f';g.fillRect(34,74,22,66);g.beginPath();g.arc(45,62,11,0,7);g.fill();g.fillRect(32,50,26,5);g.fillRect(37,40,16,12)}),0,1.57,0,{emissive:0x2a271f});p.position.z=.025});
+  // le store et le reverbere : ses lames tombent en travers du mur
+  boite(1.3,1.46,.05,fonce,.5,1.06,fond-.03);boite(1.14,1.3,.02,V(0x93a3c0,.72),.5,1.14,fond-.07);for(let i=0;i<17;i++){const b=boite(1.14,.055,.02,M(0xa9a296),.5,1.16+i*.077,fond-.11);b.rotation.x=.5}boite(1.18,.06,.06,M(0xa9a296),.5,2.44,fond-.1);
+  // deux bureaux, dos a dos
+  const tz=fond-1.0;boite(1.9,.07,.8,bois,.16,.76,tz);for(const a of [-.6,.92])boite(.36,.76,.7,fonce,a-.0,0,tz);for(const a of [-.6,.92])for(let i=0;i<3;i++){boite(.3,.2,.02,bois,a,.06+i*.23,tz-.36);boite(.08,.02,.02,laiton,a,.16+i*.23,tz-.38)}
+  groupe(-.44,tz-.1,0,()=>{dans.scale.set(1.4,1.4,1.4);dans.position.y=-.33;cyl(.09,.1,.04,noir,0,.83,0,20);cyl(.025,.03,.26,noir,0,.87,0,12);const p=cyl(.05,.03,.07,noir,0,1.12,-.04,16);p.rotation.x=-1.2;boule(.035,noir,0,1.12,0);const e=cyl(.04,.028,.18,noir,.085,.96,0,14);fil([[.085,.94,0],[.16,.86,-.04],[.06,.84,-.02]],noir,.01)});
+  boite(.42,.02,.3,papier,.0,.83,tz-.12).rotation.y=.12;boite(.3,.012,.02,noir,.0,.85,tz-.06).rotation.y=.12;boite(.3,.012,.02,noir,.0,.85,tz-.14).rotation.y=.12;
+  groupe(.66,tz-.02,0,()=>{const m=M(0x2b2a2e,{roughness:.35});boite(.34,.16,.4,m,0,.83,0);const t=boite(.34,.06,.34,m,0,.98,.02);t.rotation.x=.34;for(let i=0;i<5;i++)for(let j=0;j<4;j++){const b=cyl(.017,.017,.03,j===3?rouge:clair,-.12+i*.06,.985+j*.022,-.11+j*.07,10)}boite(.2,.18,.01,papier,0,1.08,.14).rotation.x=-.2;boite(.04,.2,.03,chrome,.2,.94,0).rotation.z=-.4});
+  groupe(.28,tz+.24,0,()=>{cyl(.08,.1,.03,laiton,0,.83,0,18);cyl(.013,.013,.34,laiton,0,.86,0,8);const a=pose(new T.Mesh(new T.CylinderGeometry(.09,.18,.15,22,1,true),M(0x4d6a58,{side:T.DoubleSide,emissive:0x141f18})),0,1.24,0);ampoule(0,1.19,0,.045)});point(.28,1.14,tz-.1,3.2,2.6);
+  // la corbeille, et ce qu'on y a dechire
+  groupe(1.52,fond-.95,0,()=>{const m=M(0x6a6055,{side:T.DoubleSide});const c2=pose(new T.Mesh(new T.CylinderGeometry(.19,.15,.4,16,1,true),m),0,.2,0);for(let i=0;i<9;i++){const p=boite(.11,.008,.07,i%3?papier:M(0xd8b8b0),(r()-.5)*.2,.38+r()*.05,(r()-.5)*.2);p.rotation.set(r()*.8,r()*3,r()*.8)}boite(.1,.006,.06,papier,.3,.01,-.1).rotation.y=.7;boite(.09,.006,.06,papier,-.24,.01,-.16).rotation.y=1.4});
+  // le coffre, grand ouvert, et vide
+  groupe(2.62,fond-.5,0,()=>{const m=M(0x2e3036,{metalness:.5,roughness:.32});boite(1.0,.08,.8,fonce,0,0,0);const L2=.94,H2=1.34;boite(.1,H2,.74,m,-L2/2,.08,0);boite(.1,H2,.74,m,L2/2,.08,0);boite(L2,.1,.74,m,0,.08,0);boite(L2,.1,.74,m,0,H2,0);boite(L2,H2,.06,M(0x17181b),0,.08,.36);boite(L2-.1,.03,.6,M(0x8f9298,{metalness:.5,roughness:.3}),0,.74,0);boite(.26,.08,.01,papier,0,.6,-.32);boite(L2+.14,.05,.8,laiton,0,H2+.1,0)});
+  groupe(3.12,fond-.88,1.18,()=>{const m=M(0x2e3036,{metalness:.5,roughness:.32});boite(.96,1.3,.14,m,-.48,.1,0);boite(.84,1.18,.03,M(0x3d4048,{metalness:.5,roughness:.3}),-.48,.16,-.08);const t=pose(new T.Mesh(new T.TorusGeometry(.12,.018,8,24),chrome),-.48,.8,-.12);for(let i=0;i<3;i++){const b=boite(.26,.02,.02,chrome,-.48,.79,-.12);b.rotation.z=i*1.05}});
+  point(2.4,1.2,fond-1.5,2.6,2.6);spot(2.4,2.7,fond-1.9,2.6,.6,fond-.4,16,.5,.8);
+  const rue=new T.SpotLight(0xd4e0f6,70,16,.6,.2,1.2);rue.position.set(3.4,2.9,-1.2);rue.target.position.set(-1.6,1.2,-fond);S.add(rue,rue.target);{const k=document.createElement('canvas');k.width=k.height=256;const x=k.getContext('2d');x.fillStyle='#000';x.fillRect(0,0,256,256);x.fillStyle='#fff';for(let i=0;i<11;i++)x.fillRect(40,44+i*16,176,8);const t=new T.CanvasTexture(k);t.colorSpace=T.SRGBColorSpace;rue.map=t;rue.castShadow=true;rue.shadow.mapSize.set(1024,1024)}
+  point(-2.4,1.9,fond-1.4,2.6,3.2);point(0,2.0,d(1.0),2.2,5);
+  couche('chaise',d(.94)-.1,()=>{chaise(-2.5,d(.94),2.5,bois);const m=boite(.5,.5,.06,M(0x4a484d),-2.42,.5,d(.94)-.14);m.rotation.y=2.5});
+  S.add(new T.HemisphereLight(0x9aa0ad,0x1a1a1c,.5));
+},
+box(){
+  // Le box 19 : une epave sous une bache, des fleurs fraiches. Quelqu'un vient ici.
+  const fond=d(.6),l=6.6,h=2.9;
+  piece({l,h,fond,mur:repete(briques(58,22),1,1),sol:repete(beton(1024,1024,70),1.4,1),plafond:0x141316,solO:{roughness:.6}});
+  // l'ordre de reparation, cloue
+  groupe(-2.66,fond-.05,0,()=>{const p=panneau(.44,.58,peint(176,232,(g,w,k)=>{g.fillStyle='#efe6cd';g.fillRect(0,0,w,k);g.fillStyle='#17140f';g.fillRect(16,16,w-32,12);for(let i=0;i<7;i++)g.fillRect(16,50+i*18,40+r()*100,5);g.save();g.translate(90,186);g.rotate(-.2);g.strokeStyle='#d8142b';g.lineWidth=7;g.strokeRect(-58,-18,116,36);g.fillStyle='#d8142b';g.fillRect(-42,-5,84,10);g.restore()}),0,1.36,0,{emissive:0x4a453a});p.position.z=.02;p.rotation.z=-.05;boule(.02,fer,0,1.9,-.03)});
+  // l'epave : l'avant est plie, la bache couvre le reste
+  const ez=fond-1.15;groupe(.12,ez,0,()=>{const c2=M(0x8a867f,{metalness:.2,roughness:.6}),s=new T.Shape();s.moveTo(-1.72,.36);s.lineTo(-1.52,.72);s.lineTo(-1.7,.98);s.lineTo(-1.2,1.22);s.lineTo(-.94,1.02);s.lineTo(-.64,1.08);s.lineTo(-.44,1.46);s.quadraticCurveTo(-.36,1.6,-.2,1.64);s.lineTo(1.3,1.7);s.quadraticCurveTo(1.74,1.7,1.82,1.36);s.lineTo(2.1,.78);s.lineTo(2.1,.36);s.lineTo(-1.72,.36);const t1=new T.Path();t1.moveTo(-.54,1.12);t1.lineTo(-.36,1.48);t1.lineTo(.4,1.54);t1.lineTo(.4,1.12);t1.lineTo(-.54,1.12);s.holes.push(t1);const k=pose(new T.Mesh(new T.ExtrudeGeometry(s,{depth:1.3,bevelEnabled:true,bevelSize:.03,bevelThickness:.04}),c2),0,0,0);k.position.z=-.65;
+    const f=pose(new T.Mesh(new T.TorusGeometry(.46,.12,10,26,2.6),aile),-1.22,.34,-.7);f.rotation.z=.5;const p=pose(new T.Mesh(new T.CylinderGeometry(.37,.37,.17,30),pneu),-1.2,.35,-.74);p.rotation.set(Math.PI/2,0,.32);const e=pose(new T.Mesh(new T.CylinderGeometry(.2,.2,.19,20),c2),-1.2,.35,-.76);e.rotation.set(Math.PI/2,0,.32);
+    boite(.05,.5,.5,chrome,-1.72,.36,0).rotation.z=.4;const pc=boite(.05,.09,1.2,chrome,-1.9,.2,-.1);pc.rotation.set(0,.4,.2);for(let i=0;i<7;i++){const b=boite(.3+r()*.2,.02,.12+r()*.2,c2,-1.9+r()*.5,.01,-.5-r()*.5);b.rotation.y=r()*3}
+    const m=panneau(.32,.32,peint(96,96,g=>{g.fillStyle='#17140f';g.beginPath();g.arc(48,48,46,0,7);g.fill();g.fillStyle='#f1ebdb';g.font='900 54px Georgia';g.textAlign='center';g.fillText('19',48,67)}),-.1,.6,-.705,{transparent:true});
+    boite(.13,.5,1.1,M(0x3a3230),.46,.86,0);const v=pose(new T.Mesh(new T.TorusGeometry(.19,.022,8,24),noir),-.12,1.3,-.28);v.rotation.y=1.1;
+    const ph=panneau(.2,.15,peint(80,60,g=>{g.fillStyle='#f4eedd';g.fillRect(0,0,80,60);g.fillStyle='#6a6459';g.fillRect(6,6,68,40);g.fillStyle='#1c1a17';g.fillRect(22,16,12,30);g.fillRect(42,24,26,16)}),.16,1.2,-.5,{emissive:0x55524a});ph.rotation.z=.06;
+    // la bache, jetee de l'arriere jusqu'aux portieres
+    const n=44,q=26,g=new T.PlaneGeometry(2.1,3.5,n,q),a=g.attributes.position;for(let i=0;i<a.count;i++){const x=a.getX(i),y=a.getY(i),u=Math.abs(y),bord=.72;let X=x+1.3,Y,Z;const haut=x<.45?1.74:1.74-(x-.45)*(x-.45)*2.1;if(u<bord){Y=haut+.02;Z=y}else{const t=u-bord;Y=haut-t*1.0;Z=Math.sign(y)*(bord+.07+Math.sin(x*9+(y>0?1:0))*.05*Math.min(1,t*2)+t*.1)}X+=Math.sin(y*3)*.06*(x<-.9?1:0);Y=Math.max(Y,.03+Math.sin(x*7)*.02);a.setXYZ(i,X,Y,Z)}g.computeVertexNormals();const b=pose(new T.Mesh(g,M(0x6f6a5c,{side:T.DoubleSide,roughness:1})),0,0,0)});
+  // les fleurs, dans un bocal, sur une caisse
+  groupe(1.14,fond-2.1,0,()=>{boite(.46,.36,.36,M(0x6a5c50),0,0,0);boite(.46,.03,.02,fonce,0,.18,-.19);cyl(.07,.07,.16,new T.MeshStandardMaterial({color:0xcfdbe2,transparent:true,opacity:.5,roughness:.1}),0,.36,0,18);for(let i=0;i<6;i++){const a=i*1.05,x=Math.cos(a)*.1,z=Math.sin(a)*.07;fil([[0,.38,0],[x*.5,.56,z*.5],[x,.66+(i%3)*.05,z]],M(0x3d5040),.008);const f=boule(.048,M(0xe0142a,{emissive:0x7a0414}),x,.68+(i%3)*.05,z)}});point(1.1,1.1,fond-2.75,.5,1.2);
+  // le tuyau, enroule, pas tout a fait cache
+  groupe(2.5,fond-.95,0,()=>{for(let i=0;i<5;i++){const t=pose(new T.Mesh(new T.TorusGeometry(.3-i*.012,.038,8,34),M(0x4a464a,{roughness:.4})),0,.06+i*.07,0);t.rotation.x=Math.PI/2}fil([[.28,.3,-.1],[.36,.6,-.02],[.3,1.0,.2],[.24,1.12,.3]],M(0x4a464a,{roughness:.4}),.038);const b=cyl(.05,.05,.1,M(0x0a0a0b),.22,1.1,.3,14);b.rotation.z=.6;fil([[-.28,.1,-.12],[-.46,.05,-.3],[-.6,.04,-.2]],M(0x4a464a,{roughness:.4}),.038);const e=boite(.14,.03,.09,M(0x3a373a),-.66,.03,-.2)});
+  // le phare, tourne vers le mur, sur une etagere
+  boite(1.0,.05,.3,bois,2.66,1.38,fond-.18);groupe(2.8,fond-.22,.0,()=>{const c2=pose(new T.Mesh(new T.SphereGeometry(.15,20,14,0,Math.PI*2,0,Math.PI/2),chrome),0,1.57,0);c2.rotation.x=1.2;boite(.04,.1,.04,noir,0,1.43,0)});cyl(.07,.07,.14,M(0x6a6560),2.36,1.43,fond-.18,14);
+  // la baladeuse de Perrin, accrochee
+  fil([[-1.2,h,fond-1.9],[-1.2,2.2,fond-1.9]],noir,.012);{const b=ampoule(-1.2,2.06,fond-1.9,.075);for(let i=0;i<6;i++){const a=i*Math.PI/3;fil([[-1.2,2.2,fond-1.9],[-1.2+Math.cos(a)*.1,2.08,fond-1.9+Math.sin(a)*.1],[-1.2,1.94,fond-1.9]],fer,.007)}}
+  spot(-1.2,2.0,fond-1.9,-.4,.4,fond-1.2,30,1.2,.9);point(-1.2,1.96,fond-2.0,4.6,6.5);spot(1.9,2.8,fond-2.4,2.4,.3,fond-.5,18,.5,.9);point(-2.5,1.7,fond-1.0,1.2,2);point(2.3,.95,fond-1.35,3.4,2.2);point(2.6,1.9,fond-.7,1.6,1.6);point(2.2,1.2,d(.95),1.8,3);
+  couche('caisses',d(.97),()=>{groupe(-2.42,d(.93),.25,()=>{boite(.66,.42,.5,M(0x5f5549),0,0,0);for(const a of [-.3,.3])boite(.05,.42,.52,fonce,a,0,0);boite(.4,.26,.34,M(0x76695a),.04,.42,0).rotation.y=.4})});
+  S.add(new T.HemisphereLight(0x9aa0ad,0x1a1a1c,.45));
+},
+rue(){
+  // La rue devant le depot : c'est la qu'on les aligne, et de la que part la course.
+  S.background=new T.Color(0x232a36);S.fog=new T.Fog(0x2c3442,9,30);
+  const sol=pose(new T.Mesh(new T.PlaneGeometry(40,20),new T.MeshStandardMaterial({map:repete(peint(1024,1024,(g,w,k)=>{g.fillStyle='#b9c2d2';g.fillRect(0,0,w,k);for(let i=0;i<700;i++){const a=165+r()*60|0;g.fillStyle=`rgba(${a},${a+6},${a+16},.5)`;g.fillRect(r()*w,r()*k,8+r()*50,3+r()*8)}g.fillStyle='rgba(60,66,80,.55)';for(const y of [560,640,760,850])for(let i=0;i<60;i++)g.fillRect(i*18,y+Math.sin(i*.3)*6,18,15)}),2,1),roughness:.8})),0,0,9);sol.rotation.x=-Math.PI/2;
+  const fz=10.5;panneau(16,5.4,repete(briques(64,22),2,1),0,0,fz);boite(16,.3,.5,M(0x2c2b2f),0,5.2,fz-.1);boite(16,.12,.5,neige,0,5.5,fz-.1);
+  // le portail, et l'enseigne : une comete
+  boite(5.2,3.5,.2,M(0x1c1c20),0,0,fz-.05);boite(4.8,3.2,.1,M(0x4b4f58,{metalness:.3,roughness:.5}),0,0,fz-.18);for(let i=0;i<5;i++)boite(.06,3.2,.06,noir,-2.4+i*1.2,0,fz-.26);for(let j=0;j<4;j++)boite(4.8,.05,.05,noir,0,.6+j*.8,fz-.26);for(let i=0;i<8;i++)boite(.46,.36,.02,V(i%3?0x5f6a7e:0xffe2a4,i%3?.6:.8),-2.1+i*.6,2.5,fz-.25);
+  panneau(3.4,.8,peint(1088,256,(g,w,k)=>{g.fillStyle='#0c0d10';g.fillRect(0,0,w,k);g.strokeStyle='#ff2c44';g.lineWidth=12;g.lineCap='round';for(const [a,b] of [[70,190],[96,128],[70,66]]){g.beginPath();g.moveTo(40,b);g.quadraticCurveTo(200,b-10,330,128);g.stroke()}g.fillStyle='#ffd9d9';g.beginPath();for(let i=0;i<10;i++){const a=i*Math.PI/5-Math.PI/2,q=i%2?30:70;g.lineTo(372+Math.cos(a)*q,128+Math.sin(a)*q)}g.fill();g.fillStyle='#fff2cf';g.font='900 190px "Limelight","Arial Black"';g.textBaseline='middle';g.fillText('TAXI',500,140)}),0,3.9,fz-.3).material=new T.MeshBasicMaterial({map:null,toneMapped:false});
+  dans.children[dans.children.length-1].material=new T.MeshBasicMaterial({map:peint(1088,256,(g,w,k)=>{g.fillStyle='#0c0d10';g.fillRect(0,0,w,k);g.strokeStyle='#ff2c44';g.lineWidth=12;g.lineCap='round';for(const b of [190,128,66]){g.beginPath();g.moveTo(40,b);g.quadraticCurveTo(200,b-(b-128)*.2,330,128);g.stroke()}g.fillStyle='#ffd9d9';g.beginPath();for(let i=0;i<10;i++){const a=i*Math.PI/5-Math.PI/2,q=i%2?30:70;g.lineTo(372+Math.cos(a)*q,128+Math.sin(a)*q)}g.fill();g.fillStyle='#fff2cf';g.font='900 190px "Limelight","Arial Black"';g.textBaseline='middle';g.fillText('TAXI',500,140)}),toneMapped:false});
+  point(0,3.6,fz-1.2,9,6,0xff5a68);
+  // des fenetres eteintes, une allumee ; la cage du standard, au-dessus
+  for(const [x,a] of [[-5.2,0],[-3.6,0],[3.6,1],[5.2,0]]){boite(1.0,1.3,.06,M(0x25252a),x,2.3,fz-.03);boite(.84,1.14,.02,a?V(0xffe2a4,.85):V(0x3a4354,.7),x,2.38,fz-.08);boite(.04,1.14,.03,noir,x,2.38,fz-.1);boite(.84,.04,.03,noir,x,2.94,fz-.1);boite(1.1,.08,.2,neige,x,2.28,fz-.12)}
+  // les voitures garees des deux cotes, les phares vers le milieu
+  taxi(-4.6,8.3,Math.PI+.42,{num:'5',blanc:true,feux:1});taxi(4.7,8.3,-.42,{num:'31',blanc:true,feux:1});
+  for(const s of [-1,1]){spot(s*2.8,1.0,7.6,s*-.6,.7,6.2,30,.5,.8);point(s*2.4,.9,7.2,3,3)}
+  // un reverbere, la neige en tas
+  groupe(-6.4,7.4,0,()=>{cyl(.06,.09,3.6,noir,0,0,0,12);cyl(.2,.1,.3,noir,0,3.6,0,8);ampoule(0,3.78,0,.15)});point(-6.2,3.5,7.2,14,8);
+  for(const [x,z,a] of [[-6.8,9.4,1.2],[6.9,9.2,1.4],[3.1,9.9,.7],[-3.2,10,.6],[7.2,6.4,1.1],[-7.4,6.2,1]]){const b=boule(a,neige,x,0,z);b.scale.y=.34}
+  spot(0,5.6,3.2,0,.6,6.6,26,.55,.9,0xe6eefc);
+  const nuit=new T.DirectionalLight(0xb9c8e6,.55);nuit.position.set(-4,8,2);nuit.target.position.set(0,0,-8);nuit.castShadow=true;nuit.shadow.mapSize.set(2048,2048);Object.assign(nuit.shadow.camera,{left:-12,right:12,top:10,bottom:-6,far:40});S.add(nuit,nuit.target);
+  couche('congere',5,()=>{for(const [x,a] of [[-3.1,.8],[-2.4,.42],[3.1,.75],[2.4,.4]]){const b=boule(a,neige,x,-.05,5);b.scale.y=.4}});
+  S.add(new T.HemisphereLight(0xaab8d2,0x3a3f4a,.6));
+},
+pont(){
+  // Le pont du port, barriere baissee, une nuit de neige. La course s'arrete ici, d'un cote ou de l'autre.
+  S.background=new T.Color(0x1d2431);S.fog=new T.Fog(0x2a3342,12,46);
+  const ciel=pose(new T.Mesh(new T.PlaneGeometry(80,30),new T.MeshBasicMaterial({fog:false,toneMapped:false,map:peint(1600,600,(g,w,k)=>{const a=g.createLinearGradient(0,0,0,k);a.addColorStop(0,'#151a24');a.addColorStop(1,'#46536a');g.fillStyle=a;g.fillRect(0,0,w,k);for(let i=0;i<46;i++){const b=24+r()*40,y=250+r()*130;g.fillStyle=i%2?'#1d232e':'#262e3b';g.fillRect(i*36-10,y,b,400);g.fillStyle='#ffe2a4';for(let q=0;q<14;q++)if(r()<.3)g.fillRect(i*36-5+(q%3)*10,y+10+(q/3|0)*16,4,6)}})})),0,6,44);ciel.castShadow=false;
+  const eau=pose(new T.Mesh(new T.PlaneGeometry(90,40),M(0x1a2230,{roughness:.25,metalness:.4})),0,-3,30);eau.rotation.x=-Math.PI/2;
+  // le tablier
+  const route=pose(new T.Mesh(new T.PlaneGeometry(7.4,40),new T.MeshStandardMaterial({map:repete(peint(512,1024,(g,w,k)=>{g.fillStyle='#aeb8c9';g.fillRect(0,0,w,k);for(let i=0;i<500;i++){const a=160+r()*56|0;g.fillStyle=`rgba(${a},${a+6},${a+16},.5)`;g.fillRect(r()*w,r()*k,6+r()*30,4+r()*18)}g.fillStyle='rgba(52,58,72,.7)';for(const x of [120,190,322,392])for(let j=0;j<64;j++)g.fillRect(x+Math.sin(j*.25)*5,j*16,20,16)}),1,3),roughness:.75})),0,0,21);route.rotation.x=-Math.PI/2;
+  for(const s of [-1,1]){boite(.5,.3,40,M(0x55585f),s*3.9,0,21);boite(.5,.06,40,neige,s*3.9,.3,21);for(let i=0;i<26;i++)boite(.05,1.0,.05,noir,s*3.9,.3,2+i*1.5);boite(.07,.07,40,noir,s*3.9,1.26,21);boite(.05,.05,40,noir,s*3.9,.8,21)}
+  // les deux pylones et les cables
+  for(const z of [11,27]){for(const s of [-1,1]){boite(.7,9.5,.8,M(0x3a3f4a,{metalness:.2}),s*4.4,0,z);boite(.8,.14,.9,neige,s*4.4,9.5,z)}boite(9.4,.6,.6,M(0x3a3f4a),0,5.0,z);boite(9.4,.6,.6,M(0x3a3f4a),0,8.4,z);for(const s of [-1,1]){const b=boite(.3,5.2,.3,M(0x3a3f4a),s*2.2,4.6,z);b.rotation.z=s*.92}ampoule(0,5.9,z-.5,.1);}
+  for(const s of [-1,1]){fil([[s*4.4,4.2,1],[s*4.4,5.4,5],[s*4.4,9.4,11],[s*4.4,4.6,19],[s*4.4,9.4,27]],noir,.07);for(let i=0;i<14;i++){const z=1.5+i*.68,y=4.2+Math.pow(Math.max(0,(z-1)/10),1.8)*5.1;cyl(.018,.018,y,noir,s*4.4,0,z,5)}for(let i=0;i<9;i++){const z=12.6+i*1.4,u=Math.abs(z-19)/8;cyl(.02,.02,4.6+u*u*4.6,noir,s*4.4,0,z,5)}}
+  // la barriere rouge et blanche, et sa lanterne
+  groupe(0,6.4,0,()=>{for(const s of [-1,1]){boite(.3,1.1,.3,M(0xd9d4c8),s*3.3,0,0);boite(.34,.08,.34,neige,s*3.3,1.1,0)}for(let i=0;i<13;i++)boite(.5,.16,.09,i%2?M(0xe9e4d8):rouge,-3.0+i*.5,.92,0);boite(6.5,.03,.1,neige,0,1.08,0);boule(.11,V(0xff2438),0,1.24,-.02).castShadow=false;boule(.09,V(0xff2438),-2.3,1.22,0).castShadow=false;boule(.09,V(0xff2438),2.3,1.22,0).castShadow=false});point(0,1.3,5.8,4,3.6,0xff5a68);
+  groupe(4.9,7.6,0,()=>{boite(1.3,2.3,1.2,M(0x4b463f),0,0,0);boite(1.5,.16,1.4,neige,0,2.3,0);boite(.6,.6,.02,V(0xffe2a4,.9),-.1,1.2,-.62);boite(.03,.6,.03,noir,-.1,1.2,-.64)});point(4.2,1.6,6.4,5,4);
+  for(const [x,z] of [[-3.5,8.2],[-3.5,15],[3.5,15],[-3.5,22],[3.5,22]]){cyl(.05,.07,3.2,noir,x,.3,z,8);ampoule(x,3.6,z,.14);point(x,3.2,z,7,7)}
+  spot(0,3.4,1.2,0,.2,6.2,44,.6,.9,0xe6eefc);
+  S.add(new T.HemisphereLight(0xaab8d2,0x3a3f4a,.75));
 },
 cabinet(){
   // Chez l'inspecteur : la porte a gauche, le liege au milieu, la fenetre et le bureau a droite.
@@ -383,11 +615,49 @@ salle(){
   point(sx,3.4,sz-1.5,5.5,4.5);
   S.add(new T.HemisphereLight(0x9aa0ad,0x1a1a1c,.36));
 }};
+// --- La poursuite (jeu/src/ecran/route.ts) : des voitures, une par une, a huit distances. Pas un lieu : voitures.py en fait une planche. ---
+const VOITURES=async()=>{
+  const FOCALE=260,HAUT=2.6,BOITE=[5,2.6],LOIN=[6,8.5,12,17,24,34,48,68];
+  S.background=null;S.add(new T.HemisphereLight(0xaab0c0,0x1a1a20,.55));
+  const phares=new T.SpotLight(0xfff0d0,90,60,.9,.7,1.2);S.add(phares,phares.target);const lune=new T.DirectionalLight(0xc8d4ff,1.1);S.add(lune,lune.target);
+  const feu=(x,y,z,f)=>{for(const q of [-1,1]){const l=pose(new T.Mesh(new T.CylinderGeometry(.11,.11,.06,20),V(0xff2a36,f)),x,y,z*q);l.rotation.z=Math.PI/2;l.castShadow=false}};
+  // ce qu'on voit d'un taxi par-derriere : la roue de secours, la plaque, deux feux, la lunette
+  const derriere=f=>{const p=pose(new T.Mesh(new T.TorusGeometry(.27,.1,12,28),pneu),2.22,.86,0);p.rotation.y=Math.PI/2;const j=pose(new T.Mesh(new T.CylinderGeometry(.2,.2,.08,24),chrome),2.22,.86,0);j.rotation.z=Math.PI/2;
+    feu(2.2,.78,.58,f);const pl=panneau(.46,.17,ecrit('A 808 A',184,68,'#f1ebdb','#17140f','900 40px "Arial Black"'),2.4,.36,0);pl.rotation.y=Math.PI/2;const v=panneau(.82,.34,peint(128,52,g=>{g.fillStyle='#0d0f14';g.fillRect(0,0,128,52);g.fillStyle='#3b4250';g.beginPath();g.moveTo(16,0);g.lineTo(44,0);g.lineTo(24,52);g.lineTo(0,52);g.fill()}),1.875,1.17,0);v.rotation.set(0,Math.PI/2,0);v.rotation.order='YXZ';v.rotation.x=-.2};
+  // la mienne : une berline noire, plus basse, une malle et une sirene
+  const noire=M(0x2c2b33,{metalness:.55,roughness:.28});
+  const mienne=ry=>groupe(0,0,ry,()=>{taxi(0,0,0,{c:noire,haut:0});derriere(1.1);const b=boite(.62,.46,1.16,noire,2.1,.5,0);b.rotation.z=.07;boite(.5,.05,1.1,neige,2.08,.97,0);cyl(.12,.14,.16,chrome,.2,1.98,0,18);boule(.11,V(0xff3a44,1.1),.2,2.18,0)});
+  const DOS=-Math.PI/2,FACE=Math.PI/2;
+  const gens=[
+    [0,()=>groupe(0,0,DOS,()=>{taxi(0,0,0,{blanc:true});derriere(.95)})],
+    [-3,()=>groupe(0,0,DOS,()=>{taxi(0,0,0,{blanc:true,num:'8'});derriere(.95)})],
+    [0,()=>taxi(0,0,FACE,{blanc:true,feux:1.2})],
+    [-3,()=>taxi(0,0,FACE,{blanc:true,feux:1.2,num:'12'})],
+    [0,()=>groupe(0,0,DOS,()=>{taxi(0,0,0,{feux:1});derriere(1.3)})],
+    [0,()=>mienne(DOS)],
+    [0,()=>mienne(DOS-.2)],
+    [0,()=>groupe(0,0,.12,()=>{taxi(0,0,0,{feux:1,num:''});derriere(1.3)})],
+  ];
+  const tous=gens.map(([x,f])=>{const avant=new Set(S.children);f();const g=new T.Group();for(const o of S.children.filter(o=>!avant.has(o)))g.add(o);S.add(g);g.visible=false;return[x,g]});
+  const blanc=new T.MeshBasicMaterial({color:0xffffff,side:T.DoubleSide}),cles=[],sortie=[];
+  for(const [i,[x,g]] of tous.entries())for(const [k,z] of LOIN.entries()){
+    for(const [,o] of tous)o.visible=false;g.visible=true;g.position.set(x,0,-(z+(i===7?1.05:2.3)));
+    const px=FOCALE/z,l=Math.round(BOITE[0]*px),h=Math.round(BOITE[1]*px),k2=Math.max(5,Math.ceil(300/l));c.width=l*k2;c.height=h*k2;R.setSize(l*k2,h*k2,false);
+    // la boite est posee au sol, a la distance z, centree sur la voiture
+    const vue=new T.PerspectiveCamera(2*Math.atan(1/2)*180/Math.PI,1,.5,200);vue.position.set(0,HAUT,0);const G=FOCALE*k2;
+    vue.setViewOffset(G,G,G/2+(x*px-BOITE[0]*px/2)*k2,G/2+(HAUT*px-BOITE[1]*px)*k2,l*k2,h*k2);
+    phares.position.set(x*.4,1.6,2);phares.target.position.set(x,.8,-z);phares.intensity=(i===5||i===6?.6:i===2||i===3?1.6:3.4)*z**1.2;lune.position.set(x-3,9,-z+4);lune.target.position.set(x,0,-z-2);
+    R.setClearColor(0,0);S.overrideMaterial=null;R.toneMapping=T.ACESFilmicToneMapping;R.render(S,vue);const image=c.toDataURL();
+    R.toneMapping=T.NoToneMapping;S.overrideMaterial=blanc;R.setClearColor(0,1);R.render(S,vue);sortie.push({ligne:i,colonne:k,l,h,image,masque:c.toDataURL()});
+  }
+  window.voitures=sortie;document.title='pret';
+};
 await Promise.all([document.fonts.load('60px Limelight'),document.fonts.load('60px "Special Elite"')]).catch(()=>{});
+if(lieu==='voitures'){await VOITURES();throw 'fini : ce n\'est pas un lieu'}
 SCENES[lieu]();
 R.render(S,cam);const passes={scene:c.toDataURL()};
 // une passe par couche : elle seule en blanc, et ce qui la cache en noir
-const vide=new T.MeshBasicMaterial({color:0}),plein=new T.MeshBasicMaterial({color:0xffffff,side:T.DoubleSide}),double=new T.MeshBasicMaterial({color:0,side:T.DoubleSide});S.background=new T.Color(0);R.toneMapping=T.NoToneMapping;
+const vide=new T.MeshBasicMaterial({color:0}),plein=new T.MeshBasicMaterial({color:0xffffff,side:T.DoubleSide}),double=new T.MeshBasicMaterial({color:0,side:T.DoubleSide});S.background=new T.Color(0);S.fog=null;R.toneMapping=T.NoToneMapping;
 const maille=[];S.traverse(o=>{if(o.isMesh){let p=o,n=null;while(p){if(p.userData.couche)n=p.userData.couche;p=p.parent}if(o.userData.cache)o.visible=false;maille.push([o,n])}});
 const couches={};
 for(const n in devant){for(const [o,m] of maille)o.material=m===n?plein:m?vide:vide;for(const [o,m] of maille)if(m!==n&&m)o.visible=false;R.render(S,cam);for(const [o,m] of maille)if(m!==n&&m)o.visible=!o.userData.cache;passes['c-'+n]=c.toDataURL();couches[n]=Math.round(devant[n].y)}

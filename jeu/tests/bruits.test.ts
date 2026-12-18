@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { BRUITS, type Bruit } from "../src/ecran/bruits";
 import { hauteurVoix } from "../src/ecran/son";
-import { chargerAffaire } from "./outils";
+import { AFFAIRES, chargerAffaire } from "./outils";
 
 const HZ = 24000;
 
@@ -63,8 +63,8 @@ describe("ce qu'on reconnait a l'oreille", () => {
   it("chacun a sa voix", () => {
     const voix = [
       "inspecteur",
-      ...chargerAffaire("en")
-        .personnages.filter((p) => !p.victime)
+      ...AFFAIRES.flatMap((n) => chargerAffaire("en", n).personnages)
+        .filter((p) => !p.victime)
         .map((p) => p.id),
     ].map(hauteurVoix);
     expect(new Set(voix).size).toBe(voix.length);

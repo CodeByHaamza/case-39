@@ -32,11 +32,11 @@ interface Pose {
 }
 
 /** Rien d'utile : l'inspecteur fait une remarque. */
-type Bricole = Pose & { rang?: undefined; eclat?: undefined; qui?: undefined; ou?: undefined };
-/** Un indice, par sa place dans `contient`, et ou brille son etoile. */
-type Indice = Pose & { rang: number; eclat: Point; qui?: undefined; ou?: undefined };
+type Bricole = Pose & { rang?: undefined; eclat?: undefined; qui?: undefined; ou?: undefined; figure?: undefined };
+/** Un indice, par sa place dans `contient`, et ou brille son etoile. Ou un temoin qui se tient la, et dit ce qu'il sait une fois. */
+type Indice = Pose & { rang: number; eclat: Point; qui?: undefined; ou?: undefined; figure?: { qui: string; ou: Point; repos: Sens } };
 /** Un suspect : ou sont ses pieds, et ou il regarde quand personne ne vient. */
-type Suspect = Pose & { qui: string; ou: Point; repos: Sens; rang?: undefined; eclat?: undefined };
+type Suspect = Pose & { qui: string; ou: Point; repos: Sens; rang?: undefined; eclat?: undefined; figure?: undefined };
 
 export type Objet = Bricole | Indice | Suspect;
 
@@ -77,6 +77,8 @@ export interface Decor {
   pluie?: true;
   /** Il pleut derriere cette vitre. */
   vitre?: Rectangle;
+  /** Il neige ici : derriere une vitre, par un carreau casse, ou dans tout le decor. */
+  neige?: readonly Rectangle[];
   /** Une glace, et ou son mur touche le sol. */
   miroir?: { zone: Rectangle; mur: number };
   /** Les deux paires de semelles, dans la boue : le decor ne les a pas. */
@@ -258,6 +260,7 @@ export const DECORS: Record<LieuOuvert, Decor> = {
 };
 
 /** Chez l'inspecteur. Ce n'est pas un lieu de l'affaire : on n'y trouve rien, mais tout y commence et tout y revient. */
+/** Le bureau de l'inspecteur : la pluie coule sur son carreau. */
 export const CABINET: Decor = {
   image: "/img/lieu-cabinet.webp",
   largeur: 384,
@@ -299,6 +302,8 @@ export const CABINET: Decor = {
   poussiere: [[90, 60, 200, 120]],
   vitre: [223, 66, 62, 47],
 };
+/** Le meme, quand il neige : des flocons derriere la vitre, et plus de gouttes dessus. */
+export const CABINET_NEIGE: Decor = { ...CABINET, vitre: undefined, neige: [CABINET.vitre!] };
 
 /** Vrai si le navigateur a deja ce lieu. Sinon, c'est au serveur de le donner. */
 export const estOuvert = (id: string): id is LieuOuvert => Object.hasOwn(DECORS, id);

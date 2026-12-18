@@ -10,7 +10,7 @@ import { estLangue, type Langue } from "../moteur/langues";
 import { ActionRefusee, finie, jouer, nouvellePartie, rejouer, type Action, type Partie, type Retour } from "../moteur/partie";
 import { vue } from "../moteur/vue";
 import { lieuxOuverts } from "../moteur/regles";
-import { affaire, dossierDocuments, empreinteCourante, existe } from "./affaires";
+import { affaire, dossierDocuments, empreinteCourante, existe, numeros } from "./affaires";
 import { decorServi } from "./decors";
 import { lire, SauvegardeInvalide, signer } from "./sauvegarde";
 
@@ -108,7 +108,11 @@ export function traiterPartie(recu: unknown, cles: Cles): Reponse {
   return {
     statut: 200,
     corps: {
-      vue: { ...vue(a, p), ...(finie(a, p) && existe(numero + 1) && { suite: numero + 1 }) },
+      vue: {
+        ...vue(a, p),
+        ...(finie(a, p) && existe(numero + 1) && { suite: numero + 1 }),
+        dossiers: numeros().map((n) => ({ numero: n, titre: affaire(o.langue, n).titre, date: affaire(o.langue, n).date })),
+      },
       sauvegarde: signer(p.actions, courante(cles), empreinteCourante(numero), numero),
       retour,
       ...(prologue && { prologue }),

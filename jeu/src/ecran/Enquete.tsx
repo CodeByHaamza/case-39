@@ -19,6 +19,7 @@ import { Cafe } from "./Cafe";
 import { Carnet } from "./Carnet";
 import { ChoixFil } from "./ChoixFil";
 import { Cigarettes } from "./Cigarettes";
+import { aClasser, Classeur } from "./Classeur";
 import { Club } from "./Club";
 import { Contexte, type ContexteTableau } from "./contexte";
 import { DECORS, estOuvert, type LieuServi } from "./decors";
@@ -28,6 +29,7 @@ import { Dialogue } from "./Dialogue";
 import { Fils } from "./Fils";
 import { duelEnAttente, Finale, type Acte } from "./Finale";
 import { Images } from "./images";
+import { Labo } from "./Labo";
 import { Lecture } from "./Lecture";
 import { Lettre } from "./Lettre";
 import { cleFil, memoire } from "./memoire";
@@ -42,10 +44,12 @@ import { useReglages } from "./reglages";
 import { aDuNouveau, peutPresser, sujets } from "./replique";
 import { jouer, useBruit } from "./son";
 import { avecMots, TEXTES } from "./textes";
+import { Transition } from "./Transition";
 import { Trouvaille } from "./Trouvaille";
 import { usePartie } from "./usePartie";
 import { useTableau } from "./useTableau";
 import { Verdict } from "./Verdict";
+import { ilNeige } from "./zones";
 import styles from "./enquete.module.css";
 
 // Le tableau porte React Flow, le plus gros morceau du jeu : il arrive a part, pendant qu'on est encore au bureau.
@@ -57,7 +61,7 @@ const Tableau = dynamic(() => chargerTableau().then((m) => m.Tableau), {
 });
 
 /** Ce qui s'ouvre par-dessus l'enquete ou le bureau, une chose a la fois. */
-type Ouvert = "film" | "lettre" | "carnet" | "nuit" | "cafe" | "reglages" | "accusation";
+type Ouvert = "film" | "appel" | "classeur" | "lettre" | "carnet" | "nuit" | "cafe" | "reglages" | "accusation";
 /** Et le bruit que ca fait. */
 const OUVRIR: Partial<Record<Ouvert, Bruit>> = {
   lettre: "papier",
@@ -66,21 +70,23 @@ const OUVRIR: Partial<Record<Ouvert, Bruit>> = {
   cafe: "tasse",
   reglages: "briquet",
   accusation: "papier",
+  classeur: "porte",
 };
 
 export default function Enquete() {
-  const { langue, vue, sauvegarde, message, setMessage, occupe, agir, repartir, changerLangue } = usePartie({
+  const { langue, vue, sauvegarde, message, setMessage, occupe, agir, repartir, ouvrir, changerLangue } = usePartie({
     onReprise(v) {
       tableau.reprendre(v);
       setDits(memoire.dits());
       void chargerTableau();
     },
-    onNeuve(v) {
+    onNeuve(v, film) {
       tableau.reprendre(v);
       setDits(memoire.dits());
       setFace(null);
       setPromenade(null);
       setLecture(null);
+      setLabo(null);
       setTrouvees([]);
       setBrouillon({});
       setActe(null);
@@ -89,12 +95,15 @@ export default function Enquete() {
       setMoment("cabinet");
       setDepuis("table");
       setBureau(null);
-      setOuvert(commencee(v) ? null : "lettre");
+      setAppel(film ?? []);
+      setOuvert(film ? "appel" : commencee(v) ? null : "lettre");
     },
   });
   const t = useMemo(() => avecMots(TEXTES[langue], vue?.mots), [langue, vue?.mots]);
   const tableau = useTableau(vue, t);
   const [lecture, setLecture] = useState<string | null>(null);
+  /** L'objet qu'on passe a la poudre, par-dessus sa lecture. */
+  const [labo, setLabo] = useState<string | null>(null);
   const [dits, setDits] = useState<string[]>([]);
   const [face, setFace] = useState<string | null>(null);
   // Le lieu ou l'on marche, avec son decor et ses mots.
@@ -104,6 +113,8 @@ export default function Enquete() {
   // Le jeu s'ouvre sur le bureau, et la pause y ramene.
   const [bureau, setBureau] = useState<"accueil" | "pause" | null>("accueil");
   const [ouvert, setOuvert] = useState<Ouvert | null>(null);
+  /** Ce qui se dit avant une affaire qu'on ouvre pour la premiere fois. */
+  const [appel, setAppel] = useState<string[]>([]);
   /** Il demande a tout reprendre : on lui fait confirmer, par-dessus les reglages ou le rapport. */
   const [feu, setFeu] = useState(false);
   const [brouillon, setBrouillon] = useState<Brouillon>({});
@@ -119,7 +130,7 @@ export default function Enquete() {
   /** Le numero du dernier endroit ou l'on a voulu aller : une reponse en retard ne nous y ramene pas. */
   const voulu = useRef(0);
   const { calme, pluie, sons, musique } = useReglages();
-  useSon(pluie, sons, musique);
+  useSon(pluie, sons, musique, vue ? ilNeige(vue.numero) : false);
   useBruit(ouvert && OUVRIR[ouvert]);
   useBruit(lecture ? "papier" : null, lecture, 0.8);
 
@@ -207,6 +218,18 @@ export default function Enquete() {
     return r !== null;
   }
 
+  /** Donne un nom a l'empreinte d'un objet. Rend null si la ligne est coupee. */
+  async function relever(objet: string, qui: string) {
+    const r = (await agir({ type: "relever", objet, qui }))?.retour;
+    if (r?.type !== "empreinte") return null;
+    if (r.juste) {
+      setLabo(null);
+      setLecture(null);
+      setTrouvees(r.nouvelles);
+    }
+    return r.juste;
+  }
+
   async function proposer() {
     const r = await agir({ type: "proposer", fils: attente });
     // Ce fil-la ne servira plus : le bandeau dit lequel, et sa place se libere.
@@ -255,12 +278,13 @@ export default function Enquete() {
   const enFace = face ? vue.personnages.find((p) => p.id === face) : undefined;
   const ici = vue.lieux.find((l) => l.id === promenade?.id);
   const lue = lecture ? cartes.get(lecture) : undefined;
+  const poudree = labo ? cartes.get(labo) : undefined;
   const trouvaille = trouvees.length > 0 && !verdict;
   /** Une fenetre cache l'ecran de l'enquete. */
   const couvert = !!(bureau || ouvert || promenade || lue || tableau.choix || enFace || acte || trouvaille);
 
   /** Ce qu'on laisse a la musique : les films et la confrontation ont leurs propres sons, et on parle par-dessus. */
-  const place = ouvert === "film" || (acte && acte !== "rapport") ? 0 : enFace ? 0.5 : 1;
+  const place = ouvert === "film" || ouvert === "appel" || (acte && acte !== "rapport") ? 0 : enFace ? 0.5 : 1;
 
   const ailleurs = moment !== "cabinet";
   return (
@@ -277,6 +301,8 @@ export default function Enquete() {
                 enMain={vue.fin ? 0 : pile.length}
                 cafe={vue.fin ? "froid" : commencee(vue) ? "chaud" : "trop tot"}
                 depuis={depuis}
+                neige={ilNeige(vue.numero)}
+                onClasseur={aClasser(vue) ? () => setOuvert("classeur") : undefined}
                 onSortir={() => regarder("club")}
                 onTableau={() => regarder("tableau")}
                 onTable={() => setBureau("pause")}
@@ -412,6 +438,20 @@ export default function Enquete() {
                   }
                 : undefined
             }
+            onPoudrer={lue.empreinte && !vue.fin ? () => setLabo(lue.id) : undefined}
+          />
+        )}
+        {poudree && (
+          <Labo
+            // Pas la cle de sa lecture, qui reste ouverte dessous.
+            key={`labo-${poudree.id}`}
+            objet={poudree}
+            gens={vue.personnages}
+            t={t}
+            occupe={occupe}
+            message={message.texte}
+            onRelever={(qui) => relever(poudree.id, qui)}
+            onFermer={() => setLabo(null)}
           />
         )}
 
@@ -467,6 +507,7 @@ export default function Enquete() {
               regarder("tableau");
             }}
             onRecommencer={() => setFeu(true)}
+            onAffaire={vue.suite === undefined ? undefined : () => void ouvrir(vue.suite!)}
           />
         )}
 
@@ -493,6 +534,7 @@ export default function Enquete() {
             cartes={trouvees.flatMap((id) => cartes.get(id) ?? [])}
             t={t}
             noms={noms}
+            numero={vue.numero}
             onFin={() => setTrouvees([])}
           />
         )}
@@ -507,7 +549,11 @@ export default function Enquete() {
             }}
           />
         )}
-        {ouvert === "lettre" && <Lettre briefing={vue.briefing} t={t} onFermer={fermer} />}
+        {ouvert === "appel" && <Transition numero={vue.numero} lignes={appel} t={t} onFin={() => setOuvert("lettre")} />}
+        {ouvert === "classeur" && (
+          <Classeur vue={vue} t={t} occupe={occupe} message={message.texte} onOuvrir={(n) => void ouvrir(n)} onFermer={fermer} />
+        )}
+        {ouvert === "lettre" && <Lettre vue={vue} t={t} onFermer={fermer} />}
         {ouvert === "carnet" && <Carnet t={t} fils={vue.fils} phrases={tableau.notes} titre={titre} onFermer={fermer} />}
         {ouvert === "nuit" && <Nuit vue={vue} t={t} onFermer={fermer} />}
         {ouvert === "cafe" && !vue.fin && (

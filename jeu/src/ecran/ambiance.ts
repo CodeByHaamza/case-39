@@ -86,6 +86,21 @@ export function vitre(g: CanvasRenderingContext2D, [x, y, l, h]: Rectangle, t: n
   }
 }
 
+/** La neige : des flocons qui descendent lentement, et qui derivent. Un pour 110 pixels de ciel. */
+export function neige(g: CanvasRenderingContext2D, zones: readonly Rectangle[], t: number) {
+  zones.forEach(([x, y, l, h], z) => {
+    for (let i = 0; i < (l * h) / 110; i++) {
+      const n = z * 500 + i;
+      const pres = sort(n + 3);
+      const px = modulo(sort(n) * l + t * (3 + 5 * pres) + 4 * Math.sin(t * (0.5 + pres) + n), l);
+      const py = modulo(sort(n + 70) * h + t * (9 + 17 * pres), h);
+      g.fillStyle = `rgba(236, 240, 250, ${0.45 + 0.45 * pres})`;
+      const taille = pres > 0.86 ? 2 : 1;
+      g.fillRect(x + Math.min(l - taille, Math.floor(px)), y + Math.min(h - taille, Math.floor(py)), taille, taille);
+    }
+  });
+}
+
 /** Des grains qui flottent, et qu'on ne voit que de temps en temps. Un pour 900 pixels de lumiere. */
 export function poussiere(g: CanvasRenderingContext2D, zones: readonly Rectangle[], t: number) {
   zones.forEach(([x, y, l, h], z) => {

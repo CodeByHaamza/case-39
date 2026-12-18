@@ -10,6 +10,7 @@ import { Scene } from "./Scene";
 import { jouer, useBruit } from "./son";
 import type { Textes } from "./textes";
 import styles from "./trouvaille.module.css";
+import { dossier } from "./zones";
 
 /** Le temps de viser, en ms, avant le flash. Le meme que --visee dans la feuille de style. */
 const VISEE = 750;
@@ -19,10 +20,12 @@ interface Props {
   t: Textes;
   /** Les noms des personnages et des lieux, par id. */
   noms: Map<string, string>;
+  /** Le numero ecrit sur le dossier. */
+  numero: number;
   onFin: () => void;
 }
 
-export function Trouvaille({ cartes, t, noms, onFin }: Props) {
+export function Trouvaille({ cartes, t, noms, numero, onFin }: Props) {
   const { calme, ms } = useReglages();
   const [{ rang, fini }, setEtat] = useState({ rang: 0, fini: false });
   /** La piece glisse dans le dossier : seule, ou avec tout ce qui reste. */
@@ -57,7 +60,7 @@ export function Trouvaille({ cartes, t, noms, onFin }: Props) {
         </div>
         <span className={styles.eclair} aria-hidden="true" />
         <span className={styles.dos} aria-hidden="true">
-          Case 39
+          Case {dossier(numero)}
         </span>
         <div
           className={styles.envoi}

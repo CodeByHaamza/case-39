@@ -16,7 +16,7 @@ export interface Carte {
   /** Ou poser le nom d'un lieu : au milieu de son sol. */
   reperes: Record<string, readonly [number, number]>;
   /** Ce qui tombe du ciel, et les zones qui n'ont pas de toit. */
-  ciel?: { tombe: "pluie"; dehors: readonly string[] };
+  ciel?: { tombe: "pluie" | "neige"; dehors: readonly string[] };
   lueurs: readonly Lueur[];
 }
 
@@ -78,8 +78,73 @@ const CLUB: Carte = {
   lueurs: [{ ou: [343, 183], rayon: 46, haut: 0.5, couleur: "255, 240, 208", force: 0.2, neon: true }],
 };
 
+/** Le depot des taxis, sous la neige, et le diner de l'autre cote de la rue (style/sources/cartes.html, qui donne les zones). */
+const DEPOT: Carte = {
+  eteinte: "/img/carte-depot-0.webp",
+  allumee: "/img/carte-depot-1.webp",
+  zones: {
+    garage: [
+      [32.9, 15],
+      [60.5, 39.7],
+      [60.5, 52],
+      [42.1, 72.8],
+      [14.5, 48.1],
+      [14.5, 35.8],
+    ],
+    standard: [
+      [41.8, 4.9],
+      [52.5, 14.4],
+      [52.5, 26.7],
+      [43.6, 36.8],
+      [32.9, 27.3],
+      [32.9, 15],
+    ],
+    compta: [
+      [52.5, 14.4],
+      [61.3, 22.3],
+      [61.3, 34.6],
+      [52.4, 44.7],
+      [43.6, 36.8],
+      [43.6, 24.5],
+    ],
+    box: [
+      [61.3, 22.3],
+      [69.4, 29.6],
+      [69.4, 41.9],
+      [60.5, 52],
+      [52.4, 44.7],
+      [52.4, 32.4],
+    ],
+    diner: [
+      [72.8, 43.8],
+      [82.2, 52.2],
+      [82.2, 62.4],
+      [66.1, 80.7],
+      [56.6, 72.3],
+      [56.6, 62.1],
+    ],
+  },
+  ordre: ["garage", "standard", "compta", "box", "diner"],
+  reperes: {
+    garage: [33, 60],
+    standard: [42.5, 22],
+    compta: [52.5, 33],
+    box: [61, 41],
+    diner: [69.5, 71],
+  },
+  ciel: { tombe: "neige", dehors: [] },
+  // Le reverbere, la lampe de l'enseigne et celle de la pompe.
+  lueurs: [
+    { ou: [350, 97], rayon: 40, haut: 0.7, couleur: "255, 240, 208", force: 0.2 },
+    { ou: [250, 140], rayon: 20, couleur: "255, 240, 208", force: 0.16, neon: true },
+  ],
+};
+
 /** Les cartes, par numero d'affaire. */
-export const CARTES: Readonly<Record<number, Carte>> = { 1: CLUB };
+export const CARTES: Readonly<Record<number, Carte>> = { 1: CLUB, 2: DEPOT };
+
+/** Le temps qu'il fait, dans cette affaire. */
+export const ilNeige = (numero: number) => CARTES[numero].ciel?.tombe === "neige";
 
 const arrondi = (n: number) => Math.round(n * 100) / 100;
 
@@ -118,3 +183,6 @@ export function dans([px, py]: readonly [number, number], zone: Zone): boolean {
   }
   return dedans;
 }
+
+/** Le numero du dossier : la premiere affaire du jeu est la trente-neuvieme de l'inspecteur. */
+export const dossier = (numero: number) => 38 + numero;

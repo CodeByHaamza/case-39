@@ -19,14 +19,20 @@ INTERDITS = {1: {"fr": ("disque", "enregistr", "belinski", "chantage", "assassin
              "es": ("disco", "graba", "belinski", "chantaj", "asesin"),
              "de": ("schallplatte", "aufnahme", "aufgenommen", "belinski", "erpress", "mörder"),
              "it": (r"\bdisc(o|hi)\b", "registra", "belinski", "ricatt", "assassin"),
-             "pt": (r"\bdiscos?\b", r"grava(?!ta)", "belinski", "chantag", "assassin")}}
+             "pt": (r"\bdiscos?\b", r"grava(?!ta)", "belinski", "chantag", "assassin")},
+             2: {"fr": (r"\bcrics?\b", "tuyau", "danny", "daniel", "frère", "vengeance", "assassin", "ivre"),
+                 "en": (r"\bjacks?\b", r"\bhose", "danny", "daniel", "brother", "revenge", "killer", "murderer", "drunk"),
+                 "es": (r"\bgatos?\b", r"\btubo", "danny", "daniel", "herman", "vengan", "asesin", "ebrio"),
+                 "de": ("wagenheber", "schlauch", "danny", "daniel", "bruder", r"\brache", "mörder", "trunken"),
+                 "it": (r"\bcric\b", r"\btubo", "danny", "daniel", "fratell", "vendett", "assassin", "ubriac"),
+                 "pt": ("macaco", r"\btubo", "danny", "daniel", "irmão", "vingan", "assassin", "embriag")}}
 
 # Comment le dernier face-a-face peut finir, selon son genre (jeu/src/moteur/affaire.ts).
 ISSUES = {"duel": {"tete", "main", "jambe", "tard"}, "poursuite": {"rattrape", "perdu"}, "combat": {"assomme", "blesse"}}
 
 
 # Les decors que l'ecran sait filmer a la fin (jeu/src/ecran/plans.ts).
-DECORS_FIN = {"ruelle", "couloir", "cellule", "cimetiere", "scene"}
+DECORS_FIN = {"ruelle", "couloir", "cellule", "cimetiere", "scene", "rue", "pont"}
 
 
 def pieces_visibles(a, valides):

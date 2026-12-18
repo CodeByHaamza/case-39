@@ -1,0 +1,209 @@
+/* La mallette de Perrin : du cuir noir, une doublure rouge, et au milieu le bout de metal qu'on passe a la poudre. */
+
+.mallette {
+  width: min(58rem, 100%);
+  padding: clamp(0.9rem, 2.5vw, 1.6rem);
+  border: 0.55rem solid #1a171d;
+  border-radius: 0.9rem;
+  background:
+    radial-gradient(ellipse at 50% 0, #ffffff14, transparent 60%), repeating-linear-gradient(45deg, #0000 0 5px, #00000018 5px 10px),
+    #5d1119;
+  box-shadow:
+    inset 0 0 0 2px #7a6a52,
+    inset 0 0 3rem #000000b0,
+    0 1.4rem 2rem #000000b0;
+  color: #f6efdc;
+}
+
+.mallette h2 {
+  margin: 0;
+  font-size: clamp(1.1rem, 2.6vw, 1.7rem);
+  text-align: center;
+}
+
+.aide {
+  min-height: 2.9em;
+  max-width: 44rem;
+  margin: 0.7rem auto 0.9rem;
+  line-height: 1.45;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.paillasse {
+  --cote: min(25rem, 78vw, 52dvh);
+  display: grid;
+  grid-template-columns: var(--cote);
+  justify-content: center;
+  gap: 0.8rem clamp(0.8rem, 2.5vw, 1.6rem);
+}
+
+.paillasse[data-nette="true"] {
+  --cote: min(23rem, 40vw, 40dvh);
+  grid-template-columns: var(--cote) var(--cote);
+}
+
+.plaque,
+.cote {
+  position: relative;
+  width: var(--cote);
+  height: var(--cote);
+}
+
+.metal {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  border: 0.35rem solid #f6efdc;
+  background: #55524c;
+  box-shadow: 0 0.5rem 1.1rem #000000a0;
+}
+
+/* Le papier tourne avec sa trace : ses coins ne sortent pas de la mallette. */
+.paillasse[data-nette="true"] .metal {
+  border-radius: 50%;
+}
+
+.metal :is(img, canvas) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.metal canvas {
+  cursor: none;
+  touch-action: none;
+  transition: opacity 0.9s;
+}
+
+.metal canvas[data-calme="true"] {
+  transition: none;
+}
+
+.paillasse[data-nette="true"] canvas {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Les poils sont sous la souris, le manche part vers la main. */
+.pinceau {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  top: 0;
+  width: 3.4rem;
+  translate: 64% 46%;
+  pointer-events: none;
+}
+
+.pinceau svg {
+  display: block;
+  width: 100%;
+  transform-origin: 50% 100%;
+  transform: translate(-50%, -94%) rotate(34deg);
+  filter: drop-shadow(0.4rem 0.5rem 0.3rem #0009);
+}
+
+.cote {
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  border: 2px dashed #f6efdc66;
+  text-align: center;
+}
+
+.cote p {
+  max-width: 14rem;
+  margin: 0;
+  padding: 0.6rem;
+  text-wrap: balance;
+}
+
+/* Dans la fiche, le pouce est en bas : on ne cadre que lui. */
+.cote img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 72%;
+}
+
+.tour {
+  display: flex;
+  grid-column: 1 / -1;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  min-height: 2.75rem;
+}
+
+.tour input {
+  width: min(20rem, 50vw);
+  height: 2.75rem;
+  accent-color: #e0142a;
+  cursor: ew-resize;
+}
+
+.fiches {
+  display: flex;
+  grid-column: 1 / -1;
+  justify-content: center;
+  gap: clamp(0.35rem, 1.4vw, 0.9rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fiches button {
+  display: grid;
+  width: clamp(3.6rem, 16vw, 6.4rem);
+  padding: 0.25rem 0.25rem 0.35rem;
+  border: 0;
+  background: #efe6cf;
+  color: #1c1a17;
+  font-size: clamp(0.68rem, 1.5vw, 0.85rem);
+  line-height: 1.2;
+  box-shadow: 0 0.3rem 0.5rem #0008;
+  transition: translate 0.15s;
+}
+
+.fiches button img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: 50% 72%;
+}
+
+.fiches button:is(:hover, :focus-visible, [aria-pressed="true"]):not(:disabled) {
+  outline: 3px solid #fbf8f2;
+  translate: 0 -0.35rem;
+}
+
+.fiches button[aria-pressed="true"]:not(:disabled) {
+  outline-color: #e0142a;
+}
+
+/* Barree au crayon gras. */
+.fiches button:disabled {
+  background: linear-gradient(to top right, #0000 48.5%, #e0142a 49% 51%, #0000 51.5%), #b9b09b;
+  color: #57503f;
+}
+
+.fiches button:disabled img {
+  opacity: 0.35;
+  mix-blend-mode: multiply;
+}
+
+/* Tenu droit, un telephone les met l'une sous l'autre : on les voit encore ensemble. */
+@media (max-width: 800px) and (orientation: portrait) {
+  .paillasse[data-nette="true"] {
+    --cote: min(74vw, 25dvh);
+    grid-template-columns: var(--cote);
+  }
+
+  .aide {
+    margin: 0.4rem auto 0.5rem;
+    font-size: 0.92rem;
+    line-height: 1.35;
+  }
+}

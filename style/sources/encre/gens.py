@@ -6,7 +6,9 @@ from inspecteur import ICI, respirer
 IMG=os.path.join(ICI,'..','..','img'); SORTIE=os.path.join(ICI,'..','..','..','jeu','public','img','gens.png')
 L,H=46,100
 # L'ordre des lignes est celui de GENS, dans jeu/src/ecran/dessin.ts. Et ou est leur ceinture.
-LIGNES=[('clara','c',44),('victor','v',50),('miles','m',50),('sam','s',48)]
+LIGNES=[('clara','c',44),('victor','v',50),('miles','m',50),('sam','s',48),
+ # L'affaire 2. Dot est derriere son comptoir.
+ ('nora','n',46),('otis','o',56),('jo','j',54),('finch','f',54),('dot','w',46)]
 def main():
     planche=Image.new('RGBA',(L*2,H*len(LIGNES)))
     for j,(_,q,ceinture) in enumerate(LIGNES):

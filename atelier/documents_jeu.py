@@ -1,7 +1,8 @@
 """Les douze documents et les douze indices en images, pour le jeu a l'ecran : une image par piece.
 
-    python atelier/documents_jeu.py          toutes les langues
-    python atelier/documents_jeu.py es de    seulement celles-la
+    python atelier/documents_jeu.py          toutes les affaires, dans toutes les langues
+    python atelier/documents_jeu.py es de    seulement ces langues
+    python atelier/documents_jeu.py 2 fr     seulement cette affaire
 
 Memes pages que le kit papier (documents.tous en anglais, documents_fr.tous en francais, documents_trad.tous ailleurs),
 dans le meme gabarit que fabriquer.py, sans les codes des cartes (D9, X3) qui ne servent qu'au meneur.
@@ -9,15 +10,19 @@ Quand deux documents partagent une page, on ne garde que le bloc de chacun : D10
 n'arrive qu'avec X2, il ne doit pas se voir sur l'image de D3.
 
 Les images vont dans jeu/documents/<langue>/, hors de jeu/public : le serveur ne les donne
-qu'au joueur qui a trouve la piece.
+qu'au joueur qui a trouve la piece. Les affaires suivantes ont leur dossier (jeu/documents/2/<langue>/), leurs pages
+(documents_2.py) et leurs empreintes (empreintes.py).
 """
+import json
 import re
 import sys
 from functools import partial
 from pathlib import Path
 
 import documents
+import documents_2
 import documents_fr
+import empreintes
 import documents_trad
 import langues
 from decors import indice
@@ -45,13 +50,51 @@ TENIR = """() => {
 
 def main(*voulues):
     from playwright.sync_api import sync_playwright
+    affaires = [v for v in voulues if v.isdigit()] or ["1", "2"]
     with sync_playwright() as p:
         nav = p.chromium.launch(channel="chromium")
         try:
-            for langue in voulues or LANGUES:
-                rendre(nav, langue, LANGUES[langue]())
+            for langue in [v for v in voulues if not v.isdigit()] or LANGUES:
+                if "1" in affaires:
+                    rendre(nav, langue, LANGUES[langue]())
+                if "2" in affaires:
+                    rendre_2(nav, langue)
         finally:
             nav.close()
+
+
+def rendre_2(nav, langue):
+    """L'affaire 2 : une page par document, une gravure par indice, et les empreintes."""
+    sortie = SORTIE / "2" / langue
+    sortie.mkdir(parents=True, exist_ok=True)
+    a = json.loads((ICI.parent / "affaire" / "2" / f"{langue}.json").read_text(encoding="utf-8"))
+    fiches = [documents_2.fiche(langue, p["id"], p["nom"], p["metier"]) for p in a["personnages"]]
+    pages = documents_2.tous(langue)
+    html = ICI / f"_documents_jeu_2_{langue}.html"
+    html.write_text(f'<!DOCTYPE html><html lang="{langue}"><meta charset="utf-8"><title>Case 39, documents</title><link rel="stylesheet" href="style.css">'
+                    f'<style>{documents_2.STYLE}</style><body>{"".join(pages + fiches)}</body></html>', encoding="utf-8")
+    try:
+        o = nav.new_page(device_scale_factor=1.6)
+        o.goto(html.as_uri())
+        o.evaluate("document.fonts.ready")
+        manque = o.evaluate("[...document.fonts].filter(f => f.status === 'error').map(f => f.family)")
+        assert not manque, f"polices introuvables : {manque}"
+        trop = o.evaluate(TENIR)
+        assert not trop, f"{langue} : ces pages debordent, leur fin est coupee : {trop}"
+        noms = [f"D{n}" for n in range(1, 13)] + [f"fiche-{p['id']}" for p in a["personnages"]]
+        for n, nom in enumerate(noms):
+            o.locator("section.page").nth(n).screenshot(path=str(sortie / f"{nom}.jpg"), type="jpeg", quality=82, animations="disabled")
+        for id in (f"I{n}" for n in range(1, 13)):
+            o.evaluate("svg => document.body.innerHTML = svg", f'<div style="width:500px">{documents_2.indice(id, langue)}</div>')
+            o.evaluate("document.fonts.ready")
+            o.locator("svg").screenshot(path=str(sortie / f"{id}.jpg"), type="jpeg", quality=85)
+        o.close()
+    finally:
+        html.unlink()
+    for e in a["empreintes"]:
+        empreintes.relevee(e["sur"]).save(sortie / f"{e['id']}.jpg", quality=82)
+        empreintes.trace(e["sur"]).save(sortie / f"trace-{e['sur']}.jpg", quality=80)
+    print(f"2/{langue} : {len(list(sortie.glob('*.jpg')))} images, {sum(f.stat().st_size for f in sortie.glob('*.jpg')) // 1024} Ko")
 
 
 def rendre(nav, langue, pages):

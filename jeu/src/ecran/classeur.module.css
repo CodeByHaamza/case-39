@@ -1,0 +1,117 @@
+/* Le tiroir du classeur, vu de haut : de la tole grise, et des chemises cartonnees avec leur onglet. */
+
+.tiroir {
+  width: min(40rem, 100%);
+  padding: 1.2rem clamp(0.8rem, 3vw, 1.6rem) 0;
+  border: 0.7rem solid #55524c;
+  border-bottom-width: 2.6rem;
+  background: linear-gradient(#0c0b10, #26242c);
+  box-shadow:
+    inset 0 0 0 2px #17151b,
+    0 1.4rem 2rem #000000b0;
+  color: #f6efdc;
+}
+
+.tiroir::after {
+  content: "";
+  position: absolute;
+  bottom: -1.75rem;
+  left: 50%;
+  width: 7rem;
+  height: 0.8rem;
+  border-radius: 0.4rem;
+  background: linear-gradient(#d3cbb9, #66616a);
+  translate: -50% 0;
+}
+
+.tiroir p {
+  margin: 0 0 1rem;
+  line-height: 1.5;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.tiroir p:empty {
+  margin: 0;
+}
+
+.tiroir ul {
+  display: grid;
+  margin: 0;
+  padding: 1.6rem 0 0;
+  list-style: none;
+}
+
+.tiroir li + li {
+  margin-top: -0.4rem;
+}
+
+.tiroir button {
+  position: relative;
+  display: grid;
+  width: 100%;
+  min-height: 6.4rem;
+  padding: 0.9rem 1.1rem 1.2rem;
+  border: 0;
+  background: linear-gradient(170deg, #d9c18a, #b59a5e);
+  box-shadow: 0 -0.3rem 0.7rem #0007;
+  color: #17140f;
+  text-align: left;
+  transition: translate 0.2s;
+}
+
+/* Les onglets se suivent, de gauche a droite. */
+.tiroir b {
+  position: absolute;
+  bottom: calc(100% - 1px);
+  left: 1rem;
+  min-width: 4.4rem;
+  padding: 0.25rem 0.9rem 0.1rem;
+  border-radius: 0.5rem 0.5rem 0 0;
+  background: #d9c18a;
+  font: 400 1.15rem / 1.2 var(--titre);
+  text-align: center;
+}
+
+.tiroir li:nth-child(2) b {
+  left: 6.6rem;
+}
+
+.tiroir li:nth-child(3) b {
+  left: 12.2rem;
+}
+
+.tiroir strong {
+  font: 400 clamp(1.3rem, 4vw, 1.9rem) / 1.2 var(--titre);
+}
+
+.tiroir small {
+  font-size: 0.95rem;
+}
+
+.tiroir button:not(:disabled):is(:hover, :focus-visible) {
+  outline: none;
+  background: #fbf8f2;
+  translate: 0 -0.6rem;
+}
+
+.tiroir button:not(:disabled):is(:hover, :focus-visible) b {
+  background: #fbf8f2;
+}
+
+.tiroir button:disabled {
+  background: linear-gradient(170deg, #8b7f64, #6d6350);
+  color: #17140f;
+}
+
+.tiroir button:disabled b {
+  background: #8b7f64;
+}
+
+.tiroir button[aria-current] {
+  background: linear-gradient(170deg, #e8d8ac, #cdb57c);
+}
+
+.tiroir button[aria-current] b {
+  background: #e8d8ac;
+}

@@ -1,0 +1,116 @@
+/* La poursuite : la route sur tout l'ecran, les trois phares qui restent, et le volant sous les pouces. */
+
+.poursuite {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  height: 100%;
+  background: #050406;
+  user-select: none;
+}
+
+.route {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  image-rendering: pixelated;
+  touch-action: manipulation;
+  cursor: ew-resize;
+}
+
+/* Un phare par choc qu'on peut encore prendre. */
+.chocs {
+  position: absolute;
+  z-index: 2;
+  top: 0.9rem;
+  left: 50%;
+  display: flex;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0.4rem 0.8rem;
+  background: #0c0b10cc;
+  translate: -50% 0;
+}
+
+.chocs span {
+  width: 1.35rem;
+  height: 1.35rem;
+  border: 3px solid #9d978f;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 34%, #fff, #f6efdc 45%, #d3cbb9);
+  box-shadow: 0 0 0.9rem #f6efdc80;
+}
+
+.chocs span[data-casse="true"] {
+  background:
+    linear-gradient(62deg, #0000 46%, #9d978f 47% 52%, #0000 53%), linear-gradient(-38deg, #0000 46%, #9d978f 47% 52%, #0000 53%), #1f1d27;
+  box-shadow: none;
+}
+
+/* Le choc : les bords de l'image rougissent, une fois. Pas de flash. */
+.choc {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: radial-gradient(#0000 45%, #8f0c1ecc 100%);
+  opacity: 0;
+  pointer-events: none;
+  animation: rougir 0.8s ease-out;
+}
+
+@keyframes rougir {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+.poursuite [data-vite="true"] {
+  color: #ff5563;
+  font: 400 clamp(1.4rem, 3vw, 2.4rem) / 1.2 var(--titre);
+}
+
+.volant {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.8rem, 4vw, 2.5rem);
+  width: 100%;
+  color: #b9b0a2;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.volant button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  min-width: 5.5rem;
+  min-height: 4rem;
+  padding: 0 1rem;
+  border: 0;
+  background: #e0142a;
+  color: #fff;
+  font: 400 1.15rem / 1.1 var(--titre);
+  clip-path: polygon(0 8%, 98% 0, 100% 90%, 1.5% 100%);
+  touch-action: manipulation;
+}
+
+.volant button:last-child svg {
+  transform: scaleX(-1);
+}
+
+.volant svg {
+  width: 2rem;
+  fill: currentcolor;
+}
+
+.volant button:is(:hover, :focus-visible) {
+  outline: none;
+  background: #fbf8f2;
+  color: #0a090b;
+}

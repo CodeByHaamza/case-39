@@ -1,0 +1,911 @@
+{
+  "langue": "fr",
+  "titre": "La Dernière Course",
+  "numero": 2,
+  "date": "Jeudi 13 décembre 1934",
+  "club": "Comète Taxis",
+  "mots": {
+    "club": "Le dépôt",
+    "versLaCarte": "Retour à la carte du dépôt",
+    "couloir": "Ailleurs",
+    "cabinet": { "gestes": {
+  "porte": "Sortir, direction les taxis Comète"
+} },
+    "objets": { "dossier": ["Ouvrir le dossier", "Il neige sur le port. Le téléphone vient de sonner."], "suite": ["Continuer", "Il neige toujours."] }
+  },
+  "prologue": {
+    "selon": {
+      "tete": "Presque un mois depuis le Velours Noir. On me félicite encore pour Miles K. Je dis merci, et je change de trottoir.",
+      "main": "Presque un mois depuis le Velours Noir. Miles K. apprend à écrire de la main gauche. Il m'a envoyé une page, j'en ai lu la moitié.",
+      "jambe": "Presque un mois depuis le Velours Noir. Miles K. a réparé le piano de la prison. Le directeur m'a demandé si j'en arrêtais d'autres comme lui.",
+      "tard": "Presque un mois depuis le Velours Noir. Mon épaule annonce la neige avant le journal.",
+      "clara": "Presque un mois depuis le Velours Noir. Sam ne me sert plus. J'ai acheté une plus grande cafetière.",
+      "victor": "Presque un mois depuis le Velours Noir. Victor Moretti m'écrit de prison tous les jours. Il met trois points d'exclamation partout.",
+      "sam": "Presque un mois depuis le Velours Noir. Le nouveau barman met trop de glace. Je n'y vais plus."
+    },
+    "suite": [
+      "Jeudi soir, onze heures et quart. Je rangeais enfin le dossier 39 quand le téléphone a sonné.",
+      "« Inspecteur ? C'est Dot, du diner, en face des taxis Comète. Je portais sa soupe à monsieur Halloran. Il est assis dans une voiture, il a les joues toutes roses, et il ne se réveille pas. »",
+      "Il neigeait depuis neuf heures. J'ai remis mes chaussures, elles n'avaient pas eu le temps de sécher."
+    ]
+  },
+  "briefing": {
+    "entete": "Vendredi 14 décembre 1934, 8 heures du matin",
+    "texte": [
+      "Inspecteur,",
+      "Gus Halloran, le patron de Comète Taxis, a été trouvé mort hier soir à 23 h 10 dans son garage, à l'arrière du taxi 27. D'après le registre, le 27 était en course de 22 h 05 à 22 h 50. Aucun chauffeur ne dit l'avoir conduit.",
+      "L'agent Perrin a tout fait fermer à 23 h 40. Il a aussi pris les empreintes de tout le monde, et il est très fier de son tampon encreur. Sers-t'en.",
+      "Quatre personnes ont les clés : la standardiste, un chauffeur, la mécanicienne et le comptable. L'une d'elles a tué Halloran, sans complice.",
+      "Les chauffeurs votent la grève ce soir. Le maire veut un nom avant. Il te reste trois gorgées de café."
+    ],
+    "signature": "Commissaire Hale"
+  },
+  "personnages": [
+    {
+      "id": "gus",
+      "nom": "Gus Halloran",
+      "age": 57,
+      "metier": "Patron de taxis",
+      "victime": true,
+      "ligne": "Trente-quatre voitures, et pas une avec le chauffage.",
+      "connu": [
+        "A commencé en 1909 avec une seule voiture. Il la conduisait lui-même.",
+        "Tous les soirs vers 22 heures, il prend sa flasque et il disparaît une heure. On ne dit pas où.",
+        "Il gardait dans son coffre la caisse de grève de ses propres chauffeurs. Ils lui avaient demandé, et il avait dit oui.",
+        "Retrouvé à 23 h 10, assis à l'arrière du taxi 27."
+      ],
+      "signe": "Une flasque en argent, et un œillet rouge à la boutonnière."
+    },
+    {
+      "id": "nora",
+      "nom": "Nora Quill",
+      "age": 29,
+      "metier": "Standardiste",
+      "ligne": "Toute la ville connaît sa voix. Personne ne connaît sa tête.",
+      "lieu": "standard",
+      "connu": [
+        "Au standard de nuit depuis huit mois.",
+        "Elle connaît toutes les rues par cœur. Elle est allée dans quatre.",
+        "Les chauffeurs l'appellent « la Voix ». Deux l'ont demandée en mariage sans l'avoir jamais vue."
+      ],
+      "signe": "Un crayon rouge derrière l'oreille.",
+      "jeu": {
+        "voix": "Une voix de téléphone : claire, rapide, toujours polie. Elle répète les adresses.",
+        "veut": "Qu'on relise l'accident de 1932, et qu'on le lise jusqu'au bout.",
+        "cache": "Daniel Quill était son frère. Elle a tué Halloran, et elle a inventé la course du 27.",
+        "accueil": "Comète Taxis, bonsoir. Pardon, c'est l'habitude. Asseyez-vous, poussez les fiches.",
+        "avant_indice": "Comète Taxis, j'écoute. Ah, c'est vous, l'inspecteur. Excusez-moi, ça sort tout seul.",
+        "questions": [
+          [
+            "Qui conduisait le 27 ?",
+            "Je ne sais pas, et ça m'ennuie. J'ai appelé le 27 dans le tuyau, j'ai entendu un moteur, et j'ai noté. D'ici, je vois surtout des toits."
+          ],
+          [
+            "Il était comment, le client ?",
+            "Un chapeau, un col relevé, pressé. Il a dit « le port, par le pont ». Il n'a pas dit s'il vous plaît, ça je m'en souviens."
+          ],
+          ["Il était gentil, Halloran ?", "Il m'a offert un gâteau pour mon anniversaire. Il l'a retenu sur ma paie.", "d"]
+        ],
+        "presser": [
+          "D6",
+          "Le téléphone a sonné dans le vide, hier soir.",
+          "Ah, on vous a dit ça. Il y a des gens qui laissent sonner deux fois et qui disent dix."
+        ],
+        "touche": { "D6": "X7", "E2": "X8", "D10": "X9" }
+      }
+    },
+    {
+      "id": "otis",
+      "nom": "Otis Grady",
+      "age": 44,
+      "metier": "Chauffeur du 27",
+      "ligne": "Onze ans au volant de la même voiture. C'est lui qui tousse, maintenant.",
+      "lieu": "diner",
+      "connu": [
+        "Trois enfants. Sa femme croit qu'il fait des heures en plus.",
+        "A rendu le 27 à 21 h 40. C'était la dernière voiture de la soirée.",
+        "Les autres chauffeurs se taisent quand il parle."
+      ],
+      "signe": "Une casquette à bande rouge.",
+      "jeu": {
+        "voix": "Lente, un peu enrouée. Il parle en regardant la rue.",
+        "veut": "Que la grève ait lieu, et que personne n'y perde sa place.",
+        "cache": "Il préside le comité de grève, qui se réunissait au diner de 21 h 50 à 23 h 10.",
+        "accueil": "Fermez la porte, inspecteur, vous faites entrer la neige.",
+        "avant_indice": "Asseyez-vous, inspecteur. Prenez la tarte, évitez la soupe.",
+        "questions": [
+          ["Le 27, c'est votre voiture ?", "Onze ans qu'on est ensemble. Je connais ses bruits mieux que ceux de ma femme. Ne lui répétez pas."],
+          ["C'était un bon patron ?", "Il connaissait le prénom de mes gosses, et il me comptait l'essence. Faites la moyenne."],
+          ["Pourquoi la grève ?", "Pour des freins neufs. Et un peu pour des sous aussi, je ne vais pas vous mentir.", "d"]
+        ],
+        "presser": ["D7", "Sept cafés, à la table du fond ?", "On a soif, quand il neige."],
+        "touche": { "D7": "X1" }
+      }
+    },
+    {
+      "id": "jo",
+      "nom": "Jo Marek",
+      "age": 33,
+      "metier": "Mécanicienne",
+      "ligne": "Trente-quatre voitures, des pièces pour vingt. Elle fait le reste avec du fil de fer.",
+      "lieu": "garage",
+      "connu": [
+        "La seule mécanicienne de la ville. Les clients lui demandent où est le mécanicien.",
+        "Le patron d'avant l'avait prise pour un mois. C'était il y a six ans.",
+        "Dit qu'elle est partie à 21 heures."
+      ],
+      "signe": "Un foulard rouge noué dans les cheveux.",
+      "jeu": {
+        "voix": "Franche, la bouche souvent pleine. Elle s'essuie les mains avant chaque phrase.",
+        "veut": "Qu'on ne regarde pas de trop près ce qu'elle monte dans la réserve.",
+        "cache": "Elle était dans la réserve jusqu'à 22 h 45, à monter sa moto avec des pièces du garage. Elle a entendu le moteur.",
+        "accueil": "Attention, j'ai renversé de l'huile. Trop tard. Bon, ça leur fera du bien, à vos chaussures.",
+        "avant_indice": "Vous cherchez le mécanicien ? Il est devant vous.",
+        "questions": [
+          ["Vous aimez ce travail ?", "Un moteur, ça vous dit où il a mal. Les patrons, il faut deviner."],
+          [
+            "Le pot du 27 est vraiment percé ?",
+            "Percé, bouché, repercé. Mais il fume dehors, sur les passants. Dans la voiture, on tousse, et c'est tout."
+          ],
+          ["Vous réparez tout ?", "Tout ce qu'on me laisse réparer. J'en ai remis sur la route, des épaves. Toutes, sauf une.", "d"]
+        ],
+        "presser": ["D7", "Une part de tarte, à 22 h 45 ?", "Elle est bonne, la tarte de Dot. Vous devriez."],
+        "touche": { "D7": "X2" }
+      }
+    },
+    {
+      "id": "finch",
+      "nom": "Ambrose Finch",
+      "age": 60,
+      "metier": "Comptable",
+      "ligne": "Il donne toujours le chiffre exact, même quand on ne lui demande rien.",
+      "lieu": "compta",
+      "connu": [
+        "Tient les comptes depuis la première voiture.",
+        "Retraite dans onze mois. Il barre les jours sur un calendrier.",
+        "Ne boit pas, ne fume pas, et trouve que les autres exagèrent."
+      ],
+      "signe": "Une visière rouge, la même tous les jours.",
+      "jeu": {
+        "voix": "Douce et précise. Il s'excuse avant de corriger les gens.",
+        "veut": "Arriver à la retraite sans que personne n'ouvre le coffre.",
+        "cache": "Le coffre est vide depuis lundi, et il cherchait en secret un acheteur pour la compagnie.",
+        "accueil": "Vous avez quatre minutes de retard, inspecteur. Je ne le note pas, rassurez-vous.",
+        "avant_indice": "Entrez, inspecteur. Essuyez vos pieds. Merci. L'autre aussi.",
+        "questions": [
+          ["Vous travailliez tard.", "Jusqu'à 23 heures, tous les jours sauf le dimanche. Le dimanche, je ne sais pas quoi faire."],
+          ["La compagnie va bien ?", "Elle tient debout. J'ai dit la même chose de ma banque, en 1929.", "d"],
+          [
+            "Qui a les clés ?",
+            "M. Halloran, moi-même, Mlle Quill, Mlle Marek, et M. Grady pour les chauffeurs. J'ai un registre des clés. J'ai un registre de tout."
+          ]
+        ],
+        "presser": ["E1", "C'est votre pouce, sur la flasque.", "Mon pouce ? Vous êtes sûr ? Beaucoup de gens ont des pouces, inspecteur."],
+        "touche": { "E1": "X3", "I9": "X6" }
+      }
+    }
+  ],
+  "lieux": [
+    {
+      "id": "garage",
+      "nom": "Le garage",
+      "court": "Garage",
+      "texte": "Une verrière, des voitures en rang, une ampoule sur trois. Le 27 est au fond, à sa place.",
+      "contient": ["I1", "I2", "I3", "I4", "I5", "D4"],
+      "decor": {
+        "objets": {
+          "feuille": "la feuille de route, au mur",
+          "crics": "les crics, sous l'établi",
+          "pneus": "la pile de pneus",
+          "taxi": "les roues du 27",
+          "compteur": "le compteur du 27",
+          "volant": "le volant du 27",
+          "flasque": "la flasque, sur la banquette",
+          "pompe": "la pompe à essence",
+          "verriere": "la verrière"
+        },
+        "remarques": {
+          "pneus": "Quarante pneus usés. Un chat dort dans celui du haut. Il n'a pas ouvert l'œil, hier soir non plus, je suppose.",
+          "pompe": "Elle ferme à clé. Halloran mesurait le niveau à la règle.",
+          "verriere": "Trois carreaux cassés. Il neige un peu dans le garage, sur la voiture 12."
+        },
+        "vide": "Plus rien ici, à part le chat."
+      }
+    },
+    {
+      "id": "standard",
+      "nom": "Le standard",
+      "court": "Standard",
+      "texte": "Une cage de verre en haut d'un escalier. Huit lignes, un casque, un poêle.",
+      "contient": ["I6", "I7", "D5", "D6"],
+      "decor": {
+        "objets": {
+          "escalier": "l'escalier de fer",
+          "poele": "le poêle",
+          "plaintes": "les fiches du matin",
+          "tableau": "le tableau aux huit lignes",
+          "registre": "le registre des courses",
+          "carte": "la carte de la ville",
+          "vitre": "la vitre qui donne sur le garage"
+        },
+        "remarques": {
+          "poele": "Il chauffe d'un seul côté. Il faut se retourner de temps en temps, comme une côtelette.",
+          "carte": "Une épingle par client. Il y en a une sur mon immeuble, j'ai dû appeler un soir de pluie.",
+          "vitre": "On voit les toits des voitures. Pour voir quelqu'un, il faudrait se lever."
+        },
+        "vide": "Plus rien ici. Même le téléphone se tait."
+      }
+    },
+    {
+      "id": "diner",
+      "nom": "Le diner d'en face",
+      "court": "Diner",
+      "texte": "Un comptoir, quatre banquettes, un néon. La vitrine donne sur la grande porte du garage.",
+      "contient": ["I8", "D7", "T9"],
+      "decor": {
+        "objets": {
+          "banquette": "la banquette du fond",
+          "vitrine": "la vitrine",
+          "radio": "la radio",
+          "dot": "Dot, derrière son comptoir",
+          "additions": "les additions, sur la pique",
+          "tarte": "la tarte, sous sa cloche"
+        },
+        "remarques": {
+          "banquette": "Des miettes pour sept. Je n'ai pas osé m'asseoir.",
+          "radio": "Elle prend une seule station, et il faut poser une cuillère dessus.",
+          "tarte": "Aux pommes. J'ai demandé si c'était une preuve. Dot m'a répondu que c'était dix cents."
+        },
+        "vide": "Plus rien ici, sauf la tarte."
+      }
+    },
+    {
+      "id": "compta",
+      "nom": "Le bureau d'Halloran",
+      "court": "Bureau",
+      "texte": "Deux tables qui se tournent le dos : celle du patron, celle du comptable.",
+      "contient": ["I9", "I12", "D8", "D9"],
+      "decor": {
+        "objets": {
+          "pointeuse": "la pointeuse",
+          "accidents": "le tiroir des accidents",
+          "photo": "la photo de 1909",
+          "telephone": "la facture du téléphone",
+          "machine": "la machine à calculer",
+          "corbeille": "la corbeille",
+          "coffre": "le coffre"
+        },
+        "remarques": {
+          "pointeuse": "Une minute de retard, cinq minutes de paie en moins. C'est écrit dessus, au pochoir.",
+          "photo": "Halloran en 1909, devant sa première voiture. Il avait l'air content.",
+          "machine": "J'ai tapé deux et deux. Elle a dit quatre. Je n'ai rien contre elle."
+        },
+        "vide": "Plus rien ici. Même les crayons sont rangés par taille."
+      }
+    },
+    {
+      "id": "box",
+      "nom": "Le box 19",
+      "court": "Box 19",
+      "texte": "Au fond du garage : un rideau de fer, un cadenas tout neuf.",
+      "texteOuvert": "Au fond du garage. Perrin a coupé le cadenas : c'est ouvert.",
+      "ferme": true,
+      "contient": ["I10", "I11", "D10", "D11"],
+      "decor": {
+        "objets": {
+          "ordre": "le papier cloué au mur",
+          "epave": "l'épave, sous la bâche",
+          "photo": "la photo, sur le tableau de bord",
+          "fleurs": "le bocal",
+          "tuyau": "le tuyau de caoutchouc",
+          "phare": "le phare cassé"
+        },
+        "remarques": {
+          "fleurs": "Des fleurs dans un bocal. Fraîches. En décembre, ça coûte une demi-journée de paie.",
+          "phare": "Un phare tout seul, posé face au mur. L'autre n'a pas été retrouvé."
+        },
+        "vide": "Plus rien ici. J'ai remis la bâche comme elle était."
+      }
+    }
+  ],
+  "indices": [
+    {
+      "id": "I1",
+      "nom": "Les roues du 27",
+      "lieu": "garage",
+      "texte": "Les pneus sont secs, le toit aussi. Autour des autres voitures, la neige a fondu et fait des flaques. Sous le 27, le béton est sec."
+    },
+    {
+      "id": "I2",
+      "nom": "Deux crics",
+      "lieu": "garage",
+      "texte": "Poussés sous l'établi, de travers. La graisse est encore molle sur leur tête, et elle a la couleur de celle du 27. Les autres outils sont accrochés par ordre de taille."
+    },
+    {
+      "id": "I3",
+      "nom": "Le compteur du 27",
+      "lieu": "garage",
+      "texte": "Le compteur kilométrique marque 48 218 milles. Le compteur de prix est resté baissé : 2 dollars 10. Personne n'a mis 2 dollars 10 dans la caisse."
+    },
+    {
+      "id": "I4",
+      "nom": "La flasque d'Halloran",
+      "lieu": "garage",
+      "texte": "En argent, cabossée, presque vide. Elle était sur la banquette arrière du 27, à côté de lui. Il y a de belles traces de doigts sur le métal."
+    },
+    {
+      "id": "I5",
+      "nom": "La manette des gaz",
+      "lieu": "garage",
+      "texte": "Une petite manette, sous le volant du 27. Quand on la pousse, le moteur tourne tout seul, sans le pied. Elle est restée à moitié poussée. Quelqu'un y a laissé un pouce gras."
+    },
+    {
+      "id": "I6",
+      "nom": "Le casque",
+      "lieu": "standard",
+      "texte": "Huit lignes, huit petites lampes, un seul casque. Le fil fait un mètre. Pour répondre, il faut être assis là."
+    },
+    {
+      "id": "I7",
+      "nom": "L'escalier de fer",
+      "lieu": "standard",
+      "texte": "Dix-huit marches. En bas, on sort juste derrière le 27. Personne au garage ne peut vous voir descendre, l'établi est de l'autre côté."
+    },
+    {
+      "id": "I8",
+      "nom": "La vitrine du diner",
+      "lieu": "diner",
+      "texte": "De n'importe quel tabouret, on voit la grande porte du garage. C'est la seule par où passe une voiture."
+    },
+    {
+      "id": "I9",
+      "nom": "Le coffre",
+      "lieu": "compta",
+      "texte": "Ouvert avec une clé, sans une rayure. Dedans, une étagère en fer et rien dessus. Une étiquette dit « Caisse des chauffeurs, 4 000 $ »."
+    },
+    {
+      "id": "I10",
+      "nom": "L'épave du 19",
+      "lieu": "box",
+      "texte": "Un taxi plié en deux, sous une bâche. J'ai appuyé sur la pédale de frein. Elle est descendue jusqu'au plancher, sans rien accrocher."
+    },
+    {
+      "id": "I11",
+      "nom": "Le tuyau",
+      "lieu": "box",
+      "texte": "Cinq mètres de caoutchouc, roulés derrière l'épave. Un bout est noir de suie. L'autre est aplati, comme si on l'avait coincé en haut d'une vitre."
+    },
+    {
+      "id": "I12",
+      "nom": "Des tickets de course",
+      "lieu": "compta",
+      "texte": "Dans la corbeille, vingt-deux tickets du cynodrome, déchirés en deux. Le plus récent date de lundi. Aucun n'est gagnant."
+    }
+  ],
+  "temoignages": [
+    {
+      "id": "T1",
+      "qui": "otis",
+      "sujet": "La soirée d'Otis",
+      "texte": "J'ai rendu le 27 à 21 h 40, la neige commençait à tenir. J'ai pendu les clés, et je suis rentré me coucher. Ma femme vous le dira. Enfin non, elle dormait, elle ne vous dira rien."
+    },
+    {
+      "id": "T2",
+      "qui": "otis",
+      "sujet": "Le pot percé",
+      "texte": "Le pot du 27 est percé depuis la Toussaint. Je l'ai dit au patron, je l'ai écrit, une fois je l'ai chanté. Quand on roule longtemps, il faut baisser la vitre. Sinon, on a la tête comme une enclume."
+    },
+    {
+      "id": "T3",
+      "qui": "jo",
+      "sujet": "La soirée de Jo",
+      "texte": "À 21 heures, j'ai accroché mes outils et je suis rentrée chez moi. C'est à l'autre bout de la ville. Je n'ai rien vu, rien entendu. Et ce matin, on me dit que le patron est mort dans une de mes voitures."
+    },
+    {
+      "id": "T4",
+      "qui": "jo",
+      "sujet": "La manette",
+      "texte": "La manette sous le volant, c'est pour les matins d'hiver. On la pousse un peu, on descend, et le moteur chauffe tout seul pendant qu'on boit son café. Tout le monde s'en sert. Même le patron, quand il croyait que je ne regardais pas."
+    },
+    {
+      "id": "T5",
+      "qui": "finch",
+      "sujet": "La flasque de M. Halloran",
+      "texte": "Je ne bois pas, inspecteur. Cette flasque, je ne l'ai jamais touchée, ni hier ni avant. Il la tendait à tout le monde. Je disais non merci, et je notais le prix du whisky."
+    },
+    {
+      "id": "T6",
+      "qui": "finch",
+      "sujet": "La caisse des chauffeurs",
+      "texte": "Les 4 000 dollars des chauffeurs sont dans le coffre. J'ai la deuxième clé. Je les ai comptés hier à 18 heures, comme tous les jours, et le compte était bon."
+    },
+    {
+      "id": "T7",
+      "qui": "nora",
+      "sujet": "Nora au standard",
+      "texte": "J'ai mis le casque à 18 heures, et je ne l'ai pas quitté avant que Dot crie, à 23 h 10. Je mange ici, je bois mon café ici. Dès qu'on se lève, ça sonne, alors je ne me lève pas."
+    },
+    {
+      "id": "T8",
+      "qui": "nora",
+      "sujet": "Nora et les voitures",
+      "texte": "Moi, conduire ? J'envoie trente voitures par nuit, et je n'ai jamais touché à une seule. Jo a voulu m'apprendre. J'ai regardé les pédales : il y en a trois, et je n'ai que deux pieds."
+    },
+    {
+      "id": "T9",
+      "qui": "diner",
+      "sujet": "Ce que Dot a vu",
+      "texte": "« Hier soir, avec cette neige, j'ai passé mon temps le nez à la vitrine. La grande porte du garage s'est fermée derrière Otis, et elle ne s'est plus rouverte. Devant, la neige était lisse comme un drap. Il y avait juste les pas de Jo, quand elle est venue manger sa tarte. »"
+    }
+  ],
+  "confrontations": [
+    {
+      "id": "X1",
+      "qui": "otis",
+      "sujet": "Otis et les sept cafés",
+      "texte": "Bon. J'étais en face, chez Dot, de 21 h 50 à 23 h 10. C'est le comité de grève, on était sept. Ma femme croit que je fais des heures en plus, alors si vous pouviez éviter de l'appeler. Le 27, je l'avais rendu, et je n'y ai plus touché. Tenez, la feuille de présence. On signe en arrivant, on est sérieux.",
+      "donne": ["D12"]
+    },
+    {
+      "id": "X2",
+      "qui": "jo",
+      "sujet": "Jo a entendu un moteur",
+      "texte": "D'accord, je ne suis pas partie. J'étais dans la réserve, je me monte une moto avec des vieilles pièces. Le 27, je l'avais levé sur les crics à 21 h 50, pour la vidange du matin. À 22 h 05, un moteur s'est mis à tourner, au fond. Il tournait sur place, il n'a jamais roulé. J'ai cru que le patron se réchauffait. À 22 h 45, je suis allée manger. Quand je suis revenue, plus un bruit, et le 27 était sur ses roues.",
+      "donne": []
+    },
+    {
+      "id": "X3",
+      "qui": "finch",
+      "sujet": "Finch a trinqué",
+      "texte": "Une gorgée. Une seule, à 21 h 45, parce qu'il insistait. C'était infect. Ensuite il est parti faire sa sieste. Il prend toujours la dernière voiture rentrée, la banquette est encore chaude. Tout le monde le sait, ici, et tout le monde fait semblant de ne pas le savoir.",
+      "donne": []
+    },
+    {
+      "id": "X4",
+      "qui": "perrin",
+      "sujet": "Perrin coupe le cadenas",
+      "texte": "J'ai regardé par terre, inspecteur, comme vous m'avez appris. Derrière le 27, il y a deux ronds de graisse, là où on pose des crics, et une traînée de suie qui va jusqu'au box du fond. Le cadenas est tout neuf. J'ai pris la grosse pince. J'ai coupé ma manche aussi, mais c'est ouvert.",
+      "donne": ["box"]
+    },
+    {
+      "id": "X5",
+      "qui": "perrin",
+      "sujet": "Perrin appelle le fabricant",
+      "texte": "J'ai eu la maison qui fabrique les compteurs. Le monsieur m'a expliqué deux fois. Le compteur ne sait pas si la voiture avance. Il compte les tours de roue, et si les roues tournent en l'air, il les compte pareil. Quarante-cinq minutes avec la manette à moitié, ça fait six milles. J'ai fait le calcul, et puis je l'ai fait faire par quelqu'un.",
+      "donne": []
+    },
+    {
+      "id": "X6",
+      "qui": "finch",
+      "sujet": "Finch et le coffre vide",
+      "texte": "Il est vide depuis lundi. M. Halloran a tout joué aux lévriers. L'argent de ses propres chauffeurs, inspecteur. J'ai cherché un acheteur pour la compagnie, pour les rembourser. Hier à 22 heures, j'étais en ligne avec Chicago. Douze minutes, à deux dollars la minute. Il a dit non.",
+      "donne": []
+    },
+    {
+      "id": "X7",
+      "qui": "nora",
+      "sujet": "Nora et le charbon",
+      "texte": "Deux fois, oui. Je suis descendue chercher du charbon pour le poêle, il faisait un froid de loup. On n'a pas le droit de quitter la ligne, alors je ne l'ai pas dit. J'ai entendu sonner depuis l'escalier, et je n'ai pas couru assez vite. Vous n'allez pas le dire au syndicat ?",
+      "donne": []
+    },
+    {
+      "id": "X8",
+      "qui": "nora",
+      "sujet": "Nora a su conduire",
+      "texte": "Quelqu'un m'a appris, il y a longtemps. J'ai arrêté. Mardi, je me suis assise dans le 27, juste pour être au calme cinq minutes. J'ai dû poser la main n'importe où. Ça reste longtemps, une trace comme ça ? Je ne savais pas.",
+      "donne": []
+    },
+    {
+      "id": "X9",
+      "qui": "nora",
+      "sujet": "Nora et Danny",
+      "texte": "D. Q., c'est Daniel Quill. Danny, mon petit frère. Il buvait du lait à table, tout le garage se moquait de lui. Ils ont écrit « ivre », et ma mère n'a pas touché un sou. Je suis entrée ici pour lire ce rapport. J'ai donné mon vrai nom. En huit mois, personne ne m'a demandé.",
+      "donne": []
+    }
+  ],
+  "documents": [
+    { "id": "D1", "nom": "Le Fanal, édition du matin", "ou": "depart" },
+    { "id": "D2", "nom": "Le rapport du médecin", "ou": "depart" },
+    { "id": "D3", "nom": "Le plan du garage", "ou": "depart" },
+    { "id": "D4", "nom": "La feuille de route du 27", "ou": "garage" },
+    { "id": "D5", "nom": "Le registre des courses", "ou": "standard" },
+    { "id": "D6", "nom": "Les plaintes du matin", "ou": "standard" },
+    { "id": "D7", "nom": "Les additions de Dot", "ou": "diner" },
+    { "id": "D8", "nom": "La facture du téléphone", "ou": "compta" },
+    { "id": "D9", "nom": "Le rapport d'accident", "ou": "compta" },
+    { "id": "D10", "nom": "Le bon de réparation", "ou": "box" },
+    { "id": "D11", "nom": "La photo du 19", "ou": "box" },
+    { "id": "D12", "nom": "La feuille de présence", "ou": "X1" }
+  ],
+  "empreintes": [
+    {
+      "id": "E1",
+      "sur": "I4",
+      "qui": "finch",
+      "nom": "L'empreinte sur la flasque",
+      "texte": "Un pouce et deux doigts, bien nets. Ambrose Finch a tenu cette flasque."
+    },
+    { "id": "E2", "sur": "I5", "qui": "nora", "nom": "L'empreinte sur la manette", "texte": "Un pouce droit, gras d'huile. C'est celui de Nora Quill." },
+    {
+      "id": "E3",
+      "sur": "I9",
+      "qui": "gus",
+      "nom": "L'empreinte dans le coffre",
+      "texte": "Un seul pouce, sur l'étagère vide, tout au fond. C'est celui d'Halloran lui-même."
+    }
+  ],
+  "liens": [
+    {
+      "n": 1,
+      "a": "T1",
+      "b": ["D7"],
+      "aussi": [["T1", "X1"], ["T1", "D12"]],
+      "raison": "lieu",
+      "dire": "Otis dit être rentré se coucher. Les sept cafés de la table du fond sont signés O. G., jusqu'à 23 h 10.",
+      "donne": "X1",
+      "indices": [
+        "Quelqu'un n'était pas dans son lit.",
+        "Otis dit qu'il dormait. Regarde ce qu'on a bu en face.",
+        "La déclaration d'Otis (T1) et les additions de Dot (D7)."
+      ]
+    },
+    {
+      "n": 2,
+      "a": "T3",
+      "b": ["D7", "T9"],
+      "aussi": [["T3", "X2"], ["T3", "D12"]],
+      "raison": "heure",
+      "dire": "Jo dit être partie à 21 heures. À 22 h 45, elle mange une part de tarte en face.",
+      "donne": "X2",
+      "indices": [
+        "Quelqu'un est resté plus tard qu'il ne le dit.",
+        "Jo serait rentrée à 21 heures, à l'autre bout de la ville. Alors à qui est la part de tarte ?",
+        "La déclaration de Jo (T3) et les additions de Dot (D7)."
+      ]
+    },
+    {
+      "n": 3,
+      "a": "T5",
+      "b": ["E1"],
+      "aussi": [["T5", "X3"]],
+      "raison": "objet",
+      "dire": "Finch n'a jamais touché la flasque. Ses doigts sont dessus.",
+      "donne": "X3",
+      "indices": [
+        "Quelqu'un ne boit jamais. Enfin, presque jamais.",
+        "Il y a des traces sur la flasque. Passe la poudre, et compare.",
+        "La déclaration de Finch (T5) et l'empreinte sur la flasque (E1)."
+      ]
+    },
+    {
+      "n": 4,
+      "a": "D5",
+      "b": ["D1", "I1", "T9"],
+      "aussi": [["D5", "I2"], ["D5", "X2"], ["D5", "X4"], ["D5", "X5"], ["I3", "I1"], ["I3", "T9"], ["I3", "D1"], ["D4", "I1"], ["D4", "T9"], ["D4", "D1"]],
+      "raison": "lieu",
+      "dire": "Le registre envoie le 27 au port par le pont, à 22 h 05. Le pont était fermé depuis 21 h 30, la voiture est sèche, et Dot n'a vu sortir personne.",
+      "donne": "X4",
+      "indices": [
+        "Une voiture a fait un voyage impossible.",
+        "Le 27 serait allé au port en passant par le pont. Lis le journal, ou touche ses pneus.",
+        "Le registre des courses (D5) et les roues du 27 (I1)."
+      ]
+    },
+    {
+      "n": 5,
+      "a": "X2",
+      "b": ["I3", "D4"],
+      "aussi": [],
+      "raison": "objet",
+      "dire": "Jo a entendu un moteur tourner sur place. Pourtant le 27 a six milles de plus au compteur.",
+      "donne": "X5",
+      "indices": [
+        "Six milles, sans bouger.",
+        "Jo dit que le moteur tournait sur place. Que dit le compteur ?",
+        "Ce que Jo a entendu (X2) et le compteur du 27 (I3)."
+      ]
+    },
+    {
+      "n": 6,
+      "a": "T6",
+      "b": ["I9", "E3"],
+      "aussi": [["T6", "X6"], ["T6", "I12"]],
+      "raison": "objet",
+      "dire": "Finch a compté 4 000 dollars hier soir. Le coffre est vide, et le seul pouce dedans est celui d'Halloran.",
+      "donne": "X6",
+      "indices": [
+        "Quelqu'un a compté de l'argent qui n'était plus là.",
+        "Finch jure que la caisse est pleine. Va voir le coffre.",
+        "La déclaration de Finch (T6) et le coffre (I9)."
+      ]
+    },
+    {
+      "n": 7,
+      "a": "T7",
+      "b": ["D6"],
+      "aussi": [["T7", "X7"], ["T7", "E2"]],
+      "raison": "heure",
+      "dire": "Nora dit n'avoir jamais quitté le casque. À 22 h 04 et à 22 h 50, le standard a sonné sans que personne réponde.",
+      "donne": "X7",
+      "indices": [
+        "Quelqu'un n'a pas répondu.",
+        "Nora n'aurait pas bougé de la soirée. Demande à ceux qui ont appelé.",
+        "La déclaration de Nora (T7) et les plaintes du matin (D6)."
+      ]
+    },
+    {
+      "n": 8,
+      "a": "T8",
+      "b": ["E2"],
+      "aussi": [["T8", "D11"], ["T8", "X8"], ["X8", "D4"]],
+      "raison": "objet",
+      "dire": "Nora n'a jamais touché une voiture. Son pouce est sur la manette du 27.",
+      "donne": "X8",
+      "indices": [
+        "Quelqu'un en sait plus long sur les voitures qu'il ne le dit.",
+        "Il y a un pouce gras sous le volant du 27. Passe la poudre, et compare.",
+        "La déclaration de Nora (T8) et l'empreinte sur la manette (E2)."
+      ]
+    },
+    {
+      "n": 9,
+      "a": "D9",
+      "b": ["D10", "I10"],
+      "aussi": [["D9", "X9"]],
+      "raison": "objet",
+      "dire": "Le rapport dit que les freins du 19 étaient bons et que le chauffeur avait bu. Le bon de réparation, refusé six jours avant, dit le contraire.",
+      "donne": "X9",
+      "indices": [
+        "Un vieux rapport ne dit pas la vérité.",
+        "Le rapport de 1932 accuse le chauffeur du 19. Va voir ce qu'il reste de la voiture.",
+        "Le rapport d'accident (D9) et le bon de réparation (D10)."
+      ]
+    }
+  ],
+  "accords": [
+    ["D5", "T7"],
+    ["D5", "I3"],
+    ["D5", "D4"],
+    ["I3", "D4"],
+    ["D2", "T2"],
+    ["D2", "I11"],
+    ["D2", "X2"],
+    ["D2", "X3"],
+    ["D7", "D12"],
+    ["X1", "D7"],
+    ["X1", "D12"],
+    ["X1", "T9"],
+    ["T9", "I8"],
+    ["T9", "D1"],
+    ["T9", "I1"],
+    ["T9", "D7"],
+    ["D1", "I1"],
+    ["I1", "X4"],
+    ["I1", "X2"],
+    ["I2", "X4"],
+    ["I2", "X2"],
+    ["I2", "X5"],
+    ["I2", "I1"],
+    ["I3", "X5"],
+    ["D4", "X5"],
+    ["I5", "X5"],
+    ["I5", "X2"],
+    ["I5", "T4"],
+    ["I5", "E2"],
+    ["X2", "X5"],
+    ["X2", "D7"],
+    ["X2", "T9"],
+    ["X2", "X4"],
+    ["X2", "D6"],
+    ["I11", "X4"],
+    ["I11", "I2"],
+    ["I11", "X2"],
+    ["E1", "X3"],
+    ["E1", "I4"],
+    ["X3", "I4"],
+    ["X6", "I9"],
+    ["X6", "D8"],
+    ["X6", "I12"],
+    ["X6", "E3"],
+    ["I9", "E3"],
+    ["I12", "E3"],
+    ["I12", "I9"],
+    ["D6", "X7"],
+    ["I7", "X7"],
+    ["I7", "D6"],
+    ["X8", "D11"],
+    ["X8", "E2"],
+    ["E2", "D11"],
+    ["X9", "D11"],
+    ["X9", "D10"],
+    ["X9", "I10"],
+    ["D10", "I10"],
+    ["D10", "D11"],
+    ["I10", "D11"],
+    ["D9", "D11"],
+    ["T4", "X5"],
+    ["X7", "E2"],
+    ["X7", "X8"]
+  ],
+  "soiree": {
+    "consigne": "Qui était où ? Écris au crayon ce qu'on te dit, et à l'encre ce que tu prouves.",
+    "heures": ["22 h 00", "22 h 05", "22 h 10", "22 h 15", "22 h 20", "22 h 25", "22 h 30", "22 h 35", "22 h 40", "22 h 45", "22 h 50", "22 h 55", "23 h 00"]
+  },
+  "accusation": {
+    "rang": {
+      "nora": "D'habitude, on ne me regarde pas. Je dois faire quelque chose de spécial ?",
+      "otis": "Dehors, dans la neige, en rang. Le syndicat va adorer.",
+      "jo": "Les phares dans la figure, c'est votre idée ? Ça vide les batteries, je vous préviens.",
+      "finch": "Mes chaussures prennent l'eau, inspecteur. La gauche depuis mardi."
+    },
+    "defi": [
+      "Voilà, vous avez tout, inspecteur. Vos neuf liens tiennent, et il n'y a plus rien à trouver au garage.",
+      "Gus Halloran est mort entre 22 h 10 et 22 h 45, assis à l'arrière du 27. Et à cette heure-là, d'après le registre, le 27 roulait vers le port.",
+      "Qui, avec quoi, comment, et pourquoi ? Prenez votre temps. Vous ne le direz qu'une fois."
+    ],
+    "questions": { "arme": "Qu'est-ce qui l'a tué ?", "ruse": "Que faisait le 27, de 22 h 05 à 22 h 50 ?", "mobile": "Pourquoi Halloran ?" }
+  },
+  "verite": {
+    "coupable": "nora",
+    "resume": "En 1932, Danny Quill est mort au volant du taxi 19, parce que Gus Halloran avait refusé de payer des freins à 38 dollars. Le rapport a dit que Danny avait bu. Sa sœur Nora est entrée au standard pour lire ce rapport. Jeudi soir, pendant qu'Halloran dormait à l'arrière du 27, elle a fait passer les gaz par la vitre avec un tuyau, et elle a laissé tourner le moteur quarante-cinq minutes. La voiture était sur les crics : les roues tournaient dans le vide, et le compteur avançait. Dans le registre, elle a inventé une course au port. Tout le monde devait croire à un pot percé.",
+    "chronologie": [
+      ["2 novembre 1932", "Jo demande des freins neufs pour le 19. Halloran écrit « refusé »."],
+      ["8 novembre 1932", "Danny Quill, 24 ans, ne peut pas s'arrêter au bout du quai. Le rapport écrit « ivre »."],
+      ["Avril 1934", "Nora Quill est engagée au standard, sous son vrai nom."],
+      ["10 décembre", "Halloran perd aux lévriers les 4 000 dollars des chauffeurs."],
+      ["13 décembre, 18 h", "Jo lave l'intérieur du 27. Nora met le casque."],
+      ["21 h", "Il commence à neiger."],
+      ["21 h 30", "La ville ferme le pont du port. Au standard, personne n'est prévenu."],
+      ["21 h 40", "Otis rentre le 27, la dernière voiture de la soirée."],
+      ["21 h 45", "Finch boit une gorgée avec Halloran."],
+      ["21 h 50", "Jo lève le 27 sur ses crics. Otis rejoint le comité de grève en face."],
+      ["22 h", "Halloran s'endort à l'arrière du 27. Finch appelle Chicago."],
+      ["22 h 04", "Nora descend avec un tuyau. Au standard, ça sonne dans le vide."],
+      ["22 h 05", "Le moteur tourne, les roues aussi. Nora remonte, et note une course au port."],
+      ["22 h 45", "Jo sort manger une part de tarte."],
+      ["22 h 50", "Nora redescend, coupe le moteur, baisse les crics et range le tuyau dans le box 19. Ça sonne encore."],
+      ["22 h 58", "Jo revient. Le garage est silencieux."],
+      ["23 h 10", "Dot apporte la soupe et trouve Halloran."],
+      ["23 h 40", "L'agent Perrin ferme le garage, et sort son tampon encreur."]
+    ],
+    "pourquoi_pas": [
+      [
+        "Nora",
+        "Aucun alibi. Le standard a sonné dans le vide aux deux minutes où il fallait quelqu'un en bas, et son pouce est sur une manette que Jo avait lavée le jour même."
+      ],
+      ["Otis", "Il est chez Dot de 21 h 50 à 23 h 10, avec six autres. L'addition et la feuille de présence le disent."],
+      ["Jo", "À 22 h 50, quand on coupe le moteur, elle mange sa tarte en face."],
+      ["Finch", "À 22 h 05, quand on lance le moteur, il est au téléphone avec Chicago. C'est sur la facture."]
+    ],
+    "epilogue": [
+      "Nora Quill a tout raconté dans l'ordre, en s'arrêtant à chaque phrase pour que j'aie le temps d'écrire.",
+      "Elle avait soigné le registre pour rien. Le pont était fermé depuis 21 h 30, et personne n'avait prévenu le standard.",
+      "Le juge a rouvert le dossier du 19, et il a rayé le mot « ivre »."
+    ],
+    "rate": "Ton rapport part chez le procureur, et quelqu'un part en prison pour rien. Au standard de Comète Taxis, la Voix répond toujours à la deuxième sonnerie.",
+    "duel": {
+      "genre": "poursuite",
+      "annonce": ["Je peux répondre ? Ça sonne. Il y a quelqu'un qui attend, vous comprenez.", "a"],
+      "geste": "Elle décroche, elle dit « Comète Taxis, un instant », et elle prend les clés du 27.",
+      "apres": {
+        "rattrape": "Elle avait la place de passer. Mais un gamin traversait avec sa luge, et elle a freiné.",
+        "perdu": "Le 27 a passé le pont juste avant la barrière. Moi, je suis resté du mauvais côté."
+      }
+    },
+    "fins": {
+      "rattrape": {
+        "plans": [
+          ["rue", "nora", "Elle avait garé le 27 bien droit, contre le trottoir. Elle m'a rendu les clés avant que je les demande."],
+          ["couloir", "nora", "Un des gardiens a reconnu sa voix. Une nuit de brouillard, elle l'avait ramené chez lui par téléphone."],
+          ["cellule", "nora", "Elle a demandé si on pouvait lui laisser un crayon."]
+        ],
+        "epilogue": [
+          "Nora Quill a tout raconté dans l'ordre. Elle s'arrêtait à chaque phrase, pour que j'aie le temps d'écrire.",
+          "Elle avait soigné le registre pour rien. Le pont était fermé depuis 21 h 30, et au standard personne ne l'avait prévenue. Toute la ville l'appelait, et personne ne lui disait rien.",
+          "Le juge a rouvert le dossier du 19, et il a rayé le mot « ivre ». Les chauffeurs ont eu leurs freins neufs. Finch a trouvé l'argent, je ne lui ai pas demandé où.",
+          "Le gamin à la luge s'appelle Walter. Il raconte à toute l'école que c'est lui qui l'a arrêtée, et il n'a pas complètement tort."
+        ]
+      },
+      "perdu": {
+        "plans": [
+          ["pont", null, "On a retrouvé le 27 devant une gare, à trente milles. Elle avait fait le plein."],
+          ["rue", "otis", "Otis est allé le chercher. Il dit qu'il n'a jamais aussi bien roulé."]
+        ],
+        "epilogue": [
+          "On a cherché Nora Quill dans quatre États. Elle connaissait toutes les rues par leur nom, alors elle a eu le choix.",
+          "J'ai tapé le rapport quand même : le tuyau, les crics, les quarante-cinq minutes. J'y ai agrafé celui de 1932. Le procureur a été obligé de lire les deux.",
+          "On a rayé « ivre » du dossier de Danny. En janvier, sa mère a reçu une carte postale sans signature, avec un taxi dessus.",
+          "Certains soirs, je téléphone à une compagnie de taxis, dans une autre ville. Je ne dis rien. J'écoute juste la voix."
+        ]
+      },
+      "otis": {
+        "plans": [
+          ["rue", "otis", "Il a donné sa casquette à Jo, pour qu'elle ne prenne pas la neige."],
+          ["couloir", "otis", "Il tenait sa droite, dans le couloir. Onze ans de métier."],
+          ["cellule", "otis", "Il a demandé à voir ses enfants. On lui a dit : dimanche."],
+          ["rue", "nora", "Le même soir. La Voix a fini son service, et elle est rentrée à pied, dans la neige."]
+        ],
+        "epilogue": [
+          "Otis Grady a pris vingt ans. Six chauffeurs ont juré qu'il buvait du café avec eux. Le procureur a dit que des grévistes, ça jure tout ce qu'on veut.",
+          "Il n'y a pas eu de grève. Jo conduit le 27 le dimanche, pour emmener sa famille à la prison. Elle passe devant mon bureau et elle ne klaxonne pas.",
+          "En mars, j'ai appelé un taxi. Une voix que je ne connaissais pas a répondu. Nora Quill était partie la veille. Elle avait laissé le registre à jour, son crayon rouge, et un vieux rapport de 1932 ouvert à la bonne page.",
+          "J'ai lu le rapport debout, avec mon manteau. Le pouce sur la manette, le téléphone qui sonne deux fois dans le vide : j'avais tout sur mon tableau. C'était elle, et j'ai envoyé un innocent en prison. Le procureur m'a dit que l'affaire était jugée. Il m'a souhaité une bonne journée."
+        ]
+      },
+      "jo": {
+        "plans": [
+          ["rue", "jo", "Elle a demandé qui allait nourrir le chat."],
+          ["couloir", "jo", "Une porte grinçait. Elle a dit au gardien où mettre l'huile."],
+          ["cellule", "jo", "Elle a réparé le robinet avant le soir."],
+          ["rue", "nora", "Le même soir. La Voix a fini son service, et elle est rentrée à pied, dans la neige."]
+        ],
+        "epilogue": [
+          "Jo Marek a pris vingt ans. Elle avait levé la voiture sur les crics, elle l'avait dit elle-même. Le jury n'a pas écouté la suite.",
+          "Sa moto est toujours dans la réserve, il ne lui manque que la selle. Otis démarre le moteur une fois par semaine, pour qu'il ne gèle pas.",
+          "En mars, j'ai appelé un taxi. Une voix que je ne connaissais pas a répondu. Nora Quill était partie la veille. Elle avait laissé le registre à jour, son crayon rouge, et un vieux rapport de 1932 ouvert à la bonne page.",
+          "J'ai lu le rapport debout, avec mon manteau. Le pouce sur la manette, le téléphone qui sonne deux fois dans le vide : j'avais tout sur mon tableau. C'était elle, et j'ai envoyé une innocente en prison. Le procureur m'a dit que l'affaire était jugée. Il m'a souhaité une bonne journée."
+        ]
+      },
+      "finch": {
+        "plans": [
+          ["rue", "finch", "Il a fermé son bureau à clé, puis il a rendu la clé."],
+          ["couloir", "finch", "Il comptait les portes. Il y en a trente et une, il m'a dit."],
+          ["cellule", "finch", "Il a demandé un calendrier. Il a recommencé à barrer les jours."],
+          ["rue", "nora", "Le même soir. La Voix a fini son service, et elle est rentrée à pied, dans la neige."]
+        ],
+        "epilogue": [
+          "Ambrose Finch a pris vingt ans. Il avait menti sur le coffre, menti sur la flasque, et un jury n'aime pas qu'un comptable mente.",
+          "Chicago a fini par confirmer l'appel, en février, par lettre. Le procureur a rangé la lettre. Finch devait prendre sa retraite en novembre.",
+          "En mars, j'ai appelé un taxi. Une voix que je ne connaissais pas a répondu. Nora Quill était partie la veille. Elle avait laissé le registre à jour, son crayon rouge, et un vieux rapport de 1932 ouvert à la bonne page.",
+          "J'ai lu le rapport debout, avec mon manteau. Le pouce sur la manette, le téléphone qui sonne deux fois dans le vide : j'avais tout sur mon tableau. C'était elle, et j'ai envoyé un innocent en prison. Le procureur m'a dit que l'affaire était jugée. Il m'a souhaité une bonne journée."
+        ]
+      }
+    },
+    "pieces": { "arme": ["I11", "D2"], "ruse": ["I2", "X5", "I3", "X2", "D4"], "mobile": ["D10", "I10", "X9", "D9", "D11"] },
+    "confrontation": {
+      "ouverture": "C'est vous qui avez tué Gus Halloran.",
+      "depose": { "arme": "Voilà ce qui l'a tué.", "ruse": "Voilà comment le 27 est allé au port sans sortir.", "mobile": "Et voilà pourquoi." },
+      "coupable": {
+        "accueil": ["Moi ? J'étais au standard, inspecteur. Toute la ville peut vous le dire.", "a"],
+        "arme": {
+          "juste": ["On s'endort, et on ne se réveille pas. Je me suis renseignée avant. Je ne voulais pas qu'il ait mal.", "a"],
+          "faux": ["Avec ça ? Je crois que vous avez fait un mauvais numéro, inspecteur.", "a"]
+        },
+        "ruse": {
+          "juste": [
+            "Quarante-cinq minutes. Je regardais la pendule, et je disais aux gens qu'avec la neige il n'y avait plus de voitures. Je l'ai dit neuf fois, très poliment.",
+            "b"
+          ],
+          "faux": ["Le 27 était au port. C'est dans le registre, et j'écris lisiblement.", "a"]
+        },
+        "mobile": {
+          "juste": ["Trente-huit dollars, les freins. En octobre, je lui ai demandé s'il se souvenait du 19. Il m'a dit : « Lequel, déjà ? »", "d"],
+          "faux": ["Pour ça ? Je ne me serais même pas levée, pour ça.", "a"]
+        },
+        "aveu": ["Ce rapport, vous êtes le premier à l'avoir lu jusqu'au bout. À part moi.", "b"],
+        "doute": ["Il vous manque une ligne, inspecteur. Mais c'est le bon numéro. C'est moi.", "d"]
+      },
+      "dementis": {
+        "otis": ["On était sept à cette table ! J'ai signé la feuille en arrivant. Demandez à Dot, elle m'a compté les sucres.", "d"],
+        "jo": ["À 22 h 50, j'avais de la tarte plein la bouche. Il y a l'heure sur l'addition. Vous l'avez lue, l'addition ?", "d"],
+        "finch": ["J'étais au téléphone avec Chicago, monsieur. Vingt-quatre dollars. Qui inventerait une dépense pareille ?", "d"]
+      }
+    }
+  },
+  "bareme": [
+    ["Qui", "Nora Quill, seule", 4],
+    ["L'arme", "les gaz du 27, par un tuyau de caoutchouc", 2],
+    ["Le trucage", "le 27 roulait dans le vide, sur ses crics, et le registre inventait une course", 3],
+    ["Le mobile", "Halloran avait refusé les freins du 19, et son frère en est mort", 3]
+  ],
+  "rangs": [[12, "Commissaire"], [9, "Inspecteur principal"], [6, "Inspecteur"], [3, "Stagiaire"], [0, "Au moins, la tarte était bonne"]],
+  "faits": {
+    "changements": ["22:05", "22:50"],
+    "mort": ["22:10", "22:45"],
+    "ailleurs": {
+      "otis": { "lieu": "diner", "debut": "21:50", "fin": "23:10", "preuves": ["D7", "D12", "X1"] },
+      "finch": { "lieu": "compta", "debut": "22:00", "fin": "22:12", "preuves": ["D8"] },
+      "jo": { "lieu": "diner", "debut": "22:45", "fin": "22:58", "preuves": ["D7", "T9"] }
+    }
+  }
+}

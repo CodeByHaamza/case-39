@@ -3,7 +3,8 @@ import type { Affaire } from "../src/moteur/affaire";
 import { jouer, nouvellePartie, type Partie } from "../src/moteur/partie";
 import { vue } from "../src/moteur/vue";
 import { joue, parcourir, toutJouer, valider } from "./jouer";
-import { chargerAffaire, LANGUES } from "./outils";
+import { liensOuverts } from "../src/moteur/regles";
+import { chargerAffaire, LANGUES, PARTOUT } from "./outils";
 import { secrets } from "./secrets";
 
 function sansFuite(a: Affaire, p: Partie) {
@@ -148,8 +149,8 @@ describe("la vue en cours de partie", () => {
   });
 });
 
-describe.each(LANGUES)("rien ne fuit, en %s", (langue) => {
-  const a = chargerAffaire(langue);
+describe.each(PARTOUT)("rien ne fuit, affaire %i, en %s", (numero, langue) => {
+  const a = chargerAffaire(langue, numero);
 
   it("dans aucune des parties possibles", () => {
     parcourir(a, (p) => sansFuite(a, p));
@@ -168,11 +169,8 @@ describe.each(LANGUES)("rien ne fuit, en %s", (langue) => {
 
   it("ni avant, ni apres chaque gorgee", () => {
     let p = toutJouer(a, nouvellePartie(a));
-    for (const trio of [
-      [1, 2, 3],
-      [4, 7, 8],
-      [5, 6, 9],
-    ]) {
+    while (p.valides.length < a.liens.length) {
+      const trio = liensOuverts(a, new Set(p.valides)).slice(0, 3);
       sansFuite(a, p);
       p = jouer(a, p, { type: "boire" }).partie;
       sansFuite(a, p);

@@ -43,6 +43,10 @@ export function secrets(a: Affaire, p: Partie): string[] {
     }),
     ...[...a.indices, ...a.temoignages, ...a.confrontations].filter((c) => !tient.has(c.id)).map((c) => c.texte),
     ...a.documents.filter((d) => !tient.has(d.id)).map((d) => d.nom),
+    // A qui est une empreinte : seulement une fois le bon doigt trouve.
+    ...(a.empreintes ?? []).filter((e) => !tient.has(e.id)).flatMap((e) => [e.texte, e.nom]),
+    // Le coup de telephone du debut ne passe qu'une fois, a part, quand l'affaire s'ouvre.
+    ...(a.prologue ? [...Object.values(a.prologue.selon), ...a.prologue.suite] : []),
     // Le decor d'un lieu ferme ne passe que par /api/lieu, qui regarde d'abord la porte.
     ...a.lieux.flatMap(({ decor }) => (decor ? [decor.vide, ...Object.values(decor.remarques)] : [])),
   ];

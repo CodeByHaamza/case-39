@@ -1,4 +1,4 @@
-/** La pluie sur la carte, vue de haut : partout sauf dans les pieces, dont on a enleve le toit. */
+/** La pluie ou la neige sur la carte, vue de haut : partout sauf dans les pieces, dont on a enleve le toit. */
 import { modulo, sort } from "./ambiance";
 import { dans, type Carte } from "./zones";
 
@@ -22,9 +22,19 @@ function abriDe(carte: Carte): boolean[] {
   return abri;
 }
 
+/** Les flocons a l'instant t : un pixel chacun, et plus lents que la pluie. */
+function flocons(t: number): [x: number, y: number][] {
+  return Array.from({ length: 320 }, (_, i) => {
+    const z = 0.5 + sort(i);
+    const x = modulo(sort(i + 400) * LARGE + 9 * z * t + 3 * Math.sin(t * 0.8 + i), LARGE);
+    return [Math.min(LARGE - 1, Math.round(x)), Math.min(HAUT - 1, Math.round(modulo(sort(i + 200) * HAUT + 17 * z * t, HAUT)))];
+  });
+}
+
 /** Les pixels mouilles a l'instant t, en secondes. Sans hasard : le meme instant donne la meme pluie. */
 export function gouttes(carte: Carte, t: number): [x: number, y: number][] {
   const abri = abriDe(carte);
+  if (carte.ciel?.tombe === "neige") return flocons(t).filter(([x, y]) => !abri[y * LARGE + x]);
   const points: [number, number][] = [];
   for (let i = 0; i < 190; i++) {
     const z = 0.6 + 0.8 * sort(i);

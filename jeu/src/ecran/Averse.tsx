@@ -14,7 +14,7 @@ function dessiner(g: CanvasRenderingContext2D, carte: Carte, t: number) {
   g.clearRect(0, 0, LARGE, HAUT);
   for (const l of carte.lueurs) lumiere(g, l, t);
   if (!carte.ciel) return;
-  g.fillStyle = "rgba(178, 174, 196, 0.42)";
+  g.fillStyle = carte.ciel.tombe === "neige" ? "rgba(236, 240, 250, 0.62)" : "rgba(178, 174, 196, 0.42)";
   for (const [x, y] of gouttes(carte, t)) g.fillRect(x, y, 1, 1);
 }
 

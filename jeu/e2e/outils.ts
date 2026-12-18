@@ -222,14 +222,27 @@ export async function changerLangue(page: Page, vers: string) {
 }
 
 /** Le fil n de l'affaire, tel que le joueur le tendrait. */
-export function fil(n: number) {
-  const l = en.liens.find((x: { n: number }) => x.n === n);
+export const filDe = (affaire: typeof en) => (n: number) => {
+  const l = affaire.liens.find((x: { n: number }) => x.n === n);
   return { de: l.a as string, vers: l.b[0] as string, raison: l.raison as string };
-}
+};
+export const fil = filDe(en);
 
 export const FOUILLES = ["salle", "loge", "ruelle", "bureau"].map((lieu) => ({ type: "fouiller", lieu }));
 export const INTERROGATOIRES = ["sam", "victor", "clara", "miles"].map((qui) => ({ type: "interroger", qui }));
 export const trio = (...n: number[]) => ({ type: "proposer", fils: n.map(fil) });
+
+/** Joue par l'API. A partir de la deuxieme affaire, le serveur veut voir la precedente, close. */
+async function jouer(page: Page, actions: object[], affaire?: { numero: number; avant: string }): Promise<string> {
+  let sauvegarde: string | null = null;
+  for (const action of affaire ? [undefined, ...actions] : actions) {
+    const neuve = affaire && !sauvegarde && { affaire: affaire.numero, avant: affaire.avant };
+    const r: APIResponse = await page.request.post("/api/partie", { data: { langue: "en", sauvegarde, action, ...neuve } });
+    expect(r.status(), JSON.stringify(action)).toBe(200);
+    ({ sauvegarde } = await r.json());
+  }
+  return sauvegarde!;
+}
 
 /** Joue par l'API, puis pose la partie dans le navigateur, avec ce que le joueur a range sur son tableau. */
 export async function poser(
@@ -237,12 +250,7 @@ export async function poser(
   actions: object[],
   range: { fils?: object[]; tableau?: Record<string, { x: number; y: number }> } = {},
 ) {
-  let sauvegarde: string | null = null;
-  for (const action of actions) {
-    const r: APIResponse = await page.request.post("/api/partie", { data: { langue: "en", sauvegarde, action } });
-    expect(r.status(), JSON.stringify(action)).toBe(200);
-    ({ sauvegarde } = await r.json());
-  }
+  const sauvegarde = await jouer(page, actions);
   await page.addInitScript(
     ([s, f, t]) => {
       if (sessionStorage.getItem("pose")) return;
@@ -259,3 +267,27 @@ export const JUSQU_A_LA_REGIE = [...FOUILLES, ...INTERROGATOIRES, trio(1, 2, 3),
 
 /** Jusqu'au dernier trio, laisse tendu sur le tableau du joueur. */
 export const presqueFini = (page: Page) => poser(page, JUSQU_A_LA_REGIE, { fils: [5, 6, 9].map(fil) });
+
+/** La premiere affaire, close, la balle dans la main. */
+export const CLOSE = [
+  ...JUSQU_A_LA_REGIE,
+  trio(5, 6, 9),
+  { type: "accuser", qui: "miles", arme: "I3", ruse: "I10", mobile: "D11" },
+  { type: "degainer", cible: "main" },
+];
+
+/** Pose une partie d'une autre affaire, avec la precedente close dans le classeur. */
+export async function poserApres(page: Page, numero: number, actions: object[]) {
+  const avant = await jouer(page, CLOSE);
+  const ici = await jouer(page, actions, { numero, avant });
+  await page.addInitScript(
+    ([n, une, autre]) => {
+      if (sessionStorage.getItem("pose")) return;
+      localStorage.setItem("case39-affaire", n);
+      localStorage.setItem("case39-sauvegarde", JSON.stringify(une));
+      localStorage.setItem(`case39-${n}-sauvegarde`, JSON.stringify(autre));
+      sessionStorage.setItem("pose", "1");
+    },
+    [String(numero), avant, ici] as const,
+  );
+}

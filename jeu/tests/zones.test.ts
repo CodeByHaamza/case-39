@@ -1,13 +1,14 @@
 import { describe, expect, it } from "vitest";
 import { boite, CARTES, dans } from "../src/ecran/zones";
-import { chargerAffaire, LANGUES } from "./outils";
+import { gouttes } from "../src/ecran/gouttes";
+import { AFFAIRES, chargerAffaire, LANGUES } from "./outils";
 
-const { zones: ZONES, ordre: ORDRE } = CARTES[1];
+describe.each(AFFAIRES)("la carte de l'affaire %i", (numero) => {
+  const { zones: ZONES, ordre: ORDRE, reperes, ciel } = CARTES[numero];
 
-describe("la carte du club", () => {
   it.each(LANGUES)("a une zone pour chaque lieu de l'affaire, et pour eux seuls (%s)", (langue) => {
     expect(Object.keys(ZONES).sort()).toEqual(
-      chargerAffaire(langue)
+      chargerAffaire(langue, numero)
         .lieux.map((l) => l.id)
         .sort(),
     );
@@ -21,6 +22,18 @@ describe("la carte du club", () => {
       expect(dans(milieu, ZONES[id]), id).toBe(true);
       for (const dessus of ORDRE.slice(rang + 1)) expect(dans(milieu, ZONES[dessus]), `${dessus} sur ${id}`).toBe(false);
     });
+  });
+
+  it("pose chaque nom dans sa zone", () => {
+    expect(Object.keys(reperes).sort()).toEqual(Object.keys(ZONES).sort());
+    for (const id of ORDRE) expect(dans(reperes[id], ZONES[id]), id).toBe(true);
+  });
+
+  it("ne laisse tomber ni pluie ni neige dans une piece", () => {
+    const dehors = new Set(ciel!.dehors);
+    for (const [x, y] of gouttes(CARTES[numero], 3))
+      for (const id of ORDRE.filter((z) => !dehors.has(z)))
+        expect(dans([((x + 0.5) / 480) * 100, ((y + 0.5) / 270) * 100], ZONES[id]), id).toBe(false);
   });
 
   it("decoupe la meme image que la carte eteinte, au meme endroit", () => {

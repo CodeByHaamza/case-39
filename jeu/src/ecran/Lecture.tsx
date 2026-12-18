@@ -23,13 +23,28 @@ interface Props {
   onTirer?: () => void;
   /** Tirer le fil entre les deux cartes ouvertes. Rend ce qui l'en empeche, ou null. */
   onRelier: (vers: string) => string | null;
+  /** Il y a des traces de doigts dessus : sortir la poudre. Absent s'il n'y a rien a relever. */
+  onPoudrer?: () => void;
   onFermer: () => void;
 }
 
 /** Ce qu'on vient d'ouvrir prend le focus : le bouton qu'on a clique n'est plus la. */
 const prendre = (e: HTMLElement | null) => e?.focus({ preventScroll: true });
 
-export function Lecture({ carte, autres, t, noms, surTableau, detachable, onPunaiser, onDepunaiser, onTirer, onRelier, onFermer }: Props) {
+export function Lecture({
+  carte,
+  autres,
+  t,
+  noms,
+  surTableau,
+  detachable,
+  onPunaiser,
+  onDepunaiser,
+  onTirer,
+  onRelier,
+  onPoudrer,
+  onFermer,
+}: Props) {
   /** La carte posee a cote, par son id. « choisir » : on la cherche encore. */
   const [cote, setCote] = useState<{ id: string } | "choisir" | null>(null);
   const [refus, setRefus] = useState<string | null>(null);
@@ -57,6 +72,7 @@ export function Lecture({ carte, autres, t, noms, surTableau, detachable, onPuna
         </div>
         <footer>
           {refus && <p role="alert">{refus}</p>}
+          {onPoudrer && cote === null && <p>{t.empreinte.indice}</p>}
           <div className={styles.gestes}>
             {autre ? (
               <>
@@ -67,8 +83,13 @@ export function Lecture({ carte, autres, t, noms, surTableau, detachable, onPuna
               </>
             ) : (
               <>
+                {onPoudrer && cote === null && (
+                  <button className={styles.fort} onClick={onPoudrer}>
+                    {t.empreinte.poudrer}
+                  </button>
+                )}
                 {cote === null && autres.length > 0 && (
-                  <button className={styles.fort} onClick={() => choisir("choisir")}>
+                  <button className={onPoudrer ? undefined : styles.fort} onClick={() => choisir("choisir")}>
                     {t.comparer}
                   </button>
                 )}

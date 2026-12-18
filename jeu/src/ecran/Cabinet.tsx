@@ -3,7 +3,7 @@
 import { useState } from "react";
 import type { Langue } from "../moteur/langues";
 import styles from "./cabinet.module.css";
-import { CABINET, type Objet } from "./decors";
+import { CABINET, CABINET_NEIGE, type Objet } from "./decors";
 import { memoire } from "./memoire";
 import { Plateau } from "./Plateau";
 import type { Textes } from "./textes";
@@ -18,13 +18,16 @@ interface Props {
   cafe: "trop tot" | "chaud" | "froid";
   /** D'ou il vient : de la porte, du liege ou de la table. */
   depuis: string;
+  neige: boolean;
+  /** Ouvrir le classeur. Absent tant qu'il n'y a qu'une affaire : il n'a alors rien a montrer. */
+  onClasseur?: () => void;
   onSortir: () => void;
   onTableau: () => void;
   onTable: () => void;
   onCafe: () => void;
 }
 
-export function Cabinet({ langue, t, enMain, cafe, depuis, onSortir, onTableau, onTable, onCafe }: Props) {
+export function Cabinet({ langue, t, enMain, cafe, depuis, neige, onClasseur, onSortir, onTableau, onTable, onCafe }: Props) {
   const m = t.cabinet;
   const [tiroir, setTiroir] = useState(false);
   /** Ce qu'il y avait dans le tiroir a sa place sur la table. */
@@ -33,6 +36,7 @@ export function Cabinet({ langue, t, enMain, cafe, depuis, onSortir, onTableau, 
     if (o.cle === "liege") onTableau();
     else if (o.cle === "table") onTable();
     else if (o.cle === "tiroir") setTiroir(true);
+    else if (o.cle === "classeur" && onClasseur) onClasseur();
     else if (o.cle !== "cafetiere") return { phrase: m.remarques[o.cle as keyof typeof m.remarques] };
     else if (cafe !== "chaud") return { phrase: cafe === "froid" ? m.cafeFroid : m.pasDeCafe };
     else onCafe();
@@ -41,11 +45,14 @@ export function Cabinet({ langue, t, enMain, cafe, depuis, onSortir, onTableau, 
   return (
     <>
       <Plateau
-        decor={CABINET}
+        decor={neige ? CABINET_NEIGE : CABINET}
         nom={m.nom}
         texte={m.texte}
         t={t}
-        geste={(o) => m.gestes[o.cle] ?? t.promenade.regarder(m.objets[o.cle as keyof typeof m.objets])}
+        geste={(o) =>
+          (o.cle === "classeur" && onClasseur ? t.classeur.ouvrir : m.gestes[o.cle]) ??
+          t.promenade.regarder(m.objets[o.cle as keyof typeof m.objets])
+        }
         etat={(o) => (o.cle === "liege" && enMain > 0 ? ` (${m.aPunaiser(enMain)})` : "")}
         aide={t.promenade.aide}
         depuis={depuis === "porte" ? undefined : depuis}

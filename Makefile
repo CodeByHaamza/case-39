@@ -24,8 +24,9 @@ dev: ## Lance le jeu en developpement, sur http://localhost:3000
 verifier: ## L'affaire se resout-elle encore ?
 	$(PYTHON) atelier/verifier.py
 
-fabriquer: ## Refait le kit a imprimer (PDF, dans imprimer/) et la fiche de l'affaire
+fabriquer: ## Refait le kit a imprimer (PDF, dans imprimer/) et les fiches des affaires
 	$(PYTHON) atelier/fabriquer.py
+	$(PYTHON) atelier/fiche.py
 
 graphe: ## Range l'affaire dans Neo4j, et cherche les contradictions (il faut Docker)
 	$(COMPOSE) --profile graphe up -d --wait graphe

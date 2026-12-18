@@ -8,7 +8,20 @@ import { enGrand } from "./cadres";
 import styles from "./scene.module.css";
 
 /** Les images de la maquette s'appellent par une lettre. */
-const LETTRE: Record<string, string> = { clara: "c", victor: "v", miles: "m", sam: "s", arthur: "a", inspecteur: "i" };
+const LETTRE: Record<string, string> = {
+  clara: "c",
+  victor: "v",
+  miles: "m",
+  sam: "s",
+  arthur: "a",
+  inspecteur: "i",
+  gus: "g",
+  nora: "n",
+  otis: "o",
+  jo: "j",
+  finch: "f",
+  diner: "w",
+};
 
 type Etat = "a" | "b" | "d" | "c" | "bc" | "dc";
 const OUVERTE: Record<Humeur, Etat> = { a: "c", b: "bc", d: "dc" };

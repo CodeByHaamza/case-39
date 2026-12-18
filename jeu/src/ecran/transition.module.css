@@ -1,0 +1,133 @@
+/* Entre deux affaires : le telephone sur la table, et le visage au bout du fil. */
+
+.table {
+  display: grid;
+  place-items: center;
+}
+
+.telephone {
+  position: relative;
+  width: calc(64 * var(--u));
+  overflow: visible;
+  filter: drop-shadow(0 1.4vh 1vh #000a);
+}
+
+/* Il sonne trois fois, comme on l'entend. */
+.combine {
+  animation: sauter 2.7s 0.3s 3;
+}
+
+.sonne {
+  opacity: 0;
+  animation: sonner 2.7s 0.3s 3;
+}
+
+@keyframes sauter {
+  0%,
+  6%,
+  12%,
+  18%,
+  24%,
+  30%,
+  100% {
+    transform: none;
+  }
+
+  3%,
+  15%,
+  27% {
+    transform: translate(-3px, -5px) rotate(-0.8deg);
+  }
+
+  9%,
+  21% {
+    transform: translate(3px, -5px) rotate(0.8deg);
+  }
+}
+
+@keyframes sonner {
+  0%,
+  33%,
+  100% {
+    opacity: 0;
+  }
+
+  3%,
+  30% {
+    opacity: 1;
+  }
+}
+
+/* Le dossier qu'il allait ranger. */
+.dossier {
+  position: absolute;
+  left: calc(50% - 58 * var(--u));
+  top: 18%;
+  display: grid;
+  place-items: center;
+  width: calc(46 * var(--u));
+  aspect-ratio: 1.35;
+  background: linear-gradient(160deg, #a89468, #857248);
+  box-shadow:
+    inset 0 0 0 2px #5d4f30,
+    0.4rem 0.5rem 0 #d3cbb9,
+    0 1rem 1.4rem #0009;
+  rotate: -11deg;
+}
+
+.dossier span {
+  padding: 0.1em 0.4em;
+  border: 0.14em solid #8f0c1e;
+  color: #8f0c1e;
+  font: 400 calc(4.4 * var(--u)) / 1.2 var(--titre);
+  text-transform: uppercase;
+  rotate: -8deg;
+}
+
+/* Le diner : ses grandes vitres, et la neige derriere. */
+.bout {
+  background: linear-gradient(#26242c, #0c0b10 85%);
+}
+
+.vitres {
+  position: absolute;
+  inset: 6% 8% 34%;
+  overflow: clip;
+  border: 0.6rem solid #0c0b10;
+  background:
+    linear-gradient(#0c0b10, #0c0b10) 33% 0 / 0.5rem 100% no-repeat,
+    linear-gradient(#0c0b10, #0c0b10) 67% 0 / 0.5rem 100% no-repeat,
+    radial-gradient(ellipse at 30% 90%, #66616a, #3b3844 45%, #1f1d27);
+}
+
+.vitres i {
+  position: absolute;
+  top: -4%;
+  width: 0.45rem;
+  height: 0.45rem;
+  background: #f6efdc;
+  animation: neiger 5s linear infinite;
+}
+
+@keyframes neiger {
+  to {
+    top: 104%;
+    translate: 3rem 0;
+  }
+}
+
+/* Contre son oreille. Ses yeux sont au milieu de l'ecran (cadres.ts). */
+.ecouteur {
+  position: absolute;
+  left: calc(50vw + var(--tete) * 0.13);
+  top: calc(50% - var(--tete) * 0.16);
+  height: calc(var(--tete) * 0.44);
+  rotate: 8deg;
+}
+
+/* Un telephone couche : le texte prend la moitie de l'ecran, la tete rapetisse pour rester entiere. */
+@media (max-height: 480px) {
+  .bout.bout {
+    --tete: 54dvh;
+  }
+}

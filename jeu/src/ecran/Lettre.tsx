@@ -4,13 +4,14 @@ import { Fenetre } from "./Fenetre";
 import styles from "./lettre.module.css";
 import type { Textes } from "./textes";
 import { Trombone } from "./Trombone";
+import { dossier } from "./zones";
 
-export function Lettre({ briefing, t, onFermer }: { briefing: VuePartie["briefing"]; t: Textes; onFermer: () => void }) {
+export function Lettre({ vue: { briefing, numero }, t, onFermer }: { vue: VuePartie; t: Textes; onFermer: () => void }) {
   return (
     <Fenetre titre={t.lettre} onFermer={onFermer} className={styles.courrier} pied={<button onClick={onFermer}>{t.auTravail}</button>}>
       <article className={styles.feuille}>
         <span className={styles.tampon} aria-hidden="true">
-          CASE 39
+          CASE {dossier(numero)}
         </span>
         <p className={styles.entete}>{briefing.entete}</p>
         {briefing.texte.map((p, i) => (

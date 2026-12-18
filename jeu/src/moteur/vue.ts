@@ -78,6 +78,8 @@ export interface VuePartie {
   fin?: VueFin;
   /** Le numero de l'affaire qui s'ouvre, une fois celle-ci finie. Le serveur l'ajoute : lui seul sait lesquelles il a. */
   suite?: number;
+  /** Le classeur : toutes les affaires, par leur titre. Rien de ce qu'il y a dedans. */
+  dossiers?: { numero: number; titre: string; date: string }[];
 }
 
 function carte(a: Affaire, id: string): Carte {

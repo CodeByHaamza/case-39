@@ -41,6 +41,7 @@ export function messageErreur(code: string, t: Textes): string {
   if (code === "partie_close") return t.affaireClose;
   if (code === "affaire_changee") return t.affaireChangee;
   if (code === "sauvegarde_invalide") return t.partiePerdue;
+  if (code === "affaire_fermee") return t.classeur.ferme;
   if (code === "fil_en_double") return t.enDouble;
   return t.erreur;
 }

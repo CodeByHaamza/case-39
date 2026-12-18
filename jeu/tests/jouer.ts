@@ -10,11 +10,12 @@ export function joue(a: Affaire, p: Partie, action: Action): Partie {
   return jouer(a, p, action).partie;
 }
 
-/** Fouille tous les lieux ouverts et interroge tous les suspects. */
+/** Fouille tous les lieux ouverts, interroge tous les suspects, et releve les empreintes des objets qu'on tient. */
 export function toutJouer(a: Affaire, p: Partie): Partie {
   const ouverts = lieuxOuverts(a, new Set(p.valides));
   for (const lieu of a.lieux) if (ouverts.has(lieu.id)) p = joue(a, p, { type: "fouiller", lieu: lieu.id });
   for (const s of a.personnages) if (!s.victime) p = joue(a, p, { type: "interroger", qui: s.id });
+  for (const e of a.empreintes ?? []) if (p.cartes.includes(e.sur)) p = joue(a, p, { type: "relever", objet: e.sur, qui: e.qui });
   return p;
 }
 

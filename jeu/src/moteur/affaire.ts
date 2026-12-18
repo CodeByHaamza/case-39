@@ -131,7 +131,7 @@ export type Finale = keyof typeof ISSUES;
 export type Cible = (typeof ISSUES)[Finale][number];
 
 /** Les decors que l'ecran sait filmer a la fin. La meme liste est dans atelier/verifier.py. */
-export type DecorFin = "ruelle" | "couloir" | "cellule" | "cimetiere" | "scene";
+export type DecorFin = "ruelle" | "couloir" | "cellule" | "cimetiere" | "scene" | "rue" | "pont";
 
 /** Une replique de la fin, et le visage : "a" calme, "b" les yeux fermes, "d" il change de visage. */
 type RepliqueFin = [texte: string, humeur: string];

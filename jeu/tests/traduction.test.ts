@@ -1,7 +1,7 @@
 /** Une traduction oubliee ne casse rien : elle laisse une phrase anglaise au milieu du jeu. Ces tests la trouvent. */
 import { describe, expect, it } from "vitest";
 import { TEXTES } from "../src/ecran/textes";
-import { chargerAffaire, LANGUES, type Langue } from "./outils";
+import { AFFAIRES, chargerAffaire, LANGUES, type Langue } from "./outils";
 
 const AUTRES = LANGUES.filter((l) => l !== "en");
 
@@ -9,7 +9,7 @@ const AUTRES = LANGUES.filter((l) => l !== "en");
 const PAREIL: Partial<Record<Langue, string[]>> = {
   fr: ["Indices", "Documents", "Document", "Confrontations", "Confrontation"],
   es: ["Inspector"],
-  de: ["Captain", "Captain Hale", "Lieutenant", "Hand"],
+  de: ["Captain", "Captain Hale", "Lieutenant", "Hand", "April 1934"],
 };
 
 /** Toutes les phrases d'un objet, rangees par chemin. Une fonction compte pour ce qu'elle rend. */
@@ -30,22 +30,22 @@ describe.each(AUTRES)("la traduction en %s", (langue) => {
     expect(restes).toEqual([]);
   });
 
-  it("ne laisse aucune phrase de l'affaire en anglais", () => {
-    const en = new Map(phrases(chargerAffaire("en")));
+  it.each(AFFAIRES)("ne laisse aucune phrase de l'affaire %i en anglais", (numero) => {
+    const en = new Map(phrases(chargerAffaire("en", numero)));
     // Ce que le francais garde tel quel (noms, codes, minutes) n'est pas une phrase.
     const tels = new Set(
-      phrases(chargerAffaire("fr"))
+      phrases(chargerAffaire("fr", numero))
         .filter(([c, s]) => en.get(c) === s)
         .map(([c]) => c),
     );
-    const restes = phrases(chargerAffaire(langue)).filter(
+    const restes = phrases(chargerAffaire(langue, numero)).filter(
       ([c, s]) => en.get(c) === s && !tels.has(c) && aTraduire(s) && !PAREIL[langue]?.includes(s),
     );
     expect(restes).toEqual([]);
   });
 
-  it("donne les memes cartes en reponse aux aides du cafe", () => {
-    const codes = (l: Langue) => chargerAffaire(l).liens.map((x) => x.indices.map((i) => i.match(/\(([DEITX]\d+)\)/g) ?? []));
+  it.each(AFFAIRES)("donne les memes cartes en reponse aux aides du cafe, affaire %i", (numero) => {
+    const codes = (l: Langue) => chargerAffaire(l, numero).liens.map((x) => x.indices.map((i) => i.match(/\(([DEITX]\d+)\)/g) ?? []));
     expect(codes(langue)).toEqual(codes("en"));
   });
 });

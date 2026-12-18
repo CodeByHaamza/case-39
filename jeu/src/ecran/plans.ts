@@ -3,9 +3,32 @@
  * Rien ici ne dit qui est coupable : qui est a l'image, et ce qu'on lit dessous, vient du serveur apres l'accusation.
  */
 import type { DecorFin, ISSUES } from "../moteur/affaire";
+import { neige } from "./ambiance";
 import type { Bruit } from "./bruits";
-import { DECORS, HAUTEUR, type Point, type Rectangle } from "./decors";
+import { CABINET, DECORS, HAUTEUR, type Point, type Rectangle } from "./decors";
 import type { Acteur, Pose, Prise } from "./film";
+
+/** Le bureau de l'inspecteur, quand on le filme. Il pleut sur le carreau, ou il neige derriere. */
+export const PIECE = (ilNeige: boolean): Omit<Prise, "acteurs"> => {
+  const { image, largeur, fuite, plein, sol, lueurs, vitre } = CABINET;
+  return { image, largeur, fuite, plein, sol, lueurs, ...(ilNeige ? { dessous: (g, t) => neige(g, [vitre!], t) } : { vitre }) };
+};
+/** Il est derriere sa table : le meuble, devant lui, cache ses jambes. */
+export const CHEZ_LUI = (ilNeige: boolean): Prise => ({
+  ...PIECE(ilNeige),
+  poussiere: CABINET.poussiere,
+  devant: CABINET.devant!.image,
+  acteurs: () => [{ qui: "inspecteur", ou: [262, 176], sens: -1 }],
+});
+/** Il se leve, et il sort. */
+export const IL_SORT = (ilNeige: boolean): Prise => ({
+  ...PIECE(ilNeige),
+  devant: CABINET.devant!.image,
+  acteurs: (t) => {
+    const k = Math.min(1, Math.max(0, t - 0.8) / 4.6);
+    return k >= 1 ? [] : [{ qui: "inspecteur", ou: [212 - 132 * k, 182 - 11 * k], sens: -1, ...(k > 0 && { pas: Math.floor(t * 9) % 8 }) }];
+  },
+});
 
 /** Ce que voit la camera : le point au milieu, en pixels du decor, et de combien elle s'approche. */
 export interface Cadre {
@@ -49,16 +72,37 @@ const SOL: Point[] = [
   [0, 150],
   [384, 216],
 ];
+/** Devant le depot, sous la neige. L'enseigne est rouge, et les phares des deux taxis eclairent le milieu. */
+const RUE = {
+  ...FILM,
+  image: "/img/lieu-rue.webp",
+  devant: "/img/lieu-rue-devant.webp",
+  sol: [],
+  neige: [[0, 0, LARGEUR, HAUTEUR]],
+} as const;
+
+/** Ou l'on reunit tout le monde : les planches du club, ou la rue du depot. */
+const REUNIONS: Readonly<Record<number, Omit<Prise, "acteurs">>> = {
+  1: { ...PLANCHES, lueurs: [{ ou: [192, 178], rayon: 120, haut: 0.3, couleur: LAMPE, force: 0.12 }], poussiere: [[90, 20, 200, 130]] },
+  2: {
+    ...RUE,
+    lueurs: [
+      { ou: [192, 176], rayon: 120, haut: 0.3, couleur: LAMPE, force: 0.12 },
+      { ou: [192, 52], rayon: 46, couleur: "255, 60, 70", force: 0.14, neon: true },
+    ],
+  },
+};
 
 /** Ou se tient chacun, quand on les reunit : une ligne par affaire. La meme hauteur pour tous : personne n'est mis en avant. */
 export const PIED = 184;
-export const LIGNES: Readonly<Record<number, Record<string, number>>> = { 1: { clara: 130, victor: 172, miles: 216, sam: 256 } };
+export const LIGNES: Readonly<Record<number, Record<string, number>>> = {
+  1: { clara: 130, victor: 172, miles: 216, sam: 256 },
+  2: { nora: 130, otis: 172, jo: 216, finch: 256 },
+};
 
-/** Tous ensemble, devant le rideau. Les lampes s'allument l'une apres l'autre ; puis on ne voit bien que celui qu'on regarde. */
+/** Tous ensemble. Les lampes s'allument l'une apres l'autre ; puis on ne voit bien que celui qu'on regarde. */
 export const RANG = (numero: number, regarde: string | null): Prise => ({
-  ...PLANCHES,
-  lueurs: [{ ou: [192, 178], rayon: 120, haut: 0.3, couleur: LAMPE, force: 0.12 }],
-  poussiere: [[90, 20, 200, 130]],
+  ...REUNIONS[numero],
   acteurs: (t) => [
     ...Object.entries(LIGNES[numero]).map(([qui, x], i): Acteur => {
       const allume = t < 0.5 + i * ALLUMAGE ? 1 : 0;
@@ -86,6 +130,16 @@ export const DUEL = (qui: string, temps: Temps): Prise => ({
   acteurs: () => [
     { qui, ou: LUI, sens: -1, pose: POSE[temps] },
     { qui: "inspecteur", ou: MOI, sens: 1, ...(temps !== "attend" && temps !== "tard" && temps !== "vise" && { pose: "vise" }) },
+  ],
+});
+
+/** Le meme face-a-face, la ou l'on est, quand rien n'a encore bouge. */
+export const FACE = (numero: number, qui: string): Prise => ({
+  ...REUNIONS[numero],
+  poussiere: undefined,
+  acteurs: () => [
+    { qui, ou: LUI, sens: -1 },
+    { qui: "inspecteur", ou: MOI, sens: 1 },
   ],
 });
 
@@ -207,6 +261,32 @@ export function filmerFin(decor: DecorFin, qui: string | null, avecMoi: boolean)
             ]
           : [[0.8, "note", 0.8]],
         ...(qui && { eclair: 2.3 }),
+      };
+    case "rue":
+      return {
+        prise: { ...REUNIONS[2], acteurs: () => [...lui([226, 184]), ...moi([150, 188])] },
+        de: { x: 214, y: 132, zoom: 2 },
+        vers: { x: 192, y: 112, zoom: 1.12 },
+        bruits: [
+          [0.2, "porte", 0.7],
+          [1.1, "pasMouille", 0.5],
+          [1.7, "pasMouille", 0.4],
+        ],
+      };
+    case "pont":
+      return {
+        prise: {
+          ...FILM,
+          image: "/img/lieu-pont.webp",
+          devant: "/img/lieu-pont-devant.webp",
+          sol: [],
+          neige: [[0, 0, LARGEUR, HAUTEUR]],
+          lueurs: [{ ou: [192, 124], rayon: 30, couleur: "255, 60, 70", force: 0.16, neon: true }],
+          acteurs: () => [...lui([240, 206]), ...moi([176, 212], { dos: true })],
+        },
+        de: { x: 192, y: 116, zoom: 2.1 },
+        vers: { x: 192, y: 112, zoom: 1.05 },
+        bruits: [[0.6, "sirene", 0.4]],
       };
   }
 }

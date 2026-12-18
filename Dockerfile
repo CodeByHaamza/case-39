@@ -36,6 +36,8 @@ COPY jeu/documents ./documents
 COPY affaire /app/affaire
 # npm, npx, corepack et yarn ne servent qu'a installer : ils restent dans les etapes du dessus.
 # Les retirer enleve aussi leurs failles (le tar de npm, par exemple).
+# L'image de Node met quelques jours a suivre Alpine : les correctifs deja publies sont pris ici.
+RUN apk upgrade --no-cache
 RUN rm -rf /usr/local/lib/node_modules /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack \
       /usr/local/bin/yarn /usr/local/bin/yarnpkg /opt/yarn-* \
  && mkdir -p .next/cache && chown node:node .next/cache

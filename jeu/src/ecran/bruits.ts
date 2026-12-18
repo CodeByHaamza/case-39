@@ -150,6 +150,65 @@ export const BRUITS = {
     const g = grains(h, 0.3, 26, 0.012);
     return graver(hz, 0.42, 0.5, (t) => f(h() * 2 - 1) * (g(t) + 0.1 * chute(t, 0.12)));
   },
+  /** Des poils sur du metal. */
+  brosse: (hz, h) => {
+    const [f, g] = [aigu(hz, 2600), grains(h, 0.2, 18, 0.01)];
+    return graver(hz, 0.26, 0.32, (t) => f(h() * 2 - 1) * (0.5 + g(t)) * Math.sin(Math.PI * Math.min(1, t / 0.26)) ** 2);
+  },
+  /** Le moteur : il monte, on change de vitesse, il remonte. Se joue en boucle. */
+  moteur: (hz, h) => {
+    const [f, g] = [grave(hz, 420), grave(hz, 900)];
+    let phase = 0;
+    return graver(
+      hz,
+      6,
+      0.5,
+      (t) => {
+        const rapport = Math.floor(t / 2);
+        phase += (46 + 9 * rapport + 17 * ((t % 2) / 2) ** 0.7) / hz;
+        const p = phase % 1;
+        return f(2 * p - 1 + 0.6 * Math.sign(Math.sin(TOUR * 2 * p))) + 0.35 * g(h() * 2 - 1) * (p < 0.3 ? 1 : 0.2);
+      },
+      0.12,
+      0.12,
+    );
+  },
+  /** De la tole contre de la tole, et une vitre. */
+  tole: (hz, h) => {
+    const [f, g] = [grave(hz, 1400), grains(h, 0.6, 30, 0.012)];
+    return graver(
+      hz,
+      1.1,
+      0.95,
+      (t) => {
+        const b = h() * 2 - 1;
+        return (
+          2.4 * f(b) * chute(t, 0.05) + sinus(t, 62) * chute(t, 0.09) + 0.5 * metal(t, [173, 311, 478, 837, 1290], 0.16) + 0.3 * b * g(t)
+        );
+      },
+      0.3,
+    );
+  },
+  /** Deux trompes qui ne sont pas d'accord. */
+  klaxon: (hz) => {
+    const f = caisse(hz, 900, 1.4);
+    const scie = (t: number, n: number) => 2 * ((t * n) % 1) - 1;
+    return graver(hz, 0.75, 0.4, (t) => f(scie(t, 311) + scie(t, 392)) * Math.min(1, t * 40) * Math.min(1, (0.75 - t) * 12), 0.05);
+  },
+  /** Des pneus qui glissent sur la neige. */
+  derape: (hz, h) => {
+    const [f, g] = [caisse(hz, 1150, 3), aigu(hz, 1800)];
+    return graver(
+      hz,
+      0.9,
+      0.5,
+      (t) => {
+        const b = h() * 2 - 1;
+        return (3 * f(b) + 0.5 * g(b)) * Math.sin(Math.PI * Math.min(1, t / 0.9)) ** 1.5;
+      },
+      0.1,
+    );
+  },
   dechire: (hz, h) => {
     const f = aigu(hz, 1500);
     const g = grains(h, 0.55, 90, 0.005);

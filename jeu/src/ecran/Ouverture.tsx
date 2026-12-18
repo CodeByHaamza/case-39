@@ -4,28 +4,17 @@ import { useEffect, useEffectEvent, useMemo, useState } from "react";
 import { Camera } from "./Camera";
 import { Cinema, type Plan } from "./Cinema";
 import styles from "./cinema.module.css";
-import { CABINET } from "./decors";
 import type { Prise } from "./film";
+import { CHEZ_LUI, PIECE } from "./plans";
 import { Portrait } from "./Portrait";
 import { useReglages } from "./reglages";
 import { Scene } from "./Scene";
 import { jouer } from "./son";
 import type { Textes } from "./textes";
 
-const { image, largeur, fuite, plein, sol, lueurs, poussiere } = CABINET;
-const PIECE = { image, largeur, fuite, plein, sol, lueurs, vitre: CABINET.vitre } as const;
-
-/** Il est derriere son bureau : le meuble, devant lui, cache ses jambes. */
-const BUREAU: Prise = {
-  ...PIECE,
-  poussiere,
-  devant: CABINET.devant!.image,
-  acteurs: () => [{ qui: "inspecteur", ou: [262, 176], sens: -1 }],
-};
-
 /** Derriere le carreau depoli : une casquette, deux epaules, et deja plus personne. */
 const PORTE: Prise = {
-  ...PIECE,
+  ...PIECE(false),
   acteurs: () => [],
   dessus(g, t) {
     const part = Math.max(0, Math.min(1, (t - 2.6) / 1.2));
@@ -133,7 +122,7 @@ export function Ouverture({ t, onFin }: Props) {
       { texte: ville, image: <div className={styles.ville} />, eclair: 1.6, bruits: [[1.9, "tonnerre", 0.9]] },
       {
         texte: bureau,
-        image: <Camera prise={BUREAU} de={{ x: 130, y: 108, zoom: 1.12 }} vers={{ x: 256, y: 122, zoom: 1.9 }} duree={8} />,
+        image: <Camera prise={CHEZ_LUI(false)} de={{ x: 130, y: 108, zoom: 1.12 }} vers={{ x: 256, y: 122, zoom: 1.9 }} duree={8} />,
         bruits: [[0.4, "theme", 0.55]],
       },
       {

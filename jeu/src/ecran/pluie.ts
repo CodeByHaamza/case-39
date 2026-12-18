@@ -43,7 +43,9 @@ export const gain = (v: number) => 0.4 * v * v;
 const SECONDES = 6;
 /** Un orage au loin, de temps en temps : jamais deux de suite. En secondes. */
 const ORAGE = [70, 160];
-let averse: GainNode | null = null;
+let averse: { volume: GainNode; filtre: BiquadFilterNode; rafales: GainNode } | null = null;
+/** La pluie tambourine. Sous la neige, tout est etouffe : il ne reste que le vent, qui monte et qui retombe. */
+const AIR = { pluie: { aigu: 6500, rafales: 0 }, neige: { aigu: 420, rafales: 260 } } as const;
 
 function ouvrir(ctx: AudioContext) {
   const n = SECONDES * ctx.sampleRate;
@@ -60,25 +62,34 @@ function ouvrir(ctx: AudioContext) {
   const volume = new GainNode(ctx, { gain: 0 });
   source.connect(sansGrave).connect(sansAigu).connect(volume).connect(ctx.destination);
   source.start();
-  return volume;
+  // Un souffle toutes les douze secondes.
+  const vent = new OscillatorNode(ctx, { frequency: 0.085 });
+  const rafales = new GainNode(ctx, { gain: 0 });
+  vent.connect(rafales).connect(sansAigu.frequency);
+  vent.start();
+  return { volume, filtre: sansAigu, rafales };
 }
 
-function pleuvoir(v: number) {
+function pleuvoir(v: number, neige: boolean) {
   if (!averse && v <= 0) return;
   const ctx = contexte();
   if (!ctx) return;
   averse ??= ouvrir(ctx);
-  averse.gain.setTargetAtTime(gain(v), ctx.currentTime, 0.15);
+  const { aigu, rafales } = AIR[neige ? "neige" : "pluie"];
+  // Ce que le filtre enleve, on le rend un peu en volume.
+  averse.volume.gain.setTargetAtTime(gain(v) * (neige ? 1.6 : 1), ctx.currentTime, 0.15);
+  averse.filtre.frequency.setTargetAtTime(aigu, ctx.currentTime, 0.4);
+  averse.rafales.gain.setTargetAtTime(rafales, ctx.currentTime, 0.4);
 }
 
 /** Le son du jeu : la pluie et les bruits, chacun son volume. `musique` ne sert qu'a ne pas couper la machine (Musique.tsx). Tout se tait quand l'onglet est derriere. */
-export function useSon(pluie: number, sons: number, musique: number) {
+export function useSon(pluie: number, sons: number, musique: number, neige = false) {
   useEffect(() => {
     const regler = () => {
       // Avant un premier geste du joueur, le navigateur refuse le son : on attend.
       if (navigator.userActivation?.hasBeenActive === false) return;
       reglerSon(sons, !document.hidden && (pluie > 0 || sons > 0 || musique > 0));
-      pleuvoir(document.hidden ? 0 : pluie);
+      pleuvoir(document.hidden ? 0 : pluie, neige);
     };
     regler();
     window.addEventListener("pointerdown", regler);
@@ -89,10 +100,11 @@ export function useSon(pluie: number, sons: number, musique: number) {
       window.removeEventListener("keydown", regler);
       document.removeEventListener("visibilitychange", regler);
     };
-  }, [pluie, sons, musique]);
+  }, [pluie, sons, musique, neige]);
 
   useEffect(() => {
-    if (pluie <= 0) return;
+    // Pas d'orage sous la neige.
+    if (pluie <= 0 || neige) return;
     let id: ReturnType<typeof setTimeout>;
     const attendre = () => {
       const [court, long] = ORAGE;
@@ -106,5 +118,5 @@ export function useSon(pluie: number, sons: number, musique: number) {
     };
     attendre();
     return () => clearTimeout(id);
-  }, [pluie]);
+  }, [pluie, neige]);
 }

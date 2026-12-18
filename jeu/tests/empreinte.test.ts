@@ -1,12 +1,12 @@
 import { describe, expect, it } from "vitest";
 import { empreinte } from "../src/serveur/empreinte";
-import { chargerAffaire, LANGUES } from "./outils";
+import { chargerAffaire, PARTOUT } from "./outils";
 
 describe("l'empreinte de l'affaire", () => {
   const en = chargerAffaire("en");
 
-  it.each(LANGUES)("est la meme en %s qu'en anglais : toutes les versions ont la meme structure", (langue) => {
-    expect(empreinte(chargerAffaire(langue))).toBe(empreinte(en));
+  it.each(PARTOUT)("est la meme pour l'affaire %i en %s qu'en anglais : toutes les versions ont la meme structure", (numero, langue) => {
+    expect(empreinte(chargerAffaire(langue, numero))).toBe(empreinte(chargerAffaire("en", numero)));
     expect(empreinte(en)).toMatch(/^[0-9a-f]{16}$/);
   });
 

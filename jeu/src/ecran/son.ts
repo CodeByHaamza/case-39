@@ -85,7 +85,20 @@ export function jouer(nom: Bruit, { force = 1, vite = 1, cote = 0, dans = 0, bou
 }
 
 /** La voix de chacun : le meme petit son, plus ou moins haut. */
-const VOIX: Record<string, number> = { inspecteur: 0.82, capitaine: 0.7, clara: 1.55, victor: 0.6, miles: 1.2, sam: 0.92, perrin: 1.05 };
+const VOIX: Record<string, number> = {
+  inspecteur: 0.82,
+  capitaine: 0.7,
+  clara: 1.55,
+  victor: 0.6,
+  miles: 1.2,
+  sam: 0.92,
+  perrin: 1.05,
+  nora: 1.42,
+  otis: 0.66,
+  jo: 1.28,
+  finch: 1.08,
+  diner: 1.34,
+};
 export const hauteurVoix = (qui: string) => VOIX[qui] ?? 1;
 
 let derniere = 0;

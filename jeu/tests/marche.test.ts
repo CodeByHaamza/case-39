@@ -1,11 +1,12 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { CABINET, DECORS, HAUTEUR, type Decor, type Mots, type Point } from "../src/ecran/decors";
+import { GENS } from "../src/ecran/dessin";
 import { auSol, avancer, deDos, echelle, parcouru, PAS, pasDe } from "../src/ecran/marche";
 import { TEXTES } from "../src/ecran/textes";
 import { dans } from "../src/ecran/zones";
 import { DECORS_FERMES } from "../src/serveur/decors";
-import { chargerAffaire, LANGUES } from "./outils";
+import { AFFAIRES, chargerAffaire, LANGUES } from "./outils";
 
 const ruelle = DECORS.ruelle!;
 const loin = ([ax, ay]: Point, [bx, by]: Point) => Math.hypot(ax - bx, ay - by);
@@ -118,12 +119,16 @@ describe("sa silhouette", () => {
 const LIEUX: Record<string, Decor> = { ...DECORS, ...DECORS_FERMES };
 /** Et le bureau de l'inspecteur, ou l'affaire ne cache rien. */
 const TOUS: Record<string, Decor> = { ...LIEUX, cabinet: CABINET };
+/** Le lieu de ce nom, dans son affaire : un nom ne sert qu'une fois. */
+const lieu = (langue: (typeof LANGUES)[number], id: string) =>
+  AFFAIRES.flatMap((n) => chargerAffaire(langue, n).lieux).find((l) => l.id === id);
+const numeroDe = (id: string) => AFFAIRES.find((n) => chargerAffaire("en", n).lieux.some((l) => l.id === id)) ?? 1;
 const mots = (langue: (typeof LANGUES)[number], id: string): Mots =>
   id === "cabinet"
     ? { ...TEXTES[langue].cabinet, vide: "Rien a trouver ici." }
     : id in DECORS
       ? TEXTES[langue].promenade.lieux[id as keyof typeof DECORS]
-      : chargerAffaire(langue).lieux.find((l) => l.id === id)!.decor!;
+      : lieu(langue, id)!.decor!;
 
 /** La taille d'un webp sans perte : 14 bits chacune, apres la signature. */
 function taille(url: string | URL): [number, number] {
@@ -142,19 +147,35 @@ describe("les decors", () => {
         .map((l) => l.id)
         .sort(),
     );
-    expect(Object.keys(DECORS_FERMES)).toEqual(lieux.filter((l) => l.ferme).map((l) => l.id));
+    const suivantes = AFFAIRES.slice(1).flatMap((n) => chargerAffaire("en", n).lieux);
+    expect(Object.keys(DECORS_FERMES)).toEqual([...lieux.filter((l) => l.ferme), ...suivantes].map((l) => l.id));
   });
 
   it("placent chaque suspect une fois, et jamais la victime", () => {
-    const suspects = chargerAffaire("en").personnages.filter((p) => !p.victime);
+    const suspects = AFFAIRES.flatMap((n) => chargerAffaire("en", n).personnages).filter((p) => !p.victime);
     const places = Object.values(TOUS).flatMap((d) => d.objets.flatMap((o) => o.qui ?? []));
     expect(places.sort()).toEqual(suspects.map((p) => p.id).sort());
+  });
+
+  it("placent chacun dans le lieu que dit l'affaire", () => {
+    for (const p of AFFAIRES.slice(1).flatMap((n) => chargerAffaire("en", n).personnages))
+      if (p.lieu) expect(DECORS_FERMES[p.lieu].objets.map((o) => o.qui)).toContain(p.id);
+  });
+
+  it("placent les temoins derriere un indice, et seulement des gens qu'on sait dessiner", () => {
+    for (const o of Object.values(TOUS).flatMap((d) => d.objets)) {
+      if (o.qui) expect(GENS).toHaveProperty(o.qui);
+      if (o.figure) {
+        expect(GENS).toHaveProperty(o.figure.qui);
+        expect(o.rang).toBeDefined();
+      }
+    }
   });
 });
 
 describe.each(Object.entries(TOUS))("le decor de %s", (id, d) => {
   it.each(LANGUES)("montre chaque objet du lieu, une seule fois (%s)", (langue) => {
-    const contient = chargerAffaire(langue).lieux.find((l) => l.id === id)?.contient ?? [];
+    const contient = lieu(langue, id)?.contient ?? [];
     const rangs = d.objets.flatMap((o) => o.rang ?? []);
     expect(rangs.sort()).toEqual([...contient.keys()]);
   });
@@ -243,7 +264,7 @@ describe.each(Object.entries(TOUS))("le decor de %s", (id, d) => {
   });
 
   it("a une image a sa taille, et la meme pour ce qui passe devant", () => {
-    const dossier = id in DECORS_FERMES ? "../documents" : "../public";
+    const dossier = id in DECORS_FERMES ? `../documents${numeroDe(id) > 1 ? `/${numeroDe(id)}` : ""}` : "../public";
     for (const image of [d.image, ...(d.devant ? [d.devant.image] : [])])
       expect(taille(new URL(dossier + image, import.meta.url)), image).toEqual([d.largeur, HAUTEUR]);
     for (const {

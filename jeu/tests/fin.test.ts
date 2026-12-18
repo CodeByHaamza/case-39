@@ -3,7 +3,7 @@ import type { Accusation } from "../src/moteur/partie";
 import { ActionRefusee, jouer, nouvellePartie, rejouer, type Partie } from "../src/moteur/partie";
 import { vue } from "../src/moteur/vue";
 import { fil, joue, toutJouer, valider } from "./jouer";
-import { chargerAffaire, LANGUES } from "./outils";
+import { chargerAffaire, LANGUES, PARTOUT } from "./outils";
 import { secrets } from "./secrets";
 
 const a = chargerAffaire("en");
@@ -180,8 +180,8 @@ describe("le duel", () => {
     expect(refus(q, { type: "degainer", cible: "tete" })).toBe("partie_close");
   });
 
-  it.each(LANGUES)("a les memes plans et les memes fins en %s qu'en anglais", (l) => {
-    const [x, y] = [a.verite.fins, chargerAffaire(l).verite.fins];
+  it.each(PARTOUT)("a les memes plans et les memes fins dans l'affaire %i en %s qu'en anglais", (numero, l) => {
+    const [x, y] = [chargerAffaire("en", numero).verite.fins, chargerAffaire(l, numero).verite.fins];
     expect(Object.keys(x)).toEqual(Object.keys(y));
     for (const k of Object.keys(x)) {
       expect(x[k].plans.map(([d, q]) => [d, q])).toEqual(y[k].plans.map(([d, q]) => [d, q]));

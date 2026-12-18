@@ -2,7 +2,7 @@
  * Un decor qu'on filme, sans y marcher : la ligne des suspects, le duel, la prison.
  * Les memes personnages que dans les lieux (dessin.ts), poses la ou le plan les veut.
  */
-import { fumee, lumiere, modulo, pluie, poussiere, vitre } from "./ambiance";
+import { fumee, lumiere, modulo, neige, pluie, poussiere, vitre } from "./ambiance";
 import { HAUTEUR, type Decor, type Point, type Rectangle, type Sens } from "./decors";
 import { GENS, ombre, prete, silhouette } from "./dessin";
 
@@ -24,10 +24,12 @@ export interface Acteur {
   nuit?: number;
 }
 
-export interface Prise extends Pick<Decor, "image" | "fuite" | "plein" | "lueurs" | "poussiere" | "pluie" | "sol" | "largeur"> {
+export interface Prise extends Pick<Decor, "image" | "fuite" | "plein" | "lueurs" | "poussiere" | "pluie" | "neige" | "sol" | "largeur"> {
   /** Ce qui passe devant tout le monde. */
   devant?: string;
   vitre?: Rectangle;
+  /** Un coup de pinceau au fond, derriere tout le monde. */
+  dessous?: (g: CanvasRenderingContext2D, t: number) => void;
   acteurs: (t: number) => Acteur[];
   /** Un dernier coup de pinceau, propre a ce plan. */
   dessus?: (g: CanvasRenderingContext2D, t: number) => void;
@@ -91,10 +93,12 @@ export function filmer(g: CanvasRenderingContext2D, p: Prise, b: Bobines, t: num
   g.imageSmoothingEnabled = false;
   g.clearRect(0, 0, p.largeur, HAUTEUR);
   if (p.vitre) vitre(g, p.vitre, t);
+  p.dessous?.(g, t);
   for (const l of p.lueurs ?? []) lumiere(g, l, t);
   for (const a of p.acteurs(t).sort((x, y) => x.ou[1] - y.ou[1])) acteur(g, p, a, b, t);
   if (prete(b.devant)) g.drawImage(b.devant, 0, 0);
   p.dessus?.(g, t);
   if (p.poussiere) poussiere(g, p.poussiere, t);
   if (p.pluie) pluie(g, p, t);
+  if (p.neige) neige(g, p.neige, t);
 }

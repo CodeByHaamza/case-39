@@ -14,6 +14,8 @@ const CLES = {
   positions: "case39-tableau",
   notes: "case39-notes",
   attente: "case39-fils",
+  dits: "case39-dits",
+  reglages: "case39-reglages",
 };
 
 function lire<T>(cle: string, defaut: T): T {
@@ -48,8 +50,14 @@ export const memoire = {
   /** Les fils tires mais pas encore proposes. Le serveur les revalide quand on les propose. */
   attente: () => lire<Fil[]>(CLES.attente, []),
   garderAttente: (f: Fil[]) => garder(CLES.attente, f),
+  /** Ce que le joueur a deja entendu dans les dialogues. */
+  dits: () => lire<string[]>(CLES.dits, []),
+  garderDits: (d: string[]) => garder(CLES.dits, d),
+  reglages: () => lire<unknown>(CLES.reglages, null),
+  garderReglages: (r: unknown) => garder(CLES.reglages, r),
+  /** Efface la partie. La langue et les reglages restent : ils sont au joueur, pas a l'enquete. */
   effacer: () => {
-    for (const cle of [CLES.sauvegarde, CLES.positions, CLES.notes, CLES.attente]) {
+    for (const cle of [CLES.sauvegarde, CLES.positions, CLES.notes, CLES.attente, CLES.dits]) {
       try {
         localStorage.removeItem(cle);
       } catch {

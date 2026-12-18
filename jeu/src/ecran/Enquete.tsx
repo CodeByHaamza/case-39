@@ -12,11 +12,13 @@ import { appeler, type Reponse } from "./api";
 import { ChoixFil } from "./ChoixFil";
 import { Contexte, type ContexteTableau, type NoeudCarte } from "./contexte";
 import { attenteDepart, noeud, noeudsDepart, placeLibre } from "./depart";
+import { Dialogue } from "./Dialogue";
 import { Fenetre } from "./Fenetre";
 import { Lecture } from "./Lecture";
 import { cleFil, memoire, type Notes } from "./memoire";
 import { messageErreur, messageRetour, partieIrrecuperable } from "./messages";
 import { Panneau } from "./Panneau";
+import { sujets } from "./replique";
 import { Tableau } from "./Tableau";
 import { TEXTES, type Langue } from "./textes";
 import styles from "./enquete.module.css";
@@ -36,6 +38,8 @@ export default function Enquete() {
   const [lettre, setLettre] = useState(false);
   const [tirage, setTirage] = useState<string | null>(null);
   const [choix, setChoix] = useState<{ de: string; vers: string } | null>(null);
+  const [dits, setDits] = useState<string[]>([]);
+  const [face, setFace] = useState<string | null>(null);
   const [onglet, setOnglet] = useState<"enquete" | "tableau">("enquete");
   const t = TEXTES[langue];
 
@@ -90,6 +94,7 @@ export default function Enquete() {
       setNoeuds(noeudsDepart(r.vue, memoire.positions()));
       setNotes(memoire.notes());
       setAttente(attenteDepart(r.vue, memoire.attente()));
+      setDits(memoire.dits());
       setLettre(s === null);
     })();
     return () => {
@@ -157,6 +162,8 @@ export default function Enquete() {
     setNoeuds([]);
     setAttente([]);
     setNotes({});
+    setDits([]);
+    setFace(null);
     setTirage(null);
     setLecture(null);
     setMessage("");
@@ -209,6 +216,19 @@ export default function Enquete() {
     else setLecture(id);
   }
 
+  /** S'asseoir en face d'un suspect. La premiere fois, ses declarations entrent dans les cartes. */
+  async function parler(qui: string) {
+    const deja = vue?.personnages.find((p) => p.id === qui)?.interroge;
+    if (deja || (await agir({ type: "interroger", qui }))) setFace(qui);
+  }
+
+  function entendre(cle: string) {
+    if (dits.includes(cle)) return;
+    const suite = [...dits, cle];
+    setDits(suite);
+    memoire.garderDits(suite);
+  }
+
   async function proposer() {
     const r = await agir({ type: "proposer", fils: attente });
     if (r?.retour?.type === "verdict" && r.retour.tient) setAttente([]);
@@ -224,6 +244,7 @@ export default function Enquete() {
   }
 
   const pile = vue.cartes.filter((c) => !noeuds.some((n) => n.id === c.id));
+  const enFace = face ? vue.personnages.find((p) => p.id === face) : undefined;
   const lue = lecture ? cartes.get(lecture) : undefined;
 
   return (
@@ -244,11 +265,12 @@ export default function Enquete() {
           occupe={occupe}
           attente={attente}
           notes={notes}
+          dits={dits}
           titre={titre}
           onLettre={() => setLettre(true)}
           onLangue={changerLangue}
           onFouiller={(lieu) => agir({ type: "fouiller", lieu })}
-          onInterroger={(qui) => agir({ type: "interroger", qui })}
+          onInterroger={parler}
           onBoire={() => agir({ type: "boire" })}
           onRetirerFil={(cle) => setAttente((a) => a.filter((f) => cleFil(f.de, f.vers) !== cle))}
           onProposer={proposer}
@@ -329,6 +351,18 @@ export default function Enquete() {
       )}
 
       {choix && <ChoixFil titres={[titre(choix.de), titre(choix.vers)]} t={t} onPoser={poserFil} onAnnuler={() => setChoix(null)} />}
+
+      {enFace && (
+        <Dialogue
+          key={enFace.id}
+          suspect={enFace}
+          sujets={sujets(vue, enFace.id)}
+          dits={dits}
+          onDit={entendre}
+          t={t}
+          onFermer={() => setFace(null)}
+        />
+      )}
 
       {lettre && (
         <Fenetre titre={t.lettre} onFermer={() => setLettre(false)}>

@@ -31,6 +31,7 @@ ENV NODE_ENV=production \
 # Le code appartient a root, en lecture seule pour l'utilisateur node qui le fait tourner.
 COPY --from=build /app/jeu/.next/standalone ./
 COPY --from=build /app/jeu/.next/static ./.next/static
+COPY --from=build /app/jeu/public ./public
 COPY jeu/documents ./documents
 COPY affaire/the-last-note.json /app/affaire/
 COPY affaire/fr/la-derniere-note.json /app/affaire/fr/

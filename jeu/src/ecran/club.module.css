@@ -1,0 +1,111 @@
+/* Le plan du club, dans le panneau. */
+
+/* L'image a beaucoup de nuit autour du club : on cadre dessus. */
+.cadre {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border: 1px solid #2a2622;
+  background: #16141c;
+}
+
+.plan {
+  position: absolute;
+  left: -15%;
+  top: -3%;
+  width: 130%;
+  aspect-ratio: 16 / 9;
+}
+
+.plan img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  filter: brightness(1.45);
+}
+
+/* Chaque zone montre sa part de l'image allumee : eteinte, visee, ou fouillee. */
+.zone.zone {
+  position: absolute;
+  padding: 0;
+  border: 0;
+  background-color: transparent;
+  background-image: url(/img/club1.webp);
+  background-repeat: no-repeat;
+  image-rendering: pixelated;
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+
+.zone.zone[data-etat="fouille"] {
+  opacity: 0.8;
+}
+
+.zone.zone[data-vise="true"] {
+  opacity: 1;
+}
+
+.zone.zone[data-etat="ferme"] {
+  filter: grayscale(1) brightness(0.6);
+  cursor: not-allowed;
+}
+
+.repere {
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  margin: -5.5px;
+  background: #f0e7d3;
+  box-shadow: 0 0 0 2px #0b0a0c;
+  rotate: 45deg;
+  pointer-events: none;
+  transition: scale 0.2s;
+}
+
+.repere[data-etat="ouvert"] {
+  background: #e0142a;
+}
+
+.repere[data-etat="ferme"] {
+  background: #0b0a0c;
+  box-shadow: 0 0 0 2px #6d665d;
+}
+
+.repere[data-etat="fouille"] {
+  scale: 0.6;
+}
+
+.repere[data-vise="true"] {
+  scale: 1.5;
+}
+
+/* La place de trois lignes, pour que rien ne bouge en passant d'une piece a l'autre. */
+.fiche {
+  min-height: 4.2em;
+  margin: 0.5rem 0 0;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: #b9b0a2;
+}
+
+.fiche strong {
+  color: #f0e7d3;
+}
+
+.fiche em {
+  margin-left: 0.4rem;
+  font-style: normal;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #e0435a;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zone.zone,
+  .repere {
+    transition: none;
+  }
+}

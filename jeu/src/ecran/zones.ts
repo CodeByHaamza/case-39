@@ -1,0 +1,101 @@
+/**
+ * Le plan du club, vu de haut : une zone par lieu, relevee sur la maquette (style/jeu.js).
+ * Deux images : club0 tout eteint, club1 tout allume. Chaque zone decoupe sa part de club1.
+ */
+import type { CSSProperties } from "react";
+
+/** Des points en % de l'image. */
+export type Zone = readonly (readonly [number, number])[];
+
+export const ZONES: Record<string, Zone> = {
+  ruelle: [
+    [75.4, 26.4],
+    [85.7, 35.8],
+    [85.7, 55.3],
+    [56.2, 88.7],
+    [45.9, 79.4],
+    [45.9, 59.9],
+  ],
+  salle: [
+    [33.3, 15.7],
+    [64.3, 43.7],
+    [64.3, 57.2],
+    [45.2, 78.8],
+    [14.3, 50.8],
+    [14.3, 37.3],
+  ],
+  loge: [
+    [43.8, 4.2],
+    [56.1, 15.4],
+    [56.1, 28.5],
+    [45.7, 40.4],
+    [33.3, 29.2],
+    [33.3, 16],
+  ],
+  regie: [
+    [56.1, 15.4],
+    [63.7, 22.2],
+    [63.7, 35.4],
+    [53.3, 47.2],
+    [45.7, 40.4],
+    [45.7, 27.2],
+  ],
+  bureau: [
+    [63.7, 22.2],
+    [74.7, 32.2],
+    [74.7, 45.3],
+    [64.3, 57.2],
+    [53.3, 47.2],
+    [53.3, 34.1],
+  ],
+};
+
+/** Du fond vers le dessus : les murs des pieces passent devant la salle. */
+export const ORDRE = ["ruelle", "salle", "loge", "regie", "bureau"] as const;
+
+/** Ou poser le nom d'un lieu : au milieu de son sol. */
+export const REPERES: Record<string, readonly [number, number]> = {
+  salle: [36, 56],
+  loge: [40, 22],
+  regie: [54.7, 33.5],
+  bureau: [68, 44.5],
+  ruelle: [68, 70],
+};
+
+const arrondi = (n: number) => Math.round(n * 100) / 100;
+
+/** Le bouton d'une zone : son rectangle, la part de l'image allumee, et la decoupe. */
+export function boite(zone: Zone): { x: number; y: number; l: number; h: number; style: CSSProperties } {
+  const xs = zone.map(([x]) => x);
+  const ys = zone.map(([, y]) => y);
+  const [x, y] = [Math.min(...xs), Math.min(...ys)];
+  const [l, h] = [Math.max(...xs) - x, Math.max(...ys) - y];
+  // Un fond en % se place par rapport a l'espace qui reste : il n'en reste pas si la zone prend toute la largeur.
+  const place = (debut: number, taille: number) => (taille >= 100 ? 0 : arrondi((debut / (100 - taille)) * 100));
+  return {
+    x,
+    y,
+    l,
+    h,
+    style: {
+      left: `${arrondi(x)}%`,
+      top: `${arrondi(y)}%`,
+      width: `${arrondi(l)}%`,
+      height: `${arrondi(h)}%`,
+      backgroundSize: `${arrondi(10000 / l)}% ${arrondi(10000 / h)}%`,
+      backgroundPosition: `${place(x, l)}% ${place(y, h)}%`,
+      clipPath: `polygon(${zone.map(([px, py]) => `${arrondi(((px - x) / l) * 100)}% ${arrondi(((py - y) / h) * 100)}%`).join(",")})`,
+    },
+  };
+}
+
+/** Vrai si le point est dans la zone (regle du pair et de l'impair). */
+export function dans([px, py]: readonly [number, number], zone: Zone): boolean {
+  let dedans = false;
+  for (let i = 0, j = zone.length - 1; i < zone.length; j = i++) {
+    const [xi, yi] = zone[i];
+    const [xj, yj] = zone[j];
+    if (yi > py !== yj > py && px < ((xj - xi) * (py - yi)) / (yj - yi) + xi) dedans = !dedans;
+  }
+  return dedans;
+}

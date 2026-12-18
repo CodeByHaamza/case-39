@@ -66,6 +66,7 @@ test("une enquete, du premier trio au francais, sans rien laisser fuir", async (
   }
   for (const qui of ["Sam", "Victor Moretti", "Clara Bell"]) {
     await page.getByRole("button", { name: `Question: ${qui}` }).click();
+    await page.getByRole("dialog", { name: qui }).getByRole("button", { name: "Leave" }).click();
     await expect(page.getByRole("status")).toContainText("New:");
   }
 
@@ -141,6 +142,65 @@ test("une sauvegarde d'une autre version de l'affaire : un message, et une nouve
   await expect(page.getByRole("status")).toContainText("The case file changed since your last visit.");
 });
 
+test("face a Clara : la perle change son visage, et donne de quoi la presser", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "To work" }).click();
+  const clara = page.getByRole("dialog", { name: "Clara Bell" });
+  const perle = clara.getByRole("button", { name: "You're missing a pearl." });
+  const visage = clara.locator('[data-qui="clara"]');
+
+  // Sans indice, elle parle des masques, et rien ne permet de la presser.
+  await page.getByRole("button", { name: "Question: Clara Bell" }).click();
+  await expect(clara.getByRole("button", { name: /Everybody wears a mask in here/ })).toBeVisible();
+  await expect(clara.getByRole("button", { name: "Did you love him?" })).toBeVisible();
+  await expect(perle).toHaveCount(0);
+  await expect(visage).toHaveAttribute("data-humeur", "a");
+  await page.keyboard.press("Escape");
+  await expect(clara).toHaveCount(0);
+
+  // Une porte fermee le dit.
+  await page.getByRole("button", { name: "Search: The control booth (locked)" }).hover();
+  await expect(page.getByText("A small door next to the dressing room.")).toBeVisible();
+
+  // Avec la perle, son visage change, et une question s'ajoute. Elle a du nouveau : la pastille le dit.
+  await page.getByRole("button", { name: "Search: Arthur's dressing room" }).click();
+  await expect(page.getByRole("status")).toContainText("A red pearl");
+  await page.getByRole("button", { name: "Question: Clara Bell (has something to say)" }).click();
+  await expect(visage).toHaveAttribute("data-humeur", "d");
+  await clara.getByRole("button", { name: titre(en, "T5") }).click();
+  await expect(clara.getByRole("button", { name: /I didn't set foot in there last night/ })).toBeVisible();
+  await perle.click();
+  await expect(clara.getByRole("button", { name: /How careless of me/ })).toBeVisible();
+  await clara.getByRole("button", { name: titre(en, "T6") }).click();
+  await clara.getByRole("button", { name: "Leave" }).click();
+  await expect(page.getByRole("button", { name: "Question: Clara Bell", exact: true })).toBeVisible();
+
+  // Ce qu'on a entendu se garde d'une visite a l'autre.
+  await page.reload();
+  await expect(page.getByRole("button", { name: "Question: Clara Bell", exact: true })).toBeVisible();
+});
+
+test.describe("avec les animations", () => {
+  test.use({ contextOptions: { reducedMotion: "no-preference" } });
+
+  test("la replique se tape lettre par lettre, et Entree la finit", async ({ page }) => {
+    await page.goto("/");
+    await page.getByRole("button", { name: "To work" }).click();
+    await page.getByRole("button", { name: "Question: Victor Moretti" }).click();
+    const victor = page.getByRole("dialog", { name: "Victor Moretti" });
+    const question = victor.getByRole("button", { name: "Who has a master key?" });
+    await expect(victor).toBeVisible();
+    await expect(question).toHaveCount(0);
+    await page.keyboard.press("Enter");
+    await expect(question).toBeVisible({ timeout: 500 });
+
+    // La question, puis la reponse, sans rien toucher.
+    await question.click();
+    await expect(victor.getByRole("button", { name: "Inspector : Who has a master key?" })).toBeVisible();
+    await expect(victor.getByRole("button", { name: /It stays there/ })).toBeVisible();
+  });
+});
+
 test("on tire un fil au clavier, sans souris", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("button", { name: "To work" }).click();
@@ -185,5 +245,13 @@ test.describe("sur un telephone", () => {
 
     await page.getByRole("button", { name: "Investigate" }).tap();
     await expect(page.getByRole("heading", { name: "Threads ready: 1 / 3" })).toBeVisible();
+
+    // Un suspect, au doigt : la replique et les questions tiennent dans l'ecran.
+    await page.getByRole("button", { name: "Question: Sam" }).tap();
+    const sam = page.getByRole("dialog", { name: "Sam" });
+    await sam.getByRole("button", { name: titre(en, "T1") }).tap();
+    await expect(sam.getByRole("button", { name: "Where were you?" })).toBeInViewport({ ratio: 1 });
+    await sam.getByRole("button", { name: "Leave" }).tap();
+    await expect(sam).toHaveCount(0);
   });
 });

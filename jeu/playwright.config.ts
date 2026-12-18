@@ -13,7 +13,12 @@ export default defineConfig({
   forbidOnly: CI,
   retries: CI ? 1 : 0,
   reporter: CI ? [["github"], ["html", { open: "never" }]] : "list",
-  use: { baseURL: DEHORS ?? `http://localhost:${PORT}`, locale: "en-US", trace: "retain-on-failure" },
+  use: {
+    baseURL: DEHORS ?? `http://localhost:${PORT}`,
+    locale: "en-US",
+    trace: "retain-on-failure",
+    contextOptions: { reducedMotion: "reduce" },
+  },
   projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"], viewport: { width: 1400, height: 900 } } }],
   webServer: DEHORS
     ? undefined

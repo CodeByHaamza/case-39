@@ -1,0 +1,383 @@
+/* Les scenes plein ecran : le dialogue, et plus tard la confrontation. Tout en eclats, d'apres la maquette. */
+
+.scene {
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: #0b0a0c;
+  color: #f0e7d3;
+}
+
+.plateau {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* La ville en rouge, derriere celui qui parle. */
+.fond {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 54vw;
+  background: url(/img/ville-r.webp) 50% 18% / cover;
+  clip-path: polygon(38% 0, 100% 0, 100% 100%, 0 100%, 24% 55%, 12% 48%);
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.plateau[data-parle="moi"] .fond {
+  transform: translateX(-46vw) scaleX(-1);
+}
+
+.portrait {
+  position: absolute;
+  bottom: 0;
+  height: min(97dvh, 66vw);
+  aspect-ratio: 5 / 6;
+  pointer-events: none;
+  transition:
+    opacity 0.3s,
+    transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.portrait img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  visibility: hidden;
+}
+
+.portrait img[data-montre="true"] {
+  visibility: visible;
+}
+
+.portrait.lui {
+  right: -2vw;
+}
+
+.portrait.lui[data-qui="victor"] {
+  right: -6vw;
+}
+
+.portrait.moi {
+  left: -1vw;
+}
+
+.plateau[data-parle="lui"] .moi {
+  transform: translateX(-112%);
+  opacity: 0;
+}
+
+.plateau[data-parle="moi"] .lui {
+  transform: translateX(112%);
+  opacity: 0;
+}
+
+/* Le menu au-dessus, la replique en dessous. Dans le document, la replique vient d'abord : on l'entend avant de choisir. */
+.texte {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-start;
+  gap: 2.6rem;
+  padding: 3.4rem 3vw 3.5vh;
+  pointer-events: none;
+}
+
+.boite {
+  position: relative;
+  /* Son fond reste a elle : sinon il passe derriere la ville. */
+  isolation: isolate;
+  flex: none;
+  width: min(62vw, 58rem);
+  padding: 1.7rem 3.2rem 1.9rem 3.4rem;
+  border: 0;
+  background: none;
+  color: #fbf8f2;
+  text-align: left;
+  rotate: -1.6deg;
+  pointer-events: auto;
+}
+
+.boite[data-cote="moi"] {
+  align-self: flex-end;
+  rotate: 1.4deg;
+}
+
+.boite::before,
+.boite::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: #fbf8f2;
+  clip-path: polygon(2% 6%, 99% 0, 100% 88%, 0 100%);
+}
+
+.boite::after {
+  inset: 4px;
+  background: #0a090b;
+}
+
+.boite:focus-visible {
+  outline: none;
+}
+
+.boite:focus-visible::before {
+  background: #e0142a;
+}
+
+.nom {
+  position: absolute;
+  left: 2rem;
+  top: -1.2rem;
+}
+
+.replique {
+  display: block;
+  min-height: 2.8em;
+  font-size: clamp(1rem, 1.6vw, 1.45rem);
+  font-weight: bold;
+  line-height: 1.4;
+}
+
+.aVenir {
+  visibility: hidden;
+}
+
+/* Lettres decoupees */
+
+.decoupe {
+  display: inline-flex;
+  gap: 0.05em;
+  font: 400 clamp(1.3rem, 2.4vw, 2.1rem) / 1 var(--titre);
+}
+
+.lettre {
+  display: inline-block;
+  padding: 0.04em 0.14em 0.1em;
+  background: #fbf8f2;
+  color: #0a090b;
+}
+
+.lettre:nth-child(3n) {
+  background: #0a090b;
+  color: #fbf8f2;
+  box-shadow: 0 0 0 2px #fbf8f2;
+}
+
+.lettre:nth-child(4n + 1) {
+  background: #e0142a;
+  color: #fff;
+}
+
+.blanc {
+  width: 0.22em;
+}
+
+.lu {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* Les questions */
+
+.menu {
+  flex: 0 1 auto;
+  min-height: 0;
+  width: min(52vw, 42rem);
+  overflow-y: auto;
+  padding: 0.3rem 0.6rem 0.3rem 0;
+  pointer-events: auto;
+  animation: glisse 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.menu h2 {
+  margin: 1rem 0 0.45rem;
+  font: 400 0.95rem / 1 var(--titre);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #b9b0a2;
+}
+
+.menu ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.choix {
+  min-height: 2.75rem;
+  padding: 0.35rem 1.4rem 0.45rem 1.1rem;
+  border: 0;
+  background: #fbf8f2;
+  color: #0a090b;
+  font: 400 clamp(1rem, 1.35vw, 1.3rem) / 1.15 var(--titre);
+  letter-spacing: 0.01em;
+  text-align: left;
+  clip-path: polygon(0 8%, 98% 0, 100% 90%, 1.5% 100%);
+  transition: transform 0.15s;
+}
+
+.choix[data-genre="confrontation"],
+.choix[data-genre="presse"] {
+  background: #e0142a;
+  color: #fff;
+}
+
+.choix[data-genre="presse"] {
+  font-size: clamp(1.3rem, 2.1vw, 2rem);
+}
+
+/* Deja entendu : il reste la, en retrait. */
+.choix[data-dit="true"] {
+  background: #8f877b;
+  color: #0a090b;
+}
+
+.choix:hover,
+.choix:focus-visible {
+  background: #0a090b;
+  color: #fff;
+  outline: 2px solid #fbf8f2;
+  outline-offset: -2px;
+  transform: translateX(0.5rem);
+}
+
+.sortir {
+  position: absolute;
+  left: 0;
+  top: 0;
+  min-height: 2.75rem;
+  padding: 0 1.4rem;
+  border: 0;
+  background: #0c0b10;
+  color: #f6efdc;
+  font: 400 1.1rem / 1 var(--titre);
+  letter-spacing: 0.04em;
+}
+
+.sortir:hover,
+.sortir:focus-visible {
+  background: #e0142a;
+  color: #fff;
+}
+
+/* Il tient un mensonge : les verres s'allument. */
+
+.eclat {
+  position: absolute;
+  z-index: 5;
+  inset: 26dvh -4vw auto;
+  height: 46dvh;
+  overflow: hidden;
+  background: repeating-linear-gradient(94deg, #0a090b 0 2.2vw, transparent 2.2vw 5vw), #e0142a;
+  clip-path: polygon(0 24%, 100% 0, 100% 78%, 0 100%);
+  pointer-events: none;
+  animation: coupe 1.15s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.eclat img {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(84vw, 150dvh);
+  translate: -50% -44%;
+}
+
+@keyframes coupe {
+  0% {
+    transform: translateX(-100%);
+  }
+  22%,
+  78% {
+    transform: none;
+  }
+  100% {
+    transform: translateX(104%);
+  }
+}
+
+@keyframes glisse {
+  from {
+    transform: translateX(-30vw);
+    opacity: 0;
+  }
+}
+
+@media (max-width: 800px) {
+  .fond {
+    width: 92vw;
+  }
+
+  .portrait {
+    height: 62dvh;
+    bottom: 26dvh;
+    mask-image: linear-gradient(#000 82%, transparent);
+  }
+
+  .portrait.lui,
+  .portrait.lui[data-qui="victor"] {
+    right: -16vw;
+  }
+
+  .portrait.moi {
+    left: -16vw;
+  }
+
+  .texte {
+    gap: 1.6rem;
+    padding: 3.2rem 0.6rem 1rem;
+  }
+
+  .boite {
+    width: 100%;
+    padding: 1.5rem 1.4rem 1.6rem;
+    rotate: none;
+  }
+
+  .boite[data-cote="moi"] {
+    rotate: none;
+  }
+
+  .nom {
+    left: 1rem;
+  }
+
+  .menu {
+    width: 100%;
+  }
+
+  /* Le titre passe devant le portrait : il lui faut un fond. */
+  .menu h2 {
+    width: fit-content;
+    margin-left: -0.6rem;
+    padding: 0.35rem 0.8rem 0.35rem 0.6rem;
+    background: #0a090b;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fond,
+  .portrait,
+  .choix {
+    transition: none;
+  }
+
+  .menu,
+  .eclat {
+    animation: none;
+  }
+}

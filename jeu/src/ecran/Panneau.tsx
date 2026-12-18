@@ -2,7 +2,10 @@
 /** Le cote gauche : les lieux, les suspects, le cafe, et les fils prets a proposer. */
 import type { Fil } from "../moteur/partie";
 import type { VuePartie } from "../moteur/vue";
+import { Club } from "./Club";
 import { cleFil, type Notes } from "./memoire";
+import { visage } from "./Portrait";
+import { aDuNouveau } from "./replique";
 import styles from "./enquete.module.css";
 import type { Textes } from "./textes";
 
@@ -12,6 +15,8 @@ interface Props {
   occupe: boolean;
   attente: Fil[];
   notes: Notes;
+  /** Ce que le joueur a deja entendu dans les dialogues. */
+  dits: readonly string[];
   titre: (id: string) => string;
   onLettre: () => void;
   onLangue: () => void;
@@ -43,21 +48,7 @@ export function Panneau(p: Props) {
 
       <section>
         <h2>{t.lieux}</h2>
-        <ul className={styles.liste}>
-          {vue.lieux.map((l) => (
-            <li key={l.id}>
-              <button
-                aria-label={t.fouiller(l.nom)}
-                title={l.texte}
-                disabled={occupe || l.etat === "ferme"}
-                onClick={() => p.onFouiller(l.id)}
-              >
-                {l.nom}
-              </button>
-              {l.etat !== "ouvert" && <span className={styles.etiquette}>{l.etat === "ferme" ? t.ferme : t.fait}</span>}
-            </li>
-          ))}
-        </ul>
+        <Club lieux={vue.lieux} t={t} occupe={occupe} onFouiller={p.onFouiller} />
       </section>
 
       <section>
@@ -67,18 +58,28 @@ export function Panneau(p: Props) {
             {victime.nom}, {t.victime}
           </p>
         )}
-        <ul className={styles.liste}>
+        <ul className={styles.suspects}>
           {vue.personnages
             .filter((x) => !x.victime)
-            .map((s) => (
-              <li key={s.id}>
-                <button aria-label={t.interroger(s.nom)} title={s.ligne} disabled={occupe} onClick={() => p.onInterroger(s.id)}>
-                  {s.nom}
-                </button>
-                <span className={styles.metier}>{s.metier}</span>
-                {s.interroge && <span className={styles.etiquette}>{t.fait}</span>}
-              </li>
-            ))}
+            .map((s) => {
+              const neuf = aDuNouveau(vue, s.id, p.dits);
+              return (
+                <li key={s.id}>
+                  <button
+                    aria-label={`${t.interroger(s.nom)}${neuf ? ` (${t.nouveau})` : ""}`}
+                    title={s.ligne}
+                    disabled={occupe}
+                    onClick={() => p.onInterroger(s.id)}
+                  >
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={visage(s.id, s.interroge ? s.dialogue!.accueil.humeur : "a")} alt="" />
+                    {neuf && <span className={styles.neuf} aria-hidden="true" />}
+                  </button>
+                  <strong>{s.nom}</strong>
+                  <span className={styles.metier}>{s.metier}</span>
+                </li>
+              );
+            })}
         </ul>
       </section>
 

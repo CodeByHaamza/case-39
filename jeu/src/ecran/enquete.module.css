@@ -2,7 +2,7 @@
 
 .ecran {
   display: grid;
-  grid-template-columns: 21rem 1fr;
+  grid-template-columns: 24rem 1fr;
   grid-template-rows: auto 1fr;
   height: 100vh;
   height: 100dvh;
@@ -93,30 +93,53 @@
   margin-top: 0.8rem;
 }
 
-.liste {
-  list-style: none;
+.suspects {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.5rem;
   margin: 0;
   padding: 0;
+  list-style: none;
 }
 
-.liste li {
+.suspects li {
   display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.4rem;
-  margin-bottom: 0.35rem;
+  flex-direction: column;
+  font-size: 0.72rem;
+  line-height: 1.25;
+}
+
+.suspects button {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  margin-bottom: 0.3rem;
+  padding: 0;
+  overflow: hidden;
+  background: #000;
+}
+
+.suspects img {
+  display: block;
+  width: 130%;
+  margin: 0 -15%;
+}
+
+/* Il reste quelque chose a entendre. */
+.neuf {
+  position: absolute;
+  right: 6px;
+  top: 6px;
+  width: 11px;
+  height: 11px;
+  background: #e0142a;
+  box-shadow: 0 0 0 2px #0b0a0c;
+  rotate: 45deg;
 }
 
 .metier {
   color: #a89f91;
   font-size: 0.8rem;
-}
-
-.etiquette {
-  font-size: 0.7rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: #8a8175;
 }
 
 .victime {

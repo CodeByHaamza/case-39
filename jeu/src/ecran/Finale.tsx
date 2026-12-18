@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import type { Cible } from "../moteur/affaire";
 import type { VueFin } from "../moteur/fin";
 import type { VuePartie } from "../moteur/vue";
-import { Boite, Decoupe } from "./Boite";
+import { ailleurs, Boite, Decoupe } from "./Boite";
 import { Camera } from "./Camera";
 import { Cinema, type Plan } from "./Cinema";
 import { Duel } from "./Duel";
@@ -22,7 +22,7 @@ import { useViser } from "./useViser";
 
 export type Acte = "scene" | "duel" | "film" | "epilogue" | "rapport";
 
-/** Le face-a-face avec le bon accuse n'est pas encore joue. Tant qu'il attend, il n'y a ni derniere scene, ni rapport. */
+/** Le face-a-face avec le bon accuse n'a encore jamais ete joue. Tant qu'il attend, il n'y a ni derniere scene, ni rapport. */
 export const duelEnAttente = (f: VueFin) => f.duel !== undefined && f.duel.cible === undefined;
 
 interface Props {
@@ -42,7 +42,7 @@ export function Finale({ vue, t, depart, message, onTirer, onFermer, onRecommenc
   const { duel } = vue.fin;
   return (
     <Scene titre={t.laFin} onFermer={onFermer}>
-      {acte === "scene" && <Confrontation vue={vue} t={t} onSuite={() => setActe(duelEnAttente(vue.fin) ? "duel" : "film")} />}
+      {acte === "scene" && <Confrontation vue={vue} t={t} onSuite={() => setActe(duel ? "duel" : "film")} />}
       {acte === "duel" && duel?.genre === "duel" && (
         <Duel fin={{ ...vue.fin, duel }} t={t} message={message} onTirer={onTirer} onSuite={() => setActe("film")} />
       )}
@@ -83,9 +83,10 @@ function Confrontation({ vue, t, onSuite }: { vue: Props["vue"]; t: Textes; onSu
   const posees = lignes.slice(0, r.rang + 1).flatMap((l) => (l.piece ? [vue.cartes.find((c) => c.id === l.piece)!] : []));
   // Pendant que l'inspecteur parle, l'autre garde le visage de sa derniere replique.
   const sienne = moi ? lignes.slice(0, r.rang).findLast((l) => l.qui === "lui") : ligne;
+  const suite = r.termine ? onSuite : r.suite;
 
   return (
-    <div className={scene.plateau} data-parle={ligne.qui}>
+    <div className={scene.plateau} data-parle={ligne.qui} data-attend="true" onClick={ailleurs(suite)}>
       <div className={scene.fond} aria-hidden="true" />
       <Portrait qui={accuse} humeur={sienne?.humeur ?? "a"} parle={!moi && !r.fini} calme={calme} className={scene.lui} />
       <Portrait qui="inspecteur" humeur={ligne.piece ? "d" : "a"} parle={moi && !r.fini} calme={calme} className={scene.moi} />
@@ -108,7 +109,7 @@ function Confrontation({ vue, t, onSuite }: { vue: Props["vue"]; t: Textes; onSu
           fini={r.fini}
           page
           onFini={r.finir}
-          onSuite={r.termine ? onSuite : r.suite}
+          onSuite={suite}
         />
       </div>
     </div>

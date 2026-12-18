@@ -22,8 +22,7 @@ test("on tire un fil au clavier, sans souris", async ({ page }) => {
   await lecture.getByRole("button", { name: titre(en, "D2"), exact: true }).press("Enter");
   await expect(lecture.getByRole("button", { name: "Pull a thread between them" })).toBeFocused();
   await page.keyboard.press("Enter");
-  await page.getByRole("radio", { name: "The time" }).press("Space");
-  await page.getByRole("button", { name: "Pin the thread" }).press("Enter");
+  await page.getByRole("button", { name: /^The time/ }).press("Enter");
   await expect(page.getByRole("dialog")).toHaveCount(0);
   await expect(page.getByRole("heading", { name: "Threads ready: 1 / 3" })).toBeVisible();
 });
@@ -53,8 +52,7 @@ test.describe("sur un telephone", () => {
     await noeud(page, "T9").tap();
     await page.getByRole("button", { name: "Pull a thread from here" }).tap();
     await noeud(page, "D2").tap();
-    await page.getByRole("radio", { name: "The time" }).check();
-    await page.getByRole("button", { name: "Pin the thread" }).tap();
+    await page.getByRole("button", { name: /^The time/ }).tap();
     await expect(page.locator(".react-flow__edge")).toHaveCount(1);
 
     await expect(page.getByRole("heading", { name: "Threads ready: 1 / 3" })).toBeVisible();

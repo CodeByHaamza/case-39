@@ -112,9 +112,33 @@
   color: #fbf8f2;
 }
 
+.faces .defaire {
+  grid-column: 1 / -1;
+  background: none;
+  color: #e9dfc8;
+  box-shadow: inset 0 0 0 2px #e9dfc8;
+}
+
+.faces .defaire:disabled {
+  opacity: 0.45;
+}
+
 @media (max-width: 560px) {
   .faces {
     grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Un telephone couche : les boutons a cote du cube, et non dessous. */
+@media (max-height: 460px) {
+  .cube {
+    grid-template-columns: auto auto;
+    place-content: center;
+    align-items: center;
+  }
+
+  .faces {
+    grid-template-columns: repeat(2, 1fr);
   }
 }
 

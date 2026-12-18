@@ -18,7 +18,7 @@ export interface VueFin {
   juste: boolean;
   scene: LigneScene[];
   /** Le bon accuse ne se laisse pas faire. Sans `cible`, le face-a-face n'est pas encore joue. */
-  duel?: { genre: Finale; geste: string; cible?: Cible; apres?: string };
+  duel?: { genre: Finale; geste: string; course?: [string, string]; cible?: Cible; apres?: string };
   /** La derniere scene, plan par plan. Vide tant que le duel n'est pas joue. */
   plans: { decor: DecorFin; qui: string | null; texte: string }[];
   /** L'epilogue de cette fin-la. Vide tant que le duel n'est pas joue. */
@@ -69,6 +69,7 @@ export function fin(a: Affaire, p: Partie): VueFin | undefined {
       duel: {
         genre: verite.duel.genre ?? "duel",
         geste: verite.duel.geste,
+        ...(verite.duel.course && { course: verite.duel.course }),
         ...(p.duel && { cible: p.duel, apres: verite.duel.apres[p.duel] }),
       },
     }),

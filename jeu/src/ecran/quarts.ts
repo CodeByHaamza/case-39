@@ -103,6 +103,9 @@ export const enCoups = (x: unknown): string => (typeof x === "string" ? x.slice(
 /** Un coup de plus. Defaire le dernier l'efface : la suite ne grandit pas pour rien. */
 export const ajouter = (coups: string, c: Coup): string => (coups.endsWith(lettre(inverse(c))) ? coups.slice(0, -1) : coups + lettre(c));
 
+/** Le coup qui defait le dernier, ou rien si personne n'y a touche. */
+export const retour = (coups: string): Coup | null => (coups ? inverse(coupDe(coups.at(-1)!)) : null);
+
 const tourner = (cubes: readonly Petit[], { axe, couche, sens }: Coup): Petit[] => {
   const q = quartDeTour(axe, sens);
   return cubes.map((c) => (c.p[axe] === couche ? { ...c, p: appliquer(q, c.p), m: fois(q, c.m) } : c));

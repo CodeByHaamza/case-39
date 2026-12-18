@@ -11,7 +11,8 @@
  * - on n'accuse qu'une fois, quand on veut : l'affaire se ferme ;
  * - une empreinte se releve sur un objet qu'on tient ; on gagne sa carte en disant de qui elle est. La premiere erreur est
  *   gratuite, les suivantes coutent un point ;
- * - a l'ecran seulement : si c'est la bonne personne, il reste un face-a-face, joue une fois. Il change la fin, pas la note.
+ * - a l'ecran seulement : si c'est la bonne personne, il reste un face-a-face. Il change la fin, pas la note ; on peut donc
+ *   le rejouer, et c'est la derniere fois qui compte.
  */
 import { ISSUES, POSTES, RAISONS, suspects, type Affaire, type Cible, type Lieu, type Poste, type Raison } from "./affaire";
 import { GORGEES, lienPourCafe } from "./cafe";
@@ -301,10 +302,13 @@ function accuser(a: Affaire, p: Partie, action: { type: "accuser" } & Accusation
 
 function degainer(a: Affaire, p: Partie, action: { type: "degainer"; cible: Cible }) {
   if (!p.accusation) throw new ActionRefusee("pas_de_duel");
-  if (finie(a, p)) throw new ActionRefusee("partie_close");
+  // Un innocent ne se defend pas : il n'y a rien a rejouer.
+  if (p.accusation.qui !== a.verite.coupable) throw new ActionRefusee("partie_close");
   // On ne degaine pas dans une poursuite.
   if (!Object.hasOwn(a.verite.duel.apres, action.cible)) throw new ActionRefusee("action_inconnue");
-  return { partie: avec(p, action, { duel: action.cible }), retour: { type: "duel", cible: action.cible } as Retour };
+  // Rejoue : il remplace celui d'avant. La sauvegarde ne grossit pas.
+  const avant = p.duel ? { ...p, actions: p.actions.slice(0, -1) } : p;
+  return { partie: avec(avant, action, { duel: action.cible }), retour: { type: "duel", cible: action.cible } as Retour };
 }
 
 /** Joue une action. Ne modifie jamais `p`. Leve ActionRefusee si l'action est impossible. */

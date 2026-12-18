@@ -18,6 +18,7 @@ import {
   presqueFini,
   ranger,
   sAsseoir,
+  tendre,
   titre,
   trio,
 } from "./outils";
@@ -194,8 +195,7 @@ test("deux documents cote a cote, et le fil se tire entre les deux", async ({ pa
 
   // Aucune des deux n'etait au tableau : le fil les y met.
   await lecture.getByRole("button", { name: "Pull a thread between them" }).click();
-  await page.getByRole("radio", { name: "The time" }).check();
-  await page.getByRole("button", { name: "Pin the thread" }).click();
+  await tendre(page, "The time");
   await expect(page.getByRole("dialog")).toHaveCount(0);
   for (const id of ["D1", "D2"]) await expect(noeud(page, id)).toBeVisible();
   await expect(page.getByRole("heading", { name: "Threads ready: 1 / 3" })).toBeVisible();

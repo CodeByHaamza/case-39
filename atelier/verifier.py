@@ -71,6 +71,7 @@ def verifier(a):
         dire(len(l["indices"]) == 3, f"lien {l['n']} : il faut trois pistes")
     for x in a["lieux"]:
         dire(bool(x.get("ferme")) == ("texteOuvert" in x), f"{x['id']} : un lieu ferme, et lui seul, a un texte pour quand il s'ouvre")
+        dire(len(x.get("annonce", [])) == (2 if x.get("ferme") else 0), f"{x['id']} : deux phrases pour le film de sa porte, s'il est ferme au depart")
         # Les mots de son decor diraient ce qu'il y a derriere la porte : le serveur les garde jusque-la.
         # Le navigateur a les lieux ouverts de la premiere affaire ; pour les autres, tout vient du serveur.
         dire((a["numero"] > 1 or bool(x.get("ferme"))) == ("decor" in x), f"{x['id']} : les mots du decor sont dans l'affaire, sauf pour un lieu ouvert de la premiere")
@@ -165,6 +166,7 @@ def verifier(a):
     duel, fins = a["verite"].get("duel", {}), a["verite"].get("fins", {})
     cibles = ISSUES.get(duel.get("genre", "duel"), set())
     dire(replique(duel.get("annonce")) and duel.get("geste") and set(duel.get("apres", {})) == cibles, "duel : il faut l'annonce, le geste, et une phrase par issue")
+    dire(len(duel.get("course", [])) == (2 if duel.get("genre") == "poursuite" else 0), "duel : deux phrases pour courir jusqu'a la voiture, avant une poursuite")
     dire(set(fins) == cibles | (suspects - {coupable}), "fins : une par issue du duel, et une par innocent")
     for nom, f in fins.items():
         dire(len(f["epilogue"]) >= 3 and all(f["epilogue"]), f"fins.{nom} : un epilogue d'au moins trois paragraphes")

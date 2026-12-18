@@ -1,6 +1,6 @@
 "use client";
 /** La boite de texte : un nom decoupe dans le journal, et une replique qui se tape lettre par lettre. */
-import { useEffect, useEffectEvent, useState } from "react";
+import { useEffect, useEffectEvent, useRef, useState, type MouseEvent } from "react";
 import { delai } from "./replique";
 import { parler } from "./son";
 import styles from "./scene.module.css";
@@ -81,17 +81,25 @@ interface Props {
   onSuite: () => void;
 }
 
+/** Un clic a cote de la boite compte aussi : elle change de cote a chaque replique. Les autres boutons gardent le leur. */
+export const ailleurs = (onSuite: () => void) => (e: MouseEvent) => {
+  if (!(e.target as Element).closest("button")) onSuite();
+};
+
 /** Un vrai bouton : Entree fait avancer, et son nom dit la replique entiere a un lecteur d'ecran. */
 export function Boite({ nom, texte, cle, cote, qui, ms, attente = 0, fini, page, onFini, onSuite }: Props) {
+  const boite = useRef<HTMLButtonElement>(null);
+  // Une question choisie disparait avec son menu : le clavier revient ici, et Entree passe la suite.
+  useEffect(() => boite.current?.focus({ preventScroll: true }), [cle]);
   return (
     <button
+      ref={boite}
       type="button"
       className={styles.boite}
       data-cote={cote}
       data-fini={fini}
       aria-label={`${nom} : ${texte}`}
       onClick={onSuite}
-      autoFocus
     >
       <span className={styles.nom} aria-hidden="true">
         <Decoupe>{nom.toUpperCase()}</Decoupe>

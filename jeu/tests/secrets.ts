@@ -29,6 +29,7 @@ export function secrets(a: Affaire, p: Partie): string[] {
     // Le duel et les fins diraient qui degaine, et qui est innocent.
     a.verite.duel.annonce[0],
     a.verite.duel.geste,
+    ...(a.verite.duel.course ?? []),
     ...Object.values(a.verite.duel.apres),
     ...Object.values(a.verite.fins).flatMap((f) => [...f.epilogue, ...f.plans.map(([, , t]) => t)]),
     ...a.verite.pourquoi_pas.map(([, x]) => x),
@@ -47,6 +48,8 @@ export function secrets(a: Affaire, p: Partie): string[] {
     ...(a.empreintes ?? []).filter((e) => !tient.has(e.id)).flatMap((e) => [e.texte, e.nom]),
     // Le coup de telephone du debut ne passe qu'une fois, a part, quand l'affaire s'ouvre.
     ...(a.prologue ? [...Object.values(a.prologue.selon), ...a.prologue.suite] : []),
+    // Ce qu'on dit quand une porte s'ouvre : la carte qui l'ouvre est en main, ou pas.
+    ...a.lieux.flatMap((l) => (l.annonce && !a.confrontations.some((c) => tient.has(c.id) && c.donne.includes(l.id)) ? l.annonce : [])),
     // Le decor d'un lieu ferme ne passe que par /api/lieu, qui regarde d'abord la porte.
     ...a.lieux.flatMap(({ decor }) => (decor ? [decor.vide, ...Object.values(decor.remarques)] : [])),
   ];

@@ -10,6 +10,7 @@ import {
   melanger,
   rejouer,
   resolu,
+  retour,
   tournerVue,
   type Coup,
 } from "../src/ecran/quarts";
@@ -62,6 +63,22 @@ describe("le cube", () => {
     for (const x of [null, 3, {}, "zz!", "a".repeat(9000)]) expect(() => rejouer(enCoups(x))).not.toThrow();
     expect(enCoups("a!z")).toBe("a");
     expect(enCoups(null)).toBe("");
+  });
+});
+
+describe("defaire un tour", () => {
+  it("rembobine le melange, coup par coup, jusqu'au cube neuf", () => {
+    let graine = 39;
+    let coups = melanger(() => (graine = (graine * 16807 + 11) % 2147483647) / 2147483647);
+    const n = coups.length;
+    expect(n).toBeGreaterThan(10);
+    for (let i = n; i > 0; i--) {
+      expect(resolu(rejouer(coups))).toBe(false);
+      coups = ajouter(coups, retour(coups)!);
+      expect(coups.length).toBeLessThan(i);
+    }
+    expect(resolu(rejouer(coups))).toBe(true);
+    expect(retour(coups)).toBeNull();
   });
 });
 

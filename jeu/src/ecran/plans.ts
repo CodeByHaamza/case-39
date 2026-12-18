@@ -143,6 +143,31 @@ export const FACE = (numero: number, qui: string): Prise => ({
   ],
 });
 
+/** Il s'enfuit, et l'inspecteur lui court apres : l'un sort de l'image, l'autre passe devant nous. Sans mouvements, on les voit en pleine course. */
+export const COURIR = (numero: number, qui: string): Prise => ({
+  ...REUNIONS[numero],
+  poussiere: undefined,
+  acteurs: (t) => {
+    const s = t >= 60 ? 0.95 : t;
+    const [lui, moi] = [Math.max(0, s - 0.3), Math.max(0, s - 0.7)];
+    const saut = (k: number) => Math.abs(Math.sin(k * 11)) * 3;
+    return [
+      {
+        qui,
+        ou: [LUI[0] + 48 * lui + 30 * lui * lui, LUI[1] - saut(lui)],
+        sens: lui > 0 ? 1 : -1,
+        ...(lui > 0 && { penche: 0.16, foulee: Math.sin(lui * 11) * 0.8 || 0.01 }),
+      },
+      {
+        qui: "inspecteur",
+        ou: [MOI[0] + 66 * moi + 30 * moi * moi, MOI[1] + 8 - saut(moi)],
+        sens: 1,
+        ...(moi > 0 && { penche: 0.2, pas: Math.floor(moi * 17) % 8 }),
+      },
+    ];
+  },
+});
+
 const E = (LUI[1] - FILM.fuite) / (FILM.plein - FILM.fuite);
 /** Une zone de sa planche (100 x 100, les pieds au milieu du bas), posee sur le decor. */
 const surLui = (x: number, y: number, l: number, h: number): Rectangle => [LUI[0] + (x - 50) * E, LUI[1] + 1 + (y - 100) * E, l * E, h * E];

@@ -77,6 +77,9 @@ export function ombre(g: CanvasRenderingContext2D, x: number, y: number, l: numb
 }
 
 /** Pose une image de 100 de haut, les pieds en (x, y). */
+/** La part des jambes, dans la hauteur d'un personnage. */
+const JAMBES = 0.24;
+
 export function silhouette(
   g: CanvasRenderingContext2D,
   planche: HTMLImageElement,
@@ -84,13 +87,42 @@ export function silhouette(
   [x, y]: Point,
   e: number,
   sens: number,
+  /** Il court : de combien il se penche en avant (a droite de sa planche), et ou en sont ses jambes, de -1 a 1. */
+  penche = 0,
+  foulee = 0,
 ) {
   if (!prete(planche)) return;
   const [l, h] = [Math.round(large * e), Math.round(H * e)];
   g.save();
-  g.translate(x, y - h + 1);
+  g.translate(x, y + 1);
   g.scale(sens, 1);
-  g.drawImage(planche, colonne * large, ligne * H, large, H, -Math.round(l / 2), 0, l, h);
+  g.transform(1, 0, -penche, 1, 0, 0);
+  if (!foulee) g.drawImage(planche, colonne * large, ligne * H, large, H, -Math.round(l / 2), -h, l, h);
+  else {
+    // Le haut d'un bloc, et les deux jambes en ciseaux sous la hanche.
+    const hanche = Math.round(h * JAMBES);
+    const coupe = Math.round(H * (1 - JAMBES));
+    for (const cote of [0, 1]) {
+      g.save();
+      g.translate(0, -hanche);
+      g.transform(1, 0, (cote ? -1 : 1) * foulee, 1, 0, 0);
+      const moitie = large / 2;
+      const k = l / large;
+      g.drawImage(
+        planche,
+        colonne * large + cote * moitie,
+        ligne * H + coupe,
+        moitie,
+        H - coupe,
+        (cote * moitie - moitie) * k,
+        0,
+        moitie * k,
+        hanche,
+      );
+      g.restore();
+    }
+    g.drawImage(planche, colonne * large, ligne * H, large, coupe, -Math.round(l / 2), -h, l, h - hanche);
+  }
   g.restore();
 }
 
@@ -204,6 +236,16 @@ function loupe(g: CanvasRenderingContext2D, d: Decor, s: Scene, toile: HTMLCanva
   g.drawImage(toile, 0, 0);
 }
 
+function bibelot(g: CanvasRenderingContext2D, [x, y]: Point, taches: readonly (readonly [string, string])[]) {
+  g.save();
+  g.translate(x, y);
+  for (const [couleur, trace] of taches) {
+    g.fillStyle = couleur;
+    g.fill(new Path2D(trace));
+  }
+  g.restore();
+}
+
 /** Une image de la scene, `t` secondes apres l'arrivee. */
 export function dessiner(g: CanvasRenderingContext2D, d: Decor, s: Scene, p: Planches, t: number) {
   g.imageSmoothingEnabled = false;
@@ -224,6 +266,8 @@ export function dessiner(g: CanvasRenderingContext2D, d: Decor, s: Scene, p: Pla
   const calque = p.devant;
   if (devant && prete(calque))
     for (const { zone, pied } of devant.morceaux) plans.push([pied, () => g.drawImage(calque, ...zone, ...zone)]);
+  // Ce qu'on a pose sur un meuble est juste devant lui, et derriere celui qui passe.
+  for (const { ou, pied, taches } of d.bibelots ?? []) plans.push([pied + 0.1, () => bibelot(g, ou, taches)]);
   for (const [, dessin] of plans.sort(([a], [b]) => a - b)) dessin();
 
   if (d.poussiere) poussiere(g, d.poussiere, t);

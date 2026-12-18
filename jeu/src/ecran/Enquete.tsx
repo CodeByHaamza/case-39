@@ -38,6 +38,7 @@ import { Nuit } from "./Nuit";
 import { Musique } from "./Musique";
 import { Ouverture } from "./Ouverture";
 import { Pile } from "./Pile";
+import { Porte } from "./Porte";
 import { useSon } from "./pluie";
 import { Promenade } from "./Promenade";
 import { useReglages } from "./reglages";
@@ -88,6 +89,7 @@ export default function Enquete() {
       setLecture(null);
       setLabo(null);
       setTrouvees([]);
+      setPortes([]);
       setBrouillon({});
       setActe(null);
       setVerdict(null);
@@ -110,6 +112,8 @@ export default function Enquete() {
   const [promenade, setPromenade] = useState<(LieuServi & { id: string }) | null>(null);
   // Ce qu'on vient de trouver, montre piece par piece.
   const [trouvees, setTrouvees] = useState<string[]>([]);
+  /** Les portes qui viennent de s'ouvrir : on le dit une fois le reste montre. */
+  const [portes, setPortes] = useState<string[]>([]);
   // Le jeu s'ouvre sur le bureau, et la pause y ramene.
   const [bureau, setBureau] = useState<"accueil" | "pause" | null>("accueil");
   const [ouvert, setOuvert] = useState<Ouvert | null>(null);
@@ -241,6 +245,7 @@ export default function Enquete() {
     if (!r.retour.tient) return;
     tableau.viderAttente();
     setTrouvees(r.retour.nouvelles);
+    setPortes(r.retour.lieux);
     if (r.vue.fini) setDefi(true);
   }
 
@@ -280,8 +285,9 @@ export default function Enquete() {
   const lue = lecture ? cartes.get(lecture) : undefined;
   const poudree = labo ? cartes.get(labo) : undefined;
   const trouvaille = trouvees.length > 0 && !verdict;
+  const porte = trouvees.length || verdict ? undefined : vue.lieux.find((l) => l.id === portes[0] && l.annonce);
   /** Une fenetre cache l'ecran de l'enquete. */
-  const couvert = !!(bureau || ouvert || promenade || lue || tableau.choix || enFace || acte || trouvaille);
+  const couvert = !!(bureau || ouvert || promenade || lue || tableau.choix || enFace || acte || trouvaille || porte);
 
   /** Ce qu'on laisse a la musique : les films et la confrontation ont leurs propres sons, et on parle par-dessus. */
   const place = ouvert === "film" || ouvert === "appel" || (acte && acte !== "rapport") ? 0 : enFace ? 0.5 : 1;
@@ -536,6 +542,21 @@ export default function Enquete() {
             noms={noms}
             numero={vue.numero}
             onFin={() => setTrouvees([])}
+          />
+        )}
+
+        {porte && (
+          <Porte
+            key={porte.id}
+            lieu={porte}
+            numero={vue.numero}
+            t={t}
+            onEntrer={() => {
+              setPortes([]);
+              regarder("club");
+              void entrer(porte.id);
+            }}
+            onFermer={() => setPortes(portes.slice(1))}
           />
         )}
 

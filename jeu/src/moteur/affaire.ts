@@ -54,6 +54,8 @@ export interface Lieu {
   ferme?: boolean;
   /** Ce qu'on en dit une fois la porte ouverte. */
   texteOuvert?: string;
+  /** Les deux phrases du petit film, quand elle s'ouvre : la cle dans le noir, puis la lampe. */
+  annonce?: [string, string];
   /** Les mots de son decor, pour un lieu ferme : le serveur ne les donne qu'une fois la porte ouverte. */
   decor?: MotsDecor;
   contient: string[];
@@ -173,7 +175,14 @@ export interface Affaire {
       dementis: Record<string, RepliqueFin>;
     };
     /** Le bon accuse ne se laisse pas faire : sa derniere phrase, son geste, et ce qui suit chaque issue. Sans genre, c'est un duel. */
-    duel: { genre?: Finale; annonce: RepliqueFin; geste: string; apres: Partial<Record<Cible, string>> };
+    duel: {
+      genre?: Finale;
+      annonce: RepliqueFin;
+      geste: string;
+      /** Avant une poursuite : il court, puis il trouve une voiture. */
+      course?: [string, string];
+      apres: Partial<Record<Cible, string>>;
+    };
     /** Les plans de la derniere scene et l'epilogue : un par issue du duel, un par innocent accuse. */
     fins: Record<string, { plans: [decor: DecorFin, qui: string | null, texte: string][]; epilogue: string[] }>;
   };

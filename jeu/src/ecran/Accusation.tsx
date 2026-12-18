@@ -50,11 +50,12 @@ export function Accusation({ vue, t, occupe, brouillon, onBrouillon, onAccuser, 
             {t.retourTableau}
           </button>
           <ol className={styles.etapes}>
-            {ETAPES.map((e) => (
+            {ETAPES.map((e, i) => (
               <li key={e}>
-                <button aria-current={etape === e ? "step" : undefined} onClick={() => setEtape(e)}>
+                <button aria-current={etape === e ? "step" : undefined} data-fait={Boolean(brouillon[e])} onClick={() => setEtape(e)}>
+                  <b aria-hidden="true">{brouillon[e] ? "✓" : i + 1}</b>
                   <span>{t.etapes[e]}</span>
-                  <em>{(e === "qui" ? nomme?.nom : carte(brouillon[e])?.titre) ?? "…"}</em>
+                  <em>{(e === "qui" ? nomme?.nom : carte(brouillon[e])?.titre) ?? t.etapeVide}</em>
                 </button>
               </li>
             ))}
@@ -73,6 +74,7 @@ export function Accusation({ vue, t, occupe, brouillon, onBrouillon, onAccuser, 
         ) : (
           <section key={etape} className={styles.choisir}>
             <h2>{vue.accusation.questions[etape]}</h2>
+            <p>{t.etapeAide}</p>
             <Planche cartes={vue.cartes} t={t} choisie={brouillon[etape]} onChoisir={(id) => choisir(etape, id)} />
           </section>
         )}

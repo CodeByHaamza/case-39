@@ -86,6 +86,8 @@ export function Tiroir({ langue, t, onOuvert, onFermer }: Props) {
     if (vers !== null || cote !== undefined || e.key === "Enter") e.preventDefault();
   }
 
+  // Deja ouvert : on ne remontre pas le tiroir ferme, le temps que le serveur reponde.
+  if (garde && !dedans && !phrase) return null;
   if (dedans) {
     const fini = resolu(rejouer(coups));
     return (

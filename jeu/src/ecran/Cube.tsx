@@ -12,6 +12,7 @@ import {
   faceVers,
   FACES,
   rejouer,
+  retour,
   tournerVue,
   type Coup,
   type Face,
@@ -32,6 +33,7 @@ export interface MotsCube {
   billet: string;
   faces: Record<Face, string>;
   tourner: string;
+  defaire: string;
   melanger: string;
   ranger: string;
 }
@@ -58,6 +60,7 @@ export function Cube({ coups, onCoups, mots, calme }: Props) {
   const [file, setFile] = useState<Coup[]>([]);
   const prise = useRef<Prise | null>(null);
   const cubes = useMemo(() => rejouer(coups), [coups]);
+  const arriere = retour(coups);
 
   useEffect(() => {
     if (!tour) return;
@@ -150,6 +153,14 @@ export function Cube({ coups, onCoups, mots, calme }: Props) {
             {mots.faces[f]}
           </button>
         ))}
+        {/* Un quart de tour en arriere, jusqu'au cube d'avant le melange : personne ne reste coince. */}
+        <button
+          className={styles.defaire}
+          disabled={!arriere || tour !== null || file.length > 0}
+          onClick={() => arriere && faire(arriere)}
+        >
+          {mots.defaire}
+        </button>
       </div>
     </div>
   );

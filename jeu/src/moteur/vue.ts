@@ -48,6 +48,8 @@ export interface VueLieu {
   court: string;
   texte: string;
   etat: "ferme" | "ouvert" | "fouille";
+  /** Ce qu'on dit au moment ou sa porte s'ouvre. Rien avant : ca raconterait comment. */
+  annonce?: [string, string];
   /** Ce qu'il y a a ramasser, dans l'ordre : la carte si on la tient, null sinon. Vide si la porte est fermee. */
   objets: (string | null)[];
 }
@@ -130,12 +132,13 @@ export function vue(a: Affaire, p: Partie): VuePartie {
         dialogue: dialogue(a, perso, p.cartes),
       };
     }),
-    lieux: a.lieux.map(({ id, nom, court, texte, texteOuvert, contient }) => ({
+    lieux: a.lieux.map(({ id, nom, court, texte, texteOuvert, annonce, contient }) => ({
       id,
       nom,
       court,
       texte: (ouverts.has(id) && texteOuvert) || texte,
       etat: p.fouilles.includes(id) ? "fouille" : ouverts.has(id) ? "ouvert" : "ferme",
+      ...(ouverts.has(id) && annonce && { annonce }),
       objets: ouverts.has(id) ? contient.map((c) => (p.cartes.includes(c) ? c : null)) : [],
     })),
     cartes: p.cartes.map((id) => ({ ...carte(a, id), ...(aRelever.has(id) && { empreinte: true as const }) })),

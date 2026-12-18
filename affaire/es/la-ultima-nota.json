@@ -130,7 +130,8 @@
     { "id": "loge", "nom": "El camerino de Arthur", "court": "Camerino", "texte": "Un espejo, una bombilla, una silla. La puerta no tiene cerradura.", "contient": ["I4", "I5", "I6"] },
     { "id": "ruelle", "nom": "El callejón", "court": "Callejón", "texte": "Detrás de la puerta de hierro: una farola, cubos de basura, barro del puerto.", "contient": ["I7", "I8"] },
     { "id": "bureau", "nom": "El despacho de Victor", "court": "Despacho", "texte": "Al fondo del pasillo. Una caja fuerte, una máquina de escribir, olor a puro frío.", "contient": ["I9", "D6", "D7", "D8"] },
-    { "id": "regie", "nom": "La cabina de control", "court": "Cabina", "texte": "Una puertecita junto al camerino. Cerrada con llave.", "texteOuvert": "Una puertecita junto al camerino. Ya vino el cerrajero: está abierta.", "ferme": true, "contient": ["I10", "I11", "D11", "D12"],
+    { "id": "regie", "nom": "La cabina de control", "court": "Cabina", "texte": "Una puertecita junto al camerino. Cerrada con llave.", "texteOuvert": "Una puertecita junto al camerino. Ya vino el cerrajero: está abierta.",
+      "annonce": ["Una llave gira en algún lugar del club. Es el cerrajero. En la otra mano ya tiene la factura.", "La cabina de control. Nadie me había dicho que tuviera luz."], "ferme": true, "contient": ["I10", "I11", "D11", "D12"],
       "decor": {
         "objets": { "pupitre": "el atril", "fils": "el estante de los cables", "platine": "el tocadiscos", "disques": "los discos", "pointe": "el papel del pincho", "ampli": "el amplificador" },
         "remarques": { "fils": "Cables, fusibles, un tarro de tornillos. Ni uno está en su caja.", "ampli": "Zumba cuando te acercas. Yo no he tocado nada." },

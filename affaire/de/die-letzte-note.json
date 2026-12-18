@@ -130,7 +130,8 @@
     { "id": "loge", "nom": "Arthurs Garderobe", "court": "Garderobe", "texte": "Ein Spiegel, eine Glühbirne, ein Stuhl. Die Tür hat kein Schloss.", "contient": ["I4", "I5", "I6"] },
     { "id": "ruelle", "nom": "Die Gasse hinterm Club", "court": "Gasse", "texte": "Hinter der Eisentür: eine Laterne, Mülltonnen, Matsch vom Hafen.", "contient": ["I7", "I8"] },
     { "id": "bureau", "nom": "Victors Büro", "court": "Büro", "texte": "Am Ende des Flurs. Ein Tresor, eine Schreibmaschine, der Geruch von kalter Zigarre.", "contient": ["I9", "D6", "D7", "D8"] },
-    { "id": "regie", "nom": "Der Regieraum", "court": "Regie", "texte": "Eine kleine Tür neben der Garderobe. Abgeschlossen.", "texteOuvert": "Eine kleine Tür neben der Garderobe. Der Schlosser war da: Sie ist offen.", "ferme": true, "contient": ["I10", "I11", "D11", "D12"],
+    { "id": "regie", "nom": "Der Regieraum", "court": "Regie", "texte": "Eine kleine Tür neben der Garderobe. Abgeschlossen.", "texteOuvert": "Eine kleine Tür neben der Garderobe. Der Schlosser war da: Sie ist offen.",
+      "annonce": ["Irgendwo im Club dreht sich ein Schlüssel. Das ist der Schlosser. In der anderen Hand hat er schon die Rechnung.", "Der Regieraum. Dass es da Licht gibt, hatte mir keiner gesagt."], "ferme": true, "contient": ["I10", "I11", "D11", "D12"],
       "decor": {
         "objets": { "pupitre": "der Notenständer", "fils": "das Regal mit den Kabeln", "platine": "der Plattenspieler", "disques": "die Schallplatten", "pointe": "der Zettel auf dem Spieß", "ampli": "der Verstärker" },
         "remarques": { "fils": "Kabel, Sicherungen, ein Glas mit Schrauben. Keine einzige liegt in ihrem eigenen Kästchen.", "ampli": "Er brummt, wenn man näher kommt. Ich habe nichts angefasst." },

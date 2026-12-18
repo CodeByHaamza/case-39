@@ -130,7 +130,8 @@
     { "id": "loge", "nom": "O camarim de Arthur", "court": "Camarim", "texte": "Um espelho, uma lâmpada, uma cadeira. A porta não tem fechadura.", "contient": ["I4", "I5", "I6"] },
     { "id": "ruelle", "nom": "O beco", "court": "Beco", "texte": "Atrás da porta de ferro: um poste, latas de lixo, lama do porto.", "contient": ["I7", "I8"] },
     { "id": "bureau", "nom": "O escritório de Victor", "court": "Escritório", "texte": "No fim do corredor. Um cofre, uma máquina de escrever, cheiro de charuto apagado.", "contient": ["I9", "D6", "D7", "D8"] },
-    { "id": "regie", "nom": "A cabine de som", "court": "Cabine", "texte": "Uma portinha ao lado do camarim. Trancada à chave.", "texteOuvert": "Uma portinha ao lado do camarim. O chaveiro já passou: está aberta.", "ferme": true, "contient": ["I10", "I11", "D11", "D12"],
+    { "id": "regie", "nom": "A cabine de som", "court": "Cabine", "texte": "Uma portinha ao lado do camarim. Trancada à chave.", "texteOuvert": "Uma portinha ao lado do camarim. O chaveiro já passou: está aberta.",
+      "annonce": ["Uma chave gira em algum lugar do clube. É o chaveiro. Na outra mão, ele já está com a conta.", "A cabine de som. Ninguém tinha me dito que lá tinha luz."], "ferme": true, "contient": ["I10", "I11", "D11", "D12"],
       "decor": {
         "objets": { "pupitre": "a estante de partitura", "fils": "a prateleira dos fios", "platine": "o toca-discos", "disques": "os discos", "pointe": "o papel no espeto", "ampli": "o amplificador" },
         "remarques": { "fils": "Fios, fusíveis, um pote de parafusos. Nenhum está na própria caixa.", "ampli": "Zumbe quando a gente chega perto. Eu não mexi em nada." },

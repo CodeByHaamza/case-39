@@ -125,9 +125,23 @@ export async function tirer(page: Page, de: string, vers: string, raison: "The t
   await noeud(page, de).click();
   await page.getByRole("button", { name: "Pull a thread from here" }).click();
   await noeud(page, vers).click();
-  await page.getByRole("radio", { name: raison }).check();
-  await page.getByLabel("In one sentence, for you alone:").fill("Ma phrase, qui ne part jamais au serveur.");
-  await page.getByRole("button", { name: "Pin the thread" }).click();
+  await page.getByLabel(/^A note for yourself/).fill("Ma phrase, qui ne part jamais au serveur.");
+  await tendre(page, raison);
+}
+
+/** Dit ce qui cloche entre les deux cartes : un clic, et le fil est tendu. */
+export async function tendre(page: Page, raison: string) {
+  const choix = page.getByRole("dialog", { name: "What doesn't fit?" });
+  await choix.getByRole("button", { name: new RegExp(`^${raison}`) }).click();
+  await expect(choix).toHaveCount(0);
+}
+
+/** Une porte vient de s'ouvrir : le film le dit, et on ira plus tard. */
+export async function plusTard(page: Page) {
+  const porte = page.getByRole("dialog", { name: mot((t) => t.porte.titre) });
+  await expect(porte).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(porte).toHaveCount(0);
 }
 
 /** Ouvre la carte depuis le tableau, au clavier : ou qu'elle soit sur le liege. */

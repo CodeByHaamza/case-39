@@ -289,6 +289,7 @@
       "court": "Bay 19",
       "texte": "At the back of the garage: a steel shutter, a brand-new padlock.",
       "texteOuvert": "At the back of the garage. Perrin cut the padlock: it's open.",
+      "annonce": ["A padlock hits the floor at the back of the garage. Perrin says sorry, I don't know who to.", "Bay 19. Perrin holds up the lamp, and lets me go first."],
       "ferme": true,
       "contient": ["I10", "I11", "D10", "D11"],
       "decor": {
@@ -787,6 +788,7 @@
       "genre": "poursuite",
       "annonce": ["Can I get that? It's ringing. There's somebody waiting, you understand.", "a"],
       "geste": "She picks up, she says “Comet Cabs, one moment,” and she takes the keys to the 27.",
+      "course": ["I ran. The last time, it was after a streetcar, and the streetcar won.", "My car was at the curb. It started on the first try. It never does that."],
       "apres": {
         "rattrape": "She had room to get through. But a boy was crossing with his sled, and she braked.",
         "perdu": "The 27 made it over the bridge just ahead of the gate. I was left on the wrong side."

@@ -3,6 +3,8 @@ import { expect, test, type Page } from "@playwright/test";
 import { cabinet, ouvrir } from "./outils";
 
 const BON = "90214";
+/** Ce qu'il y avait dedans, pose sur la table. */
+const DESSUS = "Pick up what was in the drawer";
 const tiroir = (page: Page) => page.getByRole("dialog", { name: "The bottom drawer" });
 const dedans = (page: Page) => page.getByRole("dialog", { name: "What was in the drawer" });
 const coups = async (page: Page) => (await page.getByTestId("cube").getAttribute("data-coups"))!;
@@ -11,6 +13,14 @@ async function devant(page: Page) {
   await page.goto("/");
   await ouvrir(page);
   await cabinet(page).getByRole("button", { name: "Open the bottom drawer" }).click();
+}
+
+/** Le tiroir a deja ete ouvert : on reprend le cube sur la table, tourne comme ca. */
+async function range(page: Page, coups: string) {
+  await page.addInitScript(([code, c]) => localStorage.setItem("case39-tiroir", JSON.stringify({ code, coups: c })), [BON, coups]);
+  await page.goto("/");
+  await ouvrir(page);
+  await cabinet(page).getByRole("button", { name: DESSUS }).click();
 }
 
 test("les mauvais chiffres ne font rien, les bons ouvrent, et le cube reste sur la table", async ({ page }) => {
@@ -25,7 +35,7 @@ test("les mauvais chiffres ne font rien, les bons ouvrent, et le cube reste sur 
   await expect(roues.first()).toHaveAttribute("aria-valuenow", "9");
   await tiroir(page).getByRole("button", { name: "Pull" }).click();
   await expect(tiroir(page).getByRole("status")).toHaveText("It doesn't move.");
-  await expect(page.getByTestId("petit-cube")).toHaveCount(0);
+  await expect(cabinet(page).getByRole("button", { name: DESSUS })).toHaveCount(0);
 
   // Au clavier : on tape, et on tire.
   await roues.first().focus();
@@ -55,24 +65,38 @@ test("les mauvais chiffres ne font rien, les bons ouvrent, et le cube reste sur 
 
   await page.keyboard.press("Escape");
   await expect(dedans(page)).toHaveCount(0);
-  await expect(page.getByTestId("petit-cube")).toBeVisible();
+  // Il est sur la table, et le tiroir est vide.
+  await cabinet(page).getByRole("button", { name: "Open the bottom drawer" }).click();
+  await expect(page.getByText("Empty, except for the spider.")).toBeVisible();
 
-  // Le lendemain : il est ouvert, et le cube est comme on l'a laisse.
-  await devant(page);
+  // Le lendemain : le cube est toujours sur la table, comme on l'a laisse.
+  await page.goto("/");
+  await ouvrir(page);
+  await cabinet(page).getByRole("button", { name: DESSUS }).click();
   await expect(dedans(page)).toBeVisible();
   expect(await coups(page)).toBe(deux);
 });
 
 test("remis en ordre, l'inspecteur le dit", async ({ page }) => {
   // Un seul quart de tour du haut, a defaire.
-  await page.addInitScript((code) => localStorage.setItem("case39-tiroir", JSON.stringify({ code, coups: "gh".slice(0, 1) })), BON);
-  await devant(page);
+  await range(page, "g");
   await expect(dedans(page)).toBeVisible();
   for (let i = 0; i < 4 && !(await dedans(page).getByText("All six sides.").count()); i++)
     await dedans(page).getByRole("button", { name: "Top" }).click();
   await expect(dedans(page).getByRole("status")).toContainText("All six sides.");
   await dedans(page).getByRole("button", { name: "Mix it up" }).click();
   await expect(dedans(page).getByRole("status")).toContainText("A cube.");
+});
+
+test("perdu ? un bouton defait les quarts de tour un par un, jusqu'au cube en ordre", async ({ page }) => {
+  await range(page, "agm");
+  const defaire = dedans(page).getByRole("button", { name: "Undo a turn" });
+  for (let i = 3; i > 0; i--) {
+    await expect.poll(async () => (await coups(page)).length).toBe(i);
+    await defaire.click();
+  }
+  await expect(dedans(page).getByRole("status")).toContainText("All six sides.");
+  await expect(defaire).toBeDisabled();
 });
 
 test("sans reseau, le tiroir le dit et reste la", async ({ page }) => {

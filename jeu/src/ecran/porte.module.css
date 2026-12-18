@@ -1,0 +1,71 @@
+/* Une porte s'ouvre : la carte, et la camera qui descend vers la piece. */
+
+.plan {
+  position: absolute;
+  inset: 0;
+  transform: var(--vers);
+  transform-origin: 0 0;
+  animation: descendre 5s cubic-bezier(0.3, 0.1, 0.2, 1) both;
+}
+
+@keyframes descendre {
+  from {
+    transform: var(--de);
+  }
+}
+
+.plan > :is(img, canvas) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+
+/* Sa lampe hesite une fois, puis elle tient. */
+.piece {
+  position: absolute;
+  image-rendering: pixelated;
+  animation: allumer 1.3s 0.6s steps(1) both;
+}
+
+@keyframes allumer {
+  0% {
+    opacity: 0;
+  }
+
+  20% {
+    opacity: 0.7;
+  }
+
+  45% {
+    opacity: 0.15;
+  }
+
+  100% {
+    opacity: 1;
+  }
+}
+
+.nom {
+  position: absolute;
+  inset: auto 0 7%;
+  margin: 0;
+  text-align: center;
+  animation: poser 0.35s 1.9s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+
+.lu {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+@keyframes poser {
+  from {
+    scale: 1.5;
+    opacity: 0;
+  }
+}

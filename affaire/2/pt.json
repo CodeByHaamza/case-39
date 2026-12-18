@@ -283,6 +283,7 @@
       "court": "Boxe 19",
       "texte": "No fundo da oficina: uma porta de aço, um cadeado novinho.",
       "texteOuvert": "No fundo da oficina. Perrin cortou o cadeado: está aberto.",
+      "annonce": ["Um cadeado cai no chão, no fundo da oficina. Perrin pede desculpa, não sei a quem.", "O box 19. Perrin levanta a lâmpada e me deixa passar na frente."],
       "ferme": true,
       "contient": ["I10", "I11", "D10", "D11"],
       "decor": {
@@ -781,6 +782,7 @@
       "genre": "poursuite",
       "annonce": ["Posso atender? Está tocando. Tem alguém esperando, o senhor entende.", "a"],
       "geste": "Ela atende, diz “Táxis Cometa, um momento”, e pega as chaves do 27.",
+      "course": ["Saí correndo. Da última vez foi atrás de um bonde, e o bonde ganhou.", "Meu carro estava junto à calçada. Pegou de primeira. Ele nunca faz isso."],
       "apres": {
         "rattrape": "Ela tinha espaço para passar. Mas um menino atravessava com o trenó, e ela freou.",
         "perdu": "O 27 passou a ponte um instante antes da cancela. Eu fiquei do lado errado."

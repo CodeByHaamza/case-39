@@ -285,6 +285,7 @@
       "court": "Box 19",
       "texte": "In fondo alla rimessa: una saracinesca, un lucchetto nuovo di zecca.",
       "texteOuvert": "In fondo alla rimessa. Perrin ha tagliato il lucchetto: è aperto.",
+      "annonce": ["In fondo alla rimessa un lucchetto cade per terra. Perrin chiede scusa, non so a chi.", "Il box 19. Perrin alza la lampada e mi lascia passare davanti."],
       "ferme": true,
       "contient": ["I10", "I11", "D10", "D11"],
       "decor": {
@@ -783,6 +784,7 @@
       "genre": "poursuite",
       "annonce": ["Posso rispondere? Sta squillando. C'è qualcuno che aspetta, capisce.", "a"],
       "geste": "Alza la cornetta, dice «Taxi Cometa, un momento», e prende le chiavi del 27.",
+      "course": ["Mi sono messo a correre. L'ultima volta era dietro a un tram, e ha vinto il tram.", "La mia macchina era accanto al marciapiede. È partita al primo colpo. Non lo fa mai."],
       "apres": {
         "rattrape": "Aveva lo spazio per passare. Ma un ragazzino attraversava con lo slittino, e lei ha frenato.",
         "perdu": "Il 27 ha passato il ponte un attimo prima della sbarra. Io sono rimasto dalla parte sbagliata."

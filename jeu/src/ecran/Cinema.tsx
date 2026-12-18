@@ -19,6 +19,10 @@ export interface Plan {
   noir?: number;
   /** Ce plan-la n'avance pas seul : il attend un geste, et voici comment on l'appelle. */
   attend?: string;
+  /** Et un second bouton pour s'en aller. Un clic a cote ne choisit pas a la place du joueur. */
+  sinon?: string;
+  /** Ce qu'il dure, en ms. Sans rien : le temps de lire. */
+  duree?: number;
 }
 
 /** Le temps de lire, et de regarder. */
@@ -58,12 +62,12 @@ export function Cinema({ plans, t, onFin, onPasser = onFin }: Props) {
 
   useEffect(() => {
     if (calme || plan.attend) return;
-    const id = setTimeout(() => avancer(), dureeDe(plan.texte));
+    const id = setTimeout(() => avancer(), plan.duree ?? dureeDe(plan.texte));
     return () => clearTimeout(id);
   }, [plan, calme]);
 
   return (
-    <div className={styles.cinema} data-testid="cinema" data-plan={n} onClick={() => suite()}>
+    <div className={styles.cinema} data-testid="cinema" data-plan={n} onClick={() => plan.sinon ?? suite()}>
       <div key={n} className={styles.ecran} style={{ "--noir": `${calme ? 0 : (plan.noir ?? 0)}s` } as CSSProperties}>
         {plan.image}
         {plan.eclair !== undefined && !calme && (
@@ -78,9 +82,9 @@ export function Cinema({ plans, t, onFin, onPasser = onFin }: Props) {
           <button ref={bouton} data-attend={Boolean(plan.attend)} onClick={(e) => (e.stopPropagation(), suite())}>
             {plan.attend ?? t.film.suite}
           </button>
-          {!plan.attend && (
+          {(plan.sinon || !plan.attend) && (
             <button onClick={(e) => (e.stopPropagation(), onPasser())} className={styles.passer}>
-              {t.film.passer}
+              {plan.sinon ?? t.film.passer}
             </button>
           )}
         </div>

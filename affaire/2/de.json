@@ -293,6 +293,7 @@
       "court": "Box 19",
       "texte": "Ganz hinten in der Garage: ein Rolltor, ein nagelneues Vorhängeschloss.",
       "texteOuvert": "Ganz hinten in der Garage. Perrin hat das Schloss durchgeschnitten: Es ist offen.",
+      "annonce": ["Ganz hinten in der Garage fällt ein Schloss auf den Boden. Perrin sagt Entschuldigung, ich weiß nicht, zu wem.", "Box 19. Perrin hält die Lampe hoch und lässt mir den Vortritt."],
       "ferme": true,
       "contient": ["I10", "I11", "D10", "D11"],
       "decor": {
@@ -794,6 +795,7 @@
       "genre": "poursuite",
       "annonce": ["Darf ich rangehen? Es klingelt. Da wartet jemand, verstehen Sie.", "a"],
       "geste": "Sie nimmt ab, sagt: »Komet-Taxi, einen Moment«, und greift nach den Schlüsseln der 27.",
+      "course": ["Ich bin gerannt. Das letzte Mal hinter einer Straßenbahn her, und die Straßenbahn hat gewonnen.", "Mein Wagen stand am Bordstein. Er ist beim ersten Versuch angesprungen. Das macht er sonst nie."],
       "apres": {
         "rattrape": "Sie hätte durchgepasst. Aber ein Junge zog seinen Schlitten über die Straße, und sie hat gebremst.",
         "perdu": "Die 27 kam gerade noch vor der Schranke über die Brücke. Ich stand auf der falschen Seite."

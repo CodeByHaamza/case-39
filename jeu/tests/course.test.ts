@@ -1,6 +1,21 @@
 /** La poursuite : qui passe, qui cogne, et comment ca finit. */
 import { describe, expect, it } from "vitest";
-import { CHOCS, COURSE, DEPART, FIN, issue, jusqua, meneur, tourner, VOIES, type Etat } from "../src/ecran/course";
+import {
+  AVANCE,
+  CHOCS,
+  COURSE,
+  DEPART,
+  FIN,
+  fuite,
+  issue,
+  jusqua,
+  meneur,
+  suivre,
+  taxis,
+  tourner,
+  VOIES,
+  type Etat,
+} from "../src/ecran/course";
 
 const libres = (n: number) => Array.from({ length: VOIES }, (_, v) => v).filter((v) => !COURSE[n].prises.includes(v));
 /** Roule jusqu'au bout, en se mettant dans cette voie avant chaque vague. */
@@ -46,5 +61,28 @@ describe("la poursuite", () => {
 
   it("le taxi de devant passe toujours par une voie libre : le suivre des yeux aide", () => {
     for (const n of COURSE.keys()) expect(libres(n)).toContain(meneur(n));
+  });
+
+  /** Filme la course, et rend le premier taxi que celui de devant traverse. `perdue` : a quelle vague la voiture s'arrete. */
+  function traverse(dt: number, perdue = Infinity): string | null {
+    let x = 0;
+    for (let t = 0; t < FIN; t += dt) {
+      const depuis = t - (COURSE[perdue]?.quand ?? Infinity);
+      const z = fuite(Math.max(0, depuis));
+      x = suivre(x, t, z, dt);
+      for (const v of taxis(t, new Set()))
+        if (Math.abs(v.z - z) < 4.4 && Math.abs(v.x - x) < 1.9) return `a ${t.toFixed(2)} s, a ${z.toFixed(0)} m`;
+      if (depuis > 2.6) break;
+    }
+    return null;
+  }
+
+  it.each([1 / 60, 1 / 30, 1 / 20])("le taxi de devant ne passe jamais au travers d'un autre, image toutes les %f s", (dt) => {
+    expect(fuite(0)).toBe(AVANCE);
+    expect(traverse(dt)).toBeNull();
+  });
+
+  it("ni quand il s'echappe, ou que ce soit", () => {
+    for (let n = CHOCS - 1; n < COURSE.length; n++) expect(traverse(1 / 60, n), `perdu a la vague ${n}`).toBeNull();
   });
 });

@@ -289,6 +289,7 @@
       "court": "Box 19",
       "texte": "Au fond du garage : un rideau de fer, un cadenas tout neuf.",
       "texteOuvert": "Au fond du garage. Perrin a coupé le cadenas : c'est ouvert.",
+      "annonce": ["Un cadenas tombe par terre, au fond du garage. Perrin dit pardon, je ne sais pas à qui.", "Le box 19. Perrin lève la lampe, et me laisse passer devant."],
       "ferme": true,
       "contient": ["I10", "I11", "D10", "D11"],
       "decor": {
@@ -787,6 +788,7 @@
       "genre": "poursuite",
       "annonce": ["Je peux répondre ? Ça sonne. Il y a quelqu'un qui attend, vous comprenez.", "a"],
       "geste": "Elle décroche, elle dit « Comète Taxis, un instant », et elle prend les clés du 27.",
+      "course": ["J'ai couru. La dernière fois, c'était après un tramway, et c'est le tramway qui a gagné.", "Ma voiture était au bord du trottoir. Elle a démarré du premier coup. Ça ne lui arrive jamais."],
       "apres": {
         "rattrape": "Elle avait la place de passer. Mais un gamin traversait avec sa luge, et elle a freiné.",
         "perdu": "Le 27 a passé le pont juste avant la barrière. Moi, je suis resté du mauvais côté."

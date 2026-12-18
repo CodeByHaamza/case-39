@@ -46,7 +46,7 @@ v1.<les actions, en base64url>.<signature HMAC-SHA256>
 2. **Un trio refusé ne dit pas quel fil est faux.** À partir du deuxième refus de suite, il dit combien tiennent.
 3. **Une erreur de méthode ne coûte rien.** Trois cas s'expliquent au lieu d'être jugés : un fil qui répète un lien déjà prouvé, deux fils qui prouvent la même chose, et deux cartes d'accord entre elles. Le jeu ne montre du doigt que le premier, qui n'est plus un secret.
 4. **Une affaire est un fichier**, séparé du moteur. La première est à la racine de `affaire/`, les autres dans un dossier à leur numéro (`affaire/2/fr.json`). Elle peut changer quelques mots de l'écran (`mots`) : on ne va pas toujours dans un club. Sa carte est dans `jeu/src/ecran/zones.ts`, sa musique et ses images portent son numéro. Après la première, tous ses décors viennent du serveur.
-5. **On n'accuse qu'une fois, et on ne tire qu'une fois.** Après, le serveur refuse toute autre action. Le duel n'existe que si l'accusation est juste : un innocent ne dégaine pas.
+5. **On n'accuse qu'une fois, mais le face-à-face se rejoue.** Après l'accusation, le serveur n'accepte plus que la suite de la confrontation : la dernière jouée remplace celle d'avant, dans la sauvegarde aussi, et le score n'en dépend pas. Le duel n'existe que si l'accusation est juste : un innocent ne dégaine pas.
 6. **Rien n'annonce le duel.** Avant qu'il dégaine, l'écran ne parle ni d'arme ni de tir. Un test le vérifie.
 
 ## Les fichiers de l'écran
@@ -61,14 +61,14 @@ v1.<les actions, en base64url>.<signature HMAC-SHA256>
 | Le son | `son`, `bruits` |
 | Un lieu où l'on marche | `Promenade`, `Loupe`, `useMarche`, `marche`, `vivant`, `dessin`, `ambiance`, `decors` |
 | L'enquête, partout | `Barre`, `Annonce`, `Tasse`, `Planche`, `Verdict` |
-| Le club | `Club`, `Averse`, `gouttes`, `decors` |
+| Le club | `Club`, `Averse`, `gouttes`, `decors`, `Porte` |
 | Le tableau | `Tableau`, `CarteNoeud`, `FilRouge`, `corde`, `Fils`, `Pile` |
 | Une carte en grand | `Lecture`, `Piece` |
 | Une pièce trouvée | `Trouvaille`, `Fiche`, `Photo` |
 | Le face-à-face | `Dialogue`, `Boite`, `Portrait`, `useRepliques`, `replique` |
 | Les fenêtres | `Fenetre`, `Lettre`, `Carnet`, `Nuit`, `Cafe`, `ChoixFil`, `Defi`, `Allumettes` |
 | Les papiers du joueur | `grille`, `memoire` |
-| La fin | `Accusation`, `Rang`, `Finale`, `Duel`, `VisageNoeud` |
+| La fin | `Accusation`, `Rang`, `Finale`, `Duel`, `Poursuite`, `course`, `route`, `VisageNoeud` |
 
 ### L'écran d'enquête
 
@@ -109,7 +109,8 @@ Un clic au sol, et l'inspecteur y va. Un clic sur un objet, et il va le voir. Un
 
 - **Un film les relie** (`Transition`). La première phrase dépend de la fin d'avant : le serveur la choisit dans `prologue.selon`, d'après la sauvegarde close qu'on lui montre. Le classeur du bureau rouvre ensuite n'importe quelle affaire, chacune avec sa partie.
 - **Chaque affaire finit autrement.** `verite.duel.genre` dit comment (`duel`, `poursuite`, `combat`), et `ISSUES` les fins possibles. L'écran joue la scène, le serveur ne reçoit que l'issue et rend alors la suite.
-- **La poursuite** : `course.ts` est la règle, sans une image (trois voies, seize vagues de taxis, trois chocs) ; `route.ts` dessine la rue, ligne par ligne, dans une toile de 216 pixels de haut ; les voitures sont rendues à huit distances par [voitures.py](../style/sources/voitures.py). Sans les mouvements, la rue s'arrête avant chaque taxi et attend un choix.
+- **La poursuite** : `course.ts` est la règle, sans une image (trois voies, seize vagues de taxis, trois chocs) ; `route.ts` dessine la rue, ligne par ligne, dans une toile de 216 pixels de haut ; les voitures sont rendues à huit distances par [voitures.py](../style/sources/voitures.py). Sans les mouvements, la rue s'arrête avant chaque taxi et attend un choix. La voiture qu'on suit passe elle aussi entre les taxis : `suivre` choisit sa voie, et un test vérifie qu'elle n'en traverse jamais un. Avant la route, deux plans de film (`verite.duel.course`) : on court, puis on démarre.
+- **Un lieu qui s'ouvre a son film** (`Porte`) : ses deux phrases, `annonce`, ne partent du serveur qu'une fois la porte ouverte. Le vérificateur les exige pour tout lieu fermé, et pour lui seul.
 - **Les empreintes** (`empreintes` dans l'affaire) : passer la poudre se joue dans le navigateur (`poudre.ts`), mais à qui est le pouce, seul le serveur le sait. Un mauvais nom coûte comme un trio refusé. Les pouces sont tracés par [empreintes.py](../atelier/empreintes.py), à partir des noms : toujours les mêmes, et à personne.
 
 Le tableau (React Flow) se charge à part, pendant que le joueur est au bureau : la première page pèse 168 Ko de JavaScript compressé au lieu de 254.

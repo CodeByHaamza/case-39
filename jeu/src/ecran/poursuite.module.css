@@ -8,6 +8,11 @@
   user-select: none;
 }
 
+/* Avant la route : deux plans de cinema. */
+.elan {
+  height: 100%;
+}
+
 .route {
   position: absolute;
   inset: 0;

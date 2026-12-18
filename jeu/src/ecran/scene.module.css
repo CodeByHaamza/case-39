@@ -19,6 +19,11 @@
   overflow: clip;
 }
 
+/* Tant qu'il reste a lire, un clic n'importe ou fait avancer. */
+.plateau[data-attend="true"] {
+  cursor: pointer;
+}
+
 /* La ville en rouge, derriere celui qui parle. */
 .fond {
   position: absolute;

@@ -133,7 +133,8 @@ Quatre lots, et chacun finit par quelque chose à voir ou à tester.
 - [ ] Le tourne-disque : réécouter le solo et entendre soi-même la seconde qui descend à 11:05 (**il faut le solo** : le moteur de son sait maintenant le jouer)
 - [x] Le trait rouge de la fin, de la victime au coupable
 - [x] Quatre clins d'œil : le masque de Clara, `MATCH (n) RETURN n` dans le carnet, les cinq clics sur la lampe du bureau, et le tiroir du bas, dont les cinq chiffres ne sont connus que du serveur (`jeu/src/serveur/tiroir.ts`)
-- [ ] Le Rubik's Cube (**il faut le dessiner** sur le bureau)
+- [x] Le Rubik's Cube, posé sur le bureau une fois le tiroir ouvert : on le reprend d'un clic, et « Défaire un tour » le remet toujours en ordre
+- [x] Les retours après l'affaire 2 : un clic n'importe où fait avancer un dialogue, le face-à-face se rejoue, une porte qui s'ouvre a son film, et la raison d'un fil se choisit en un clic
 - [x] L'accessibilité : un fil validé plus épais et plein, les mouvements réduits, tout au clavier
 - [x] L'espagnol, l'allemand, l'italien et le portugais du Brésil
 - [ ] Faire relire chaque langue par quelqu'un dont c'est la langue

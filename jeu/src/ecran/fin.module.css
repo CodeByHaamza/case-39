@@ -31,7 +31,10 @@
 }
 
 .etapes button {
-  display: block;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-content: center;
+  column-gap: 0.7rem;
   width: 100%;
   height: 100%;
   padding: 0.7rem 1rem;
@@ -45,6 +48,29 @@
 .etapes button[aria-current="step"] {
   color: #fff;
   box-shadow: inset 0 -4px 0 #e0142a;
+}
+
+/* Le numero de la question, puis une coche. */
+.etapes b {
+  display: grid;
+  grid-row: 1 / 3;
+  align-self: center;
+  place-items: center;
+  width: 1.9rem;
+  aspect-ratio: 1;
+  border: 2px solid currentcolor;
+  border-radius: 50%;
+  font: 400 1rem / 1 var(--titre);
+}
+
+.etapes button[data-fait="true"] b {
+  border-color: #e0142a;
+  background: #e0142a;
+  color: #fff;
+}
+
+.etapes button:not([data-fait="true"]) em {
+  color: #ff5563;
 }
 
 .etapes span {
@@ -67,8 +93,13 @@
   padding: 1.6rem clamp(1rem, 5vw, 5rem) 3rem;
 }
 
+.choisir > p {
+  margin: 0 0 1.4rem;
+  color: #b9b0a2;
+}
+
 .choisir > h2 {
-  margin: 0 0 1.2rem;
+  margin: 0 0 0.4rem;
   font: 400 clamp(1.6rem, 3.6vw, 3rem) / 1.1 var(--titre);
   color: #fbf8f2;
 }
@@ -473,7 +504,14 @@
   }
 
   .etapes button {
+    column-gap: 0.35rem;
     padding: 0.5rem 0.4rem;
+  }
+
+  .etapes b {
+    grid-row: 1;
+    width: 1.5rem;
+    font-size: 0.85rem;
   }
 
   .etapes span {
@@ -481,6 +519,7 @@
   }
 
   .etapes em {
+    grid-column: 1 / -1;
     font-size: 0.7rem;
   }
 

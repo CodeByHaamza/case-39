@@ -286,6 +286,7 @@
       "court": "Cochera 19",
       "texte": "Al fondo del garaje: una persiana de hierro y un candado nuevecito.",
       "texteOuvert": "Al fondo del garaje. Perrin ha cortado el candado: está abierto.",
+      "annonce": ["Un candado cae al suelo, al fondo del garaje. Perrin pide perdón, no sé a quién.", "El box 19. Perrin levanta la lámpara y me deja pasar delante."],
       "ferme": true,
       "contient": ["I10", "I11", "D10", "D11"],
       "decor": {
@@ -784,6 +785,7 @@
       "genre": "poursuite",
       "annonce": ["¿Puedo contestar? Está sonando. Hay alguien esperando, entiéndalo.", "a"],
       "geste": "Descuelga, dice «Taxis Cometa, un momento», y coge las llaves del 27.",
+      "course": ["Eché a correr. La última vez fue detrás de un tranvía, y ganó el tranvía.", "Mi coche estaba junto a la acera. Arrancó a la primera. Eso no lo hace nunca."],
       "apres": {
         "rattrape": "Tenía sitio para pasar. Pero un niño cruzaba con su trineo, y frenó.",
         "perdu": "El 27 cruzó el puente justo antes de que bajara la barrera. Yo me quedé del lado equivocado."

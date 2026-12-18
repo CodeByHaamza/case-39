@@ -5,6 +5,7 @@ import {
   auClub,
   auTableau,
   cadree,
+  CLOSE,
   en,
   entrer,
   fouiller,
@@ -17,6 +18,7 @@ import {
   punaiser,
   ranger,
   relier,
+  tendre as tendreFil,
   titre,
 } from "./outils";
 
@@ -111,6 +113,34 @@ test("la fin : le defi, la confrontation piece par piece, la note, et le trait r
   await expect(fin).toContainText("12 / 12");
 });
 
+test("rejouer la confrontation, c'est rejouer le duel : une autre balle, une autre fin, la meme note", async ({ page }) => {
+  await poser(page, CLOSE);
+  await page.goto("/");
+  await entrer(page);
+  await auTableau(page);
+  await page.getByRole("button", { name: "Read the report" }).click();
+  const fin = page.getByRole("dialog", { name: "The end" });
+  await fin.getByRole("button", { name: "Play the confrontation again" }).click();
+  const duel = fin.getByTestId("duel");
+  // Au doigt, n'importe ou sur l'ecran : la boite change de cote a chaque replique.
+  await expect(async () => {
+    await page.mouse.click(700, 30);
+    await expect(duel).toBeVisible({ timeout: 100 });
+  }).toPass();
+  // L'ancienne fin ne se lit pas avant d'avoir tire.
+  await expect(duel).toHaveAttribute("data-temps", "attend");
+  await expect(duel).not.toContainText(en.verite.duel.apres.main);
+  await duel.getByRole("button", { name: "Next" }).click();
+  await duel.getByRole("button", { name: "Leg" }).click();
+  await expect(duel).toContainText(en.verite.duel.apres.jambe);
+  await duel.getByRole("button", { name: "Next" }).click();
+  await expect(fin.getByTestId("cinema")).toContainText(en.verite.fins.jambe.plans[0][2]);
+  await fin.getByRole("button", { name: "Skip" }).click();
+  await expect(fin).toContainText(en.verite.fins.jambe.epilogue[0]);
+  await fin.getByRole("button", { name: "The report" }).click();
+  await expect(fin).toContainText("12 / 12");
+});
+
 test("trop tard, il tire le premier ; et qui part avant la fin du duel y revient", async ({ page }) => {
   await page.clock.install();
   await poser(page, [...JUSQU_A_LA_REGIE, { type: "accuser", qui: "miles", arme: "I3", ruse: "I10", mobile: "D11" }]);
@@ -145,8 +175,7 @@ test("toute l'enquete a l'ecran, de la lettre au rapport, avec un refus et une g
   const tendre = async (de: string, vers: string, raison: keyof typeof raisons) => {
     for (const id of [de, vers]) if ((await noeud(page, id).count()) === 0) await punaiser(page, id);
     await relier(await lire(page, de), vers);
-    await page.getByRole("radio", { name: raisons[raison] }).check();
-    await page.getByRole("button", { name: "Pin the thread" }).click();
+    await tendreFil(page, raisons[raison]);
   };
   const trio = async (...numeros: number[]) => {
     for (const n of numeros) {
@@ -185,6 +214,21 @@ test("toute l'enquete a l'ecran, de la lettre au rapport, avec un refus et une g
   await trio(4, 7, 8);
   await expect(etat).toContainText("Now open: The control booth.");
   await ranger(page);
+  // Une porte vient de s'ouvrir : un petit film le dit, et propose d'y aller.
+  const porte = page.getByRole("dialog", { name: "A door opens" });
+  const [cle, lampe] = en.lieux.find((l: { id: string }) => l.id === "regie").annonce;
+  await expect(porte).toContainText(cle);
+  await porte.getByRole("button", { name: "Next" }).click();
+  await expect(porte).toContainText(lampe);
+  await expect(porte).toContainText("The control booth");
+  // A cote des boutons, un clic ne choisit pas a sa place.
+  await page.mouse.click(700, 200);
+  await expect(porte).toBeVisible();
+  await porte.getByRole("button", { name: "Go in" }).click();
+  const regie = page.getByRole("dialog", { name: "The control booth" });
+  await expect(regie).toBeVisible();
+  await regie.getByRole("button", { name: "Exit" }).click();
+  await expect(regie).toHaveCount(0);
   await fouiller(page, "The control booth");
   await expect(etat).toContainText(titre(en, "D12"));
   await trio(5, 6, 9);

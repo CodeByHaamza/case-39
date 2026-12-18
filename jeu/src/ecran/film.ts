@@ -20,6 +20,9 @@ export interface Acteur {
   dos?: boolean;
   /** L'inspecteur marche : l'image du pas, de 0 a 7. */
   pas?: number;
+  /** Il court : penche en avant, et ses jambes vont et viennent (de -1 a 1). L'inspecteur a ses propres pas. */
+  penche?: number;
+  foulee?: number;
   /** De 0 (en pleine lumiere) a 1 (une silhouette noire). */
   nuit?: number;
 }
@@ -63,16 +66,17 @@ function acteur(g: CanvasRenderingContext2D, p: Prise, a: Acteur, b: Bobines, t:
   // Les suspects sont dessines tournes a gauche, l'inspecteur a droite.
   const sens = moi ? a.sens : -a.sens;
   const [planche, ou2] = image(a, b, t);
+  const penche = (a.penche ?? 0) * (moi ? 1 : -1);
   if (!prete(planche)) return;
   ombre(g, ...ou, Math.round((a.pose === "terre" ? 92 : 46) * e));
-  silhouette(g, planche, ou2, ou, e, sens);
+  silhouette(g, planche, ou2, ou, e, sens, penche, a.foulee);
   const nuit = a.nuit ?? 0;
   if (nuit > 0) {
     const o = b.encre.getContext("2d")!;
     o.globalCompositeOperation = "source-over";
     o.clearRect(0, 0, p.largeur, HAUTEUR);
     o.imageSmoothingEnabled = false;
-    silhouette(o, planche, ou2, ou, e, sens);
+    silhouette(o, planche, ou2, ou, e, sens, penche, a.foulee);
     o.globalCompositeOperation = "source-in";
     o.fillStyle = "#0c0b10";
     o.fillRect(0, 0, p.largeur, HAUTEUR);
@@ -80,7 +84,7 @@ function acteur(g: CanvasRenderingContext2D, p: Prise, a: Acteur, b: Bobines, t:
     g.drawImage(b.encre, 0, 0);
     g.globalAlpha = 1;
   }
-  if ((a.pose && a.pose !== "debout") || a.dos || a.pas !== undefined || nuit > 0.6) return;
+  if ((a.pose && a.pose !== "debout") || a.dos || a.pas !== undefined || a.penche || nuit > 0.6) return;
   if (moi) fumee(g, ou[0] + a.sens * 44 * e * 0.3, ou[1] - 77 * e, a.sens, e, t);
   else {
     const { cigarette, souffle } = GENS[a.qui];

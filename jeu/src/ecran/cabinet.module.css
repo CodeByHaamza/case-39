@@ -1,8 +1,0 @@
-/* Le cube, pose sur les papiers : 10 pixels du decor sur 11. */
-.cube {
-  position: absolute;
-  left: calc(272% / 3.84);
-  top: calc(131% / 2.16);
-  width: calc(10% / 3.84);
-  pointer-events: none;
-}

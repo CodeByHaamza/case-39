@@ -194,7 +194,7 @@ test("le choix d'un fil, le nez sur le liege", async ({ page }) => {
   await lecture.getByRole("button", { name: "Compare with…" }).click();
   await lecture.getByRole("button", { name: titre(en, "D1"), exact: true }).click();
   await lecture.getByRole("button", { name: "Pull a thread between them" }).click();
-  await page.getByRole("radio", { name: "The time" }).check();
+  await expect(page.getByRole("button", { name: /^The time/ })).toBeVisible();
   await comparer(page, "fil");
 });
 

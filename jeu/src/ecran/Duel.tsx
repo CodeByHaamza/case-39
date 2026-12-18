@@ -2,7 +2,7 @@
 /**
  * Il degaine, sans prevenir : avant, rien a l'ecran ne parle d'une arme. Le joueur a une balle et quelques secondes, pour la
  * tete, la main ou la jambe. Trop tard, et c'est l'autre qui tire.
- * Le serveur note le tir, et dit ce qui suit. On ne le joue qu'une fois.
+ * Le serveur note le tir, et dit ce qui suit. La scene se rejoue : le dernier tir remplace celui d'avant.
  */
 import { useEffect, useEffectEvent, useRef, useState, type CSSProperties } from "react";
 import type { VueFin } from "../moteur/fin";
@@ -46,6 +46,8 @@ export function Duel({ fin, t, message, onTirer, onSuite }: Props) {
   const pret = useViser<HTMLButtonElement>();
   const delai = calme ? DELAI_CALME : DELAI;
   const tire = temps !== "attend" && temps !== "vise";
+  /** Ce qui suit ce tir-la. Quand on rejoue, le serveur a encore l'ancien : on attend qu'il note le nouveau. */
+  const apres = fin.duel.cible === temps ? fin.duel.apres : undefined;
 
   useEffect(() => {
     preparer("tir", "arme", "coeur", "eclat", "tension", "tonnerre");
@@ -147,7 +149,7 @@ export function Duel({ fin, t, message, onTirer, onSuite }: Props) {
       </div>
       <footer className={cinema.bas}>
         <p key={temps === "attend" ? 0 : tire ? 2 : 1} role="status" className={cinema.soustitre} data-vite={temps === "vise"}>
-          {temps === "attend" ? fin.duel.geste : temps === "vise" ? t.duel.vite : (fin.duel.apres ?? (rate ? message : ""))}
+          {temps === "attend" ? fin.duel.geste : temps === "vise" ? t.duel.vite : (apres ?? (rate ? message : ""))}
         </p>
         <div className={cinema.commandes}>
           {temps === "attend" && (
@@ -155,12 +157,12 @@ export function Duel({ fin, t, message, onTirer, onSuite }: Props) {
               {t.film.suite}
             </button>
           )}
-          {fin.duel.apres && tire && (
+          {apres && (
             <button autoFocus onClick={onSuite}>
               {t.film.suite}
             </button>
           )}
-          {rate && tire && !fin.duel.apres && <button onClick={() => void envoyer(temps)}>{t.reessayer}</button>}
+          {rate && tire && !apres && <button onClick={() => void envoyer(temps)}>{t.reessayer}</button>}
         </div>
       </footer>
     </div>

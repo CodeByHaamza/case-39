@@ -26,12 +26,44 @@ async function auVolant(page: Page) {
   await entrer(page);
   await auTableau(page);
   await page.getByRole("button", { name: "Read the report" }).click();
+  return jusquAuVolant(page);
+}
+
+async function jusquAuVolant(page: Page) {
   const poursuite = page.getByTestId("poursuite");
   await expect(async () => {
     await page.keyboard.press("Enter");
     await expect(poursuite).toBeVisible({ timeout: 100 });
   }).toPass();
   return poursuite;
+}
+
+/** Il court jusqu'a une voiture : deux images, puis la route. */
+async function courir(page: Page) {
+  const poursuite = page.getByTestId("poursuite");
+  await poursuite.getByRole("button", { name: "Next" }).click();
+  for (const phrase of deux.verite.duel.course) {
+    await expect(poursuite).toContainText(phrase);
+    await expect(poursuite).not.toContainText(/steer|arrow|chase|crash|dodge/i);
+    await poursuite.getByRole("button", { name: "Next" }).click();
+  }
+  await expect(poursuite).toHaveAttribute("data-etat", "roule");
+}
+
+/** Une voie libre a chaque taxi, jusqu'au pont. */
+async function conduire(page: Page) {
+  const poursuite = page.getByTestId("poursuite");
+  await courir(page);
+  let voie = 1;
+  for (const [n, { prises }] of COURSE.entries()) {
+    await expect(poursuite).toHaveAttribute("data-vague", String(n));
+    // Sans mouvements, un geste par vague : d'une voie au plus. Il en faut parfois deux, et on prend un choc.
+    const but = [voie, voie - 1, voie + 1].find((v) => v >= 0 && v <= 2 && !prises.includes(v)) ?? voie;
+    const bouton = but < voie ? "Steer left" : but > voie ? "Steer right" : "Straight on";
+    await poursuite.getByRole("button", { name: bouton }).click();
+    voie = but;
+  }
+  await expect(poursuite).toHaveAttribute("data-etat", "rattrape");
 }
 
 test("l'affaire close appelle la suivante : le telephone, la lettre, et le classeur pour revenir", async ({ page }) => {
@@ -128,18 +160,7 @@ test("la poursuite : rien ne previent, une voie libre a chaque taxi, et elle est
   await expect(poursuite).toContainText(deux.verite.duel.geste);
   await expect(poursuite).not.toContainText(/steer|arrow|chase|crash|dodge/i);
   await expect(poursuite.getByRole("button")).toHaveText(["Next"]);
-  await poursuite.getByRole("button", { name: "Next" }).click();
-
-  let voie = 1;
-  for (const [n, { prises }] of COURSE.entries()) {
-    await expect(poursuite).toHaveAttribute("data-vague", String(n));
-    // Sans mouvements, un geste par vague : d'une voie au plus. Il en faut parfois deux, et on prend un choc.
-    const but = [voie, voie - 1, voie + 1].find((v) => v >= 0 && v <= 2 && !prises.includes(v)) ?? voie;
-    const bouton = but < voie ? "Steer left" : but > voie ? "Steer right" : "Straight on";
-    await poursuite.getByRole("button", { name: bouton }).click();
-    voie = but;
-  }
-  await expect(poursuite).toHaveAttribute("data-etat", "rattrape");
+  await conduire(page);
   await expect(poursuite).toContainText(deux.verite.duel.apres.rattrape);
   await poursuite.getByRole("button", { name: "Next" }).click();
   await expect(page.getByTestId("cinema")).toContainText(deux.verite.fins.rattrape.plans[0].at(-1));
@@ -148,17 +169,25 @@ test("la poursuite : rien ne previent, une voie libre a chaque taxi, et elle est
 test("trois chocs, et la voiture ne repart pas", async ({ page }) => {
   await poserApres(page, 2, ACCUSEE);
   const poursuite = await auVolant(page);
-  await poursuite.getByRole("button", { name: "Next" }).click();
+  await courir(page);
   await expect(async () => {
     const droit = poursuite.getByRole("button", { name: "Straight on" });
     if (await droit.isVisible()) await droit.click();
     await expect(poursuite).toHaveAttribute("data-etat", "perdu", { timeout: 100 });
   }).toPass();
   await expect(poursuite).toContainText(deux.verite.duel.apres.perdu);
-  // Rechargee : elle est courue, on ne la recourt pas.
+  // Rechargee : la course est faite, c'est le rapport qui s'ouvre.
   await page.reload();
   await entrer(page);
   await auTableau(page);
   await page.getByRole("button", { name: "Read the report" }).click();
   await expect(page.getByRole("heading", { name: new RegExp(`^${deux.titre}`) })).toBeVisible();
+
+  // Mais qui rejoue la confrontation reprend le volant, et peut faire mieux.
+  await page.getByRole("button", { name: "Play the confrontation again" }).click();
+  await jusquAuVolant(page);
+  await expect(poursuite).toHaveAttribute("data-etat", "attend");
+  await expect(poursuite).not.toContainText(deux.verite.duel.apres.perdu);
+  await conduire(page);
+  await expect(poursuite).toContainText(deux.verite.duel.apres.rattrape);
 });

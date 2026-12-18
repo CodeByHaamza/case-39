@@ -62,4 +62,22 @@ test.describe("avec les animations", () => {
     await expect(victor.getByRole("button", { name: "Inspector : Who has a master key?" })).toBeVisible();
     await expect(victor.getByRole("button", { name: /It stays there/ })).toBeVisible();
   });
+
+  test("un clic n'importe ou fait avancer, et Entree aussi apres une question", async ({ page }) => {
+    await page.goto("/");
+    await entrer(page);
+    await page.getByRole("button", { name: "Question: Victor Moretti" }).click();
+    const victor = page.getByRole("dialog", { name: "Victor Moretti" });
+    const question = victor.getByRole("button", { name: "Who has a master key?" });
+    await expect(victor).toBeVisible();
+    // Loin de la boite : le coin vide, en haut.
+    await page.mouse.click(700, 40);
+    await expect(question).toBeVisible({ timeout: 500 });
+    await question.click();
+    await expect(victor.getByRole("button", { name: "Inspector : Who has a master key?" })).toBeFocused();
+    // La question se finit, on passe a la reponse, et elle se finit : trois clics au meme endroit.
+    for (let i = 0; i < 3; i++) await page.mouse.click(700, 40);
+    await expect(question).toBeVisible({ timeout: 500 });
+    await expect(victor.getByRole("button", { name: /It stays there/ })).toBeVisible();
+  });
 });

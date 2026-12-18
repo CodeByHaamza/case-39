@@ -130,7 +130,8 @@
     { "id": "loge", "nom": "Il camerino di Arthur", "court": "Camerino", "texte": "Uno specchio, una lampadina, una sedia. La porta non ha serratura.", "contient": ["I4", "I5", "I6"] },
     { "id": "ruelle", "nom": "Il vicolo", "court": "Vicolo", "texte": "Dietro la porta di ferro: un lampione, dei bidoni, fango del porto.", "contient": ["I7", "I8"] },
     { "id": "bureau", "nom": "L'ufficio di Victor", "court": "Ufficio", "texte": "In fondo al corridoio. Una cassaforte, una macchina da scrivere, odore di sigaro spento.", "contient": ["I9", "D6", "D7", "D8"] },
-    { "id": "regie", "nom": "La cabina regia", "court": "Regia", "texte": "Una porticina accanto al camerino. Chiusa a chiave.", "texteOuvert": "Una porticina accanto al camerino. Il fabbro è passato: è aperta.", "ferme": true, "contient": ["I10", "I11", "D11", "D12"],
+    { "id": "regie", "nom": "La cabina regia", "court": "Regia", "texte": "Una porticina accanto al camerino. Chiusa a chiave.", "texteOuvert": "Una porticina accanto al camerino. Il fabbro è passato: è aperta.",
+      "annonce": ["Una chiave gira da qualche parte nel club. È il fabbro. Nell'altra mano ha già il conto.", "La cabina regia. Nessuno mi aveva detto che c'era la luce."], "ferme": true, "contient": ["I10", "I11", "D11", "D12"],
       "decor": {
         "objets": { "pupitre": "il leggio", "fils": "lo scaffale dei cavi", "platine": "il giradischi", "disques": "i dischi", "pointe": "il foglio sullo spillone", "ampli": "l'amplificatore" },
         "remarques": { "fils": "Cavi, fusibili, un barattolo di viti. Nessuno è nella sua scatola.", "ampli": "Ronza quando ci si avvicina. Io non ho toccato niente." },

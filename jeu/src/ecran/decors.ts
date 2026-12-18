@@ -81,6 +81,8 @@ export interface Decor {
   neige?: readonly Rectangle[];
   /** Une glace, et ou son mur touche le sol. */
   miroir?: { zone: Rectangle; mur: number };
+  /** De petites choses posees la, une tache de couleur a la fois. `pied` : ou touche le sol le meuble qui les porte. */
+  bibelots?: readonly { ou: Point; pied: number; taches: readonly (readonly [couleur: string, trace: string])[] }[];
   /** Les deux paires de semelles, dans la boue : le decor ne les a pas. */
   semelles?: readonly Point[];
 }

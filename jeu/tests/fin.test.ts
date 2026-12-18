@@ -173,11 +173,21 @@ describe("le duel", () => {
     expect(vue(a, rejouer(a, q.actions))).toEqual(vue(a, q));
   });
 
-  it("ne se joue qu'une fois, apres l'accusation, et sur une vraie cible", () => {
+  it("se joue apres l'accusation, et sur une vraie cible", () => {
     expect(refus(complete, { type: "degainer", cible: "main" })).toBe("pas_de_duel");
     expect(refus(p, { type: "degainer", cible: "pied" })).toBe("action_inconnue");
+  });
+
+  it("se rejoue : c'est la derniere fois qui compte, et la sauvegarde ne grossit pas", () => {
     const q = joue(a, p, { type: "degainer", cible: "jambe" });
-    expect(refus(q, { type: "degainer", cible: "tete" })).toBe("partie_close");
+    const r = joue(a, joue(a, q, { type: "degainer", cible: "tete" }), { type: "degainer", cible: "tard" });
+    expect(fin(r).duel!.apres).toBe(a.verite.duel.apres.tard);
+    expect(fin(r).conclusion).toEqual(a.verite.fins.tard.epilogue);
+    expect(fin(r).total).toBe(fin(q).total);
+    expect(r.actions).toHaveLength(q.actions.length);
+    expect(vue(a, rejouer(a, r.actions))).toEqual(vue(a, r));
+    // Rien d'autre ne se rejoue : l'accusation est dite.
+    expect(refus(r, { type: "accuser", ...JUSTE })).toBe("partie_close");
   });
 
   it.each(PARTOUT)("a les memes plans et les memes fins dans l'affaire %i en %s qu'en anglais", (numero, l) => {

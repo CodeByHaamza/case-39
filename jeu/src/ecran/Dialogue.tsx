@@ -3,7 +3,7 @@
 import { useState } from "react";
 import type { Carte, VuePersonnage } from "../moteur/vue";
 import type { VueQuestion } from "../moteur/dialogue";
-import { Boite } from "./Boite";
+import { ailleurs, Boite } from "./Boite";
 import { Fiche } from "./Fiche";
 import { Portrait, visage } from "./Portrait";
 import { useReglages } from "./reglages";
@@ -61,7 +61,7 @@ export function Dialogue({ suspect, sujets, dits, onDit, aPresser, t, onFermer }
 
   return (
     <Scene titre={suspect.nom} onFermer={onFermer}>
-      <div className={styles.plateau} data-parle={ligne.qui}>
+      <div className={styles.plateau} data-parle={ligne.qui} data-attend={!r.termine} onClick={ailleurs(r.suite)}>
         <div className={styles.fond} aria-hidden="true" />
         <Portrait
           qui={suspect.id}

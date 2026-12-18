@@ -275,6 +275,7 @@ export const es: Textes = {
   },
   reglagesTexte: "Velocidad del texto",
   reglagesPluie: "La lluvia",
+  reglagesMusique: "La música",
   reglagesSons: "Ruidos y voces",
   reglagesEssai: "Llovía. Me había olvidado el paraguas.",
   reglagesMouvements: "Movimiento",

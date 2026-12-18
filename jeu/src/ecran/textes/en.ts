@@ -276,6 +276,7 @@ export const en = {
   } satisfies Record<string, [string, string]>,
   reglagesTexte: "Text speed",
   reglagesPluie: "Rain",
+  reglagesMusique: "Music",
   reglagesSons: "Sounds and voices",
   reglagesEssai: "It was raining. I'd forgotten my umbrella.",
   reglagesMouvements: "Motion",

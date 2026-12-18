@@ -10,11 +10,13 @@ export interface Reglages {
   pluie: number;
   /** Le volume des bruits et des voix, de 0 a 1. */
   sons: number;
+  /** Le volume de la musique, de 0 a 1. */
+  musique: number;
   /** Les animations : oui, non, ou null pour suivre le systeme. */
   mouvements: boolean | null;
 }
 
-export const DEFAUT: Reglages = { vitesse: 0.5, pluie: 0.35, sons: 0.6, mouvements: null };
+export const DEFAUT: Reglages = { vitesse: 0.5, pluie: 0.35, sons: 0.6, musique: 0.5, mouvements: null };
 
 const entre0et1 = (x: unknown, defaut: number) => (typeof x === "number" && !Number.isNaN(x) ? Math.min(1, Math.max(0, x)) : defaut);
 
@@ -25,6 +27,7 @@ export function propre(x: unknown): Reglages {
     vitesse: entre0et1(o.vitesse, DEFAUT.vitesse),
     pluie: entre0et1(o.pluie, DEFAUT.pluie),
     sons: entre0et1(o.sons, DEFAUT.sons),
+    musique: entre0et1(o.musique, DEFAUT.musique),
     mouvements: typeof o.mouvements === "boolean" ? o.mouvements : null,
   };
 }

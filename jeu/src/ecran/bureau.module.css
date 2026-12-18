@@ -367,6 +367,17 @@
   font: 400 clamp(1.1rem, 1.9vw, 1.6rem) / 1.1 var(--titre);
 }
 
+/* Les choix qui passent a la ligne restent sous les autres choix, pas sous le titre. */
+@media (min-width: 700px) {
+  .reglages fieldset {
+    padding-left: 15.4rem;
+  }
+
+  .reglages legend {
+    margin-left: -15.4rem;
+  }
+}
+
 .reglages fieldset label {
   position: relative;
   cursor: pointer;

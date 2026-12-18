@@ -281,6 +281,7 @@ export const de: Textes = {
   },
   reglagesTexte: "Textgeschwindigkeit",
   reglagesPluie: "Der Regen",
+  reglagesMusique: "Die Musik",
   reglagesSons: "Geräusche und Stimmen",
   reglagesEssai: "Es regnete. Ich hatte meinen Schirm vergessen.",
   reglagesMouvements: "Bewegung",

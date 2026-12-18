@@ -275,6 +275,7 @@ export const pt: Textes = {
   },
   reglagesTexte: "Velocidade do texto",
   reglagesPluie: "A chuva",
+  reglagesMusique: "A música",
   reglagesSons: "Ruídos e vozes",
   reglagesEssai: "Chovia. Eu tinha esquecido o guarda-chuva.",
   reglagesMouvements: "Movimento",

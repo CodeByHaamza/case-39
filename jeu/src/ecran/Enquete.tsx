@@ -33,6 +33,7 @@ import { Lettre } from "./Lettre";
 import { cleFil, memoire } from "./memoire";
 import { messageErreur } from "./messages";
 import { Nuit } from "./Nuit";
+import { Musique } from "./Musique";
 import { Ouverture } from "./Ouverture";
 import { Pile } from "./Pile";
 import { useSon } from "./pluie";
@@ -117,8 +118,8 @@ export default function Enquete() {
   const [defi, setDefi] = useState(false);
   /** Le numero du dernier endroit ou l'on a voulu aller : une reponse en retard ne nous y ramene pas. */
   const voulu = useRef(0);
-  const { calme, pluie, sons } = useReglages();
-  useSon(pluie, sons);
+  const { calme, pluie, sons, musique } = useReglages();
+  useSon(pluie, sons, musique);
   useBruit(ouvert && OUVRIR[ouvert]);
   useBruit(lecture ? "papier" : null, lecture, 0.8);
 
@@ -258,9 +259,13 @@ export default function Enquete() {
   /** Une fenetre cache l'ecran de l'enquete. */
   const couvert = !!(bureau || ouvert || promenade || lue || tableau.choix || enFace || acte || trouvaille);
 
+  /** Ce qu'on laisse a la musique : les films et la confrontation ont leurs propres sons, et on parle par-dessus. */
+  const place = ouvert === "film" || (acte && acte !== "rapport") ? 0 : enFace ? 0.5 : 1;
+
   const ailleurs = moment !== "cabinet";
   return (
     <Images value={images}>
+      <Musique morceau="affaire-1" place={place} />
       <Contexte value={contexte}>
         <div className={styles.ecran} data-moment={moment}>
           {!ailleurs && (

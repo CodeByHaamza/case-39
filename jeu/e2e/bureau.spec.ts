@@ -44,9 +44,10 @@ test("le bureau : on y entre, on y revient avec Echap, et ses reglages tiennent"
   await bureau(page).getByRole("button", { name: "Settings" }).click();
   const reglages = page.getByRole("dialog", { name: "Settings" });
 
-  // Chacun se tait a zero ; les deux a zero, la machine dort, et plus rien ne se joue.
+  // Chacun se tait a zero ; tous a zero, la machine dort, et plus rien ne se joue.
   await reglages.getByLabel("Rain").fill("0");
   await expect.poll(sons).toEqual(["running"]);
+  await reglages.getByLabel("Music").fill("0");
   await reglages.getByLabel("Sounds and voices").fill("0");
   await expect.poll(sons).toEqual(["suspended"]);
   const avant = await bruits();

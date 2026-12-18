@@ -66,6 +66,7 @@ export function Cigarettes({ t, langue, occupe, onLangue, onRecommencer, onFerme
             />
           </p>
           <Cigarette nom={t.reglagesPluie} valeur={r.pluie} onValeur={(pluie) => regler({ pluie })} />
+          <Cigarette nom={t.reglagesMusique} valeur={r.musique} onValeur={(musique) => regler({ musique })} />
           <Cigarette nom={t.reglagesSons} valeur={r.sons} onValeur={(sons) => regler({ sons })} />
           <fieldset>
             <legend>{t.reglagesMouvements}</legend>

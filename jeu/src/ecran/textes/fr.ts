@@ -280,6 +280,7 @@ export const fr: Textes = {
   },
   reglagesTexte: "Vitesse du texte",
   reglagesPluie: "La pluie",
+  reglagesMusique: "La musique",
   reglagesSons: "Les bruits et les voix",
   reglagesEssai: "Il pleuvait. J'avais oublié mon parapluie.",
   reglagesMouvements: "Les mouvements",

@@ -24,6 +24,8 @@ import {
 test.skip(!process.env.IMAGES, "dans le conteneur seulement : make images");
 // Plus petit que d'habitude : ces images vont dans git.
 test.use({ viewport: { width: 1200, height: 790 } });
+// La musique se charge au fil de l'ecoute : le reseau ne se tairait jamais.
+test.beforeEach(({ page }) => page.addInitScript(() => localStorage.setItem("case39-reglages", JSON.stringify({ musique: 0 }))));
 
 /** Les polices et les images sont la, et plus rien ne bouge. */
 async function comparer(page: Page, nom: string) {

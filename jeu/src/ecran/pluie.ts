@@ -71,13 +71,13 @@ function pleuvoir(v: number) {
   averse.gain.setTargetAtTime(gain(v), ctx.currentTime, 0.15);
 }
 
-/** Le son du jeu : la pluie et les bruits, chacun son volume. Tout se tait quand l'onglet est derriere. */
-export function useSon(pluie: number, sons: number) {
+/** Le son du jeu : la pluie et les bruits, chacun son volume. `musique` ne sert qu'a ne pas couper la machine (Musique.tsx). Tout se tait quand l'onglet est derriere. */
+export function useSon(pluie: number, sons: number, musique: number) {
   useEffect(() => {
     const regler = () => {
       // Avant un premier geste du joueur, le navigateur refuse le son : on attend.
       if (navigator.userActivation?.hasBeenActive === false) return;
-      reglerSon(sons, !document.hidden && (pluie > 0 || sons > 0));
+      reglerSon(sons, !document.hidden && (pluie > 0 || sons > 0 || musique > 0));
       pleuvoir(document.hidden ? 0 : pluie);
     };
     regler();
@@ -89,7 +89,7 @@ export function useSon(pluie: number, sons: number) {
       window.removeEventListener("keydown", regler);
       document.removeEventListener("visibilitychange", regler);
     };
-  }, [pluie, sons]);
+  }, [pluie, sons, musique]);
 
   useEffect(() => {
     if (pluie <= 0) return;

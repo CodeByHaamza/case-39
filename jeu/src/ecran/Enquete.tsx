@@ -26,14 +26,14 @@ import { Finale, type Acte } from "./Finale";
 import { Images } from "./images";
 import { Lecture } from "./Lecture";
 import { Lettre } from "./Lettre";
-import { memoire } from "./memoire";
+import { cleFil, memoire } from "./memoire";
 import { messageErreur } from "./messages";
 import { Nuit } from "./Nuit";
 import { Pile } from "./Pile";
 import { usePluie } from "./pluie";
 import { Promenade } from "./Promenade";
 import { useReglages } from "./reglages";
-import { aDuNouveau, sujets } from "./replique";
+import { aDuNouveau, peutPresser, sujets } from "./replique";
 import { TEXTES } from "./textes";
 import { Trouvaille } from "./Trouvaille";
 import { usePartie } from "./usePartie";
@@ -188,6 +188,8 @@ export default function Enquete() {
 
   async function proposer() {
     const r = await agir({ type: "proposer", fils: attente });
+    // Ce fil-la ne servira plus : le bandeau dit lequel, et sa place se libere.
+    if (r?.retour?.type === "conseil" && r.retour.quoi === "deja") tableau.retirerFil(cleFil(r.retour.fil.de, r.retour.fil.vers));
     if (r?.retour?.type !== "verdict") return;
     // Sans mouvements, le bandeau suffit : rien ne claque, et rien n'attend.
     if (!calme) setVerdict({ tient: r.retour.tient, n: attente.length });
@@ -388,6 +390,7 @@ export default function Enquete() {
             sujets={sujets(vue, enFace.id)}
             dits={dits}
             onDit={entendre}
+            aPresser={peutPresser(vue, enFace.id, dits)}
             t={t}
             onFermer={() => setFace(null)}
           />

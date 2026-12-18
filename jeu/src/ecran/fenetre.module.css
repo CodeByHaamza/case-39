@@ -41,6 +41,15 @@
   line-height: 1.5;
 }
 
+/* Le bouton reste au bas de la fenetre : la lettre defile derriere, et on sait toujours comment la quitter. */
+.pied {
+  position: sticky;
+  bottom: 0;
+  margin: 0 -1.5rem -1.2rem;
+  padding: 1.4rem 1.5rem 1.2rem;
+  background: linear-gradient(transparent, #171411 0.9rem);
+}
+
 /* Les deux cartes, et le fil entre elles. */
 .paire {
   position: relative;

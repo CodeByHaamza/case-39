@@ -46,6 +46,14 @@ describe("la vue au depart", () => {
   });
 });
 
+describe("ce que le navigateur ne recoit jamais", () => {
+  it("ni les paires qui valent un lien, ni les cartes d'accord, meme a la fin de l'enquete", () => {
+    const a = chargerAffaire("en");
+    for (const p of [nouvellePartie(a), toutJouer(a, valider(a, [[1, 2, 3]]))])
+      expect(JSON.stringify(vue(a, p))).not.toMatch(/"(aussi|accords|dire|donne|raisons?Juste|verite)"/);
+  });
+});
+
 describe.each(LANGUES)("le cafe, %s", (langue) => {
   const a = chargerAffaire(langue);
 

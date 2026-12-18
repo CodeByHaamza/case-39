@@ -145,7 +145,7 @@ def d7_d9():
 <p>To all staff.</p><p>Mr. Vance is leaving us. On Monday he signs in New York for “The Last Note”, of which he is the sole author.</p>
 <p>Farewell drinks Sunday at six. Staff are requested to smile.</p>''')
     lettre = machine('''<p>Miss Belinski,</p><p>I know what your papers are worth.</p><p>Two hundred dollars, Saturday before ten at night, in the palm tree pot by the entrance. Or I talk to the right people.</p>
-<p>Don't try to find out who I am. I'm closer than you think.</p>''')
+<p>Don't try to find out who I am. You have never seen me, and I never set foot in the Black Velvet.</p>''')
     return page(f'''<div style="height:133mm;padding:11mm 16mm;border-bottom:.25mm dashed #9b968c;position:relative" class="machine"><span class="refp">D7</span>{note}<p style="margin-top:2mm;text-align:right;font:44pt/1 'Mrs Saint Delafield'">V. Moretti</p></div>
 <div style="height:164mm;padding:17mm 16mm;position:relative" class="machine"><span class="refp">D9, with card X3</span>{lettre}
 <div class="pli" style="top:51.4mm"></div><div class="pli" style="top:108mm"></div>
@@ -160,7 +160,7 @@ def d8_d12():
         ("4", "Control booth", "Miles K.", m("miles", "M. K.", 21)), ("5", "Storeroom", "Sam", m("sam", "Sam", 14)), ("Master", "Every door but the office", "V. Moretti", m("victor", "V. Moretti", 25)),
     ]
     facture = f'''<div style="display:flex;justify-content:space-between;align-items:flex-start"><div><b style="font:25pt/1 'Limelight'">Echotone</b><p style="margin-top:1mm">Record cutting, 12 Forge Street</p></div><div style="text-align:right"><p>Invoice No. 218</p><p style="margin:0">Saturday, November 3, 1934</p></div></div>
-<table style="margin-top:6mm"><tr><td>Travel and recording at The Black Velvet, Friday, Nov. 2 (rehearsal)</td><td>$6.00</td></tr><tr><td>3 records cut, 6 sides of 4 minutes</td><td>$9.00</td></tr><tr><td><b>Total, paid in cash</b></td><td><b>$15.00</b></td></tr></table>
+<table style="margin-top:6mm"><tr><td>Travel and recording at The Black Velvet, Friday, Nov. 2 (Mr. Vance's rehearsal)</td><td>$6.00</td></tr><tr><td>3 records cut, 6 sides of 4 minutes</td><td>$9.00</td></tr><tr><td><b>Total, paid in cash</b></td><td><b>$15.00</b></td></tr></table>
 <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:7mm"><p style="max-width:84mm"><i>A home-cut record wears out fast: after twenty plays, the sound goes cloudy.</i></p><p>Received by: {m("miles", "M.", 27)}</p></div>'''
     return page(f'''<div style="height:133mm;padding:12mm 16mm;border-bottom:.25mm dashed #9b968c;position:relative"><span class="refp">D8</span><h2 style="font-size:20pt">Key Ledger</h2>
 <table class="registre"><tr><th style="width:17mm">Key</th><th>Door</th><th>Issued to</th><th style="width:52mm">Signature</th></tr>{"".join(f"<tr>{''.join(f'<td>{c}</td>' for c in l)}</tr>" for l in lignes)}</table>

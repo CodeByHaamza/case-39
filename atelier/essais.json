@@ -1,0 +1,54 @@
+{
+  "anglais": [
+    {"fils": ["T9 D2", "T9 I4", "T7 I1"], "tient": false},
+    {"fils": ["T9 D2", "T9 I4", "T3 I1"], "tient": false},
+    {"fils": ["T9 D2", "T5 I5", "T2 D3"], "tient": true},
+    {"fils": ["T7 I10", "T7 I7", "T8 I10"], "tient": false},
+    {"fils": ["T7 I10", "T7 I7", "T8 T3"], "tient": false},
+    {"fils": ["T7 D1", "T7 I1", "T7 I7"], "tient": false},
+    {"fils": ["T7 D1", "T7 I1", "T3 I1"], "tient": false},
+    {"fils": ["D11 D6", "D11 D7", "T7 I10"], "tient": false},
+    {"fils": ["D11 D6", "T8 I7", "T8 D4"], "tient": false},
+    {"fils": ["D11 D6", "T3 I1", "T7 I10"], "tient": false},
+    {"fils": ["T3 I1", "D11 D7", "T7 I1"], "tient": true}
+  ],
+  "debutant": [
+    {"fils": ["T3 I1", "D2 T9", "I4 T9"], "tient": false},
+    {"fils": ["D2 T9", "I4 T9", "T2 D3"], "tient": false},
+    {"fils": ["T2 D3", "T3 I1", "I5 T5"], "tient": true},
+    {"fils": ["T7 I1", "T8 D10", "X1 D1"], "tient": true},
+    {"fils": ["X1 X5", "D2 T9"], "tient": false},
+    {"fils": ["X1 X5", "I4 T9"], "tient": false},
+    {"fils": ["I4 T9", "D2 T9"], "tient": false},
+    {"fils": ["D2 T1", "I4 I12"], "tient": false}
+  ],
+  "minutieux": [
+    {"fils": ["T9 D2", "T7 I1", "I3 D2"], "tient": false},
+    {"fils": ["T9 D2", "T7 I1", "T3 I1"], "tient": true},
+    {"fils": ["D10 T8", "D11 D6", "X7 I10"], "tient": false},
+    {"fils": ["D10 T8", "D11 D6", "X7 I4"], "tient": false},
+    {"fils": ["D10 T8", "X7 I4", "D11 D7"], "tient": false},
+    {"fils": ["X7 I4", "D11 D7", "X2 T8"], "tient": false},
+    {"fils": ["T2 D3", "T5 I5", "D10 T8"], "tient": true}
+  ],
+  "polars": [
+    {"fils": ["D2 T9", "T7 I1", "T5 I5"], "tient": true},
+    {"fils": ["T2 X3", "X7 I10", "I4 I12"], "tient": false},
+    {"fils": ["T2 X3", "I4 X7", "T6 I11"], "tient": false},
+    {"fils": ["I4 X7", "T2 D3", "T3 I1"], "tient": false},
+    {"fils": ["T2 D3", "X7 I10", "T8 D4"], "tient": false},
+    {"fils": ["T2 D3", "X7 I10", "T3 I1"], "tient": false},
+    {"fils": ["X7 I10", "I4 I12", "T3 I1"], "tient": false},
+    {"fils": ["X7 I10", "T8 D4", "T6 I11"], "tient": false}
+  ],
+  "presse": [
+    {"fils": ["T3 I1", "T5 I5", "T8 D2"], "tient": false},
+    {"fils": ["T3 I1", "T5 I5", "T7 I1"], "tient": true},
+    {"fils": ["T8 D10", "T9 D2", "T2 X3"], "tient": false},
+    {"fils": ["T8 D10", "T9 D2", "T2 D3"], "tient": true},
+    {"fils": ["D11 D6", "I3 D2", "X7 I11"], "tient": false},
+    {"fils": ["D11 D6", "I3 D2", "X7 X1"], "tient": false},
+    {"fils": ["D11 D6", "I3 D2", "T9 I11"], "tient": false},
+    {"fils": ["I3 D2", "X8 I2", "D6 D11"], "tient": false}
+  ]
+}

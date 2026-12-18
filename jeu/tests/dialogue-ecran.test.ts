@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { nouvellePartie } from "../src/moteur/partie";
 import { vue } from "../src/moteur/vue";
-import { aDuNouveau, clePresse, delai, sujets } from "../src/ecran/replique";
+import { aDuNouveau, clePresse, delai, peutPresser, sujets } from "../src/ecran/replique";
 import { joue, valider } from "./jouer";
 import { chargerAffaire } from "./outils";
 
@@ -41,6 +41,14 @@ describe("un suspect qui a du nouveau", () => {
   it("tant qu'il reste une declaration a ecouter", () => {
     expect(aDuNouveau(vue(a, interroge), "clara", ["T5"])).toBe(true);
     expect(aDuNouveau(vue(a, interroge), "clara", ["T5", "T6"])).toBe(false);
+  });
+
+  it("on ne le presse qu'apres avoir entendu ce qu'il declare : sinon la question tombe de nulle part", () => {
+    const perle = vue(a, joue(a, interroge, { type: "fouiller", lieu: "loge" }));
+    expect(peutPresser(perle, "clara", [])).toBe(false);
+    expect(peutPresser(perle, "clara", ["T5"])).toBe(false);
+    expect(peutPresser(perle, "clara", ["T5", "T6"])).toBe(true);
+    expect(peutPresser(vue(a, interroge), "clara", ["T5", "T6"])).toBe(false);
   });
 
   it("de nouveau quand on tient de quoi le presser", () => {

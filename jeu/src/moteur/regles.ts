@@ -46,9 +46,13 @@ export function liensOuverts(a: Affaire, valides: Valides): number[] {
     .sort((x, y) => x - y);
 }
 
+/** Cette paire est dans la liste, dans un sens ou dans l'autre. */
+export const dansPaires = (paires: readonly [string, string][] | undefined, de: string, vers: string): boolean =>
+  paires?.some(([x, y]) => (x === de && y === vers) || (x === vers && y === de)) ?? false;
+
 /** Deux cartes forment ce lien, dans un sens ou dans l'autre. */
 export function correspond(l: Lien, de: string, vers: string): boolean {
-  return (l.a === de && l.b.includes(vers)) || (l.a === vers && l.b.includes(de));
+  return (l.a === de && l.b.includes(vers)) || (l.a === vers && l.b.includes(de)) || dansPaires(l.aussi, de, vers);
 }
 
 function* trios(liens: number[]): Generator<number[]> {

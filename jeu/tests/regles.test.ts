@@ -74,6 +74,14 @@ describe("une paire de cartes", () => {
     for (const b of ["I1", "X2", "I7", "I8"]) expect(correspond(lien(7), "T7", b)).toBe(true);
   });
 
+  it("accepte aussi les autres paires qui disent la meme chose, dans les deux sens", () => {
+    const l = { ...lien(1), aussi: [["I1", "I2"]] as [string, string][] };
+    expect(correspond(l, "I1", "I2")).toBe(true);
+    expect(correspond(l, "I2", "I1")).toBe(true);
+    expect(correspond(l, "I1", "D3")).toBe(false);
+    expect(correspond(l, "T2", "D3")).toBe(true);
+  });
+
   it("ne correspond pas a une autre paire", () => {
     expect(correspond(lien(1), "T2", "D5")).toBe(false);
     expect(correspond(lien(1), "D3", "I1")).toBe(false);

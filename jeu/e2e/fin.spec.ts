@@ -112,7 +112,7 @@ test("toute l'enquete a l'ecran, de la lettre au rapport, avec un refus et une g
   for (const qui of ["Sam", "Victor Moretti", "Clara Bell", "Miles K."]) await interroger(page, qui);
 
   // Un trio dont un fil est faux : le premier refus est offert, et les fils restent.
-  await tendre("D1", "D2", "lieu");
+  await tendre("D4", "I6", "lieu");
   await trio(1, 2);
   await expect(etat).toContainText("The first one's on the house.");
   await page.getByTestId("tableau").getByRole("button", { name: "Remove this thread: The place" }).first().click();

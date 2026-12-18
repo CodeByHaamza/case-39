@@ -20,11 +20,13 @@ interface Props {
   /** Ce que le joueur a deja entendu. */
   dits: readonly string[];
   onDit: (cle: string) => void;
+  /** On l'a ecoute, et on tient de quoi le presser. */
+  aPresser: boolean;
   t: Textes;
   onFermer: () => void;
 }
 
-export function Dialogue({ suspect, sujets, dits, onDit, t, onFermer }: Props) {
+export function Dialogue({ suspect, sujets, dits, onDit, aPresser, t, onFermer }: Props) {
   const { calme, ms } = useReglages();
   const { accueil, questions } = suspect.dialogue!;
   const r = useRepliques<Ligne>([{ qui: "lui", ...accueil }]);
@@ -55,7 +57,7 @@ export function Dialogue({ suspect, sujets, dits, onDit, t, onFermer }: Props) {
       </button>
     </li>
   );
-  const presse = questions.find((q) => q.presse);
+  const presse = aPresser ? questions.find((q) => q.presse) : undefined;
 
   return (
     <Scene titre={suspect.nom} onFermer={onFermer}>

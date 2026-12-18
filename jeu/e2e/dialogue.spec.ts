@@ -29,9 +29,11 @@ test("face a Clara : la perle change son visage, et donne de quoi la presser", a
   await expect(visage).toHaveAttribute("data-humeur", "d");
   await clara.getByRole("button", { name: titre(en, "T5") }).click();
   await expect(clara.getByRole("button", { name: /I didn't set foot in there last night/ })).toBeVisible();
+  // On la presse une fois qu'on a tout entendu : sinon la question tombe de nulle part.
+  await expect(perle).toHaveCount(0);
+  await clara.getByRole("button", { name: titre(en, "T6") }).click();
   await perle.click();
   await expect(clara.getByRole("button", { name: /How careless of me/ })).toBeVisible();
-  await clara.getByRole("button", { name: titre(en, "T6") }).click();
   await clara.getByRole("button", { name: "Leave" }).click();
   await expect(page.getByRole("button", { name: "Question: Clara Bell", exact: true })).toBeVisible();
 

@@ -23,7 +23,7 @@ export function Lettre({ briefing, t, onFermer }: { briefing: VuePartie["briefin
           ))}
         </ul>
       </section>
-      <div className={commun.boutons}>
+      <div className={`${commun.boutons} ${styles.pied}`}>
         <button onClick={onFermer}>{t.auTravail}</button>
       </div>
     </Fenetre>

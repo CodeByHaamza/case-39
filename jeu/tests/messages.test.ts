@@ -36,6 +36,20 @@ describe("la phrase apres une action", () => {
     expect(messageRetour({ type: "verdict", tient: false, gratuit: false }, v, t)).toBe(`${t.tientPas} ${t.penalite}`);
   });
 
+  it("au deuxieme refus de suite, dit combien de fils tiennent", () => {
+    const m = (justes: number) => messageRetour({ type: "verdict", tient: false, gratuit: false, justes }, vue(a, depart), t);
+    expect(m(0)).toBe(`${t.tientPas} Threads that hold: 0 out of 3. ${t.penalite}`);
+    expect(m(2)).toBe(`${t.tientPas} Threads that hold: 2 out of 3. ${t.penalite}`);
+  });
+
+  it("explique une erreur de methode, et nomme le fil deja prouve", () => {
+    const v = vue(a, toutJouer(a, depart));
+    expect(messageRetour({ type: "conseil", quoi: "meme_lien" }, v, t)).toBe("Two of these threads prove the same thing. One is enough.");
+    expect(messageRetour({ type: "conseil", quoi: "accord" }, v, t)).toContain("agree");
+    const m = messageRetour({ type: "conseil", quoi: "deja", fil: { de: "T2", vers: "D3" } }, v, t);
+    expect(m).toBe("You already proved that: Miss Bell — The register tape. Pull another thread.");
+  });
+
   it("rend le dernier indice du cafe, ou le froid", () => {
     const p = joue(a, depart, { type: "boire" });
     const v = vue(a, p);
@@ -51,7 +65,6 @@ describe("la phrase apres une erreur", () => {
   });
 
   it("explique les fils refuses avant d'etre proposes", () => {
-    expect(messageErreur("fil_deja_valide", t)).toBe(t.dejaValide);
     expect(messageErreur("fil_en_double", t)).toBe(t.enDouble);
     expect(messageErreur("lieu_ferme", t)).toBe(t.erreur);
   });

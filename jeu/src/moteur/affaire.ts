@@ -89,6 +89,8 @@ export interface Lien {
   n: number;
   a: string;
   b: string[];
+  /** D'autres paires qui disent la meme contradiction. Elles valent le lien, sans jamais l'ouvrir plus tot. */
+  aussi?: [string, string][];
   raison: Raison;
   dire: string;
   donne: string;
@@ -116,6 +118,8 @@ export interface Affaire {
   confrontations: Confrontation[];
   documents: PieceDocument[];
   liens: Lien[];
+  /** Des cartes qui se confirment : une bonne piste, mais pas un mensonge. Le jeu le dit, et ne compte pas de refus. */
+  accords?: [string, string][];
   verite: {
     coupable: string;
     resume: string;

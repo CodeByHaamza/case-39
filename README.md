@@ -74,7 +74,7 @@ Le jeu est dans [jeu/](jeu/) : Next.js et TypeScript.
 | Dossier | Ce qu'il y a dedans |
 |---|---|
 | [affaire/](affaire/) | l'affaire, un fichier JSON par langue |
-| [atelier/](atelier/) | le vérificateur, et ce qui fabrique le kit papier et les documents |
+| [atelier/](atelier/) | le vérificateur, les joueurs imaginaires, et ce qui fabrique le kit papier et les documents |
 | [jeu/src/moteur/](jeu/src/moteur/) | les règles, sans écran |
 | [jeu/src/serveur/](jeu/src/serveur/) | ce qui lit l'affaire et signe les parties |
 | [jeu/src/ecran/](jeu/src/ecran/) | tout ce qu'on voit |
@@ -111,6 +111,8 @@ python atelier/fabriquer.py    # refait les PDF et docs/2-affaire-1.md
 python atelier/fabriquer.py cards   # seulement les cartes
 python atelier/documents_jeu.py     # refait les images des documents pour l'écran
 python atelier/tampon.py            # le tampon CLOSED du dossier, une fois l'affaire finie
+python atelier/simuler.py           # des milliers de parties imaginaires, pour comparer deux règles
+python atelier/jouer.py trousse ../essai   # de quoi jouer en texte, sans voir le dépôt : pour un testeur à l'aveugle
 cd jeu && npm test               # le jeu suit-il toujours l'affaire ?
 ```
 

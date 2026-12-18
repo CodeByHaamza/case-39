@@ -144,7 +144,7 @@ def d7_d9():
 <p>À tout le personnel.</p><p>Monsieur Vance nous quitte. Il signe lundi à New York pour « La Dernière Note », dont il est le seul auteur.</p>
 <p>Pot de départ dimanche à six heures. Le personnel est prié de sourire.</p>''')
     lettre = machine('''<p>Mademoiselle Belinski,</p><p>Je sais ce que valent vos papiers.</p><p>Deux cents dollars, samedi avant dix heures du soir, dans le pot du palmier, à l'entrée. Sinon je parle à qui de droit.</p>
-<p>Ne cherchez pas qui je suis. Je suis plus près que vous ne pensez.</p>''')
+<p>Ne cherchez pas qui je suis. Vous ne m'avez jamais vu, et je n'entre jamais au Velours Noir.</p>''')
     return page(f'''<div style="height:133mm;padding:11mm 16mm;border-bottom:.25mm dashed #9b968c;position:relative" class="machine"><span class="refp">D7</span>{note}<p style="margin-top:2mm;text-align:right;font:44pt/1 'Mrs Saint Delafield'">V. Moretti</p></div>
 <div style="height:164mm;padding:17mm 16mm;position:relative" class="machine"><span class="refp">D9, avec la carte X3</span>{lettre}
 <div class="pli" style="top:51.4mm"></div><div class="pli" style="top:108mm"></div>
@@ -159,7 +159,7 @@ def d8_d12():
         ("4", "Régie", "Miles K.", m("miles", "M. K.", 21)), ("5", "Réserve", "Sam", m("sam", "Sam", 14)), ("Passe", "Toutes les portes, sauf le bureau", "V. Moretti", m("victor", "V. Moretti", 25)),
     ]
     facture = f'''<div style="display:flex;justify-content:space-between;align-items:flex-start"><div><b style="font:25pt/1 'Limelight'">Échotone</b><p style="margin-top:1mm">Gravure sur disques, 12, rue des Forges</p></div><div style="text-align:right"><p>Facture n° 218</p><p style="margin:0">Samedi 3 novembre 1934</p></div></div>
-<table style="margin-top:6mm"><tr><td>Déplacement et prise de son au Velours Noir, vendredi 2 nov. (répétition)</td><td>6,00</td></tr><tr><td>3 disques gravés, 6 faces de 4 minutes</td><td>9,00</td></tr><tr><td><b>Total, payé comptant</b></td><td><b>15,00 $</b></td></tr></table>
+<table style="margin-top:6mm"><tr><td>Déplacement et prise de son au Velours Noir, vendredi 2 nov. (répétition de M. Vance)</td><td>6,00</td></tr><tr><td>3 disques gravés, 6 faces de 4 minutes</td><td>9,00</td></tr><tr><td><b>Total, payé comptant</b></td><td><b>15,00 $</b></td></tr></table>
 <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:7mm"><p style="max-width:84mm"><i>Un disque gravé s'use vite : au-delà de vingt passages, le son se voile.</i></p><p>Reçu par : {m("miles", "M.", 27)}</p></div>'''
     return page(f'''<div style="height:133mm;padding:12mm 16mm;border-bottom:.25mm dashed #9b968c;position:relative"><span class="refp">D8</span><h2 style="font-size:20pt">Registre des clés</h2>
 <table class="registre"><tr><th style="width:17mm">Clé</th><th>Porte</th><th>Remise à</th><th style="width:52mm">Signature</th></tr>{"".join(f"<tr>{''.join(f'<td>{c}</td>' for c in l)}</tr>" for l in lignes)}</table>

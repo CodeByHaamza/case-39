@@ -9,15 +9,20 @@ import {
   changerLangue,
   en,
   entrer,
+  fil,
   fouiller,
+  FOUILLES,
   fr,
+  INTERROGATOIRES,
   interroger,
   pile,
+  poser,
   punaiser,
   ranger,
   texte,
   tirer,
   titre,
+  trio,
 } from "./outils";
 
 test("une enquete, du premier trio au francais, sans rien laisser fuir", async ({ page }) => {
@@ -144,4 +149,30 @@ test("une sauvegarde d'une autre version de l'affaire : un message, et une nouve
   await expect(page.getByRole("dialog")).toBeVisible();
   await entrer(page);
   await expect(page.getByRole("status")).toContainText("The case file changed since your last visit.");
+});
+
+test("un fil qui repete un lien prouve : le jeu le montre, libere sa place, et ne compte rien", async ({ page }) => {
+  const repete = { de: "T3", vers: "D10", raison: "lieu" };
+  await poser(page, [...FOUILLES, ...INTERROGATOIRES, trio(1, 2, 3)], { fils: [repete, fil(4), fil(7)] });
+  await page.goto("/");
+  await entrer(page);
+  await auTableau(page);
+  await page.getByRole("button", { name: "Put them forward" }).click();
+  await expect(page.getByRole("status")).toContainText(`You already proved that: ${titre(en, "T3")} — ${titre(en, "D10")}.`);
+  await expect(page.getByRole("heading", { name: "Threads ready: 2 / 3" })).toBeVisible();
+  await expect(page.getByText("Penalties: 0")).toBeVisible();
+});
+
+test("deux refus de suite : on sait combien de fils tiennent", async ({ page }) => {
+  await poser(page, [...FOUILLES, ...INTERROGATOIRES], { fils: [fil(1), fil(2), { de: "D4", vers: "I6", raison: "lieu" }] });
+  await page.goto("/");
+  await entrer(page);
+  await auTableau(page);
+  const etat = page.getByRole("status");
+  await page.getByRole("button", { name: "Put them forward" }).click();
+  await expect(etat).toContainText("The first one's on the house.");
+  await expect(etat).not.toContainText("Threads that hold");
+  await page.getByRole("button", { name: "Put them forward" }).click();
+  await expect(etat).toContainText("Threads that hold: 2 out of 3.");
+  await expect(page.getByText("Penalties: 1")).toBeVisible();
 });

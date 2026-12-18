@@ -12,7 +12,7 @@
  */
 import { POSTES, RAISONS, suspects, type Affaire, type Lieu, type Poste, type Raison } from "./affaire";
 import { GORGEES, lienPourCafe } from "./cafe";
-import { correspond, liensOuverts, lieuxOuverts } from "./regles";
+import { correspond, dansPaires, liensOuverts, lieuxOuverts } from "./regles";
 
 /** Deux cartes, dans un sens ou dans l'autre. */
 export interface Paire {
@@ -44,6 +44,8 @@ export interface Partie {
   valides: number[];
   fils: Fil[];
   refus: number;
+  /** Les refus depuis le dernier trio qui a tenu. */
+  suite: number;
   gorgees: number;
   indices: { lien: number; rang: number }[];
   /** Posee, l'affaire est close. */
@@ -54,7 +56,11 @@ export type Retour =
   | { type: "fouille"; lieu: string; nouvelles: string[] }
   | { type: "interrogatoire"; qui: string; nouvelles: string[] }
   | { type: "verdict"; tient: true; liens: number[]; nouvelles: string[]; lieux: string[] }
-  | { type: "verdict"; tient: false; gratuit: boolean }
+  /** `justes` : combien de fils tiennent, dit a partir du deuxieme refus de suite. Jamais lesquels. */
+  | { type: "verdict"; tient: false; gratuit: boolean; justes?: number }
+  /** Une erreur de methode : le trio n'est pas juge, rien n'est compte. Seul un lien deja prouve se montre du doigt. */
+  | { type: "conseil"; quoi: "deja"; fil: Paire }
+  | { type: "conseil"; quoi: "accord" | "meme_lien" }
   | { type: "cafe"; froid: false; lien: number; rang: number; reste: number }
   | { type: "cafe"; froid: true }
   | { type: "accusation" };
@@ -70,7 +76,6 @@ export type CodeRefus =
   | "raison_inconnue"
   | "taille_trio"
   | "fil_en_double"
-  | "fil_deja_valide"
   | "plus_rien_a_trouver"
   | "partie_close";
 
@@ -91,6 +96,7 @@ export function nouvellePartie(a: Affaire): Partie {
     valides: [],
     fils: [],
     refus: 0,
+    suite: 0,
     gorgees: 0,
     indices: [],
   };
@@ -197,14 +203,28 @@ function proposer(a: Affaire, p: Partie, action: { type: "proposer"; fils: Fil[]
   const paires = action.fils.map((f) => [f.de, f.vers].sort().join("+"));
   if (new Set(paires).size !== paires.length) throw new ActionRefusee("fil_en_double");
   const valides = a.liens.filter((l) => p.valides.includes(l.n));
-  if (action.fils.some((f) => valides.some((l) => correspond(l, f.de, f.vers)))) throw new ActionRefusee("fil_deja_valide");
 
-  // Chaque fil doit tomber sur un lien different. Sinon : refus, sans dire pourquoi.
+  // Une erreur de methode n'est pas une erreur d'enquete : on l'explique, et elle ne coute rien.
+  // Aucune ne dit ce que vaut le reste du trio.
+  const conseil = (retour: Retour) => ({ partie: p, retour });
+  const deja = action.fils.find((f) => valides.some((l) => correspond(l, f.de, f.vers)));
+  if (deja) return conseil({ type: "conseil", quoi: "deja", fil: { de: deja.de, vers: deja.vers } });
+  if (action.fils.some((f) => dansPaires(a.accords, f.de, f.vers))) return conseil({ type: "conseil", quoi: "accord" });
   const trouves = action.fils.map((f) => a.liens.find((l) => !p.valides.includes(l.n) && correspond(l, f.de, f.vers)));
   const liens = trouves.map((l) => l?.n);
-  if (liens.some((n) => n === undefined) || new Set(liens).size !== liens.length) {
-    const refus = p.refus + 1;
-    return { partie: avec(p, action, { refus }), retour: { type: "verdict", tient: false, gratuit: refus === 1 } as Retour };
+  const justes = liens.filter((n) => n !== undefined);
+  if (new Set(justes).size !== justes.length) return conseil({ type: "conseil", quoi: "meme_lien" });
+
+  // Un seul fil qui ne tombe sur aucun lien, et c'est un refus, sans dire lequel.
+  if (justes.length !== liens.length) {
+    const [refus, suite] = [p.refus + 1, p.suite + 1];
+    const retour: Retour = {
+      type: "verdict",
+      tient: false,
+      gratuit: refus === 1,
+      ...(suite > 1 && taille > 1 && { justes: justes.length }),
+    };
+    return { partie: avec(p, action, { refus, suite }), retour };
   }
 
   const ids = new Set(a.lieux.map((l) => l.id));
@@ -218,6 +238,7 @@ function proposer(a: Affaire, p: Partie, action: { type: "proposer"; fils: Fil[]
     cartes: [...p.cartes, ...nouvelles.filter((c) => !p.cartes.includes(c))],
     valides: [...p.valides, ...(liens as number[])],
     fils: [...p.fils, ...action.fils],
+    suite: 0,
   });
   return { partie, retour: { type: "verdict", tient: true, liens: liens as number[], nouvelles, lieux } as Retour };
 }

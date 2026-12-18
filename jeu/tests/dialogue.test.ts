@@ -28,14 +28,14 @@ describe("le dialogue d'un suspect", () => {
   });
 
   it("chez Clara, parle des masques tant qu'aucun indice n'est trouve", () => {
-    expect(dialogue(nouvellePartie(a), "clara")!.accueil.texte).toBe("Everybody wears a mask in here, Inspector. Yours has lenses.");
+    expect(dialogue(nouvellePartie(a), "clara")!.accueil.texte).toBe("Everybody wears a mask in here, Inspector. Yours is a good one.");
     expect(dialogue(fouille("bureau"), "clara")!.accueil.texte).toBe("Ask, Inspector. I have sung for tougher rooms.");
   });
 
   it("laisse Miles repondre a « K. for what? » des le depart", () => {
     expect(dialogue(nouvellePartie(a), "miles")!.questions.at(-1)).toEqual({
       question: "K. for what?",
-      reponse: { texte: "Nobody ever asked.", humeur: "d" },
+      reponse: { texte: "It saves room on the poster.", humeur: "a" },
       presse: false,
     });
   });
@@ -47,7 +47,7 @@ describe("le dialogue d'un suspect", () => {
   it("parle francais avec l'affaire francaise", () => {
     const fr = chargerAffaire("fr");
     const d = vue(fr, nouvellePartie(fr)).personnages.find((x) => x.id === "miles")!.dialogue!;
-    expect(d.accueil.texte).toBe("Bonsoir, inspecteur. Attention au piano, s'il vous plaît. Je viens de l'accorder.");
+    expect(d.accueil.texte).toBe("Bonjour, inspecteur. Attention au piano, s'il vous plaît. Il n'a pas dormi non plus.");
   });
 });
 

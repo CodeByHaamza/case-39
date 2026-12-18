@@ -41,9 +41,10 @@ v1.<les actions, en base64url>.<signature HMAC-SHA256>
 ## Ce qu'il ne faut pas rater
 
 1. **Le navigateur ne reçoit jamais ce qui n'est pas trouvé.** Ni carte, ni lien, ni ce que cache un suspect, ni la scène de la fin avant l'accusation. Sinon, F12 donne la solution. Un test cherche ces textes dans la vue de toutes les parties possibles. Un lieu fermé suit la même règle : ni son image ni ses mots ne sont dans le code du navigateur.
-2. **Un trio refusé ne dit pas quel fil est faux**, ni combien.
-3. **Une affaire est un fichier**, séparé du moteur.
-4. **On n'accuse qu'une fois.** Après, le serveur refuse toute autre action.
+2. **Un trio refusé ne dit pas quel fil est faux.** À partir du deuxième refus de suite, il dit combien tiennent.
+3. **Une erreur de méthode ne coûte rien.** Trois cas s'expliquent au lieu d'être jugés : un fil qui répète un lien déjà prouvé, deux fils qui prouvent la même chose, et deux cartes d'accord entre elles. Le jeu ne montre du doigt que le premier, qui n'est plus un secret.
+4. **Une affaire est un fichier**, séparé du moteur.
+5. **On n'accuse qu'une fois.** Après, le serveur refuse toute autre action.
 
 ## Les fichiers de l'écran
 
@@ -98,10 +99,27 @@ Tous les mots de l'écran sont dans `textes.ts`. Le français doit avoir exactem
 | L'affaire | `atelier/verifier.py` | elle se résout dans tous les ordres, avec un seul coupable, dans les deux langues |
 | Les règles | `jeu/tests/` | le moteur et le vérificateur disent la même chose, dans toutes les parties possibles |
 | Les fuites | `jeu/tests/vue.test.ts`, `secrets.ts` | rien de pas trouvé ne sort du serveur |
+| Les joueurs | `atelier/simuler.py` | une règle du tableau n'est pas plus dure qu'on ne le croit (voir plus bas) |
 | L'allure | `jeu/e2e/images/` | dix-huit écrans n'ont pas bougé sans qu'on le veuille |
 | Le jeu entier | `jeu/e2e/` | une vraie partie, dans un vrai navigateur, à la souris, au clavier et au doigt |
 
 C'est la meilleure chose à raconter en entretien : **une affaire qui ne se résout pas ne part pas en ligne.**
+
+### Les testeurs, vrais et imaginaires
+
+`atelier/jouer.py` joue une partie en texte, par la même API que le navigateur. Le 18 décembre 2026, cinq agents ont joué ainsi à l'aveugle, sans voir le dépôt. Leurs trios sont dans `atelier/essais.json`.
+
+Ils ont tous trouvé le coupable, et tous buté au même endroit : 33 trios refusés, alors que 119 de leurs 122 fils se défendaient. Un lien peut donc accepter d'autres paires (`aussi` dans l'affaire), et le jeu connaît les cartes qui se confirment (`accords`). Rejoués avec ces règles, les 33 refus donnent 1 trio accepté, 31 explications gratuites et 1 refus.
+
+`atelier/simuler.py` fait jouer des milliers de joueurs imaginaires, réglés sur ces cinq-là, et compare les règles :
+
+| Règle | Refus par partie | Tout trouvé | Trois refus de suite |
+|---|---|---|---|
+| Avant | 7,0 | 17 % | 96 % |
+| Avec les autres paires | 5,2 | 48 % | 76 % |
+| Et les explications gratuites | 1,4 | 88 % | 22 % |
+
+Dire combien de fils tiennent n'y change presque rien pour un joueur attentif. Pour un joueur brouillon (`--brume 0.9`), 69 % trouvent tout, contre 63 %. Un joueur imaginaire ne lit pas les cartes : ces chiffres comparent des règles, ils ne prédisent pas la note d'une vraie personne.
 
 ## Les limites connues
 

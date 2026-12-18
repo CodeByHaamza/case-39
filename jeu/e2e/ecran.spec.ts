@@ -31,6 +31,15 @@ const TAILLES = [
 ] as const;
 /** Dans l'ecran. Pas tout a fait 1 : les ciseaux (clip-path) rognent un bout de chaque bouton decoupe. */
 const DEDANS = { ratio: 0.9 };
+
+test("la lettre du capitaine : on voit tout de suite comment la quitter, sur tous les ecrans", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Open the case" }).click();
+  for (const [nom, width, height] of TAILLES) {
+    await page.setViewportSize({ width, height });
+    await expect(page.getByRole("button", { name: "To work" }), nom).toBeInViewport(DEDANS);
+  }
+});
 const AVANCE = [...FOUILLES, ...INTERROGATOIRES];
 const etiquette = (page: Page, raison: string) =>
   page.getByTestId("tableau").getByRole("button", { name: `Remove this thread: ${raison}` });
@@ -403,7 +412,7 @@ test.describe("avec les mouvements", () => {
   test.use({ contextOptions: { reducedMotion: "no-preference" } });
 
   test("un trio refuse : tous les fils tremblent pareil, et rien ne dit lequel cloche", async ({ page }) => {
-    const fils = [fil(1), fil(2), { de: "D1", vers: "D2", raison: "lieu" }];
+    const fils = [fil(1), fil(2), { de: "D4", vers: "I6", raison: "lieu" }];
     const cartes = fils.flatMap((f) => [f.de, f.vers]);
     await poser(page, AVANCE, { fils, tableau: Object.fromEntries(cartes.map((id, i) => [id, { x: (i % 3) * 260, y: i < 3 ? 0 : 320 }])) });
     await page.goto("/");

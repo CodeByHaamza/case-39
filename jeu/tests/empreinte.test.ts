@@ -14,11 +14,17 @@ describe("l'empreinte de l'affaire", () => {
     const copie = () => structuredClone(en);
     const lien = copie();
     lien.liens[0].b = ["D5"];
+    const aussi = copie();
+    aussi.liens[0].aussi = [["D4", "D5"]];
+    const accord = copie();
+    accord.accords = [["D4", "D5"]];
     const lieu = copie();
     lieu.lieux[0].contient = lieu.lieux[0].contient.slice(1);
     const texte = copie();
     texte.indices[0].texte = "Autre chose.";
     expect(empreinte(lien)).not.toBe(empreinte(en));
+    expect(empreinte(aussi)).not.toBe(empreinte(en));
+    expect(empreinte(accord)).not.toBe(empreinte(en));
     expect(empreinte(lieu)).not.toBe(empreinte(en));
     expect(empreinte(texte)).toBe(empreinte(en));
   });

@@ -8,6 +8,7 @@ import {
   tailleTrio,
   type Action,
   type CodeRefus,
+  type Fil,
   type Partie,
 } from "../src/moteur/partie";
 import { piecesVisibles } from "../src/moteur/regles";
@@ -147,21 +148,49 @@ describe("proposer un trio", () => {
     const faux = [fil("T2", "D3"), fil("T3", "I1"), fil("T5", "I3")];
     const un = proposer(pret, ...faux);
     const deux = proposer(un.partie, ...faux);
-    expect(deux.retour).toEqual({ type: "verdict", tient: false, gratuit: false });
+    expect(deux.retour).toMatchObject({ type: "verdict", tient: false, gratuit: false });
     expect(penalites(deux.partie)).toBe(1);
   });
 
-  it("deux fils pour le meme lien, c'est un refus ordinaire", () => {
-    expect(proposer(pret, fil("T7", "I1"), fil("T7", "I7"), fil("T2", "D3")).retour).toEqual({
+  it("a partir du deuxieme refus de suite, on dit combien de fils tiennent, jamais lesquels", () => {
+    const un = proposer(pret, fil("T2", "D3"), fil("T3", "I1"), fil("T5", "I3")).partie;
+    expect(proposer(un, fil("T2", "D3"), fil("T3", "I1"), fil("T5", "I6")).retour).toMatchObject({ tient: false, justes: 2 });
+    expect(proposer(un, fil("T2", "I6"), fil("T3", "I6"), fil("T5", "I6")).retour).toMatchObject({ tient: false, justes: 0 });
+    // Un trio qui tient remet le compte a zero : le refus suivant ne dit plus rien.
+    const tenu = proposer(un, fil("T2", "D3"), fil("T3", "I1"), fil("T5", "I5")).partie;
+    expect(proposer(tenu, fil("T7", "I1"), fil("T8", "D4"), fil("T9", "I6")).retour).toEqual({
       type: "verdict",
       tient: false,
-      gratuit: true,
+      gratuit: false,
     });
   });
 
-  it("refuse un fil dont le lien est deja valide, sans penalite", () => {
-    const p = proposer(pret, fil("T2", "D3"), fil("T3", "I1"), fil("T5", "I5")).partie;
-    refusee(toutJouer(a, p), { type: "proposer", fils: [fil("T2", "D3"), fil("T9", "D2"), fil("T7", "I1")] }, "fil_deja_valide");
+  const gratuit = (p: Partie, fils: Fil[], retour: object) => {
+    const r = proposer(p, ...fils);
+    expect(r.retour).toEqual({ type: "conseil", ...retour });
+    expect(r.partie).toBe(p);
+  };
+
+  it("deux fils qui prouvent la meme chose : on le dit, et ca ne coute rien", () => {
+    gratuit(pret, [fil("T7", "I1"), fil("T7", "I7"), fil("T2", "D3")], { quoi: "meme_lien" });
+    // Que le troisieme tienne ou non : la reponse est la meme, elle ne dit rien de lui.
+    gratuit(pret, [fil("T7", "I1"), fil("T7", "I7"), fil("T2", "I6")], { quoi: "meme_lien" });
+  });
+
+  it("une autre paire qui dit la meme chose vaut le lien", () => {
+    expect(proposer(pret, fil("D2", "D1"), fil("T8", "T3"), fil("T3", "I1")).retour).toMatchObject({ tient: true, liens: [4, 8, 2] });
+  });
+
+  it("deux cartes qui sont d'accord : on le dit, sans dire lesquelles, et ca ne coute rien", () => {
+    gratuit(pret, [fil("T2", "D3"), fil("D2", "I3"), fil("T5", "I5")], { quoi: "accord" });
+    // Que les deux autres tiennent ou non : la reponse est la meme.
+    gratuit(pret, [fil("T2", "I6"), fil("D2", "I3"), fil("T5", "I6")], { quoi: "accord" });
+  });
+
+  it("montre le fil dont le lien est deja prouve : ce n'est plus un secret, et ca ne coute rien", () => {
+    const p = toutJouer(a, proposer(pret, fil("T2", "D3"), fil("T3", "I1"), fil("T5", "I5")).partie);
+    gratuit(p, [fil("T9", "D2"), fil("D3", "T2"), fil("T7", "I1")], { quoi: "deja", fil: { de: "D3", vers: "T2" } });
+    gratuit(p, [fil("T9", "I6"), fil("T2", "X3"), fil("T7", "I6")], { quoi: "deja", fil: { de: "T2", vers: "X3" } });
   });
 
   it("refuse une carte que le joueur n'a pas trouvee", () => {

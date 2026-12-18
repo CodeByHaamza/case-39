@@ -22,8 +22,8 @@ Validé le 17 décembre 2026. Chaque lot est une branche, une PR et un jalon sur
 | 1. Ce qui se voit | Les cartes avec leur image, le glisser-déposer, les cadres, les réglages à leur place | fait |
 | 3. La ruelle jouable | On marche dans la ruelle, on ramasse les objets un par un. On s'est arrêté là pour la tester | fait, testé |
 | 4. Les autres lieux | Quatre lieux, les suspects dedans, la loupe | fait, testé |
-| 5. L'écran d'enquête | Le club ou le tableau en plein écran, sans colonne, téléphone compris. Deux documents se lisent côte à côte | codé, **à toi de tester** |
-| 6. Les testeurs | Cinq testeurs à l'aveugle, un programme qui joue des milliers de parties, puis les corrections de l'affaire | |
+| 5. L'écran d'enquête | Le club ou le tableau en plein écran, sans colonne, téléphone compris. Deux documents se lisent côte à côte | fait |
+| 6. Les testeurs | Cinq testeurs à l'aveugle, un programme qui joue des milliers de parties, puis les corrections de l'affaire ([ce qu'ils ont montré](3-technique.md#les-testeurs-vrais-et-imaginaires)) | codé, **à toi de tester** |
 | 7. Le son et le graphe | Les pas, le papier, le déclencheur, les voix ; Neo4j comme outil d'atelier | |
 
 Les étapes ci-dessous sont le plan d'origine.
@@ -84,7 +84,7 @@ Quatre lots, et chacun finit par quelque chose à voir ou à tester.
 - [x] La fin en scène : on choisit qui confronter, on pose ses pièces une par une, il craque ; la fin ratée si on s'est trompé
 - [x] La note sur 12 et le grade
 - [ ] **Deuxième test**, avec deux personnes : noter où chacune bloque, et ce qui la fait accuser quelqu'un
-- [ ] Après les tests, corriger `affaire/the-last-note.json`, relancer `verifier.py` et `fabriquer.py`
+- [x] Après les testeurs à l'aveugle, corriger `affaire/the-last-note.json`, relancer `verifier.py` et `fabriquer.py`
 
 
 **Fini quand** deux personnes l'ont finie à l'écran sans aide, et que tirer un fil fait plaisir même sans histoire autour.

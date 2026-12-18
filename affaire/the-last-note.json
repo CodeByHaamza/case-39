@@ -41,11 +41,11 @@
         "veut": "To keep you away from her papers.",
         "cache": "She went to see Arthur from 10:40 to 10:50. Somebody is blackmailing her: her papers are fake, and her real name is Klara Belinski.",
         "accueil": "Ask, Inspector. I have sung for tougher rooms.",
-        "avant_indice": "Everybody wears a mask in here, Inspector. Yours has lenses.",
+        "avant_indice": "Everybody wears a mask in here, Inspector. Yours is a good one.",
         "questions": [
           ["Did you love him?", "For two years. After that we got along. That's rarer."],
           ["Where are you from?", "A place where nobody asks that question.", "d"],
-          ["What do you make of Miles?", "He plays so the rest of us look good. Sooner or later, that must cost a man something."]
+          ["What do you make of Victor?", "He counts everything. Mostly what you don't show him."]
         ],
         "presser": ["I5", "You're missing a pearl.", "…Am I. How careless of me."],
         "touche": {"I5": "X3", "D3": "X3"}
@@ -68,7 +68,7 @@
         "questions": [
           ["You owe people money?", "Investments. They take a while to grow.", "d"],
           ["Who has a master key?", "Me. In my pocket. It stays there."],
-          ["What do you make of Miles?", "Who? Oh, the piano. Good boy. Never a word."],
+          ["What do you make of Clara?", "A voice. And papers in order, so I hear. Ha!"],
           ["What about Arthur's contract?", "There's a copy in my office. I read it three times. It doesn't change."]
         ],
         "presser": ["I1", "Your coat is soaked, Mr. Moretti.", "Ha! I stuck my head out to look at the rain. Once. Ha!"],
@@ -77,7 +77,7 @@
     },
     {
       "id": "miles", "nom": "Miles K.", "age": 35, "metier": "Pianist and tuner",
-      "ligne": "He's in the picture, on the left, a little blurred.",
+      "ligne": "He plays on the left of the stage, right where the light stops.",
       "connu": [
         "Backed Arthur for six years. On the poster, his name is the small one.",
         "Tunes the piano, sets the speaker, fixes anything that makes noise.",
@@ -88,15 +88,15 @@
         "voix": "Soft, precise. He finishes other people's sentences. He never gets angry.",
         "veut": "To keep everyone saying that Arthur was playing at 11:20.",
         "cache": "Everything. He did it. He was in the control booth from 10:55 to 11:20, turning over the records.",
-        "accueil": "Evening, Inspector. Mind the piano, please. I just tuned it.",
+        "accueil": "Morning, Inspector. Mind the piano, please. It didn't sleep either.",
         "questions": [
-          ["Who wrote “The Last Note”?", "It's on the poster, isn't it?"],
-          ["Were you jealous?", "Of the noise? No."],
+          ["Who wrote “The Last Note”?", "Arthur Vance. It's on the poster, in big letters."],
+          ["What will you do without him?", "Six years sitting next to him. I haven't learned to play alone yet.", "d"],
           ["Who has the key to the booth?", "I do. And Victor, with his master key."],
-          ["Did Arthur ever make a record?", "Arthur loved the sound of himself."],
-          ["K. for what?", "Nobody ever asked.", "d"]
+          ["Who was angry at Arthur?", "Nobody, I hope. Victor was shouting on Thursday. But then Victor always shouts."],
+          ["K. for what?", "It saves room on the poster."]
         ],
-        "presser": ["I7", "Not one cigarette butt by the iron door.", "I smoke them down to my fingers, Inspector. And the rain takes care of the rest."],
+        "presser": ["I7", "Not one cigarette butt by the iron door.", "I put them in my pocket, Inspector. I'm the one who sweeps up."],
         "touche": {"I7": "X7", "I8": "X7"}
       }
     },
@@ -163,15 +163,15 @@
     { "id": "T9", "qui": "salle", "sujet": "A hundred and twenty people", "texte": "The whole room tells it the same way: Arthur Vance played until 11:20, and they gave him a standing ovation, in the dark. “A little sad, last night,” says table 6." }
   ],
   "confrontations": [
-    { "id": "X1", "qui": "sam", "sujet": "Sam sets it straight", "texte": "All right. She came in at 10:53, white as a sheet. After that she didn't move, and that I'll swear to. And Mr. Vance played funny last night. Every four minutes, a blank. And at 11:05 his sax went down, and down, like he was falling asleep on it. Then it picked up again.", "donne": [] },
-    { "id": "X2", "qui": "victor", "sujet": "Victor gets his feet wet", "texte": "The alley, fine. From 11:00 to 11:15, with a man I owe money to. Just the two of us, out in that downpour. Nobody else, believe me: in that line of business, you look around. Here, his receipt.", "donne": ["D10"] },
+    { "id": "X1", "qui": "sam", "sujet": "Sam sets it straight", "texte": "All right. She came in at 10:53, white as a sheet. After that she didn't move, and that I'll swear to. And Mr. Vance played funny last night. Every four minutes, a blank. And at 11:05 his sax went down, and down, and then it picked up again. He was tired, Inspector. There was nothing in there but a man's breath.", "donne": [] },
+    { "id": "X2", "qui": "victor", "sujet": "Victor gets his feet wet", "texte": "The alley, fine. From 11:00 to 11:15, with a man I owe money to. Just the two of us, out in that downpour. Nobody else, believe me: in that line of business, you look around. Here, his receipt. Before 11:00? Alone in my office. For that, I don't have a receipt.", "donne": ["D10"] },
     { "id": "X3", "qui": "clara", "sujet": "Clara tells it", "texte": "I was there, from 10:40 to 10:50. I had gotten this letter. I had paid. He was the only one who knew my real name, so I thought it was him. He read it, and he said: “It's not me, kid. Close the door, I'm on in five minutes.” He was alive.", "donne": ["D9"] },
     { "id": "X4", "qui": "perrin", "sujet": "Perrin opens up", "texte": "A dead man doesn't play the saxophone, Inspector. So I followed the speaker wire. It ends in the control booth, and the door was locked. I called a locksmith. It's open.", "donne": ["regie"] },
     { "id": "X5", "qui": "perrin", "sujet": "The power plant confirms", "texte": "I got the power plant on the line. At 11:05, three seconds of weak current, all over the neighborhood. Lamps dim, motors slow down. But a man blowing into a saxophone doesn't slow down.", "donne": [] },
     { "id": "X6", "qui": "victor", "sujet": "Victor confesses, a little", "texte": "My typewriter, yes. My letter. I found her real papers cleaning out the safe, and I had $200 due on Saturday. I'm a blackmailer, Inspector. A louse. But with Arthur dead, I close.", "donne": [] },
     { "id": "X7", "qui": "miles", "sujet": "Miles takes it back", "texte": "All right, I didn't go out. I was in the hallway. Alone. I didn't dare say so. But I heard Arthur like everybody else, right to the end. He was playing, Inspector. He was alive.", "donne": [] },
     { "id": "X8", "qui": "miles", "sujet": "Miles explains himself", "texte": "You think you see things, at night. Victor has a master key, he goes anywhere he likes. All I have is the key to the booth, for the speaker. It never leaves my pocket. Never.", "donne": [] },
-    { "id": "X9", "qui": "miles", "sujet": "Miles and the sheet music", "texte": "Do you read music, Inspector? Then you know who wrote it. Three years they've been on their feet for him. On Monday, he was going to sign that I never existed.", "donne": [] }
+    { "id": "X9", "qui": "miles", "sujet": "Miles and the sheet music", "texte": "Do you read music, Inspector? Then you know who wrote it. Three years they've been on their feet for him. I read that contract the day it came in. On Monday, he was going to sign that I never existed.", "donne": [] }
   ],
   "documents": [
     { "id": "D1", "nom": "The Beacon, Sunday edition", "ou": "depart" },
@@ -188,24 +188,32 @@
     { "id": "D12", "nom": "The record cutter's invoice", "ou": "regie" }
   ],
   "liens": [
-    { "n": 1, "a": "T2", "b": ["D3"], "raison": "heure", "dire": "Sam says Clara was at the bar at 10:30. Her first drink was rung up at 10:53.", "donne": "X1",
+    { "n": 1, "a": "T2", "b": ["D3"], "aussi": [["T2", "X3"], ["T5", "D3"], ["T5", "X1"]], "raison": "heure", "dire": "Sam says Clara was at the bar at 10:30. Her first drink was rung up at 10:53.", "donne": "X1",
       "indices": ["Somebody is very precise about a time, and he is wrong.", "Sam talks about Clara. At the bar, what writes everything down?", "Sam's statement (T2) and the register tape (D3)."] },
-    { "n": 2, "a": "T3", "b": ["I1"], "raison": "lieu", "dire": "Victor says he never went out. His coat is soaked.", "donne": "X2",
+    { "n": 2, "a": "T3", "b": ["I1"], "aussi": [["T3", "X2"], ["T3", "D10"]], "raison": "lieu", "dire": "Victor says he never went out. His coat is soaked.", "donne": "X2",
       "indices": ["A man swears he stayed dry.", "Victor says he never stuck his nose outside. Look near the entrance.", "Victor's statement (T3) and the coat check (I1)."] },
-    { "n": 3, "a": "T5", "b": ["I5"], "raison": "lieu", "dire": "Clara says she never went into the dressing room. Her pearl is there.", "donne": "X3",
+    { "n": 3, "a": "T5", "b": ["I5"], "aussi": [["T5", "X3"]], "raison": "lieu", "dire": "Clara says she never went into the dressing room. Her pearl is there.", "donne": "X3",
       "indices": ["Somebody stopped by the dressing room and isn't saying so.", "Take a good look at Clara's portrait, then under the dressing table.", "Clara's statement (T5) and the red pearl (I5)."] },
-    { "n": 4, "a": "T9", "b": ["D2", "I4"], "raison": "heure", "dire": "The room hears Arthur until 11:20. He was dead by 11:00 at the latest, and his saxophone never left its case.", "donne": "X4",
+    { "n": 4, "a": "T9", "b": ["D2", "I4"], "aussi": [["D1", "D2"], ["D1", "I4"], ["I12", "I4"], ["T7", "D2"], ["T7", "I4"], ["T9", "I10"], ["T9", "I11"], ["T7", "I10"], ["T7", "I11"], ["X7", "D2"], ["X7", "I4"], ["X7", "I10"], ["X7", "I11"], ["X1", "D2"], ["X1", "I4"]], "raison": "heure", "dire": "The room hears Arthur until 11:20. He was dead by 11:00 at the latest, and his saxophone never left its case.", "donne": "X4",
       "indices": ["At 11:10, who was playing?", "The room heard Arthur until 11:20. Read the doctor again.", "The room (T9) and the doctor's report (D2)."] },
-    { "n": 5, "a": "X1", "b": ["D1", "I10"], "raison": "heure", "dire": "The solo sinks at 11:05, the very minute the current weakens. Whatever was playing was plugged in.", "donne": "X5",
-      "indices": ["Something went weak at 11:05. Twice.", "Sam heard the solo go down. What happened in town that very minute?", "Sam's new story (X1) and the newspaper (D1)."] },
-    { "n": 6, "a": "D9", "b": ["D7", "I9"], "raison": "objet", "dire": "The “e” jumps the same way: the anonymous letter came out of Victor's typewriter.", "donne": "X6",
-      "indices": ["Two sheets of paper came from the same place.", "Look at every “e” in the letter Clara got.", "The anonymous letter (D9) and the staff memo (D7)."] },
-    { "n": 7, "a": "T7", "b": ["I1", "X2", "I7", "I8"], "raison": "lieu", "dire": "Miles says he smoked outside until 11:20. It was pouring from 11:00 on. His coat is dry, and nobody saw him out there.", "donne": "X7",
+    { "n": 5, "a": "X1", "b": ["D1", "I10"], "aussi": [["X1", "I11"], ["X1", "D12"], ["X1", "X5"], ["X7", "X5"]], "raison": "heure", "dire": "Sam puts it down to a tired man. That very minute, the current was failing all over the neighborhood: whatever was playing was plugged in.", "donne": "X5",
+      "indices": ["Something went weak at 11:05. Twice.", "Sam says he was tired. What happened in town that very minute?", "Sam's new story (X1) and the newspaper (D1)."] },
+    { "n": 6, "a": "D9", "b": ["D7", "I9"], "aussi": [["D9", "X6"]], "raison": "objet", "dire": "The letter swears it comes from somebody who never sets foot in the club. Its “e” jumps just like the one on Victor's typewriter.", "donne": "X6",
+      "indices": ["Somebody claims he has never been in here.", "Look at every “e” in the letter Clara got. Where have you seen them before?", "The anonymous letter (D9) and the staff memo (D7)."] },
+    { "n": 7, "a": "T7", "b": ["I1", "X2", "I7", "I8"], "aussi": [["T7", "D10"], ["T7", "D1"], ["T7", "X7"]], "raison": "lieu", "dire": "Miles says he smoked outside until 11:20. It was pouring from 11:00 on. His coat is dry, and nobody saw him out there.", "donne": "X7",
       "indices": ["It has been raining since 11:00.", "Miles says he was outside until 11:20. What ought to be wet?", "Miles's statement (T7) and the coat check (I1)."] },
-    { "n": 8, "a": "T8", "b": ["D4", "I7", "X2", "D10"], "raison": "lieu", "dire": "You can't see the dressing room door from the alley: the hallway turns, and the iron door is solid.", "donne": "X8",
+    { "n": 8, "a": "T8", "b": ["D4", "I7", "X2", "D10"], "aussi": [["T8", "T3"], ["T8", "I8"], ["T8", "I1"], ["T8", "X7"]], "raison": "lieu", "dire": "You can't see the dressing room door from the alley: the hallway turns, and the iron door is solid.", "donne": "X8",
       "indices": ["One witness has eyes that are a little too good.", "Miles says he saw the dressing room door from the alley. Get out the floor plan.", "Miles's statement (T8) and the floor plan (D4)."] },
-    { "n": 9, "a": "D11", "b": ["D6", "D7"], "raison": "objet", "dire": "The contract names Arthur as the sole author. The sheet music is signed M. K., three years earlier.", "donne": "X9",
+    { "n": 9, "a": "D11", "b": ["D6", "D7"], "aussi": [["D11", "D1"], ["X9", "D6"], ["X9", "D7"]], "raison": "objet", "dire": "The contract names Arthur as the sole author. The sheet music is signed M. K., three years earlier.", "donne": "X9",
       "indices": ["Whose song is this?", "Compare what the contract says with what was sleeping in the booth.", "The sheet music (D11) and the contract (D6)."] }
+  ],
+  "accords": [
+    ["I3", "D2"], ["D2", "I4"], ["D2", "T1"], ["D2", "I6"], ["T6", "I10"], ["T6", "I11"], ["T6", "I12"], ["I2", "I10"],
+    ["I10", "I11"], ["I11", "D12"], ["I11", "D11"], ["D11", "D12"], ["D11", "X9"], ["D12", "D1"], ["D1", "X5"], ["D1", "I1"],
+    ["T9", "I12"], ["T9", "D1"], ["T9", "X7"], ["T9", "T7"], ["D3", "X1"], ["X1", "X3"], ["T2", "T5"], ["I5", "X3"],
+    ["I5", "D5"], ["X3", "D9"], ["D9", "D10"], ["D10", "X6"], ["D7", "I9"], ["D7", "X6"], ["I9", "X6"], ["D6", "D7"],
+    ["D6", "D1"], ["T4", "D6"], ["T4", "D1"], ["T4", "D7"], ["X2", "I1"], ["X2", "I8"], ["X2", "D10"], ["I8", "D10"],
+    ["I1", "X7"], ["X8", "D8"], ["X8", "I2"], ["X8", "I10"], ["X8", "X4"], ["X4", "I2"], ["D3", "D5"]
   ],
   "soiree": {
     "consigne": "Who was where? Write what you're told in pencil, and what you prove in ink.",
@@ -228,8 +236,8 @@
     "resume": "Miles K. wrote “The Last Note”. Arthur has been playing it for three years as if it were his, and on Monday he was to sign a contract that names him as the sole author. During the intermission, Miles strangles him in his dressing room with a piano string. Then he plays the solo from the control booth, on records cut two weeks earlier. Curtain down, lights out: a hundred and twenty people hand him an alibi.",
     "chronologie": [
       ["March 3, 1931", "Miles writes “The Last Note” and gives it to Arthur."],
-      ["October 30, 1934", "The Meridian contract arrives at the club. Miles reads it."],
-      ["November 2", "Miles offers to record one of Arthur's rehearsals, “so Meridian can hear it”. A record cutter comes to the club."],
+      ["October 30, 1934", "The Meridian contract arrives at the club. Miles reads it the same day."],
+      ["November 2", "A record cutter comes to the Black Velvet. Arthur thinks they are recording a rehearsal."],
       ["November 3", "Miles picks up the three records and signs the invoice “M.”"],
       ["November 17, 9:30", "First set. Arthur, Clara and Miles play."],
       ["10:00", "Clara drops off the $200 the anonymous letter asked for."],

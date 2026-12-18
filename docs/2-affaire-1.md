@@ -15,8 +15,8 @@ Miles K. wrote “The Last Note”. Arthur has been playing it for three years a
 | When | What |
 |---|---|
 | March 3, 1931 | Miles writes “The Last Note” and gives it to Arthur. |
-| October 30, 1934 | The Meridian contract arrives at the club. Miles reads it. |
-| November 2 | Miles offers to record one of Arthur's rehearsals, “so Meridian can hear it”. A record cutter comes to the club. |
+| October 30, 1934 | The Meridian contract arrives at the club. Miles reads it the same day. |
+| November 2 | A record cutter comes to the Black Velvet. Arthur thinks they are recording a rehearsal. |
 | November 3 | Miles picks up the three records and signs the invoice “M.” |
 | November 17, 9:30 | First set. Arthur, Clara and Miles play. |
 | 10:00 | Clara drops off the $200 the anonymous letter asked for. |
@@ -61,8 +61,8 @@ Miles K. wrote “The Last Note”. Arthur has been playing it for three years a
 | 2 | T3 + I1 | place | Victor says he never went out. His coat is soaked. | X2 |
 | 3 | T5 + I5 | place | Clara says she never went into the dressing room. Her pearl is there. | X3 |
 | 4 | T9 + D2 or I4 | time | The room hears Arthur until 11:20. He was dead by 11:00 at the latest, and his saxophone never left its case. | X4 |
-| 5 | X1 + D1 or I10 | time | The solo sinks at 11:05, the very minute the current weakens. Whatever was playing was plugged in. | X5 |
-| 6 | D9 + D7 or I9 | object | The “e” jumps the same way: the anonymous letter came out of Victor's typewriter. | X6 |
+| 5 | X1 + D1 or I10 | time | Sam puts it down to a tired man. That very minute, the current was failing all over the neighborhood: whatever was playing was plugged in. | X5 |
+| 6 | D9 + D7 or I9 | object | The letter swears it comes from somebody who never sets foot in the club. Its “e” jumps just like the one on Victor's typewriter. | X6 |
 | 7 | T7 + I1 or X2 or I7 or I8 | place | Miles says he smoked outside until 11:20. It was pouring from 11:00 on. His coat is dry, and nobody saw him out there. | X7 |
 | 8 | T8 + D4 or I7 or X2 or D10 | place | You can't see the dressing room door from the alley: the hallway turns, and the iron door is solid. | X8 |
 | 9 | D11 + D6 or D7 | object | The contract names Arthur as the sole author. The sheet music is signed M. K., three years earlier. | X9 |
@@ -96,15 +96,15 @@ Miles K. wrote “The Last Note”. Arthur has been playing it for three years a
 
 ## The confrontations
 
-- **X1, Sam, “Sam sets it straight”.** All right. She came in at 10:53, white as a sheet. After that she didn't move, and that I'll swear to. And Mr. Vance played funny last night. Every four minutes, a blank. And at 11:05 his sax went down, and down, like he was falling asleep on it. Then it picked up again.
-- **X2, Victor, “Victor gets his feet wet”.** The alley, fine. From 11:00 to 11:15, with a man I owe money to. Just the two of us, out in that downpour. Nobody else, believe me: in that line of business, you look around. Here, his receipt.
+- **X1, Sam, “Sam sets it straight”.** All right. She came in at 10:53, white as a sheet. After that she didn't move, and that I'll swear to. And Mr. Vance played funny last night. Every four minutes, a blank. And at 11:05 his sax went down, and down, and then it picked up again. He was tired, Inspector. There was nothing in there but a man's breath.
+- **X2, Victor, “Victor gets his feet wet”.** The alley, fine. From 11:00 to 11:15, with a man I owe money to. Just the two of us, out in that downpour. Nobody else, believe me: in that line of business, you look around. Here, his receipt. Before 11:00? Alone in my office. For that, I don't have a receipt.
 - **X3, Clara, “Clara tells it”.** I was there, from 10:40 to 10:50. I had gotten this letter. I had paid. He was the only one who knew my real name, so I thought it was him. He read it, and he said: “It's not me, kid. Close the door, I'm on in five minutes.” He was alive.
 - **X4, Officer Perrin, “Perrin opens up”.** A dead man doesn't play the saxophone, Inspector. So I followed the speaker wire. It ends in the control booth, and the door was locked. I called a locksmith. It's open.
 - **X5, Officer Perrin, “The power plant confirms”.** I got the power plant on the line. At 11:05, three seconds of weak current, all over the neighborhood. Lamps dim, motors slow down. But a man blowing into a saxophone doesn't slow down.
 - **X6, Victor, “Victor confesses, a little”.** My typewriter, yes. My letter. I found her real papers cleaning out the safe, and I had $200 due on Saturday. I'm a blackmailer, Inspector. A louse. But with Arthur dead, I close.
 - **X7, Miles, “Miles takes it back”.** All right, I didn't go out. I was in the hallway. Alone. I didn't dare say so. But I heard Arthur like everybody else, right to the end. He was playing, Inspector. He was alive.
 - **X8, Miles, “Miles explains himself”.** You think you see things, at night. Victor has a master key, he goes anywhere he likes. All I have is the key to the booth, for the speaker. It never leaves my pocket. Never.
-- **X9, Miles, “Miles and the sheet music”.** Do you read music, Inspector? Then you know who wrote it. Three years they've been on their feet for him. On Monday, he was going to sign that I never existed.
+- **X9, Miles, “Miles and the sheet music”.** Do you read music, Inspector? Then you know who wrote it. Three years they've been on their feet for him. I read that contract the day it came in. On Monday, he was going to sign that I never existed.
 
 ## The documents
 

@@ -10,6 +10,7 @@ import type { VuePartie } from "../moteur/vue";
 import type { NoeudCarte } from "./contexte";
 import { attenteDepart, LARGEUR_CARTE, noeud, noeudsDepart, placeLibre } from "./depart";
 import { cleFil, memoire, type Notes } from "./memoire";
+import { dejaProuve } from "./messages";
 import type { PriseTableau } from "./Tableau";
 import type { Textes } from "./textes";
 
@@ -67,7 +68,7 @@ export function useTableau(vue: VuePartie | null, t: Textes) {
     setTirage(null);
     if (!vue || de === vers) return null;
     const cle = cleFil(de, vers);
-    if (vue.fils.some((f) => cleFil(f.de, f.vers) === cle)) return t.dejaValide;
+    if (vue.fils.some((f) => cleFil(f.de, f.vers) === cle)) return dejaProuve({ de, vers }, vue, t);
     if (attente.some((f) => cleFil(f.de, f.vers) === cle)) return t.enDouble;
     // Tout est prouve, ou l'affaire est close : il n'y a plus de fil a poser.
     if (vue.tailleTrio === 0) return vue.fin ? t.affaireClose : t.fini;

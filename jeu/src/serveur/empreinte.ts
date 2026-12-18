@@ -15,7 +15,8 @@ export function empreinte(a: Affaire): string {
     temoignages: a.temoignages.map((t) => [t.id, t.qui]),
     confrontations: a.confrontations.map((c) => [c.id, c.qui, c.donne]),
     documents: a.documents.map((d) => d.id),
-    liens: a.liens.map((l) => [l.n, l.a, l.b, l.raison, l.donne, l.indices.length]),
+    liens: a.liens.map((l) => [l.n, l.a, l.b, l.raison, l.donne, l.indices.length, l.aussi ?? []]),
+    accords: a.accords ?? [],
   };
   return createHash("sha256").update(JSON.stringify(structure)).digest("hex").slice(0, 16);
 }

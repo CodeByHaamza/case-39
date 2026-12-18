@@ -11,7 +11,7 @@
       "Arthur Vance, saxophoniste, a été trouvé étranglé dans sa loge du Velours Noir hier soir, à 23 h 30. Cent vingt personnes l'ont entendu jouer jusqu'à 23 h 20.",
       "Le club est sous scellés. L'agent Perrin a relevé l'état des lieux à 23 h 40, rien n'a bougé depuis.",
       "Quatre personnes avaient accès aux coulisses : la chanteuse, le patron, le pianiste et le barman. L'une d'elles a tué Arthur Vance, et elle a agi seule.",
-      "Le procureur veut un nom ce soir. Il vous reste trois gorgées de café."
+      "Le procureur veut un nom ce soir. Il te reste trois gorgées de café."
     ],
     "signature": "Commissaire Hale"
   },
@@ -41,11 +41,11 @@
         "veut": "Qu'on ne regarde pas ses papiers.",
         "cache": "Elle est allée voir Arthur de 22 h 40 à 22 h 50. Elle reçoit des lettres de chantage : ses papiers sont faux, elle s'appelle Klara Belinski.",
         "accueil": "Demandez, inspecteur. J'ai chanté devant des salles plus dures.",
-        "avant_indice": "Tout le monde porte un masque ici, inspecteur. Le vôtre a des verres.",
+        "avant_indice": "Tout le monde porte un masque ici, inspecteur. Le vôtre est très réussi.",
         "questions": [
           ["Vous l'aimiez ?", "Deux ans. Après, on s'est bien entendus. C'est plus rare."],
           ["D'où venez-vous ?", "D'un endroit où on ne pose pas la question.", "d"],
-          ["Que pensez-vous de Miles ?", "Il joue pour que les autres soient beaux. Ça doit finir par coûter."]
+          ["Que pensez-vous de Victor ?", "Il compte tout. Surtout ce qu'on ne lui montre pas."]
         ],
         "presser": ["I5", "Il vous manque une perle.", "… Tiens. Que je suis distraite."],
         "touche": {"I5": "X3", "D3": "X3"}
@@ -68,7 +68,7 @@
         "questions": [
           ["Vos dettes ?", "Des investissements. Ils mettent du temps à pousser.", "d"],
           ["Qui a un passe ?", "Moi. Dans ma poche. Il n'en sort pas."],
-          ["Que pensez-vous de Miles ?", "Qui ça ? Ah, le piano. Brave garçon. Jamais un mot."],
+          ["Que pensez-vous de Clara ?", "Une voix. Et des papiers en règle, paraît-il. Ha !"],
           ["Le contrat d'Arthur ?", "Une copie est dans mon bureau. Je l'ai lue trois fois. Elle ne change pas."]
         ],
         "presser": ["I1", "Votre manteau est trempé, monsieur Moretti.", "Ha ! J'ai passé la tête dehors pour voir la pluie. Une fois. Ha !"],
@@ -77,7 +77,7 @@
     },
     {
       "id": "miles", "nom": "Miles K.", "age": 35, "metier": "Pianiste et accordeur",
-      "ligne": "Il est sur la photo, à gauche, un peu flou.",
+      "ligne": "Il joue à gauche de la scène, là où la lumière s'arrête.",
       "connu": [
         "Accompagne Arthur depuis six ans. Sur l'affiche, son nom est en petit.",
         "Accorde le piano, règle le haut-parleur, répare tout ce qui fait du bruit.",
@@ -88,15 +88,15 @@
         "voix": "Douce, précise. Il finit les phrases des autres. Il ne s'énerve jamais.",
         "veut": "Que tout le monde continue de dire qu'Arthur jouait à 23 h 20.",
         "cache": "Tout. C'est lui. Il était dans la régie de 22 h 55 à 23 h 20, à retourner les disques.",
-        "accueil": "Bonsoir, inspecteur. Attention au piano, s'il vous plaît. Je viens de l'accorder.",
+        "accueil": "Bonjour, inspecteur. Attention au piano, s'il vous plaît. Il n'a pas dormi non plus.",
         "questions": [
-          ["Qui a écrit « La Dernière Note » ?", "C'est marqué sur l'affiche, non ?"],
-          ["Vous étiez jaloux ?", "Du bruit ? Non."],
+          ["Qui a écrit « La Dernière Note » ?", "Arthur Vance. C'est écrit en grand sur l'affiche."],
+          ["Qu'allez-vous faire sans lui ?", "Six ans à côté de lui. Je n'ai pas encore appris à jouer seul.", "d"],
           ["Qui a la clé de la régie ?", "Moi. Et Victor, avec son passe."],
-          ["Arthur s'est déjà fait enregistrer ?", "Arthur adorait s'entendre."],
-          ["K., pour quoi ?", "Personne ne l'a jamais demandé.", "d"]
+          ["Qui en voulait à Arthur ?", "Personne, j'espère. Victor criait fort, jeudi. Mais Victor crie toujours."],
+          ["K., pour quoi ?", "Pour gagner de la place sur l'affiche."]
         ],
-        "presser": ["I7", "Pas un mégot devant la porte de fer.", "Je les fume jusqu'aux doigts, inspecteur. Et la pluie fait le reste."],
+        "presser": ["I7", "Pas un mégot devant la porte de fer.", "Je les mets dans ma poche, inspecteur. C'est moi qui balaie."],
         "touche": {"I7": "X7", "I8": "X7"}
       }
     },
@@ -163,15 +163,15 @@
     { "id": "T9", "qui": "salle", "sujet": "Cent vingt personnes", "texte": "Toute la salle raconte la même chose : Arthur Vance a joué jusqu'à 23 h 20, et on l'a applaudi debout, dans le noir. « Un peu triste, hier », dit la table 6." }
   ],
   "confrontations": [
-    { "id": "X1", "qui": "sam", "sujet": "Sam rectifie", "texte": "Bon. Elle est arrivée à 22 h 53, toute blanche. Après, elle n'a plus bougé, ça je le jure. Et puis monsieur Vance jouait drôle, hier. Toutes les quatre minutes, un blanc. Et à 23 h 05 son saxo est descendu, descendu, comme s'il s'endormait dessus. Puis c'est reparti.", "donne": [] },
-    { "id": "X2", "qui": "victor", "sujet": "Victor se mouille", "texte": "La ruelle, d'accord. De 23 h à 23 h 15, avec un homme à qui je dois de l'argent. On était deux, sous la flotte. Personne d'autre, croyez-moi : dans ces cas-là, on regarde bien. Tenez, son reçu.", "donne": ["D10"] },
+    { "id": "X1", "qui": "sam", "sujet": "Sam rectifie", "texte": "Bon. Elle est arrivée à 22 h 53, toute blanche. Après, elle n'a plus bougé, ça je le jure. Et puis monsieur Vance jouait drôle, hier. Toutes les quatre minutes, un blanc. Et à 23 h 05 son saxo est descendu, descendu, et c'est reparti. La fatigue, inspecteur. Il n'y avait que son souffle, là-dedans.", "donne": [] },
+    { "id": "X2", "qui": "victor", "sujet": "Victor se mouille", "texte": "La ruelle, d'accord. De 23 h à 23 h 15, avec un homme à qui je dois de l'argent. On était deux, sous la flotte. Personne d'autre, croyez-moi : dans ces cas-là, on regarde bien. Tenez, son reçu. Avant 23 h ? Seul dans mon bureau. Pour ça, je n'ai pas de reçu.", "donne": ["D10"] },
     { "id": "X3", "qui": "clara", "sujet": "Clara raconte", "texte": "J'y étais, de 22 h 40 à 22 h 50. J'avais reçu cette lettre. J'avais payé. Lui seul connaissait mon vrai nom, alors j'ai cru que c'était lui. Il l'a lue, et il a dit : « Ce n'est pas moi, petite. Ferme la porte, je joue dans cinq minutes. » Il était vivant.", "donne": ["D9"] },
     { "id": "X4", "qui": "perrin", "sujet": "L'agent Perrin ouvre", "texte": "Un mort ne joue pas du saxophone, inspecteur. Alors j'ai suivi le fil du haut-parleur. Il finit dans la régie, et la porte était fermée à clé. J'ai appelé un serrurier. C'est ouvert.", "donne": ["regie"] },
     { "id": "X5", "qui": "perrin", "sujet": "La centrale confirme", "texte": "J'ai eu la centrale. À 23 h 05, trois secondes de courant faible dans tout le quartier. Les lampes baissent, les moteurs ralentissent. Mais un homme qui souffle dans un saxophone, lui, ne ralentit pas.", "donne": [] },
     { "id": "X6", "qui": "victor", "sujet": "Victor avoue, un peu", "texte": "Ma machine, oui. Ma lettre. J'ai trouvé ses vrais papiers en rangeant le coffre, et j'avais 200 dollars à rendre samedi. Je suis un maître chanteur, inspecteur. Un sale type. Mais Arthur mort, moi, je ferme.", "donne": [] },
     { "id": "X7", "qui": "miles", "sujet": "Miles se reprend", "texte": "D'accord, je ne suis pas sorti. J'étais dans le couloir. Seul. Je n'ai pas osé le dire. Mais j'ai entendu Arthur comme tout le monde, jusqu'au bout. Il jouait, inspecteur. Il était vivant.", "donne": [] },
     { "id": "X8", "qui": "miles", "sujet": "Miles s'explique", "texte": "On croit voir des choses, la nuit. Victor a un passe, il entre partout. Moi, je n'ai que la clé de la régie, pour le haut-parleur. Elle ne quitte jamais ma poche. Jamais.", "donne": [] },
-    { "id": "X9", "qui": "miles", "sujet": "Miles et la partition", "texte": "Vous savez lire la musique, inspecteur ? Alors vous savez qui l'a écrite. Trois ans que la salle l'applaudit debout. Lundi, il allait signer que je n'avais jamais existé.", "donne": [] }
+    { "id": "X9", "qui": "miles", "sujet": "Miles et la partition", "texte": "Vous savez lire la musique, inspecteur ? Alors vous savez qui l'a écrite. Trois ans que la salle l'applaudit debout. Le contrat, je l'ai lu le jour où il est arrivé. Lundi, il allait signer que je n'avais jamais existé.", "donne": [] }
   ],
   "documents": [
     { "id": "D1", "nom": "Le Fanal, édition du dimanche", "ou": "depart" },
@@ -188,24 +188,32 @@
     { "id": "D12", "nom": "La facture du graveur", "ou": "regie" }
   ],
   "liens": [
-    { "n": 1, "a": "T2", "b": ["D3"], "raison": "heure", "dire": "Sam dit que Clara est au bar à 22 h 30. Son premier verre est tapé à 22 h 53.", "donne": "X1",
+    { "n": 1, "a": "T2", "b": ["D3"], "aussi": [["T2", "X3"], ["T5", "D3"], ["T5", "X1"]], "raison": "heure", "dire": "Sam dit que Clara est au bar à 22 h 30. Son premier verre est tapé à 22 h 53.", "donne": "X1",
       "indices": ["Quelqu'un est très précis sur une heure, et il a tort.", "Sam parle de Clara. Au bar, qu'est-ce qui note tout ?", "La déclaration de Sam (T2) et la bande de caisse (D3)."] },
-    { "n": 2, "a": "T3", "b": ["I1"], "raison": "lieu", "dire": "Victor dit n'être pas sorti. Son manteau est trempé.", "donne": "X2",
-      "indices": ["Un homme jure qu'il est resté au sec.", "Victor n'aurait pas mis le nez dehors. Regardez près de l'entrée.", "La déclaration de Victor (T3) et le vestiaire (I1)."] },
-    { "n": 3, "a": "T5", "b": ["I5"], "raison": "lieu", "dire": "Clara dit n'être pas allée dans la loge. Sa perle y est.", "donne": "X3",
-      "indices": ["Quelqu'un est passé dans la loge et ne le dit pas.", "Regardez bien le portrait de Clara, puis sous la coiffeuse.", "La déclaration de Clara (T5) et la perle rouge (I5)."] },
-    { "n": 4, "a": "T9", "b": ["D2", "I4"], "raison": "heure", "dire": "La salle entend Arthur jusqu'à 23 h 20. Il est mort à 23 h au plus tard, et son saxophone n'a pas servi.", "donne": "X4",
-      "indices": ["À 23 h 10, qui jouait ?", "La salle a entendu Arthur jusqu'à 23 h 20. Relisez le médecin.", "La salle (T9) et le rapport du médecin (D2)."] },
-    { "n": 5, "a": "X1", "b": ["D1", "I10"], "raison": "heure", "dire": "Le solo descend à 23 h 05, à la minute où le courant faiblit. Ce qui jouait était branché.", "donne": "X5",
-      "indices": ["Quelque chose a faibli à 23 h 05. Deux fois.", "Sam a entendu le solo descendre. Que s'est-il passé en ville à cette minute ?", "La nouvelle version de Sam (X1) et le journal (D1)."] },
-    { "n": 6, "a": "D9", "b": ["D7", "I9"], "raison": "objet", "dire": "Le « e » saute de la même façon : la lettre anonyme sort de la machine de Victor.", "donne": "X6",
-      "indices": ["Deux feuilles sortent du même endroit.", "Regardez les « e » de la lettre reçue par Clara.", "La lettre anonyme (D9) et la note de service (D7)."] },
-    { "n": 7, "a": "T7", "b": ["I1", "X2", "I7", "I8"], "raison": "lieu", "dire": "Miles dit avoir fumé vingt minutes sous la pluie. Son manteau est sec, et personne ne l'a vu dehors.", "donne": "X7",
+    { "n": 2, "a": "T3", "b": ["I1"], "aussi": [["T3", "X2"], ["T3", "D10"]], "raison": "lieu", "dire": "Victor dit n'être pas sorti. Son manteau est trempé.", "donne": "X2",
+      "indices": ["Un homme jure qu'il est resté au sec.", "Victor n'aurait pas mis le nez dehors. Regarde près de l'entrée.", "La déclaration de Victor (T3) et le vestiaire (I1)."] },
+    { "n": 3, "a": "T5", "b": ["I5"], "aussi": [["T5", "X3"]], "raison": "lieu", "dire": "Clara dit n'être pas allée dans la loge. Sa perle y est.", "donne": "X3",
+      "indices": ["Quelqu'un est passé dans la loge et ne le dit pas.", "Regarde bien le portrait de Clara, puis sous la coiffeuse.", "La déclaration de Clara (T5) et la perle rouge (I5)."] },
+    { "n": 4, "a": "T9", "b": ["D2", "I4"], "aussi": [["D1", "D2"], ["D1", "I4"], ["I12", "I4"], ["T7", "D2"], ["T7", "I4"], ["T9", "I10"], ["T9", "I11"], ["T7", "I10"], ["T7", "I11"], ["X7", "D2"], ["X7", "I4"], ["X7", "I10"], ["X7", "I11"], ["X1", "D2"], ["X1", "I4"]], "raison": "heure", "dire": "La salle entend Arthur jusqu'à 23 h 20. Il est mort à 23 h au plus tard, et son saxophone n'a pas servi.", "donne": "X4",
+      "indices": ["À 23 h 10, qui jouait ?", "La salle a entendu Arthur jusqu'à 23 h 20. Relis le médecin.", "La salle (T9) et le rapport du médecin (D2)."] },
+    { "n": 5, "a": "X1", "b": ["D1", "I10"], "aussi": [["X1", "I11"], ["X1", "D12"], ["X1", "X5"], ["X7", "X5"]], "raison": "heure", "dire": "Sam croit à un coup de fatigue. À cette minute-là, le courant faiblissait dans tout le quartier : ce qui jouait était branché.", "donne": "X5",
+      "indices": ["Quelque chose a faibli à 23 h 05. Deux fois.", "Sam parle de fatigue. Que s'est-il passé en ville à cette minute ?", "La nouvelle version de Sam (X1) et le journal (D1)."] },
+    { "n": 6, "a": "D9", "b": ["D7", "I9"], "aussi": [["D9", "X6"]], "raison": "objet", "dire": "La lettre jure venir de quelqu'un qui n'entre jamais au club. Son « e » saute comme celui de la machine de Victor.", "donne": "X6",
+      "indices": ["Quelqu'un prétend n'être jamais entré ici.", "Regarde les « e » de la lettre reçue par Clara. Où les as-tu déjà vus ?", "La lettre anonyme (D9) et la note de service (D7)."] },
+    { "n": 7, "a": "T7", "b": ["I1", "X2", "I7", "I8"], "aussi": [["T7", "D10"], ["T7", "D1"], ["T7", "X7"]], "raison": "lieu", "dire": "Miles dit avoir fumé vingt minutes sous la pluie. Son manteau est sec, et personne ne l'a vu dehors.", "donne": "X7",
       "indices": ["Il pleut depuis 23 heures.", "Miles serait resté dehors jusqu'à 23 h 20. Qu'est-ce qui devrait être mouillé ?", "La déclaration de Miles (T7) et le vestiaire (I1)."] },
-    { "n": 8, "a": "T8", "b": ["D4", "I7", "X2", "D10"], "raison": "lieu", "dire": "Depuis la ruelle, on ne peut pas voir la porte de la loge : le couloir tourne, et la porte de fer est pleine.", "donne": "X8",
-      "indices": ["Un témoin a de trop bons yeux.", "Miles aurait vu la porte de la loge depuis la ruelle. Prenez le plan.", "La déclaration de Miles (T8) et le plan (D4)."] },
-    { "n": 9, "a": "D11", "b": ["D6", "D7"], "raison": "objet", "dire": "Le contrat donne Arthur pour seul auteur. La partition est signée M. K., trois ans plus tôt.", "donne": "X9",
-      "indices": ["De qui est cette chanson ?", "Comparez ce que dit le contrat et ce qui dormait dans la régie.", "La partition (D11) et le contrat (D6)."] }
+    { "n": 8, "a": "T8", "b": ["D4", "I7", "X2", "D10"], "aussi": [["T8", "T3"], ["T8", "I8"], ["T8", "I1"], ["T8", "X7"]], "raison": "lieu", "dire": "Depuis la ruelle, on ne peut pas voir la porte de la loge : le couloir tourne, et la porte de fer est pleine.", "donne": "X8",
+      "indices": ["Un témoin a de trop bons yeux.", "Miles aurait vu la porte de la loge depuis la ruelle. Prends le plan.", "La déclaration de Miles (T8) et le plan (D4)."] },
+    { "n": 9, "a": "D11", "b": ["D6", "D7"], "aussi": [["D11", "D1"], ["X9", "D6"], ["X9", "D7"]], "raison": "objet", "dire": "Le contrat donne Arthur pour seul auteur. La partition est signée M. K., trois ans plus tôt.", "donne": "X9",
+      "indices": ["De qui est cette chanson ?", "Compare ce que dit le contrat et ce qui dormait dans la régie.", "La partition (D11) et le contrat (D6)."] }
+  ],
+  "accords": [
+    ["I3", "D2"], ["D2", "I4"], ["D2", "T1"], ["D2", "I6"], ["T6", "I10"], ["T6", "I11"], ["T6", "I12"], ["I2", "I10"],
+    ["I10", "I11"], ["I11", "D12"], ["I11", "D11"], ["D11", "D12"], ["D11", "X9"], ["D12", "D1"], ["D1", "X5"], ["D1", "I1"],
+    ["T9", "I12"], ["T9", "D1"], ["T9", "X7"], ["T9", "T7"], ["D3", "X1"], ["X1", "X3"], ["T2", "T5"], ["I5", "X3"],
+    ["I5", "D5"], ["X3", "D9"], ["D9", "D10"], ["D10", "X6"], ["D7", "I9"], ["D7", "X6"], ["I9", "X6"], ["D6", "D7"],
+    ["D6", "D1"], ["T4", "D6"], ["T4", "D1"], ["T4", "D7"], ["X2", "I1"], ["X2", "I8"], ["X2", "D10"], ["I8", "D10"],
+    ["I1", "X7"], ["X8", "D8"], ["X8", "I2"], ["X8", "I10"], ["X8", "X4"], ["X4", "I2"], ["D3", "D5"]
   ],
   "soiree": {
     "consigne": "Qui était où ? Écris au crayon ce qu'on te dit, et à l'encre ce que tu prouves.",
@@ -228,8 +236,8 @@
     "resume": "Miles K. a composé « La Dernière Note ». Arthur la joue depuis trois ans comme si elle était à lui, et lundi il doit signer un contrat qui le dit seul auteur. Miles l'étrangle dans sa loge à l'entracte avec une corde de piano, puis passe le solo depuis la régie, sur des disques gravés deux semaines plus tôt. Rideau fermé, salle éteinte : cent vingt personnes lui donnent un alibi.",
     "chronologie": [
       ["3 mars 1931", "Miles écrit « La Dernière Note » et la confie à Arthur."],
-      ["30 octobre 1934", "Le contrat Meridian arrive au club. Miles le lit."],
-      ["2 novembre", "Miles propose à Arthur d'enregistrer une répétition, « pour que Meridian l'entende ». Un graveur vient au club."],
+      ["30 octobre 1934", "Le contrat Meridian arrive au club. Miles le lit le jour même."],
+      ["2 novembre", "Un graveur vient au Velours Noir. Arthur croit qu'on enregistre une répétition."],
       ["3 novembre", "Miles récupère les trois disques et signe la facture « M. »."],
       ["17 novembre, 21 h 30", "Premier set. Arthur, Clara et Miles jouent."],
       ["22 h", "Clara dépose les 200 dollars réclamés par la lettre anonyme."],
@@ -258,7 +266,7 @@
       "Le contrat n'a jamais été signé. Sur la partition, on lit encore : « À Arthur, qui saura la jouer. »",
       "On n'a jamais su ce que voulait dire K. Cette fois, quelqu'un a demandé."
     ],
-    "rate": "Votre rapport part chez le procureur. Le lendemain, quelqu'un rejoue « La Dernière Note » au Velours Noir. Au piano, cette fois. La salle est debout. Lui regarde ses mains.",
+    "rate": "Ton rapport part chez le procureur. Le lendemain, quelqu'un rejoue « La Dernière Note » au Velours Noir. Au piano, cette fois. La salle est debout. Lui regarde ses mains.",
     "pieces": {
       "arme": ["I3", "D2"],
       "ruse": ["I10", "I11", "D12", "X5", "X1", "I4"],

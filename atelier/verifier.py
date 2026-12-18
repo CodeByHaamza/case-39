@@ -42,7 +42,7 @@ def verifier(a):
 
     # Chaque piece citee existe, et chaque piece est a un seul endroit.
     for l in a["liens"]:
-        for c in (l["a"], *l["b"], l["donne"]):
+        for c in (l["a"], *l["b"], l["donne"], *(c for p in l.get("aussi", []) for c in p)):
             dire(c in tous, f"lien {l['n']} : {c} n'existe pas")
         dire(len(l["indices"]) == 3, f"lien {l['n']} : il faut trois pistes")
     for x in a["lieux"]:
@@ -59,7 +59,7 @@ def verifier(a):
 
     # Quel que soit l'ordre des trios, on arrive au bout. On compte aussi les
     # moments ou il reste moins de trois liens a portee : le meneur l'annonce.
-    vus, courts, bloques = set(), 0, 0
+    vus, courts, bloques, tot = set(), 0, 0, set()
     pile = [frozenset()]
     while pile:
         val = pile.pop()
@@ -67,6 +67,8 @@ def verifier(a):
             continue
         vus.add(val)
         libres = trouvables(val)
+        v = pieces_visibles(a, val)
+        tot |= {n for n, l in liens.items() if n not in val | libres and any(set(p) <= v for p in l.get("aussi", []))}
         if not libres:
             bloques += 1
         elif len(libres) < 3:
@@ -76,9 +78,15 @@ def verifier(a):
             pile += [val | set(t) for t in combinations(sorted(libres), 3)]
     dire(not bloques, f"{bloques} parties bloquees")
 
-    # Deux liens ne se confondent pas : la meme paire ne vaut qu'une fois.
-    paires = [frozenset((l["a"], b)) for l in a["liens"] for b in l["b"]]
-    dire(len(paires) == len(set(paires)), "une meme paire sert a deux liens")
+    # Une autre paire vaut son lien, mais elle ne l'ouvre jamais avant les siennes : le compte des liens a portee reste juste.
+    dire(not tot, f"liens {sorted(tot)} : une paire de « aussi » se trouve avant le lien")
+
+    # Deux liens ne se confondent pas : la meme paire ne vaut qu'une fois. Et deux cartes d'accord n'en font aucun.
+    paires = [frozenset(p) for l in a["liens"] for p in [*((l["a"], b) for b in l["b"]), *l.get("aussi", [])]]
+    paires += [frozenset(p) for p in a.get("accords", [])]
+    dire(all(len(p) == 2 and p <= tous for p in paires), "une paire a une carte inconnue, ou deux fois la meme")
+    doubles = sorted("+".join(sorted(p)) for p in set(paires) if paires.count(p) > 1)
+    dire(not doubles, f"la meme paire sert deux fois : {doubles}")
 
     # Un seul coupable : les autres etaient ailleurs quand il fallait une main
     # sur le tourne-disque, et chaque alibi tient par une piece trouvable.

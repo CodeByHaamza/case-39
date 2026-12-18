@@ -40,12 +40,15 @@
         "voix": "Low, calm, a little wry. She takes her time before she answers.",
         "veut": "To keep you away from her papers.",
         "cache": "She went to see Arthur from 10:40 to 10:50. Somebody is blackmailing her: her papers are fake, and her real name is Klara Belinski.",
+        "accueil": "Ask, Inspector. I have sung for tougher rooms.",
+        "avant_indice": "Everybody wears a mask in here, Inspector. Yours has lenses.",
         "questions": [
           ["Did you love him?", "For two years. After that we got along. That's rarer."],
-          ["Where are you from?", "A place where nobody asks that question."],
-          ["What do you make of Miles?", "He plays so the rest of us look good. Sooner or later, that must cost a man something."],
-          ["Before the first clue is found", "Everybody wears a mask in here, Inspector. Yours has lenses."]
-        ]
+          ["Where are you from?", "A place where nobody asks that question.", "d"],
+          ["What do you make of Miles?", "He plays so the rest of us look good. Sooner or later, that must cost a man something."]
+        ],
+        "presser": ["I5", "You're missing a pearl.", "…Am I. How careless of me."],
+        "touche": {"I5": "X3", "D3": "X3"}
       }
     },
     {
@@ -61,12 +64,15 @@
         "voix": "Loud. He cuts people off, slaps the table, and laughs when he lies.",
         "veut": "To hide that he is broke.",
         "cache": "From 11:00 to 11:15 he was in the alley, paying Lou, his loan shark. The $200 came from Clara: he is the one blackmailing her.",
+        "accueil": "Make it quick, Inspector. In here even the silence belongs to me.",
         "questions": [
-          ["You owe people money?", "Investments. They take a while to grow."],
+          ["You owe people money?", "Investments. They take a while to grow.", "d"],
           ["Who has a master key?", "Me. In my pocket. It stays there."],
           ["What do you make of Miles?", "Who? Oh, the piano. Good boy. Never a word."],
           ["What about Arthur's contract?", "There's a copy in my office. I read it three times. It doesn't change."]
-        ]
+        ],
+        "presser": ["I1", "Your coat is soaked, Mr. Moretti.", "Ha! I stuck my head out to look at the rain. Once. Ha!"],
+        "touche": {"I1": "X2", "I8": "X2", "I9": "X6"}
       }
     },
     {
@@ -82,12 +88,16 @@
         "voix": "Soft, precise. He finishes other people's sentences. He never gets angry.",
         "veut": "To keep everyone saying that Arthur was playing at 11:20.",
         "cache": "Everything. He did it. He was in the control booth from 10:55 to 11:20, turning over the records.",
+        "accueil": "Evening, Inspector. Mind the piano, please. I just tuned it.",
         "questions": [
           ["Who wrote “The Last Note”?", "It's on the poster, isn't it?"],
           ["Were you jealous?", "Of the noise? No."],
           ["Who has the key to the booth?", "I do. And Victor, with his master key."],
-          ["Did Arthur ever make a record?", "Arthur loved the sound of himself."]
-        ]
+          ["Did Arthur ever make a record?", "Arthur loved the sound of himself."],
+          ["K. for what?", "Nobody ever asked.", "d"]
+        ],
+        "presser": ["I7", "Not one cigarette butt by the iron door.", "I smoke them down to my fingers, Inspector. And the rain takes care of the rest."],
+        "touche": {"I7": "X7", "I8": "X7"}
       }
     },
     {
@@ -103,12 +113,15 @@
         "voix": "Slow and deep. He wipes a glass while he talks.",
         "veut": "To protect Clara, who is like a daughter to him.",
         "cache": "Clara didn't reach the bar until 10:53, white as a sheet. He is scared for her.",
+        "accueil": "What'll it be, Inspector? We're all out of truth.",
         "questions": [
           ["Where were you?", "Behind my bar. Ask the register, it talks better than I do."],
           ["What do you make of Miles?", "Good fella. You have to hear him when the room's empty. That's when he really plays."],
-          ["Did Arthur have enemies?", "He had admirers. Sometimes that's the same thing."],
+          ["Did Arthur have enemies?", "He had admirers. Sometimes that's the same thing.", "d"],
           ["Who holds the keys?", "The ledger's in the boss's office."]
-        ]
+        ],
+        "presser": ["D3", "Your register says 10:53 for Miss Bell.", "Then my register had a long night too. Leave her be, Inspector."],
+        "touche": {"D3": "X1"}
       }
     }
   ],

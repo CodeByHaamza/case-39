@@ -15,6 +15,12 @@ export function secrets(a: Affaire, p: Partie): string[] {
     ...a.verite.chronologie.map(([, x]) => x),
     ...a.bareme.map(([, x]) => x),
     ...a.personnages.flatMap((p) => (p.jeu ? [p.jeu.cache, p.jeu.veut] : [])),
+    // La question pour presser un suspect : seulement avec la piece en main, et tant qu'il n'a pas avoue.
+    ...a.personnages.flatMap(({ jeu }) => {
+      if (!jeu) return [];
+      const [piece, question, reponse] = jeu.presser;
+      return tient.has(piece) && !tient.has(jeu.touche[piece]) ? [] : [question, reponse];
+    }),
     ...[...a.indices, ...a.temoignages, ...a.confrontations].filter((c) => !tient.has(c.id)).map((c) => c.texte),
     ...a.documents.filter((d) => !tient.has(d.id)).map((d) => d.nom),
   ];

@@ -20,7 +20,15 @@ export interface Personnage {
     voix: string;
     veut: string;
     cache: string;
-    questions: [string, string][];
+    /** Sa premiere phrase, et celle qu'il dit tant qu'aucun indice n'est trouve (Clara). */
+    accueil: string;
+    avant_indice?: string;
+    /** La question, la reponse, et "d" quand elle le fait changer de visage. */
+    questions: [question: string, reponse: string, humeur?: string][];
+    /** La piece qu'il faut en main pour le presser, la question, la reponse. */
+    presser: [piece: string, question: string, reponse: string];
+    /** Chaque piece qui le trouble, et l'aveu (X1 a X9) qui le soulage. */
+    touche: Record<string, string>;
   };
 }
 

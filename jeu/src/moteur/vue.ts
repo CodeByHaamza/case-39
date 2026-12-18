@@ -5,6 +5,7 @@
  */
 import type { Affaire } from "./affaire";
 import { GORGEES } from "./cafe";
+import { dialogue, type VueDialogue } from "./dialogue";
 import { penalites, tailleTrio, type Fil, type Partie } from "./partie";
 import { lieuxOuverts } from "./regles";
 
@@ -32,6 +33,8 @@ export interface VuePersonnage {
   signe: string;
   /** Deja interroge : le joueur le sait, rien de cache. */
   interroge: boolean;
+  /** Ce qu'il dit, avec son visage. La victime ne dit rien. */
+  dialogue?: VueDialogue;
 }
 
 export interface VueLieu {
@@ -79,17 +82,21 @@ export function vue(a: Affaire, p: Partie): VuePartie {
     date: a.date,
     club: a.club,
     briefing: a.briefing,
-    personnages: a.personnages.map(({ id, nom, age, metier, victime, ligne, connu, signe }) => ({
-      id,
-      nom,
-      age,
-      metier,
-      victime: Boolean(victime),
-      ligne,
-      connu,
-      signe,
-      interroge: p.interroges.includes(id),
-    })),
+    personnages: a.personnages.map((perso) => {
+      const { id, nom, age, metier, victime, ligne, connu, signe } = perso;
+      return {
+        id,
+        nom,
+        age,
+        metier,
+        victime: Boolean(victime),
+        ligne,
+        connu,
+        signe,
+        interroge: p.interroges.includes(id),
+        dialogue: dialogue(a, perso, p.cartes),
+      };
+    }),
     lieux: a.lieux.map(({ id, nom, texte }) => ({
       id,
       nom,

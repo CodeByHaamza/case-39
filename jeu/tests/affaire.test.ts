@@ -21,3 +21,11 @@ describe.each(LANGUES)("l'affaire en %s", (langue) => {
     for (const id of ["I1", "T9", "X9", "D12"]) expect(toutes.has(id)).toBe(true);
   });
 });
+
+describe("les dialogues", () => {
+  it("troublent les memes personnes avec les memes pieces, en anglais et en francais", () => {
+    const structure = (langue: "en" | "fr") =>
+      chargerAffaire(langue).personnages.map(({ id, jeu }) => [id, jeu?.touche, jeu?.presser[0], jeu?.questions.map((q) => q[2])]);
+    expect(structure("fr")).toEqual(structure("en"));
+  });
+});

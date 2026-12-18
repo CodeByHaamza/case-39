@@ -85,6 +85,20 @@ def verifier(a):
     for s, e in f["ailleurs"].items():
         dire(all(p in tous for p in e["preuves"]), f"{s} : une preuve d'alibi n'existe pas")
 
+    # Les dialogues du jeu : une premiere phrase, des questions, et ce qui les trouble.
+    for p in a["personnages"]:
+        if p.get("victime"):
+            continue
+        j = p.get("jeu", {})
+        dire(isinstance(j.get("accueil"), str) and j["accueil"], f"{p['id']} : pas de premiere phrase (jeu.accueil)")
+        for q in j.get("questions", []):
+            dire(len(q) == 2 or (len(q) == 3 and q[2] == "d"), f"{p['id']} : question mal formee {q[:1]}")
+        # touche : la piece qui le trouble -> l'aveu qui le soulage. Il presse tant que l'aveu manque.
+        t = j.get("touche") or {}
+        dire(t and all(c in tous and x in tous for c, x in t.items()), f"{p['id']} : jeu.touche vide ou une piece n'existe pas")
+        pr = j.get("presser", [])
+        dire(len(pr) == 3 and pr[0] in t, f"{p['id']} : jeu.presser attend [piece de jeu.touche, question, reponse]")
+
     # Les enqueteurs ne lisent jamais la solution.
     public = json.dumps([a["briefing"], [{k: v for k, v in p.items() if k != "jeu"} for p in a["personnages"]], a["lieux"]], ensure_ascii=False).lower()
     for mot in INTERDITS[a.get("langue", "fr")]:

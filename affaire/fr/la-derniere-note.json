@@ -40,12 +40,15 @@
         "voix": "Basse, calme, un peu ironique. Elle prend son temps avant de répondre.",
         "veut": "Qu'on ne regarde pas ses papiers.",
         "cache": "Elle est allée voir Arthur de 22 h 40 à 22 h 50. Elle reçoit des lettres de chantage : ses papiers sont faux, elle s'appelle Klara Belinski.",
+        "accueil": "Demandez, inspecteur. J'ai chanté devant des salles plus dures.",
+        "avant_indice": "Tout le monde porte un masque ici, inspecteur. Le vôtre a des verres.",
         "questions": [
           ["Vous l'aimiez ?", "Deux ans. Après, on s'est bien entendus. C'est plus rare."],
-          ["D'où venez-vous ?", "D'un endroit où on ne pose pas la question."],
-          ["Que pensez-vous de Miles ?", "Il joue pour que les autres soient beaux. Ça doit finir par coûter."],
-          ["Avant le premier indice trouvé", "Tout le monde porte un masque ici, inspecteur. Le vôtre a des verres."]
-        ]
+          ["D'où venez-vous ?", "D'un endroit où on ne pose pas la question.", "d"],
+          ["Que pensez-vous de Miles ?", "Il joue pour que les autres soient beaux. Ça doit finir par coûter."]
+        ],
+        "presser": ["I5", "Il vous manque une perle.", "… Tiens. Que je suis distraite."],
+        "touche": {"I5": "X3", "D3": "X3"}
       }
     },
     {
@@ -61,12 +64,15 @@
         "voix": "Forte. Il coupe la parole, il tape sur la table, il rit quand il ment.",
         "veut": "Qu'on ne sache pas qu'il est ruiné.",
         "cache": "De 23 h à 23 h 15 il était dans la ruelle, à payer Lou, son prêteur. Les 200 dollars viennent de Clara : c'est lui qui la fait chanter.",
+        "accueil": "Faites vite, inspecteur. Ici, même le silence m'appartient.",
         "questions": [
-          ["Vos dettes ?", "Des investissements. Ils mettent du temps à pousser."],
+          ["Vos dettes ?", "Des investissements. Ils mettent du temps à pousser.", "d"],
           ["Qui a un passe ?", "Moi. Dans ma poche. Il n'en sort pas."],
           ["Que pensez-vous de Miles ?", "Qui ça ? Ah, le piano. Brave garçon. Jamais un mot."],
           ["Le contrat d'Arthur ?", "Une copie est dans mon bureau. Je l'ai lue trois fois. Elle ne change pas."]
-        ]
+        ],
+        "presser": ["I1", "Votre manteau est trempé, monsieur Moretti.", "Ha ! J'ai passé la tête dehors pour voir la pluie. Une fois. Ha !"],
+        "touche": {"I1": "X2", "I8": "X2", "I9": "X6"}
       }
     },
     {
@@ -82,12 +88,16 @@
         "voix": "Douce, précise. Il finit les phrases des autres. Il ne s'énerve jamais.",
         "veut": "Que tout le monde continue de dire qu'Arthur jouait à 23 h 20.",
         "cache": "Tout. C'est lui. Il était dans la régie de 22 h 55 à 23 h 20, à retourner les disques.",
+        "accueil": "Bonsoir, inspecteur. Attention au piano, s'il vous plaît. Je viens de l'accorder.",
         "questions": [
           ["Qui a écrit « La Dernière Note » ?", "C'est marqué sur l'affiche, non ?"],
           ["Vous étiez jaloux ?", "Du bruit ? Non."],
           ["Qui a la clé de la régie ?", "Moi. Et Victor, avec son passe."],
-          ["Arthur s'est déjà fait enregistrer ?", "Arthur adorait s'entendre."]
-        ]
+          ["Arthur s'est déjà fait enregistrer ?", "Arthur adorait s'entendre."],
+          ["K., pour quoi ?", "Personne ne l'a jamais demandé.", "d"]
+        ],
+        "presser": ["I7", "Pas un mégot devant la porte de fer.", "Je les fume jusqu'aux doigts, inspecteur. Et la pluie fait le reste."],
+        "touche": {"I7": "X7", "I8": "X7"}
       }
     },
     {
@@ -103,12 +113,15 @@
         "voix": "Lente et grave. Il essuie un verre pendant qu'il parle.",
         "veut": "Protéger Clara, qu'il prend pour sa fille.",
         "cache": "Clara n'est arrivée au bar qu'à 22 h 53, toute blanche. Il a peur pour elle.",
+        "accueil": "Qu'est-ce que je vous sers, inspecteur ? La vérité, on n'en a plus.",
         "questions": [
           ["Où étiez-vous ?", "Derrière mon bar. Demandez à ma caisse, elle parle mieux que moi."],
           ["Que pensez-vous de Miles ?", "Un bon gars. Il faut l'écouter quand la salle est vide. C'est là qu'il joue."],
-          ["Arthur avait des ennemis ?", "Il avait des admirateurs. Des fois c'est pareil."],
+          ["Arthur avait des ennemis ?", "Il avait des admirateurs. Des fois c'est pareil.", "d"],
           ["Qui a les clés ?", "Le registre est chez le patron."]
-        ]
+        ],
+        "presser": ["D3", "Votre caisse dit 22 h 53 pour Mlle Bell.", "Alors ma caisse aussi a eu une longue nuit. Laissez-la tranquille, inspecteur."],
+        "touche": {"D3": "X1"}
       }
     }
   ],

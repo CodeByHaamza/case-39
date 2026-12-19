@@ -187,7 +187,7 @@ Le plan d'origine mettait les parties dans Neo4j, derrière une API NestJS. **On
 | Reprendre sur un autre appareil | oui, avec un compte | oui, avec une copie |
 | Empêcher d'accuser deux fois | oui | non |
 
-NestJS n'apporterait rien ici : les quatre routes tiennent dans Next.
+NestJS n'apporterait rien ici : les cinq routes tiennent dans Next.
 
 Là où Neo4j a du sens, c'est **pour l'affaire elle-même** : ranger qui dit être où et quand, et laisser le graphe trouver les contradictions. C'est un outil d'atelier, à côté de `verifier.py`. Le jeu n'en dépend pas.
 

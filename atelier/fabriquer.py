@@ -186,14 +186,14 @@ def meneur():
     f.append(page(f'<h1>Playing the suspects</h1><p style="margin:2mm 0 5mm">Hand over their cards first. Then improvise with this.</p>{joue("sam")}{joue("clara")}{pied(5)}', "meneur"))
     f.append(page(f'''{joue("victor")}{joue("miles")}<div class="encart rouge"><p><b>Miles is your best part.</b> He helps, he's polite, he corrects your wrong notes. Don't make him shifty: the nicer he is, the better the ending.</p></div>{pied(6)}''', "meneur"))
     f.append(page(f'''<h1>The truth</h1><p style="margin:3mm 0 4mm;font-size:12pt">{v["resume"]}</p><table>{"".join(f'<tr><td class="h" style="width:44mm">{h}</td><td>{t}</td></tr>' for h, t in v["chronologie"])}</table>{pied(7)}''', "meneur"))
-    f.append(page(f'''<h1>The ending</h1><h2 style="margin-top:5mm">The report, out of 12</h2><table>{"".join(f'<tr><td style="width:32mm"><b>{a}</b></td><td>{b}</td><td class="h" style="width:22mm">{n} points</td></tr>' for a, b, n in A["bareme"])}<tr><td><b>Minus</b></td><td>one point per sip, and one per refused trio from the second on</td><td></td></tr></table>
+    f.append(page(f'''<h1>The ending</h1><h2 style="margin-top:3mm">The report, out of 12</h2><table>{"".join(f'<tr><td style="width:32mm"><b>{a}</b></td><td>{b}</td><td class="h" style="width:22mm">{n} points</td></tr>' for a, b, n in A["bareme"])}<tr><td><b>Minus</b></td><td>one point per sip, and one per refused trio from the second on</td><td></td></tr></table>
 <p style="margin:3mm 0 0">{", ".join(f"<b>{n}{' and up' if 0 < n < 12 else ''}</b>: {r}" for n, r in A["rangs"])}.</p>
-<h2 style="margin-top:7mm">Why not someone else</h2><table>{"".join(f'<tr><td style="width:32mm"><b>{a}</b></td><td>{b}</td></tr>' for a, b in v["pourquoi_pas"])}</table>
-<div class="encart" style="margin-top:7mm"><h3 style="margin-top:0">If they got it, read slowly</h3>{"".join(f"<p>{t}</p>" for t in v["epilogue"])}</div>
-<div class="encart"><h3 style="margin-top:0">If they accused somebody else</h3><p>{v["rate"]}</p><p class="gris">Then tell them the truth, page 7.</p></div>{pied(8)}''', "meneur"))
+<h2 style="margin-top:4mm">Why not someone else</h2><table>{"".join(f'<tr><td style="width:32mm"><b>{a}</b></td><td>{b}</td></tr>' for a, b in v["pourquoi_pas"])}</table>
+<div class="encart" style="margin-top:4mm;font-size:10.6pt"><h3 style="margin-top:0">If they got it, read slowly</h3>{"".join(f"<p>{t}</p>" for t in v["epilogue"])}</div>
+<div class="encart" style="font-size:10.6pt"><h3 style="margin-top:0">If they accused somebody else</h3><p>{v["rate"]}</p><p class="gris">Then tell them the truth, page 7.</p></div>{pied(8)}''', "meneur"))
     questions = [("When did they suspect Miles, and because of what?", 2), ("The first link they found, the last one?", 1), ("Where did they get stuck, and for how long?", 2), ("A card that was useless, or misleading?", 2),
-                 ("A line that got a laugh, or a chill?", 1), ("Did they try to link everything with everything?", 1), ("What should change before writing the first line of code?", 3)]
-    f.append(page(f'''<h1>Playtest sheet</h1><p style="margin:2mm 0 4mm">Fill it in right after the game, while it's fresh. This sheet decides whether the case deserves to be coded.</p>
+                 ("A line that got a laugh, or a chill?", 1), ("Did they try to link everything with everything?", 1), ("What should change?", 3)]
+    f.append(page(f'''<h1>Playtest sheet</h1><p style="margin:2mm 0 4mm">Fill it in right after the game, while it's fresh. Then open an issue with it: it helps more than you think.</p>
 <div class="deux" style="grid-template-columns:2fr 1fr 1fr"><div><p>Player</p><div class="ligne" style="height:8mm"></div></div><div><p>Date</p><div class="ligne" style="height:8mm"></div></div><div><p>Length</p><div class="ligne" style="height:8mm"></div></div></div>
 {"".join(f'<h3 style="font-size:11.6pt">{t}</h3>{lignes(n, 9)}' for t, n in questions)}
 <h3 style="font-size:11.6pt">Would they play a second case?</h3><p>{"&nbsp;&nbsp;&nbsp;".join(f'<span class="case"></span>{x}' for x in ("no", "maybe", "yes", "tonight"))}</p>{pied(9)}''', "meneur"))

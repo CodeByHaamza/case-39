@@ -1,9 +1,12 @@
-# Une etiquette v1.2.3 fabrique le kit papier et le joint a la release. Lance a la main, il donne juste les PDF.
+# Une etiquette v1.2.3 fabrique le kit papier et le joint a la release. Une PR qui touche l'affaire 1 ou
+# sa mise en page le fabrique aussi, pour voir tout de suite une page qui deborde.
 name: Kit papier
 
 on:
   push:
     tags: ["v*"]
+  pull_request:
+    paths: ["affaire/the-last-note.json", "atelier/*", "atelier/polices/**", ".github/workflows/kit.yml"]
   workflow_dispatch:
 
 permissions:
@@ -14,8 +17,6 @@ jobs:
     name: Fabriquer les PDF
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    permissions:
-      contents: write
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -32,8 +33,20 @@ jobs:
           name: kit-papier
           path: imprimer/
           retention-days: 7
-      - name: Joindre a la release
-        if: github.ref_type == 'tag'
-        env:
+
+  joindre:
+    name: Joindre a la release
+    needs: kit
+    if: github.ref_type == 'tag'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: kit-papier
+          path: imprimer
+      - env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" imprimer/* --generate-notes
+        run: gh release create "$GITHUB_REF_NAME" imprimer/* --repo "$GITHUB_REPOSITORY" --generate-notes

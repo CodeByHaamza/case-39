@@ -1,29 +1,43 @@
 # Un mot pour chaque pull request : un quand elle s'ouvre, un autre quand elle est fusionnee.
 name: Accueil
 
-# pull_request_target, pour pouvoir repondre aussi aux PR venues d'un fork. Ce job ne telecharge
-# et n'execute jamais leur code : il n'y a pas de checkout ici, et il ne doit jamais y en avoir.
+# Il faut le droit d'ecrire pour repondre, meme a une PR venue d'un fork. GitHub bloque pull_request_target
+# dans les depots publics, et c'est tant mieux : ce fichier se reveille apres la CI (workflow_run), puis a la
+# fusion (push). Il ne telecharge et n'execute jamais le code d'une PR : pas de checkout ici, jamais.
 on:
-  pull_request_target:
-    types: [opened, closed]
+  workflow_run:
+    workflows: [CI]
+    types: [requested]
+  push:
+    branches: [main]
 
 permissions:
+  contents: read
   pull-requests: write
 
 env:
   GH_TOKEN: ${{ github.token }}
-  PR: ${{ github.event.pull_request.number }}
-  MEMES: https://raw.githubusercontent.com/${{ github.repository }}/${{ github.event.repository.default_branch }}/.github/memes
+  MEMES: https://raw.githubusercontent.com/${{ github.repository }}/main/.github/memes
 
 jobs:
   ouverte:
     name: Une nouvelle piece au dossier
-    if: github.event.action == 'opened' && github.event.pull_request.user.type != 'Bot'
+    if: github.event_name == 'workflow_run' && github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.actor.type != 'Bot'
     runs-on: ubuntu-latest
     timeout-minutes: 2
+    # Deux push rapproches : un seul mot.
+    concurrency:
+      group: accueil-${{ github.event.workflow_run.head_repository.full_name }}-${{ github.event.workflow_run.head_branch }}
     steps:
-      - run: |
-          gh pr review "$PR" --repo "$GITHUB_REPOSITORY" --comment --body "<img src=\"$MEMES/opened.png\" width=\"260\" alt=\"Spider-Man Noir holding a Rubik's cube\">
+      - env:
+          # Le nom d'une branche est choisi par n'importe qui : il passe par l'environnement, jamais dans le script.
+          BRANCHE: ${{ github.event.workflow_run.head_repository.owner.login }}:${{ github.event.workflow_run.head_branch }}
+        run: |
+          pr=$(gh api --method GET "repos/$GITHUB_REPOSITORY/pulls" -f state=open -f head="$BRANCHE" --jq '.[0].number // empty')
+          [ -n "$pr" ] || exit 0
+          deja=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$pr/reviews" --jq '[.[] | select(.user.login == "github-actions[bot]")] | length')
+          [ "$deja" = 0 ] || exit 0
+          gh pr review "$pr" --repo "$GITHUB_REPOSITORY" --comment --body "<img src=\"$MEMES/opened.png\" width=\"260\" alt=\"Spider-Man Noir holding a Rubik's cube\">
 
           **I'm taking this pull request with me. I don't understand it yet. But I will.**
 
@@ -31,11 +45,13 @@ jobs:
 
   fusionnee:
     name: Affaire classee
-    if: github.event.action == 'closed' && github.event.pull_request.merged && github.event.pull_request.user.type != 'Bot'
+    if: github.event_name == 'push'
     runs-on: ubuntu-latest
     timeout-minutes: 2
     steps:
       - run: |
-          gh pr comment "$PR" --repo "$GITHUB_REPOSITORY" --body "<img src=\"$MEMES/merged.jpg\" width=\"300\" alt=\"A detective in the rain, feeling like a film noir\">
+          pr=$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/pulls" --jq '[.[] | select(.merged_at and .user.type != "Bot")][0].number // empty')
+          [ -n "$pr" ] || exit 0
+          gh pr comment "$pr" --repo "$GITHUB_REPOSITORY" --body "<img src=\"$MEMES/merged.jpg\" width=\"300\" alt=\"When the song got me feeling like a film noir detective: a man in a hat, alone at a bar\">
 
           **Merged. Case closed.** The rain hasn't stopped, but the code is a little better tonight. Thank you."

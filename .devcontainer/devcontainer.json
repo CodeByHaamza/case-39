@@ -1,0 +1,10 @@
+{
+  "name": "Case 39",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:24",
+  "hostRequirements": { "cpus": 2 },
+  // Le secret des sauvegardes est tire ici, une fois, et reste dans ce Codespace.
+  "postCreateCommand": "printf 'CASE39_SECRET=%s\\n' \"$(openssl rand -hex 32)\" > jeu/.env.local && npm --prefix jeu ci && npm --prefix jeu run build",
+  "postAttachCommand": "npm --prefix jeu start",
+  "forwardPorts": [3000],
+  "portsAttributes": { "3000": { "label": "Case 39", "onAutoForward": "openBrowser" } }
+}

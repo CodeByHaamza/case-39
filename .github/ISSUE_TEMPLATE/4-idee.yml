@@ -1,0 +1,15 @@
+name: An idea
+description: Something the game could do
+title: "Idea: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: idee
+    attributes:
+      label: The idea
+    validations:
+      required: true
+  - type: textarea
+    id: joueur
+    attributes:
+      label: What does it change for the player?

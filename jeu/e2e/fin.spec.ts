@@ -1,5 +1,5 @@
 /** Jusqu'au bout : le dernier trio, l'accusation, la confrontation et le rapport. */
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page } from "./base";
 import {
   accuser,
   auClub,

@@ -416,6 +416,33 @@
   outline: 3px solid #fff;
 }
 
+.copie button {
+  min-height: 2.75rem;
+  padding: 0 0.9rem;
+  border: 0;
+  border-bottom: 2.5px solid #5b544e;
+  background: none;
+  color: inherit;
+}
+
+.copie button:is(:hover, :focus-visible) {
+  border-color: #e0142a;
+  color: #fff;
+}
+
+.copie p {
+  flex-basis: 100%;
+  max-width: 38rem;
+  margin: 0;
+  padding: 0 0.9rem;
+  color: #b9b0a2;
+  font-size: 0.95rem;
+}
+
+.copie p[data-faux="true"] {
+  color: #ff8f94;
+}
+
 .sortie {
   display: flex;
   flex-wrap: wrap;

@@ -1,4 +1,4 @@
-# python musique.py [1 2 3] [--wav dossier] : la musique du jeu, composee et jouee ici, vers jeu/public/son/affaire-N.mp3
+# python musique.py [1 2 3 generique] [--wav dossier] : la musique du jeu, composee et jouee ici, vers jeu/public/son/affaire-N.mp3
 # Aucun enregistrement, aucune partition d'un autre : pas de droits a demander. Il faut numpy et ffmpeg.
 # Un morceau, c'est une grille d'accords, une melodie et un tempo (PARTITIONS, en bas). Les notes sont en demi-tons : 69, c'est le la.
 import os, subprocess, sys, wave
@@ -430,11 +430,32 @@ PARTITIONS[3] = dict(
     ],
 )
 
+
+def generique():
+    """Les trois affaires, l'une apres l'autre : un bout de chaque morceau, fondu dans le suivant."""
+    bouts, fondu = [(1, 0, 40), (2, 8, 46), (3, 0, 48)], 3.5  # affaire, depart, fin, en secondes
+    n = int(fondu * SR)
+    total = None
+    for numero, de, a in bouts:
+        s = jouer(PARTITIONS[numero])[:, int(de * SR) : int(a * SR)].copy()
+        s /= np.sqrt((s**2).mean()) * 12  # la meme force pour tous
+        s[:, :n] *= np.sqrt(np.linspace(0, 1, n)) if total is not None else 1
+        s[:, -n:] *= np.sqrt(np.linspace(1, 0, n))
+        if total is None:
+            total = s
+        else:
+            total = np.concatenate([total[:, :-n], total[:, -n:] + s[:, :n], s[:, n:]], axis=1)
+    return total
+
+
 if __name__ == "__main__":
     args = sys.argv[1:]
     ou = args[args.index("--wav") + 1] if "--wav" in args else None
     os.makedirs(SORTIE, exist_ok=True)
-    for n in [int(a) for a in args if a.isdigit()] or PARTITIONS:
+    numeros = [int(a) for a in args if a.isdigit()]
+    if "generique" in args or not numeros:
+        ecrire(generique(), os.path.join(SORTIE, "generique.mp3"), ou and os.path.join(ou, "generique.wav"))
+    for n in numeros or ([] if "generique" in args else PARTITIONS):
         s = jouer(PARTITIONS[n])
         ecrire(s, os.path.join(SORTIE, f"affaire-{n}.mp3"), ou and os.path.join(ou, f"affaire-{n}.wav"))
         print(f"affaire {n} : {s.shape[1] / SR:.0f} s, force {20 * np.log10(np.sqrt((s**2).mean()) / abs(s).max() * 0.86):.1f} dB")

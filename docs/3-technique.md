@@ -39,6 +39,7 @@ v1.<les actions, en base64url>.<signature HMAC-SHA256>
 - Elle porte **le numéro** de son affaire. Le navigateur range chaque enquête à part (`memoire.ts`) : ouvrir la suivante n'efface pas la précédente. Pour ouvrir l'affaire 2, il envoie la sauvegarde de la première, et le serveur vérifie qu'elle est close. Le film du début se souvient de la fin qu'on a eue (`prologue`, dans l'affaire).
 - Elle porte **l'empreinte** de l'affaire (lieux, cartes, liens). Si l'affaire change, le serveur le voit, le dit au joueur et ouvre une partie neuve. Corriger une faute de texte ne casse aucune partie.
 - Ce que le joueur **écrit** (ses phrases, son carnet, la grille de la nuit) reste dans son navigateur et ne part jamais au serveur.
+- Les réglages en donnent **une copie**, dans un fichier (`copie` et `remettre`, dans `memoire.ts`). Elle se relit dans un autre navigateur, tant que le serveur a le même secret. Elle ne passe jamais par le réseau.
 
 ## Ce qu'il ne faut pas rater
 
@@ -51,10 +52,11 @@ v1.<les actions, en base64url>.<signature HMAC-SHA256>
 
 ## Les fichiers de l'écran
 
-`Enquete.tsx` tient l'ensemble, `usePartie.ts` parle au serveur, et `useTableau.ts` garde ce que le joueur range lui-même. Chaque écran a sa feuille de style. Le reste va par écran :
+`Enquete.tsx` tient l'ensemble : `useEnquete.ts` sait où l'on en est et ce qu'on peut faire, `Endroits.tsx` montre le bureau, le club ou le tableau, et `Fenetres.tsx` tout ce qui s'ouvre par-dessus. `usePartie.ts` parle au serveur, et `useTableau.ts` garde ce que le joueur range lui-même. Chaque écran a sa feuille de style. Le reste va par écran :
 
 | Écran | Fichiers |
 |---|---|
+| Avant le titre, et après la dernière affaire | `Studio`, `Generique`, `auteur` |
 | L'accueil, la pause et les réglages | `Bureau`, `Cigarettes`, `reglages`, `pluie` |
 | Le bureau où l'on marche | `Cabinet`, `Plateau` |
 | Les films | `Cinema`, `Camera`, `Ouverture`, `film`, `plans` |
@@ -105,6 +107,12 @@ Un clic au sol, et l'inspecteur y va. Un clic sur un objet, et il va le voir. Un
 - **Une affaire a sa musique** (`Musique`). Le morceau est écrit note par note dans [musique.py](../style/sources/musique.py), qui joue le piano, la contrebasse, le saxophone, la trompette bouchée, la clarinette et même une pendule, et passe le tout sur un vieux disque : il n'y a aucun droit à demander. Il est chargé au premier geste du joueur, se tait pendant les films et baisse pendant un interrogatoire. `python -X utf8 musique.py 1`, depuis `style/sources/`, le refait dans `jeu/public/son/`.
 - **Un seul éclair par plan**, et aucun sans les mouvements.
 
+### Le générique
+
+- **Il vient après l'épilogue de la dernière affaire**, et se revoit depuis son rapport. D'un côté un film, de l'autre les noms qui montent. Sans les mouvements, c'est le joueur qui fait défiler.
+- **Les notes des trois affaires se relisent au serveur**, chacune avec sa sauvegarde : le navigateur ne les garde pas.
+- **Ce qui se passe une fois la salle vide** dépend du tiroir du bureau. Ses mots restent sur le serveur (`apres`, dans `tiroir.ts`).
+
 ### D'une affaire à l'autre
 
 - **Un film les relie** (`Transition`). La première phrase dépend de la fin d'avant : le serveur la choisit dans `prologue.selon`, d'après la sauvegarde close qu'on lui montre. Le classeur du bureau rouvre ensuite n'importe quelle affaire, chacune avec sa partie.
@@ -140,14 +148,15 @@ Anglais, français, espagnol, allemand, italien et portugais du Brésil. La list
 | Les règles | `jeu/tests/` | le moteur et le vérificateur disent la même chose, dans toutes les parties possibles |
 | Les fuites | `jeu/tests/vue.test.ts`, `secrets.ts` | rien de pas trouvé ne sort du serveur |
 | Les joueurs | `atelier/simuler.py` | une règle du tableau n'est pas plus dure qu'on ne le croit (voir plus bas) |
-| L'allure | `jeu/e2e/images/` | dix-huit écrans n'ont pas bougé sans qu'on le veuille |
+| L'allure | `jeu/e2e/images/` | trente-trois écrans n'ont pas bougé sans qu'on le veuille |
+| L'accessibilité | `jeu/e2e/accessible.spec.ts` | axe relit les écrans principaux : noms, titres, contrastes, clavier |
 | Le jeu entier | `jeu/e2e/` | une vraie partie, dans un vrai navigateur, à la souris, au clavier et au doigt |
 
 C'est la meilleure chose à raconter en entretien : **une affaire qui ne se résout pas ne part pas en ligne.**
 
-### Les testeurs, vrais et imaginaires
+### Les joueurs automatiques
 
-`atelier/jouer.py` joue une partie en texte, par la même API que le navigateur. Le 18 décembre 2026, cinq agents ont joué ainsi à l'aveugle, sans voir le dépôt. Leurs trios sont dans `atelier/essais.json`.
+`atelier/jouer.py` joue une partie en texte, par la même API que le navigateur. Le 18 décembre 2026, cinq joueurs automatiques ont joué ainsi à l'aveugle, sans voir le dépôt. Leurs trios sont dans `atelier/essais.json`.
 
 Ils ont tous trouvé le coupable, et tous buté au même endroit : 33 trios refusés, alors que 119 de leurs 122 fils se défendaient. Un lien peut donc accepter d'autres paires (`aussi` dans l'affaire), et le jeu connaît les cartes qui se confirment (`accords`). Rejoués avec ces règles, les 33 refus donnent 1 trio accepté, 31 explications gratuites et 1 refus.
 
@@ -165,7 +174,7 @@ Dire combien de fils tiennent n'y change presque rien pour un joueur attentif. P
 
 - **Une vieille sauvegarde peut se rejouer.** Un joueur qui en garde une copie peut accuser deux fois. Sans base de données, on ne peut pas l'empêcher. Il ne triche que contre lui-même.
 - **Une sauvegarde est limitée à 200 000 caractères.** Il faudrait environ mille trios refusés pour y arriver.
-- **Changer de navigateur, c'est recommencer.** Il n'y a pas de compte.
+- **Une copie de sa partie ne se relit qu'avec le même secret.** Il n'y a pas de compte : on l'emporte dans un fichier, sur la même installation ou avec le même `.env`.
 
 ## Et Neo4j ?
 
@@ -175,7 +184,7 @@ Le plan d'origine mettait les parties dans Neo4j, derrière une API NestJS. **On
 |---|---|---|
 | Ce qu'il faut faire tourner | deux services et une base à sauvegarder | un seul conteneur, sans état |
 | Plusieurs serveurs | une base partagée | rien à faire |
-| Reprendre sur un autre appareil | oui, avec un compte | non |
+| Reprendre sur un autre appareil | oui, avec un compte | oui, avec une copie |
 | Empêcher d'accuser deux fois | oui | non |
 
 NestJS n'apporterait rien ici : les quatre routes tiennent dans Next.

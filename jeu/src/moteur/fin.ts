@@ -6,7 +6,7 @@ import { POSTES, type Affaire, type Cible, type DecorFin, type Finale } from "./
 import type { Humeur, Replique } from "./dialogue";
 import { penalites, type Partie } from "./partie";
 
-export interface LigneScene extends Replique {
+interface LigneScene extends Replique {
   /** "moi" : l'inspecteur. "lui" : celui qu'on accuse. */
   qui: "moi" | "lui";
   /** La carte posee sur la table avec cette replique. */

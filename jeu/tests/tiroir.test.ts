@@ -33,7 +33,8 @@ describe("le tiroir", () => {
     for (const langue of LANGUES.filter((l) => l !== "en")) {
       const la = de(langue);
       expect(Object.keys(la).sort()).toEqual(Object.keys(en).sort());
-      for (const [cle, mot] of Object.entries(la)) if (cle !== "faces") expect(mot, `${langue} ${cle}`).not.toBe(en[cle]);
+      for (const [cle, mot] of Object.entries(la)) if (cle !== "faces") expect(mot, `${langue} ${cle}`).not.toEqual(en[cle]);
+      expect(la.apres).toHaveLength(3);
     }
     expect(JSON.stringify(de("fr"))).not.toMatch(/ [?!:;]/);
   });

@@ -1,6 +1,7 @@
 """Des milliers de joueurs imaginaires, pour comparer deux regles avant d'en changer une. Sans dependance.
 
     python atelier/simuler.py                  # 2000 parties par profil et par regle
+    python atelier/simuler.py --affaire 3      # une autre affaire que la premiere
     python atelier/simuler.py --parties 500
     python atelier/simuler.py --brume 0.9      # des joueurs brouillons
 
@@ -215,12 +216,16 @@ def main():
     arg.add_argument("--parties", type=int, default=2000)
     arg.add_argument("--brume", type=float, help="les fausses idees de tous les profils, de 0 a 1 : 0.9 pour des joueurs brouillons")
     arg.add_argument("--graine", type=int, default=39)
+    arg.add_argument("--affaire", type=int, default=1)
     o = arg.parse_args()
-    af = Affaire(json.loads((ICI.parent / "affaire" / "the-last-note.json").read_text(encoding="utf-8")))
+    fichier = "the-last-note.json" if o.affaire == 1 else f"{o.affaire}/en.json"
+    af = Affaire(json.loads((ICI.parent / "affaire" / fichier).read_text(encoding="utf-8")))
 
-    t = testeurs(af)
-    print(f"testeurs : {t['refus']:.1f} refus et {t['liens']:.1f} liens en moyenne. Leurs fils : {parts(t['fils'])}")
-    print(f"  leurs {sum(t['rejoue'].values())} refus, rejoues avec les regles d'aujourd'hui : {t['rejoue']['tient']} tient, {t['rejoue']['conseil']} conseils gratuits, {t['rejoue']['refus']} refus")
+    # Les cinq vrais testeurs n'ont joue que la premiere.
+    if o.affaire == 1:
+        t = testeurs(af)
+        print(f"testeurs : {t['refus']:.1f} refus et {t['liens']:.1f} liens en moyenne. Leurs fils : {parts(t['fils'])}")
+        print(f"  leurs {sum(t['rejoue'].values())} refus, rejoues avec les regles d'aujourd'hui : {t['rejoue']['tient']} tient, {t['rejoue']['conseil']} conseils gratuits, {t['rejoue']['refus']} refus")
     print(f"\n{'regle':<20}{'refus':>7}{'points':>8}{'conseils':>10}{'liens':>7}{'tout trouve':>13}{'3 refus de suite':>18}")
     for nom, regle in REGLES.items():
         tout, fils = [], Counter()

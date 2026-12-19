@@ -1,0 +1,24 @@
+name: That's not how we say it
+description: A clumsy or wrong sentence in one of the six languages
+title: "Translation: "
+labels: ["traduction"]
+body:
+  - type: dropdown
+    id: langue
+    attributes:
+      label: Language
+      options: ["English", "Français", "Español", "Deutsch", "Italiano", "Português (Brasil)"]
+    validations:
+      required: true
+  - type: textarea
+    id: phrase
+    attributes:
+      label: The sentence, and where you saw it
+    validations:
+      required: true
+  - type: textarea
+    id: mieux
+    attributes:
+      label: What you would say
+    validations:
+      required: true

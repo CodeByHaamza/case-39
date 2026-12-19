@@ -1,5 +1,5 @@
 /** Les fenetres : des objets poses sur la table. On sait toujours comment les quitter, et rien ne deborde. */
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page } from "./base";
 import { auTableau, bureau, en, entrer, FOUILLES, INTERROGATOIRES, pile, poser, sAsseoir, titre } from "./outils";
 
 const AVANCE = [...FOUILLES, ...INTERROGATOIRES];

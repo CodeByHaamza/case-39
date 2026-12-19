@@ -1,6 +1,6 @@
 {
   "name": "jeu",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "eslint . --max-warnings 0",
     "typecheck": "tsc --noEmit",
+    "inutiles": "knip",
     "test": "vitest run",
     "e2e": "playwright test",
     "format": "prettier --write .",
@@ -25,8 +26,10 @@
     "@types/node": "^24.19.5",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "axe-core": "^4.14.1",
     "eslint": "^10.17.0",
     "eslint-config-next": "16.5.3",
+    "knip": "^6.56.2",
     "prettier": "^3.10.3",
     "typescript": "^5",
     "vitest": "^5.1.2"

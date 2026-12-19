@@ -1,5 +1,5 @@
 /** Le tiroir du bas : cinq chiffres que seul le serveur connait, et la seule chose en couleurs du jeu. */
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page } from "./base";
 import { cabinet, ouvrir } from "./outils";
 
 const BON = "90214";

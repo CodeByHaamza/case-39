@@ -127,15 +127,15 @@ export const LIGNES: Readonly<Record<number, Record<string, number>>> = {
   3: { rose: 130, ingrid: 172, gunnar: 216, nils: 256 },
 };
 
-/** Tous ensemble. Les lampes s'allument l'une apres l'autre ; puis on ne voit bien que celui qu'on regarde. */
-export const RANG = (numero: number, regarde: string | null): Prise => ({
+/** Tous ensemble. Les lampes s'allument l'une apres l'autre ; puis on ne voit bien que celui qu'on regarde. Au generique, l'inspecteur n'y est pas. */
+export const RANG = (numero: number, regarde: string | null, avecMoi = true): Prise => ({
   ...REUNIONS[numero],
   acteurs: (t) => [
     ...Object.entries(LIGNES[numero]).map(([qui, x], i): Acteur => {
       const allume = t < 0.5 + i * ALLUMAGE ? 1 : 0;
       return { qui, ou: [x, PIED], sens: -1, nuit: Math.max(allume, regarde && regarde !== qui ? 0.62 : 0) };
     }),
-    { qui: "inspecteur", ou: [66, 212], sens: 1, dos: true },
+    ...(avecMoi ? [{ qui: "inspecteur", ou: [66, 212], sens: 1, dos: true } as const] : []),
   ],
 });
 /** Le temps entre deux lampes. */
@@ -209,6 +209,111 @@ export const LARGE: Cadre = { x: 192, y: 108, zoom: 1 };
 export const SERRE: Cadre = { x: 254, y: 142, zoom: 1.72 };
 
 const marche = (duree: number, t: number) => Math.min(1, t / duree);
+
+const ENCRE = "#0c0b10";
+type Tache = readonly [couleur: string, trace: string];
+const poser = (g: CanvasRenderingContext2D, x: number, y: number, taches: readonly Tache[]) => {
+  g.save();
+  g.translate(Math.round(x), Math.round(y));
+  for (const [couleur, trace] of taches) {
+    g.fillStyle = couleur;
+    g.fill(new Path2D(trace));
+  }
+  g.restore();
+};
+/** Sur les papiers, la ou Cabinet.tsx le pose : d'abord le cube, en ordre, puis un mot plie. */
+const SUR_LA_TABLE: Point = [272, 131];
+const EN_ORDRE: readonly Tache[] = [
+  [ENCRE, "M3 0h4v1h2v1h1v7H9v1H7v1H3v-1H1V9H0V2h1V1h2z"],
+  ["#ffd21f", "M3 1h4v1H3zM1 2h8v1H1z"],
+  ["#e0142a", "M1 4h4v4H1zM3 8h2v1H3z"],
+  ["#1f5fe0", "M6 4h3v4H6zM6 8h1v1H6z"],
+];
+const MOT: readonly Tache[] = [
+  [ENCRE, "M0 5L4 1h3l4 4v5H0z"],
+  ["#f6efdc", "M1 5l3-3 3 3v4H1z"],
+  ["#d3cbb9", "M5 2h2l3 3v4H8V5z"],
+  ["#66616a", "M2 6h4v1H2zM2 8h3v1H2z"],
+];
+/** Derriere le store : la tete en bas, au bout d'un fil, et une main sur son chapeau. */
+const PENDU: readonly Tache[] = [
+  [
+    ENCRE,
+    "M-1-60h1v66h-1zM-4 4h8v4h-8zM-11 8h8v4h6V8h8v4h-3v4h-3v4H-5v-4h-3v-4h-3zM-7 19H7v8h2v6H-9v-6h2zM-12 24h3v11h-2v3h-2zM9 26h3v15h-3zM-4 33h8v7h-8zM-10 40h20v2h-20zM-6 42H6v5H-6z",
+  ],
+];
+const CHAPEAU: readonly Tache[] = [[ENCRE, "M-11 0h22v3h-22zM-7-8H6v8H-7z"]];
+const NUIT = (g: CanvasRenderingContext2D, force: number) => {
+  g.fillStyle = `rgb(8 7 12 / ${force})`;
+  g.fillRect(0, 0, LARGEUR, HAUTEUR);
+};
+/** Il pend au bout de son fil, a la hauteur de `y`, et on ne le voit que sur le carreau. */
+function auCarreau(g: CanvasRenderingContext2D, y: number, t: number) {
+  const [x, haut, l, h] = CABINET.vitre!;
+  g.save();
+  g.beginPath();
+  g.rect(x, haut, l, h);
+  g.clip();
+  g.globalAlpha = 0.84;
+  poser(g, x + 34 + Math.sin(t * 1.3) * 1.4, haut + y, PENDU);
+  g.restore();
+}
+
+/** Bien apres la fin, dans le bureau vide. Le premier plan : il arrive. Le deuxieme : il regarde. Le dernier : ce qu'il laisse. */
+export const RETOUR: readonly PlanFilme[] = [
+  {
+    prise: {
+      ...PIECE(false),
+      lueurs: [],
+      acteurs: () => [],
+      dessus(g, t) {
+        NUIT(g, 0.5);
+        poser(g, ...SUR_LA_TABLE, EN_ORDRE);
+        auCarreau(g, -52 + 50 * Math.min(1, Math.max(0, (t - 2.4) / 1.8)), t);
+      },
+    },
+    de: { x: 192, y: 108, zoom: 1 },
+    vers: { x: 256, y: 100, zoom: 2.1 },
+    bruits: [
+      [2.4, "fil", 0.7, 0.7],
+      [4.6, "toc", 0.8, 1.2],
+    ],
+  },
+  {
+    prise: {
+      ...PIECE(false),
+      lueurs: [{ ou: [278, 136], rayon: 30, couleur: LAMPE, force: 0.2 }],
+      acteurs: () => [{ qui: "inspecteur", ou: [254, 198], sens: 1, dos: true, nuit: 1 }],
+      dessus(g) {
+        NUIT(g, 0.34);
+        poser(g, 254, 112, CHAPEAU);
+        poser(g, ...SUR_LA_TABLE, EN_ORDRE);
+      },
+    },
+    de: { x: 250, y: 140, zoom: 1.8 },
+    vers: { x: 268, y: 138, zoom: 2.9 },
+    bruits: [[1.6, "clic", 0.5, 1.1]],
+  },
+  {
+    prise: {
+      ...PIECE(false),
+      lueurs: [{ ou: [278, 136], rayon: 26, couleur: LAMPE, force: 0.16 }],
+      acteurs: () => [],
+      dessus(g, t) {
+        NUIT(g, 0.42);
+        poser(g, ...SUR_LA_TABLE, MOT);
+        // Il ne reste que le fil, qui se balance.
+        auCarreau(g, -60, t * 1.7);
+      },
+    },
+    de: { x: 274, y: 132, zoom: 4.4 },
+    vers: { x: 262, y: 108, zoom: 1.9 },
+    bruits: [
+      [0.4, "papier", 0.6],
+      [3, "tonnerre", 0.5],
+    ],
+  },
+];
 
 /** Le plan d'un decor de la derniere scene. `avecMoi` : l'inspecteur tient encore debout. */
 export function filmerFin(decor: DecorFin, qui: string | null, avecMoi: boolean): PlanFilme {

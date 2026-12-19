@@ -1,5 +1,5 @@
 /** La troisieme affaire : la veuve qui l'ouvre, un appartement ou l'on passe d'une piece a l'autre, et le corps a corps. */
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page } from "./base";
 import { ASSAUTS } from "../src/ecran/combat";
 import { ACCUSEE_3, aller, auTableau, CLOSE_2, deux, entrer, ouvrir, poserApres, tourDe, trioDe, trois } from "./outils";
 

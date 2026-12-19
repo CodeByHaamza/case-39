@@ -308,7 +308,7 @@
       "id": "I1",
       "nom": "As rodas do 27",
       "lieu": "garage",
-      "texte": "Os pneus estão secos, e o teto também. Em volta dos outros carros a neve derreteu e fez poças. Debaixo do 27 o cimento está seco."
+      "texte": "Alguém o secou quando ele voltou: o pano ainda está em cima do capô, encharcado. Desde então ele não viu mais neve. Os pneus estão secos, e o cimento embaixo também. Em volta dos outros carros há poças."
     },
     {
       "id": "I2",
@@ -445,7 +445,7 @@
       "id": "X2",
       "qui": "jo",
       "sujet": "Jo ouviu um motor",
-      "texte": "Tudo bem, eu não fui embora. Estava no depósito, estou montando uma moto com peças velhas. O 27 eu tinha levantado nos macacos às 21h50, para trocar o óleo de manhã. Às 22h05 um motor começou a girar, lá no fundo. Girava parado, não andou nunca. Achei que o patrão estava se aquecendo. Às 22h45 fui comer. Quando voltei, nem um ruído, e o 27 estava de novo em cima das rodas.",
+      "texte": "Tudo bem, eu não fui embora. Estava no depósito, estou montando uma moto com peças velhas. O 27 eu tinha secado e levantado nos macacos às 21h50, para trocar o óleo de manhã. Às 22h05 um motor começou a girar, lá no fundo. Girava parado, não andou nunca. Achei que o patrão estava se aquecendo. Às 22h45 fui comer. Quando voltei, nem um ruído, e o 27 estava de novo em cima das rodas.",
       "donne": []
     },
     {
@@ -576,7 +576,7 @@
       "n": 4,
       "a": "D5",
       "b": ["D1", "I1", "T9"],
-      "aussi": [["D5", "I2"], ["D5", "X2"], ["D5", "X4"], ["D5", "X5"], ["I3", "I1"], ["I3", "T9"], ["I3", "D1"], ["D4", "I1"], ["D4", "T9"], ["D4", "D1"]],
+      "aussi": [["D5", "I2"], ["D5", "X2"], ["D5", "X4"], ["D5", "X5"], ["I3", "I1"], ["I3", "T9"], ["I3", "D1"], ["D4", "I1"], ["D4", "T9"], ["D4", "D1"], ["D5", "T1"], ["D5", "X1"], ["D5", "D7"], ["D5", "D12"], ["D5", "D2"]],
       "raison": "lieu",
       "dire": "O registro manda o 27 para o porto pela ponte, às 22h05. A ponte estava fechada desde as 21h30, o carro está seco, e Dot não viu ninguém sair.",
       "donne": "X4",
@@ -604,7 +604,7 @@
       "n": 6,
       "a": "T6",
       "b": ["I9", "E3"],
-      "aussi": [["T6", "X6"], ["T6", "I12"]],
+      "aussi": [["T6", "X6"], ["T6", "I12"], ["D1", "I9"], ["D1", "X6"], ["D1", "E3"], ["D1", "I12"]],
       "raison": "objet",
       "dire": "Finch contou 4.000 dólares ontem à noite. O cofre está vazio, e o único polegar lá dentro é o de Halloran.",
       "donne": "X6",
@@ -618,7 +618,7 @@
       "n": 7,
       "a": "T7",
       "b": ["D6"],
-      "aussi": [["T7", "X7"], ["T7", "E2"]],
+      "aussi": [["T7", "X7"], ["T7", "E2"], ["D5", "D6"]],
       "raison": "heure",
       "dire": "Nora diz que nunca tirou o fone. Às 22h04 e às 22h50 a central tocou e ninguém atendeu.",
       "donne": "X7",
@@ -632,7 +632,7 @@
       "n": 8,
       "a": "T8",
       "b": ["E2"],
-      "aussi": [["T8", "D11"], ["T8", "X8"], ["X8", "D4"]],
+      "aussi": [["T8", "D11"], ["T8", "X8"], ["X8", "D4"], ["X7", "E2"]],
       "raison": "objet",
       "dire": "Nora nunca tocou num carro. O polegar dela está na alavanca do 27.",
       "donne": "X8",
@@ -719,8 +719,20 @@
     ["I10", "D11"],
     ["D9", "D11"],
     ["T4", "X5"],
-    ["X7", "E2"],
-    ["X7", "X8"]
+    ["X7", "X8"],
+    ["I3", "I2"],
+    ["T1", "T9"],
+    ["D4", "T1"],
+    ["D4", "X1"],
+    ["D4", "T2"],
+    ["D4", "E2"],
+    ["D2", "I4"],
+    ["D1", "T6"],
+    ["X2", "D12"],
+    ["D12", "T9"],
+    ["T4", "E2"],
+    ["T7", "I6"],
+    ["I6", "D6"]
   ],
   "soiree": {
     "consigne": "Quem estava onde? Escreva a lápis o que lhe contam, e a tinta o que você prova.",

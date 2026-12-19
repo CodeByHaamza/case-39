@@ -4,7 +4,7 @@ import { clesDeSignature, SecretManquant } from "./sauvegarde";
 import type { Reponse } from "./traiter";
 
 /** 200 Ko de sauvegarde, plus l'action et la langue. */
-export const TAILLE_REQUETE = 210_000;
+const TAILLE_REQUETE = 210_000;
 
 export const SANS_CACHE = { "Cache-Control": "no-store" };
 

@@ -1,124 +1,190 @@
-# Case 39
+<div align="center">
 
-Un jeu d'enquête en film noir. New York n'est pas loin, on est en 1934, il pleut, et cent vingt personnes ont entendu jouer un mort.
+<img src=".github/readme/banner.svg" width="100%" alt="Case 39: an inspector walks through a rainy alley, under a red neon sign">
+<img src=".github/readme/typed/en.svg" width="100%" alt="">
 
-**Où on en est, le 18 décembre 2026 :** les trois affaires se jouent en entier à l'écran, de la lettre du capitaine au rapport final, en six langues (anglais, français, espagnol, allemand, italien, portugais du Brésil), sur ordinateur et sur téléphone. Finir une affaire ouvre la suivante. Seuls les tests automatiques les ont finies pour l'instant : il manque de vrais joueurs. Le jeu n'est pas en ligne.
+**English** · [Français](docs/readme/README.fr.md) · [Español](docs/readme/README.es.md) · [Deutsch](docs/readme/README.de.md) · [Italiano](docs/readme/README.it.md) · [Português](docs/readme/README.pt.md)
 
-**Le style est choisi, et les six personnages sont validés.** [style/index.html](style/index.html) est une maquette qui se joue : le bureau en écran d'accueil et de pause, la ruelle, un dialogue, la carte du club, les réglages. Les cartes et les fiches à imprimer ont les mêmes visages que la maquette.
+[![CI](https://img.shields.io/github/actions/workflow/status/CodeByHaamza/case-39/ci.yml?branch=main&style=for-the-badge&labelColor=0c0b10&label=CI)](https://github.com/CodeByHaamza/case-39/actions/workflows/ci.yml)
+[![MIT](https://img.shields.io/badge/code-MIT-e0142a?style=for-the-badge&labelColor=0c0b10)](LICENSE)
+[![CC BY-NC-SA 4.0](https://img.shields.io/badge/story-CC_BY--NC--SA-e0142a?style=for-the-badge&labelColor=0c0b10)](LICENSE-CONTENT.txt)
+[![6](https://img.shields.io/badge/languages-6-d3cbb9?style=for-the-badge&labelColor=0c0b10)](jeu/src/ecran/textes)
+[![Codespaces](https://img.shields.io/badge/play%20in-Codespaces-d3cbb9?style=for-the-badge&labelColor=0c0b10&logo=github)](https://codespaces.new/CodeByHaamza/case-39)
 
-![La salle du club : on y marche, on parle à Sam, Clara et Miles, et on ramasse les indices un par un](jeu/e2e/images/salle.png)
+</div>
 
-| | |
-|---|---|
-| ![Le bureau de l'inspecteur](jeu/e2e/images/bureau.png) | ![Le tableau en liège et ses fils rouges](jeu/e2e/images/tableau.png) |
-| ![Le club vu de haut, sous la pluie](jeu/e2e/images/club.png) | ![Deux documents comparés côte à côte](jeu/e2e/images/comparaison.png) |
-| ![Une pièce trouvée, sa photo et son papier](jeu/e2e/images/trouvaille.png) | ![Face à un suspect](jeu/e2e/images/dialogue.png) |
-| ![L'affaire 2, un dépôt de taxis sous la neige](jeu/e2e/images/taxis.png) | ![L'affaire 3, un appartement où l'on passe d'une pièce à l'autre](jeu/e2e/images/appartement.png) |
+> Sunday, November 18, 1934. Eight in the morning, and it's still dark.
+>
+> The radiator has been out since October. There are three sips of coffee left in the pot, and on the desk, an envelope that wasn't there last night. It's from the Captain. A body, a locked-up nightclub, four people who had the run of the place. Every one of them is hiding something. Only one of them is hiding *that*.
+>
+> The D.A. wants a name tonight. You have a cork board, a ball of red string, and a coat that never quite dries.
+>
+> Come on, inspector. The rain isn't going to question them for you.
 
-Ces captures sont celles que la CI compare à chaque changement : elles sont toujours à jour.
+<div align="center">
+<br>
+<img src=".github/readme/film.webp" width="88%" alt="Half a minute of the game: the office, the alley, the club, the board, the taxi depot and the apartment">
+<br><br>
+</div>
 
-## Jouer
+**Case 39** is a film noir detective game that runs in your browser. You walk through the rooms, you pick things up, you let people talk. Then you go back to your office, you pin what you have to the board, and you pull a red thread between two cards that can't both be true.
+
+When you're sure, you name somebody. Once.
+
+Three cases. Six languages. No account, no ads, nothing to buy.
+
+<img src=".github/readme/impacts.svg" width="100%" alt="">
+
+## How it works
+
+- **Look around.** Click on the floor and the inspector walks there, the way they did in old adventure games. What's lying under the table is usually there for a reason.
+- **Let them talk.** They have an alibi, a voice and something they'd rather not mention. Prove them wrong, and they'll tell it another way.
+- **Pull the thread.** A contradiction is two cards and a reason: the time, the place, or the object. You put them forward three at a time. If the three don't hold, the game says so. It won't say which one.
+- **Choose somebody.** You only get one accusation, and the game lets you be wrong. You'll read what it did to them.
+
+## Exhibits
+
+<table>
+<tr>
+<td width="33%" valign="top"><img src=".github/readme/exhibits/1.svg" width="100%" alt="Your desk"><br><b>Your desk</b><br><sub>The file, the telephone, the notebook, the ashtray. Everything starts here.</sub></td>
+<td width="33%" valign="top"><img src=".github/readme/exhibits/2.svg" width="100%" alt="The Black Velvet"><br><b>The Black Velvet</b><br><sub>Thirty tables, a bar, a piano. The chairs are just as the crowd left them.</sub></td>
+<td width="33%" valign="top"><img src=".github/readme/exhibits/3.svg" width="100%" alt="A statement"><br><b>A statement</b><br><sub>Each suspect has a face, a voice, and a good reason to keep it short.</sub></td>
+</tr>
+<tr>
+<td width="33%" valign="top"><img src=".github/readme/exhibits/4.svg" width="100%" alt="The board"><br><b>The board</b><br><sub>Your cards, your string, your theory. These three threads are wrong, by the way.</sub></td>
+<td width="33%" valign="top"><img src=".github/readme/exhibits/5.svg" width="100%" alt="The Comet Cab Company"><br><b>The Comet Cab Company</b><br><sub>Case two. A taxi depot in the snow, and a pot of fingerprint powder.</sub></td>
+<td width="33%" valign="top"><img src=".github/readme/exhibits/6.svg" width="100%" alt="An apartment in Brooklyn"><br><b>An apartment in Brooklyn</b><br><sub>Case three. Five chairs at the table, and you go from room to room.</sub></td>
+</tr>
+</table>
+
+<img src=".github/readme/impacts.svg" width="100%" alt="">
+
+## Three files in the cabinet
+
+<table>
+<tr>
+<td width="33%" valign="top"><sub>November 1934</sub><br><b>The Last Note</b><br><br>The saxophone player of the Black Velvet is found strangled in his dressing room. A hundred and twenty people heard him play until 11:20.</td>
+<td width="33%" valign="top"><sub>December 1934</sub><br><b>The Last Fare</b><br><br>The owner of a cab company is dead in the back of cab 27. The log says it was out on a fare. No driver will admit to driving it.</td>
+<td width="33%" valign="top"><sub>January 1935</sub><br><b>The Last Sunday</b><br><br>A man falls from a fire escape in Brooklyn. The report says accident. His wife says otherwise, and the Captain gave her your address.</td>
+</tr>
+</table>
+
+Close a file and the next one comes to you. How it comes depends on how you closed the one before.
+
+## Put a record on
+
+<div align="center">
+<a href="https://codebyhaamza.github.io/projets/case-39/?disque"><img src=".github/readme/vinyl.svg" width="62%" alt="Click the record to listen"></a>
+<br>
+<sub>Click the record to listen</sub>
+</div>
+
+One track per case, and one for the end. Piano, double bass, saxophone, muted trumpet: every note is written and played by [a Python script](style/sources/musique.py), then scratched like an old record. Nothing sampled, nothing borrowed.
+
+<img src=".github/readme/impacts.svg" width="100%" alt="">
+
+## Open the case
+
+The game isn't online. It runs at your place, and your investigation stays there.
+
+**With Docker**, and nothing else to install:
+
+```sh
+git clone https://github.com/CodeByHaamza/case-39.git
+cd case-39
+make jouer
+```
+
+Then open <http://localhost:3000>. `make jouer` (*jouer* means *play*) draws the secret that signs your saved games, builds everything and starts it. `make down` turns the lights off. On Windows, run it from Git Bash.
+
+**Without installing anything**, in a GitHub Codespace. Give it three minutes to warm up, the game opens by itself:
+
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/CodeByHaamza/case-39)
+
+**To change the code**, with Node 24:
 
 ```sh
 cd jeu
 npm install
-npm run dev       # puis ouvre http://localhost:3000
+npm run dev
 ```
 
-Il faut Node 24. Le jeu suit la langue du navigateur parmi ses six langues, et la langue se change dans les réglages. La partie se garde toute seule dans le navigateur.
+<details>
+<summary><b>Languages, saves, phones, motion</b></summary>
+<br>
 
-Pour le lancer avec Docker, comme en production : [l'infra](docs/7-infra.md).
+- The game follows your browser's language. You can change it in the settings (the pack of cigarettes on the desk), even in the middle of a case.
+- It saves by itself, in your browser. The settings can also give you a copy of your investigation, in a file.
+- It plays with a mouse, a keyboard or a finger, from the smallest phone up.
+- If your system asks for less motion, the game calms down: no flashes, nothing to catch in time.
 
-## Jouer sur papier
+</details>
 
-Les PDF ne sont pas dans le dépôt. Ils sont joints à chaque [version](https://github.com/CodeByHaamza/case-39/releases), et `make fabriquer` les refait dans `imprimer/`, en A4.
+**Rather play around a table?** Case one also exists on paper: cards, documents, character sheets and a booklet for the game master. The PDFs are with [the latest release](https://github.com/CodeByHaamza/case-39/releases/latest).
 
-| Fichier | Feuilles | Pour qui |
-|---|---|---|
-| `0-characters.pdf` | 1 | personne en partie : la planche des six personnages (existe aussi en image) |
-| `1-GAME-MASTER-do-not-read-if-you-play.pdf` | 9 | le meneur, et lui seul : **il y a le coupable dedans** |
-| `2-investigators.pdf` | 5 | les joueurs : la lettre, les règles, le carnet de liens, le rapport |
-| `3-character-sheets.pdf` | 5 | les joueurs |
-| `4-documents.pdf` | 9 | le meneur, qui les donne au bon moment |
-| `5-cards.pdf` | 5 recto verso | le meneur, qui les donne au bon moment |
+<img src=".github/readme/impacts.svg" width="100%" alt="">
 
-- Imprimer en **taille réelle** (100 %), pas « ajuster à la page ».
-- Les cartes en **recto verso**, en couleur, sur du papier épais si possible. Les visages ont la ville en fond : ça prend de l'encre rouge. Le dos est le même dans les deux sens : impossible de se tromper de bord.
-- Découper sur les traits, dans les marges.
-- Ensuite, le livret du meneur explique tout, page 2. Compter dix minutes de préparation et une heure de jeu.
+## What it's made of
 
-## Qui peut lire quoi
+<img src=".github/readme/tools.svg" width="100%" alt="TypeScript, Next.js, React, React Flow, Python, Playwright, Vitest, Docker, Neo4j">
 
-Si tu veux faire jouer quelqu'un, ne lui montre pas ce dossier. La solution est dans le livret du meneur, dans `docs/` et dans `affaire/`.
+Every drawing, every note and every drop of rain comes out of the code in this repository.
 
-## Voir la maquette
+- **The dev tools won't help you.** The browser only receives what you have found. The rest, culprit included, stays on the server until you accuse.
+- **There is no database.** A saved game is the signed list of your moves. The server replays them all at each request, in about the time it takes to light a match.
+- **Two engines keep an eye on each other.** The rules exist in TypeScript and in Python, and a test compares them over every possible game.
+- **A case that can't be solved doesn't ship.** On every push, a checker proves there is one culprit, and only one, in the six languages. Thousands of imaginary players then tell whether it's fair.
+- **About two thousand tests**, from the rules to a real browser. Thirty-three screens are compared pixel by pixel, and the main ones are checked for accessibility.
+- **A graph looks for lies.** The case goes into Neo4j, which finds most of the contradictions without being told.
 
-Ouvrir [style/index.html](style/index.html) dans un navigateur. Le bouton « Copier mon avis » donne un texte à coller dans la conversation.
+<details>
+<summary><b>Where things are</b></summary>
+<br>
 
-Les personnages sont dessinés en code dans [style/sources/encre/](style/sources/encre/) : un fichier par visage (`insp.py`, `arthur.py`, `clara.py`, `victor.py`, `miles.py`, `sam.py`), `corps.py` pour les corps entiers, `inspecteur.py` pour les pas de l'inspecteur dans le jeu, `gens.py` pour les suspects dans leurs lieux, `ville.py` pour la ville derrière eux. Les visages des petits sprites sont posés pixel par pixel dans `pixels.py`.
-
-```sh
-pip install playwright pillow numpy
-python style/sources/encre/export.py           # refait toutes les images des personnages
-python style/sources/encre/export.py sprites   # seulement les petits en pixels
-python style/sources/encre/inspecteur.py       # les pas de l'inspecteur, pour le jeu
-python style/sources/encre/gens.py             # les suspects debout dans leurs lieux, pour le jeu
-python style/sources/lieux.py                  # la salle, la loge, le bureau et la régie, rendus en 3D puis mis en pixels
-python style/sources/table.py                  # la table sous la lampe, où se posent les fenêtres
-```
-
-Les décors viennent des autres fichiers de [style/sources/](style/sources/). La première page, avec les six styles proposés, est dans l'historique git (`d931b58`).
-
-## Le code
-
-Le jeu est dans [jeu/](jeu/) : Next.js et TypeScript.
-
-| Dossier | Ce qu'il y a dedans |
+| | |
 |---|---|
-| [affaire/](affaire/) | l'affaire, un fichier JSON par langue |
-| [atelier/](atelier/) | le vérificateur, les joueurs imaginaires, et ce qui fabrique le kit papier et les documents |
-| [jeu/src/moteur/](jeu/src/moteur/) | les règles, sans écran |
-| [jeu/src/serveur/](jeu/src/serveur/) | ce qui lit l'affaire et signe les parties |
-| [jeu/src/ecran/](jeu/src/ecran/) | tout ce qu'on voit |
+| [`jeu/`](jeu/) | the game: Next.js and TypeScript (`src/moteur` is the rules, `src/ecran` is what you see) |
+| [`affaire/`](affaire/) | the three cases, one JSON file per language. **Full of spoilers** |
+| [`atelier/`](atelier/) | the workshop, in Python: the checker, the imaginary players, the documents, the paper kit |
+| [`style/`](style/) | the scripts that draw the faces, the rooms and the cars, and compose the music |
+| [`docs/`](docs/) | how it all works, in French. **The solutions are in there too** |
 
-```sh
-make install      # une fois : les dépendances, le navigateur des tests, le contrôle avant commit
-make check        # tout ce que vérifie la CI, avant de pousser
-make images       # les écrans ont-ils bougé ? (il faut Docker)
-make graphe       # l'affaire dans Neo4j, qui cherche les contradictions (il faut Docker)
-make              # la liste des commandes
-```
+The code speaks French. It's part of the atmosphere.
 
+</details>
 
-## Les documents
+<img src=".github/readme/impacts.svg" width="100%" alt="">
 
-1. [Le concept](docs/1-concept.md) : ce que c'est, à quoi ça ressemble, comment on y joue.
-2. [L'affaire 1](docs/2-affaire-1.md), [l'affaire 2](docs/8-affaire-2.md) et [l'affaire 3](docs/9-affaire-3.md) : toute l'enquête, avec la solution.
-3. [La technique](docs/3-technique.md) : comment le jeu est fait, ce qu'il ne faut pas rater, et le graphe Neo4j.
-4. [La feuille de route](docs/4-feuille-de-route.md) : quoi faire, dans quel ordre, et quand.
-5. [Les idées](docs/5-idees.md) : ce qui est pris, ce qui attend ta décision, ce qui est écarté.
-6. [Les maîtres](docs/6-les-maitres.md) : ce que Christie, Chandler, Hitchcock ou Obra Dinn apprennent à l'affaire, avec les sources.
-7. [L'infra](docs/7-infra.md) : lancer, configurer, tester, publier l'image.
-8. [Le GDD d'origine](docs/original/GDD-fil-rouge.md), sans une virgule changée.
+## Where the coat comes from
 
-## Modifier l'affaire
+First of all, **Spider-Man Noir**. I've loved him since *Into the Spider-Verse*, and I read the comics for this one. The black and white, the single red, the collar turned up: that's him.
 
-Tout part d'un seul fichier, [affaire/the-last-note.json](affaire/the-last-note.json). Les cartes, les livrets et la fiche de l'affaire en sont tirés. La version française d'origine est gardée dans [affaire/fr/](affaire/fr/la-derniere-note.json) : le jeu lit les deux et le vérificateur contrôle les deux, mais seule l'anglaise sert à imprimer.
+Then the rest of the dark side of the shelf: Hammett and Chandler for the voices, Agatha Christie for playing fair, the films of the forties for the blinds and the smoke, *Monkey Island* for walking around with a mouse, *Return of the Obra Dinn* for making you prove things three at a time.
 
-Dans la traduction, le club s'appelle **The Black Velvet** (l'enseigne « VELVET » de la ruelle), le journal **The Beacon**, le commissaire Hale devient **Captain Hale**, les heures sont sur douze (10:55, 11:20) et les dollars restent des dollars.
+There is also a drawer in the inspector's office, with a five-digit lock. I'm not saying anything else.
 
-```sh
-pip install playwright && playwright install chromium   # une seule fois
-python atelier/verifier.py     # l'affaire se résout-elle encore ?
-python atelier/fabriquer.py    # refait les PDF et docs/2-affaire-1.md
-python atelier/fabriquer.py cards   # seulement les cartes
-python atelier/documents_jeu.py     # refait les images des documents pour l'écran
-python atelier/tampon.py            # le tampon CLOSED du dossier, une fois l'affaire finie
-python atelier/simuler.py           # des milliers de parties imaginaires, pour comparer deux règles
-python atelier/jouer.py trousse ../essai   # de quoi jouer en texte, sans voir le dépôt : pour un testeur à l'aveugle
-cd jeu && npm test               # le jeu suit-il toujours l'affaire ?
-```
+<table>
+<tr>
+<td align="center" valign="bottom"><img src=".github/readme/inspirations/comic.jpg" height="150" alt="Spider-Man Noir"><br><sub>The comics, <i>Spider-Man Noir</i> #1<br>© Marvel</sub></td>
+<td align="center" valign="bottom"><img src=".github/readme/inspirations/spider-verse.jpg" height="150" alt="Spider-Man Noir"><br><sub>The <i>Spider-Verse</i> one, and his cube<br>© Marvel, Sony Pictures</sub></td>
+<td align="center" valign="bottom"><img src=".github/readme/inspirations/street.jpg" height="150" alt="Spider-Man Noir"><br><sub>A street, a lamp, a coat<br>© Marvel, Sony Pictures</sub></td>
+</tr>
+</table>
 
-Le journal, la caisse et les lettres ont leur texte dans [atelier/documents.py](atelier/documents.py), et en français dans [atelier/documents_fr.py](atelier/documents_fr.py). Les quatre autres langues traduisent les pages anglaises avec [atelier/langues/](atelier/langues/). Les lieux, les indices, le plan et la photo sont dans `decors.py`. Les visages viennent de la maquette, par [atelier/visages.py](atelier/visages.py) : ce sont les mêmes dessins, en vectoriel, donc nets à l'impression.
+## Help with the investigation
 
-Les polices sont libres (SIL Open Font License, et Apache pour Special Elite et Homemade Apple), elles viennent de Google Fonts. Anton sert aux noms en lettres découpées, comme dans les dialogues de la maquette.
+Found a thread that holds and that the game refuses? A clumsy sentence in your language? A bug? [Open an issue](https://github.com/CodeByHaamza/case-39/issues/new/choose). To write code, start with [CONTRIBUTING.md](CONTRIBUTING.md). No spoilers in the titles, please: somebody is still on case one.
+
+## Who owns what
+
+The **code** is under the [MIT License](LICENSE). The **story, the drawings and the music** are under [CC BY-NC-SA 4.0](LICENSE-CONTENT.txt): share them, change them, credit them, don't sell them. The fonts and the pictures that belong to others are listed in [NOTICE.md](NOTICE.md).
+
+<div align="center">
+<br>
+<img src=".github/readme/office.svg" width="100%" alt="">
+
+Story, drawings, music, code and cold coffee by **[CodeByHaamza](https://github.com/CodeByHaamza)**.
+
+<sub><i>Go home, inspector. It's late. And take an umbrella, for once.</i></sub>
+
+</div>

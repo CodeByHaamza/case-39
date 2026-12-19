@@ -23,6 +23,11 @@ const DEDANS: Record<Langue, MotsCube> = {
     defaire: "Undo a turn",
     melanger: "Mix it up",
     ranger: "Shut the drawer",
+    apres: [
+      "Three in the morning, at the inspector's office. On the third floor, somebody knocked on the window.",
+      "Nobody answered, so he let himself in. All six sides were in order. He stood there a while and looked at each one.",
+      "He took it home. There was a note in its place: “So that's how. Thanks for looking after it.”",
+    ],
   },
   fr: {
     titre: "Ce qu'il y avait dans le tiroir",
@@ -35,6 +40,11 @@ const DEDANS: Record<Langue, MotsCube> = {
     defaire: "Défaire un tour",
     melanger: "Le mélanger",
     ranger: "Refermer le tiroir",
+    apres: [
+      "Trois heures du matin, chez l'inspecteur. Au troisième étage, quelqu'un a frappé au carreau.",
+      "Personne n'a répondu, alors il est entré. Les six côtés étaient en ordre. Il est resté là un moment, à les regarder un par un.",
+      "Il l'a repris. À la place, il y avait un mot : « C'était donc ça. Merci de me l'avoir gardé. »",
+    ],
   },
   es: {
     titre: "Lo que había en el cajón",
@@ -47,6 +57,11 @@ const DEDANS: Record<Langue, MotsCube> = {
     defaire: "Deshacer un giro",
     melanger: "Mezclarlo",
     ranger: "Cerrar el cajón",
+    apres: [
+      "Las tres de la mañana, en el despacho del inspector. En el tercer piso, alguien llamó a la ventana.",
+      "Nadie contestó, así que entró. Los seis lados estaban en orden. Se quedó un rato allí, mirándolos uno por uno.",
+      "Se lo llevó. En su lugar había una nota: «Así que era eso. Gracias por guardármelo».",
+    ],
   },
   de: {
     titre: "Was in der Schublade lag",
@@ -60,6 +75,11 @@ const DEDANS: Record<Langue, MotsCube> = {
     defaire: "Eine Drehung zurück",
     melanger: "Verdrehen",
     ranger: "Schublade zu",
+    apres: [
+      "Drei Uhr morgens, im Büro des Inspektors. Im dritten Stock klopfte jemand ans Fenster.",
+      "Niemand machte auf, also kam er herein. Alle sechs Seiten waren in Ordnung. Er blieb eine Weile stehen und sah sich jede an.",
+      "Er nahm ihn mit. An seiner Stelle lag ein Zettel: „So geht das also. Danke fürs Aufpassen.“",
+    ],
   },
   it: {
     titre: "Quello che c'era nel cassetto",
@@ -72,6 +92,11 @@ const DEDANS: Record<Langue, MotsCube> = {
     defaire: "Annulla un giro",
     melanger: "Mescolarlo",
     ranger: "Chiudere il cassetto",
+    apres: [
+      "Le tre di notte, nell'ufficio dell'ispettore. Al terzo piano, qualcuno ha bussato alla finestra.",
+      "Non ha risposto nessuno, così è entrato. I sei lati erano in ordine. È rimasto lì un po', a guardarli uno per uno.",
+      "Se l'è ripreso. Al suo posto c'era un biglietto: «Ecco com'era. Grazie di avermelo tenuto».",
+    ],
   },
   pt: {
     titre: "O que tinha na gaveta",
@@ -84,6 +109,11 @@ const DEDANS: Record<Langue, MotsCube> = {
     defaire: "Desfazer um giro",
     melanger: "Embaralhar",
     ranger: "Fechar a gaveta",
+    apres: [
+      "Três da manhã, no escritório do inspetor. No terceiro andar, alguém bateu na janela.",
+      "Ninguém respondeu, então ele entrou. Os seis lados estavam em ordem. Ficou ali um tempo, olhando um por um.",
+      "Levou o cubo de volta. No lugar, havia um bilhete: “Então era isso. Obrigado por guardar para mim.”",
+    ],
   },
 };
 

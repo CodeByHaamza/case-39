@@ -1,5 +1,5 @@
 /** Dans le club : les suspects sont la, la loupe montre ce qu'il reste, et la regie attend sa cle. */
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page } from "./base";
 import { aller, auTableau, en, entrer, fouiller, FOUILLES, fr, INTERROGATOIRES, pile, poser, ranger, titre, trio } from "./outils";
 
 const OUVERTE = [...FOUILLES, ...INTERROGATOIRES, trio(1, 2, 4)];

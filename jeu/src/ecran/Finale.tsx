@@ -1,8 +1,9 @@
 "use client";
 /** La fin : on pose ses pieces une par une, il degaine si c'est lui, puis la derniere scene, l'epilogue, et le rapport avec toute la verite. */
-import { useMemo, useState } from "react";
+import { useEffect, useEffectEvent, useMemo, useState } from "react";
 import type { Cible } from "../moteur/affaire";
 import type { VueFin } from "../moteur/fin";
+import type { Langue } from "../moteur/langues";
 import type { VuePartie } from "../moteur/vue";
 import { ailleurs, Boite, Decoupe } from "./Boite";
 import { Camera } from "./Camera";
@@ -10,6 +11,7 @@ import { Cinema, type Plan } from "./Cinema";
 import { CorpsACorps } from "./CorpsACorps";
 import { Duel } from "./Duel";
 import styles from "./fin.module.css";
+import { Generique } from "./Generique";
 import { filmerFin } from "./plans";
 import { Portrait } from "./Portrait";
 import { Poursuite } from "./Poursuite";
@@ -21,15 +23,18 @@ import type { Textes } from "./textes";
 import { useRepliques } from "./useRepliques";
 import { useViser } from "./useViser";
 
-export type Acte = "scene" | "duel" | "film" | "epilogue" | "rapport";
+export type Acte = "scene" | "duel" | "film" | "epilogue" | "generique" | "rapport";
 
 /** Le face-a-face avec le bon accuse n'a encore jamais ete joue. Tant qu'il attend, il n'y a ni derniere scene, ni rapport. */
 export const duelEnAttente = (f: VueFin) => f.duel !== undefined && f.duel.cible === undefined;
 
 interface Props {
   vue: VuePartie & { fin: VueFin };
+  langue: Langue;
   t: Textes;
   depart: Acte;
+  /** Ou en est la fin : la musique s'y regle. */
+  onActe: (a: Acte) => void;
   message: string;
   onTirer: (c: Cible) => Promise<boolean>;
   onFermer: () => void;
@@ -38,9 +43,13 @@ interface Props {
   onAffaire?: () => void;
 }
 
-export function Finale({ vue, t, depart, message, onTirer, onFermer, onRecommencer, onAffaire }: Props) {
+export function Finale({ vue, langue, t, depart, onActe, message, onTirer, onFermer, onRecommencer, onAffaire }: Props) {
   const [acte, setActe] = useState<Acte>(depart);
   const { duel } = vue.fin;
+  // La derniere affaire a son generique. Les autres appellent la suivante.
+  const derniere = vue.numero > 1 && !onAffaire;
+  const dire = useEffectEvent(onActe);
+  useEffect(() => dire(acte), [acte]);
   return (
     <Scene titre={t.laFin} onFermer={onFermer}>
       {acte === "scene" && <Confrontation vue={vue} t={t} onSuite={() => setActe(duel ? "duel" : "film")} />}
@@ -68,13 +77,22 @@ export function Finale({ vue, t, depart, message, onTirer, onFermer, onRecommenc
         />
       )}
       {acte === "film" && <Film fin={vue.fin} t={t} onSuite={() => setActe("epilogue")} />}
-      {acte === "epilogue" && <Epilogue vue={vue} t={t} onSuite={() => setActe("rapport")} />}
+      {acte === "epilogue" && (
+        <Epilogue
+          vue={vue}
+          t={t}
+          onSuite={() => setActe(derniere ? "generique" : "rapport")}
+          suite={derniere ? t.film.suite : t.leRapport}
+        />
+      )}
+      {acte === "generique" && <Generique vue={vue} langue={langue} t={t} onFin={() => setActe("rapport")} />}
       {acte === "rapport" && (
         <Rapport
           vue={vue}
           t={t}
           onFermer={onFermer}
           onRevoir={() => setActe("scene")}
+          onGenerique={derniere ? () => setActe("generique") : undefined}
           onRecommencer={onRecommencer}
           onAffaire={onAffaire}
         />
@@ -140,8 +158,8 @@ function Film({ fin, t, onSuite }: { fin: VueFin; t: Textes; onSuite: () => void
   return <Cinema plans={plans} t={t} onFin={onSuite} />;
 }
 
-function Epilogue({ vue, t, onSuite }: { vue: Props["vue"]; t: Textes; onSuite: () => void }) {
-  const suite = useViser<HTMLButtonElement>();
+function Epilogue({ vue, t, suite, onSuite }: { vue: Props["vue"]; t: Textes; suite: string; onSuite: () => void }) {
+  const bouton = useViser<HTMLButtonElement>();
   // Le piano attend qu'on ait commence a lire.
   useBruit("theme", undefined, 0.6, 0.8);
   return (
@@ -155,8 +173,8 @@ function Epilogue({ vue, t, onSuite }: { vue: Props["vue"]; t: Textes; onSuite: 
             {p}
           </p>
         ))}
-        <button ref={suite} className={styles.grand} onClick={onSuite}>
-          {t.leRapport}
+        <button ref={bouton} className={styles.grand} onClick={onSuite}>
+          {suite}
         </button>
       </div>
     </div>
@@ -168,11 +186,13 @@ interface PropsRapport {
   t: Textes;
   onFermer: () => void;
   onRevoir: () => void;
+  /** Le generique, encore une fois. Seulement apres la derniere affaire. */
+  onGenerique?: () => void;
   onRecommencer: () => void;
   onAffaire?: () => void;
 }
 
-function Rapport({ vue, t, onFermer, onRevoir, onRecommencer, onAffaire }: PropsRapport) {
+function Rapport({ vue, t, onFermer, onRevoir, onGenerique, onRecommencer, onAffaire }: PropsRapport) {
   const f = vue.fin;
   const page = useViser<HTMLElement>();
   const coupable = vue.personnages.find((p) => p.id === f.verite.coupable)!;
@@ -233,6 +253,7 @@ function Rapport({ vue, t, onFermer, onRevoir, onRecommencer, onAffaire }: Props
           {onAffaire && <button onClick={onAffaire}>{t.classeur.suite}</button>}
           <button onClick={onFermer}>{t.voirTableau}</button>
           <button onClick={onRevoir}>{t.revoirScene}</button>
+          {onGenerique && <button onClick={onGenerique}>{t.generique.revoir}</button>}
           <button onClick={onRecommencer}>{t.recommencer}</button>
         </footer>
       </article>

@@ -15,7 +15,7 @@ let volume = 0;
 const prets = new Map<Bruit, AudioBuffer>();
 
 /** Du reglage (0 a 1) au volume : l'oreille entend en carre. */
-export const gainSons = (v: number) => 0.9 * v * v;
+const gainSons = (v: number) => 0.9 * v * v;
 
 /** L'AudioContext, ou null tant que le joueur n'a touche a rien : avant, le navigateur refuse le son. */
 export function contexte(): AudioContext | null {

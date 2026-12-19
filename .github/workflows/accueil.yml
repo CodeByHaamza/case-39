@@ -1,0 +1,41 @@
+# Un mot pour chaque pull request : un quand elle s'ouvre, un autre quand elle est fusionnee.
+name: Accueil
+
+# pull_request_target, pour pouvoir repondre aussi aux PR venues d'un fork. Ce job ne telecharge
+# et n'execute jamais leur code : il n'y a pas de checkout ici, et il ne doit jamais y en avoir.
+on:
+  pull_request_target:
+    types: [opened, closed]
+
+permissions:
+  pull-requests: write
+
+env:
+  GH_TOKEN: ${{ github.token }}
+  PR: ${{ github.event.pull_request.number }}
+  MEMES: https://raw.githubusercontent.com/${{ github.repository }}/${{ github.event.repository.default_branch }}/.github/memes
+
+jobs:
+  ouverte:
+    name: Une nouvelle piece au dossier
+    if: github.event.action == 'opened' && github.event.pull_request.user.type != 'Bot'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - run: |
+          gh pr review "$PR" --repo "$GITHUB_REPOSITORY" --comment --body "<img src=\"$MEMES/opened.png\" width=\"260\" alt=\"Spider-Man Noir holding a Rubik's cube\">
+
+          **I'm taking this pull request with me. I don't understand it yet. But I will.**
+
+          While I turn it around: the CI is checking that every case still has one culprit, and only one."
+
+  fusionnee:
+    name: Affaire classee
+    if: github.event.action == 'closed' && github.event.pull_request.merged && github.event.pull_request.user.type != 'Bot'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - run: |
+          gh pr comment "$PR" --repo "$GITHUB_REPOSITORY" --body "<img src=\"$MEMES/merged.jpg\" width=\"300\" alt=\"A detective in the rain, feeling like a film noir\">
+
+          **Merged. Case closed.** The rain hasn't stopped, but the code is a little better tonight. Thank you."

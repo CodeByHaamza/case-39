@@ -1,5 +1,5 @@
 /** L'ecran de l'enquete, sans colonne : le club d'un cote, le tableau de l'autre, et tout ce qu'il faut sous la main. */
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page } from "./base";
 import {
   accuser,
   auClub,

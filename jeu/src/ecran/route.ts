@@ -24,7 +24,7 @@ const LOIN = [6, 8.5, 12, 17, 24, 34, 48, 68];
 const LARGES = [217, 153, 108, 76, 54, 38, 27, 19];
 const HAUTS = [113, 80, 56, 40, 28, 20, 14, 10];
 const LIGNES = { dos: 0, dosCote: 1, face: 2, faceCote: 3, fuyard: 4, moi: 5, moiTourne: 6, travers: 7 } as const;
-export type Modele = "dos" | "face" | "fuyard" | "moi" | "travers";
+type Modele = "dos" | "face" | "fuyard" | "moi" | "travers";
 
 export interface Voiture {
   modele: Modele;

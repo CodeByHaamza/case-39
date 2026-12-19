@@ -37,7 +37,7 @@ export function enGrand(qui: string): CSSProperties {
 }
 
 /** Pour une vignette : la part de la hauteur du portrait qu'on y voit, les yeux aux deux cinquiemes. Carree ou large, la tete garde sa taille. */
-export const VU = 0.72;
+const VU = 0.72;
 
 export function enVignette(qui: string): CSSProperties {
   const [x, y] = YEUX[qui];

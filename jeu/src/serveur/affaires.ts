@@ -28,7 +28,7 @@ export const FICHIERS: Readonly<Record<number, Record<Langue, string>>> = {
 };
 
 /** Le dossier des affaires : CASE39_AFFAIRES, sinon affaire/ a cote de jeu/. */
-export function dossierAffaires(): string {
+function dossierAffaires(): string {
   return process.env.CASE39_AFFAIRES ?? path.resolve(/* turbopackIgnore: true */ process.cwd(), "..", "affaire");
 }
 

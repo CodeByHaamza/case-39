@@ -136,14 +136,6 @@ export async function tendre(page: Page, raison: string) {
   await expect(choix).toHaveCount(0);
 }
 
-/** Une porte vient de s'ouvrir : le film le dit, et on ira plus tard. */
-export async function plusTard(page: Page) {
-  const porte = page.getByRole("dialog", { name: mot((t) => t.porte.titre) });
-  await expect(porte).toBeVisible();
-  await page.keyboard.press("Escape");
-  await expect(porte).toHaveCount(0);
-}
-
 /** Ouvre la carte depuis le tableau, au clavier : ou qu'elle soit sur le liege. */
 export async function lire(page: Page, id: string): Promise<Locator> {
   await noeud(page, id).getByRole("button", { name: "Read" }).focus();
@@ -236,7 +228,7 @@ export async function changerLangue(page: Page, vers: string) {
 }
 
 /** Le fil n de l'affaire, tel que le joueur le tendrait. */
-export const filDe = (affaire: typeof en) => (n: number) => {
+const filDe = (affaire: typeof en) => (n: number) => {
   const l = affaire.liens.find((x: { n: number }) => x.n === n);
   return { de: l.a as string, vers: l.b[0] as string, raison: l.raison as string };
 };

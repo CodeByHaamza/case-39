@@ -1,5 +1,5 @@
 /** Sans souris : au clavier, et au doigt sur un telephone. */
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./base";
 import { auClub, auTableau, bureau, cadree, en, entrer, fouiller, lire, noeud, pile, punaiser, sAsseoir, titre } from "./outils";
 
 test("on tire un fil au clavier, sans souris", async ({ page }) => {

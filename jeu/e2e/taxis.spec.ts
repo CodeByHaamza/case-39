@@ -1,5 +1,5 @@
 /** La deuxieme affaire : le telephone qui l'ouvre, le classeur, les empreintes, et la poursuite. */
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page } from "./base";
 import { COURSE } from "../src/ecran/course";
 import { ACCUSEE_2, auBureau, auTableau, cabinet, CLOSE, deux, en, entrer, ouvrir, poser, poserApres, ranger } from "./outils";
 

@@ -1,9 +1,10 @@
 "use client";
 /** Les reglages. Chaque cigarette est un curseur : plus elle est longue, plus c'est fort. */
-import { useId, type CSSProperties } from "react";
+import { useId, useRef, useState, type CSSProperties } from "react";
 import { HTML, LANGUES, type Langue } from "../moteur/langues";
 import { Frappe } from "./Boite";
 import styles from "./bureau.module.css";
+import { memoire } from "./memoire";
 import { regler, useReglages } from "./reglages";
 import { Scene } from "./Scene";
 import { jouer } from "./son";
@@ -27,6 +28,58 @@ function Cigarette({ nom, valeur, onValeur }: { nom: string; valeur: number; onV
         />
       </span>
     </label>
+  );
+}
+
+/** Une copie de la partie, dans un fichier du joueur. Le navigateur l'ecrit et la relit seul : le serveur n'en sait rien. */
+function Copie({ t }: { t: Textes }) {
+  const m = t.copie;
+  const choix = useRef<HTMLInputElement>(null);
+  const [faux, setFaux] = useState(false);
+
+  function garder() {
+    const url = URL.createObjectURL(new Blob([memoire.copie()], { type: "application/json" }));
+    const lien = Object.assign(document.createElement("a"), {
+      href: url,
+      download: `case-39-${new Date().toISOString().slice(0, 10)}.json`,
+    });
+    lien.click();
+    URL.revokeObjectURL(url);
+    jouer("papier");
+  }
+
+  async function reprendre(fichier: File | undefined) {
+    if (!fichier) return;
+    // La page se relit toute seule : la partie de la copie s'ouvre comme si elle avait toujours ete la.
+    if (memoire.remettre(await fichier.text())) return window.location.reload();
+    setFaux(true);
+  }
+
+  return (
+    <fieldset className={styles.copie}>
+      <legend>{m.titre}</legend>
+      <button type="button" onClick={garder}>
+        {m.garder}
+      </button>
+      <button type="button" onClick={() => choix.current!.click()}>
+        {m.reprendre}
+      </button>
+      <input
+        ref={choix}
+        type="file"
+        accept=".json,application/json"
+        hidden
+        data-testid="copie"
+        onChange={(e) => {
+          void reprendre(e.target.files?.[0]);
+          // Le meme fichier, choisi deux fois de suite, doit compter deux fois.
+          e.target.value = "";
+        }}
+      />
+      <p role="status" data-faux={faux}>
+        {faux ? m.faux : m.aide}
+      </p>
+    </fieldset>
   );
 }
 
@@ -86,6 +139,7 @@ export function Cigarettes({ t, langue, occupe, onLangue, onRecommencer, onFerme
               </label>
             ))}
           </fieldset>
+          <Copie t={t} />
           <div className={styles.sortie}>
             <button
               className={styles.ecraser}

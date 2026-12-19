@@ -5,11 +5,11 @@ import { delai } from "./replique";
 import { parler } from "./son";
 import styles from "./scene.module.css";
 
-/** Un titre en lettres decoupees, comme une lettre anonyme. */
-export function Decoupe({ children }: { children: string }) {
+/** Un titre en lettres decoupees, comme une lettre anonyme. `muet` : celui qui l'entoure le dit deja. */
+export function Decoupe({ children, muet }: { children: string; muet?: boolean }) {
   return (
     <span className={styles.decoupe}>
-      <span className={styles.lu}>{children}</span>
+      {!muet && <span className={styles.lu}>{children}</span>}
       {[...children].map((c, i) => (
         <span
           key={i}
@@ -102,8 +102,8 @@ export function Boite({ nom, texte, cle, cote, qui, ms, attente = 0, fini, page,
       onClick={onSuite}
     >
       <span className={styles.nom} aria-hidden="true">
-        <Decoupe>{nom.toUpperCase()}</Decoupe>
-      </span>
+        <Decoupe muet>{nom.toUpperCase()}</Decoupe>
+      </span>{" "}
       <span className={styles.replique} aria-hidden="true">
         <Frappe key={cle} texte={texte} ms={ms} attente={attente} fini={fini} voix={cote === "moi" ? "inspecteur" : qui} onFini={onFini} />
       </span>

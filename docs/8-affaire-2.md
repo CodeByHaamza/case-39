@@ -73,7 +73,7 @@ Jeudi 13 décembre 1934. En 1932, Danny Quill est mort au volant du taxi 19, par
 
 ## Les indices
 
-- **I1, Les roues du 27.** Les pneus sont secs, le toit aussi. Autour des autres voitures, la neige a fondu et fait des flaques. Sous le 27, le béton est sec.
+- **I1, Les roues du 27.** On l'a essuyé quand il est rentré : le chiffon est encore sur le capot, trempé. Depuis, il n'a pas revu la neige. Les pneus sont secs, et le béton dessous aussi. Autour des autres voitures, il y a des flaques.
 - **I2, Deux crics.** Poussés sous l'établi, de travers. La graisse est encore molle sur leur tête, et elle a la couleur de celle du 27. Les autres outils sont accrochés par ordre de taille.
 - **I3, Le compteur du 27.** Le compteur kilométrique marque 48 218 milles. Le compteur de prix est resté baissé : 2 dollars 10. Personne n'a mis 2 dollars 10 dans la caisse.
 - **I4, La flasque d'Halloran.** En argent, cabossée, presque vide. Elle était sur la banquette arrière du 27, à côté de lui. Il y a de belles traces de doigts sur le métal.
@@ -101,7 +101,7 @@ Jeudi 13 décembre 1934. En 1932, Danny Quill est mort au volant du taxi 19, par
 ## Les confrontations
 
 - **X1, « Otis et les sept cafés », par Otis Grady.** Bon. J'étais en face, chez Dot, de 21 h 50 à 23 h 10. C'est le comité de grève, on était sept. Ma femme croit que je fais des heures en plus, alors si vous pouviez éviter de l'appeler. Le 27, je l'avais rendu, et je n'y ai plus touché. Tenez, la feuille de présence. On signe en arrivant, on est sérieux.
-- **X2, « Jo a entendu un moteur », par Jo Marek.** D'accord, je ne suis pas partie. J'étais dans la réserve, je me monte une moto avec des vieilles pièces. Le 27, je l'avais levé sur les crics à 21 h 50, pour la vidange du matin. À 22 h 05, un moteur s'est mis à tourner, au fond. Il tournait sur place, il n'a jamais roulé. J'ai cru que le patron se réchauffait. À 22 h 45, je suis allée manger. Quand je suis revenue, plus un bruit, et le 27 était sur ses roues.
+- **X2, « Jo a entendu un moteur », par Jo Marek.** D'accord, je ne suis pas partie. J'étais dans la réserve, je me monte une moto avec des vieilles pièces. Le 27, je l'avais essuyé et levé sur les crics à 21 h 50, pour la vidange du matin. À 22 h 05, un moteur s'est mis à tourner, au fond. Il tournait sur place, il n'a jamais roulé. J'ai cru que le patron se réchauffait. À 22 h 45, je suis allée manger. Quand je suis revenue, plus un bruit, et le 27 était sur ses roues.
 - **X3, « Finch a trinqué », par Ambrose Finch.** Une gorgée. Une seule, à 21 h 45, parce qu'il insistait. C'était infect. Ensuite il est parti faire sa sieste. Il prend toujours la dernière voiture rentrée, la banquette est encore chaude. Tout le monde le sait, ici, et tout le monde fait semblant de ne pas le savoir.
 - **X4, « Perrin coupe le cadenas », par Perrin.** J'ai regardé par terre, inspecteur, comme vous m'avez appris. Derrière le 27, il y a deux ronds de graisse, là où on pose des crics, et une traînée de suie qui va jusqu'au box du fond. Le cadenas est tout neuf. J'ai pris la grosse pince. J'ai coupé ma manche aussi, mais c'est ouvert.
 - **X5, « Perrin appelle le fabricant », par Perrin.** J'ai eu la maison qui fabrique les compteurs. Le monsieur m'a expliqué deux fois. Le compteur ne sait pas si la voiture avance. Il compte les tours de roue, et si les roues tournent en l'air, il les compte pareil. Quarante-cinq minutes avec la manette à moitié, ça fait six milles. J'ai fait le calcul, et puis je l'ai fait faire par quelqu'un.

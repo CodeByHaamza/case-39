@@ -1,5 +1,5 @@
 /** La musique de fond : elle attend un geste, se tait pendant les films, et le joueur la regle. */
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page } from "./base";
 import { bureau, entrer, ouvrir, sAsseoir } from "./outils";
 
 const joue = (page: Page) => page.getByTestId("musique").evaluate((a: HTMLAudioElement) => !a.paused && a.currentTime > 0);

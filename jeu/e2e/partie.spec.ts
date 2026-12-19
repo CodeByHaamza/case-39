@@ -1,6 +1,6 @@
 /** La partie elle-meme : la jouer, la reprendre, changer de langue, perdre la ligne. */
 import { createHmac } from "node:crypto";
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./base";
 import { SECRET_E2E } from "../playwright.config";
 import {
   aller,

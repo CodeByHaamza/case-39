@@ -1,5 +1,5 @@
 /** Le bureau, ses reglages, le carnet et la nuit. */
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./base";
 import { auClub, bureau, entrer, fouiller, sAsseoir } from "./outils";
 
 test("le bureau : on y entre, on y revient avec Echap, et ses reglages tiennent", async ({ page }) => {

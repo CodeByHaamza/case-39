@@ -6,6 +6,10 @@ vi.stubGlobal("localStorage", {
   getItem: (k: string) => boites.get(k) ?? null,
   setItem: (k: string, v: string) => void boites.set(k, v),
   removeItem: (k: string) => void boites.delete(k),
+  key: (n: number) => [...boites.keys()][n] ?? null,
+  get length() {
+    return boites.size;
+  },
 });
 
 async function neuve() {
@@ -50,5 +54,65 @@ describe("une memoire par affaire", () => {
       boites.set("case39-affaire", faux);
       expect((await neuve()).affaire(), faux).toBe(1);
     }
+  });
+});
+
+describe("une copie de la partie, dans un fichier", () => {
+  it("emporte tout, et remet tout en place ailleurs", async () => {
+    const memoire = await neuve();
+    memoire.garderSauvegarde("un");
+    memoire.garderLangue("fr");
+    memoire.choisirAffaire(2);
+    memoire.garderSauvegarde("deux");
+    memoire.garderCarnet("rien qu'a moi");
+    const avant = new Map(boites);
+    const copie = memoire.copie();
+
+    // Un autre navigateur, ou une autre partie a commence.
+    boites.clear();
+    boites.set("case39-3-sauvegarde", '"trois"');
+    boites.set("pas-a-nous", "reste");
+    expect((await neuve()).remettre(copie)).toBe(true);
+    expect(new Map(boites)).toEqual(new Map([...avant, ["pas-a-nous", "reste"]]));
+    expect((await neuve()).affaire()).toBe(2);
+  });
+
+  it("n'emporte que ce qui est a nous", async () => {
+    boites.set("autre-site", "secret");
+    const memoire = await neuve();
+    memoire.garderSauvegarde("un");
+    expect(memoire.copie()).not.toContain("secret");
+  });
+
+  it("refuse un autre fichier, et ne touche alors a rien", async () => {
+    const memoire = await neuve();
+    memoire.garderSauvegarde("un");
+    const avant = new Map(boites);
+    const faux = [
+      "",
+      "bonjour",
+      "null",
+      "[]",
+      "{}",
+      '{"jeu":"echecs","boites":{"case39-sauvegarde":"1"}}',
+      '{"jeu":"case-39","boites":{}}',
+      '{"jeu":"case-39","boites":{"case39-sauvegarde":12}}',
+      '{"jeu":"case-39","boites":{"autre-site":"x"}}',
+      '{"jeu":"case-39","boites":["case39-sauvegarde"]}',
+    ];
+    for (const f of faux) expect(memoire.remettre(f), f).toBe(false);
+    expect(boites).toEqual(avant);
+  });
+
+  it("remet la partie d'ici si le disque est plein", async () => {
+    const memoire = await neuve();
+    memoire.garderSauvegarde("un");
+    const avant = new Map(boites);
+    const pose = vi.spyOn(localStorage, "setItem").mockImplementationOnce(() => {
+      throw new Error("plein");
+    });
+    expect(memoire.remettre('{"jeu":"case-39","boites":{"case39-sauvegarde":"\\"deux\\""}}')).toBe(false);
+    pose.mockRestore();
+    expect(boites).toEqual(avant);
   });
 });

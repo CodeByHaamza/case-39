@@ -4,6 +4,8 @@ atelier/_*.html
 # Le kit papier se refait avec `make fabriquer`, et chaque version le joint a sa release.
 imprimer/
 
+# Next l'ecrit tout seul, a chaque lancement.
+jeu/AGENTS.md
 
 # Les secrets locaux
 .env

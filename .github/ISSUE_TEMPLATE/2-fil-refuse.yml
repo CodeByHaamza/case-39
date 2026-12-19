@@ -1,0 +1,30 @@
+name: My thread was refused, and it holds
+description: The game refused two cards that contradict each other
+title: "Refused thread: case "
+labels: ["affaire"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        If a pair of cards can be defended and the game refuses it, it is a bug.
+        **This one will contain spoilers**: keep them out of the title.
+  - type: dropdown
+    id: affaire
+    attributes:
+      label: Which case?
+      options: ["Case 1", "Case 2", "Case 3"]
+    validations:
+      required: true
+  - type: input
+    id: cartes
+    attributes:
+      label: The two cards
+      placeholder: "The coat check ticket, and …"
+    validations:
+      required: true
+  - type: textarea
+    id: pourquoi
+    attributes:
+      label: Why can't they both be true?
+    validations:
+      required: true

@@ -5,7 +5,7 @@ import { useReglages } from "./reglages";
 import { contexte } from "./son";
 
 /** Du reglage (0 a 1) au volume : elle reste derriere les voix, meme a fond. */
-export const gainMusique = (v: number) => 0.5 * v * v;
+const gainMusique = (v: number) => 0.5 * v * v;
 
 interface Props {
   /** Le fichier, sans son dossier ni son extension. */

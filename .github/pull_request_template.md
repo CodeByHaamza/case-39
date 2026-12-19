@@ -1,16 +1,18 @@
-## Ce qui change pour le joueur
+<!-- No spoilers here: never name a culprit. English or French, as you like. -->
 
-<!-- Une phrase ou deux. « Rien » est une bonne reponse. -->
+## What changes for the player
 
-## Comment le voir
+<!-- A sentence or two. "Nothing" is a good answer. -->
 
-<!-- Ou cliquer, ou quelle commande lancer. Une capture si ca se voit. -->
+## How to see it
 
-## Avant de fusionner
+<!-- Where to click, or which command to run. A picture if it shows. -->
 
-- [ ] Un test a echoue avant la correction, et passe apres
-- [ ] `make check` est vert, et `make images` si l'ecran change
-- [ ] F12 ne montre rien que le joueur n'ait pas encore trouve
-- [ ] Le texte existe dans les six langues
+## Before merging
+
+- [ ] A test failed before the fix, and passes after
+- [ ] `make check` is green, and `make images` if a screen changes
+- [ ] The dev tools show nothing the player has not found
+- [ ] The text exists in the six languages, or I say which ones are missing
 
 Closes #

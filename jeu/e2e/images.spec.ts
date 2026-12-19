@@ -3,7 +3,7 @@
  * Les lettres ne se dessinent pas pareil d'un systeme a l'autre : ce test ne tourne que dans le
  * conteneur de Playwright, par `make images`. Apres un changement voulu : `make images-refaire`.
  */
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page } from "./base";
 import {
   ACCUSEE_3,
   aller,
@@ -54,6 +54,15 @@ const tableau = {
   T9: { x: 40, y: 210 },
   D2: { x: 1120, y: 60 },
 };
+
+test("le carton du studio", async ({ page }) => {
+  // Le temps est arrete : le carton attend qu'on le regarde.
+  await page.clock.install();
+  await page.addInitScript(() => sessionStorage.removeItem("case39-studio"));
+  await page.goto("/");
+  await expect(page.getByTestId("studio")).toBeVisible();
+  await comparer(page, "studio");
+});
 
 test("le bureau", async ({ page }) => {
   await page.goto("/");
@@ -314,4 +323,17 @@ test("le corps a corps : il leve le bras, et une fleche s'allume", async ({ page
   await expect(combat).toHaveAttribute("data-etat", "arme");
   await page.mouse.move(600, 5);
   await comparer(page, "combat");
+});
+
+test("le generique : le film d'un cote, les noms de l'autre", async ({ page }) => {
+  await poserApres(page, 3, [...ACCUSEE_3, { type: "degainer", cible: "assomme" }]);
+  await page.goto("/");
+  await entrer(page);
+  await auTableau(page);
+  await page.getByRole("button", { name: "Read the report" }).click();
+  await page.getByRole("button", { name: "Watch the credits" }).click();
+  await page.getByRole("heading", { name: deux.titre }).evaluate((e) => e.scrollIntoView({ block: "center" }));
+  await expect(page.getByTestId("generique")).toHaveAttribute("data-plan", "affaire-2");
+  await page.mouse.move(600, 5);
+  await comparer(page, "generique");
 });

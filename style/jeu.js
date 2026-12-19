@@ -451,7 +451,7 @@ $("#copier").addEventListener("click", () => {
   if (note.r.trim()) t.push(`Le reste : ${note.r.trim()}`);
   const c = $("#copie"), txt = t.join("\n");
   const rate = () => { R.value = txt; R.focus(); R.select(); c.textContent = "Ton navigateur refuse la copie : le texte est sélectionné au-dessus, copie-le à la main."; };
-  try { navigator.clipboard.writeText(txt).then(() => { c.textContent = "Copié. Colle ça dans notre conversation."; }, rate); } catch { rate(); }
+  try { navigator.clipboard.writeText(txt).then(() => { c.textContent = "Copié."; }, rate); } catch { rate(); }
 });
 
 placer(12); poser(); aller("accueil");

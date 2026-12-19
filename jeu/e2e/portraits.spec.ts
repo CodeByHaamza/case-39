@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./base";
 import { YEUX } from "../src/ecran/cadres";
 import { entrer, fouiller } from "./outils";
 

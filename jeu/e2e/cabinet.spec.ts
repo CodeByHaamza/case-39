@@ -1,5 +1,5 @@
 /** Chez l'inspecteur : on commence la, la porte de gauche mene au club, et le tableau est au mur. */
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page } from "./base";
 import { auClub, bureau, cabinet, fouiller, FOUILLES, ouvrir, pile, poser } from "./outils";
 
 const objet = (page: Page, nom: string | RegExp) => cabinet(page).getByRole("button", { name: nom });

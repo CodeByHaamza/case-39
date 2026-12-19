@@ -54,6 +54,17 @@
   --cote: 6%;
 }
 
+/* Le nom de l'endroit, pour qui ecoute la page au lieu de la regarder. */
+.titre {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 /* La tablette, sous le liege : les cartes en main, et les fils prets a partir. */
 .tablette {
   display: grid;

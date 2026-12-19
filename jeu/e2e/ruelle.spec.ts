@@ -1,5 +1,5 @@
 /** La ruelle : on y marche a la souris, au clavier et au doigt, et on ramasse les objets un par un. */
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page } from "./base";
 import { auTableau, en, entrer, pile, ranger, titre } from "./outils";
 
 const ruelle = (page: Page) => page.getByRole("dialog", { name: "The back alley" });

@@ -1,5 +1,5 @@
 /** Face aux suspects. */
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./base";
 import { en, entrer, fouiller, titre } from "./outils";
 
 test("face a Clara : la perle change son visage, et donne de quoi la presser", async ({ page }) => {

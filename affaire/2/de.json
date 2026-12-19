@@ -318,7 +318,7 @@
       "id": "I1",
       "nom": "Die Räder der 27",
       "lieu": "garage",
-      "texte": "Die Reifen sind trocken, das Dach auch. Um die anderen Wagen herum ist der Schnee geschmolzen und hat Pfützen gemacht. Unter der 27 ist der Beton trocken."
+      "texte": "Jemand hat sie abgetrocknet, als sie reinkam: Der Lappen liegt noch auf der Haube, klatschnass. Seitdem hat sie keinen Schnee mehr gesehen. Die Reifen sind trocken, der Beton darunter auch. Um die anderen Wagen herum stehen Pfützen."
     },
     {
       "id": "I2",
@@ -455,7 +455,7 @@
       "id": "X2",
       "qui": "jo",
       "sujet": "Jo hat einen Motor gehört",
-      "texte": "Schön, ich bin nicht gegangen. Ich war im Lager, ich baue mir aus alten Teilen ein Motorrad. Die 27 hatte ich um 21:50 Uhr aufgebockt, mit den Wagenhebern, für den Ölwechsel am Morgen. Um 22:05 Uhr ging hinten ein Motor an. Der lief im Stand, gerollt ist da nichts. Ich dachte, der Chef wärmt sich auf. Um 22:45 Uhr bin ich essen gegangen. Als ich wiederkam, war alles still, und die 27 stand wieder auf ihren Rädern.",
+      "texte": "Schön, ich bin nicht gegangen. Ich war im Lager, ich baue mir aus alten Teilen ein Motorrad. Die 27 hatte ich abgetrocknet und um 21:50 Uhr aufgebockt, mit den Wagenhebern, für den Ölwechsel am Morgen. Um 22:05 Uhr ging hinten ein Motor an. Der lief im Stand, gerollt ist da nichts. Ich dachte, der Chef wärmt sich auf. Um 22:45 Uhr bin ich essen gegangen. Als ich wiederkam, war alles still, und die 27 stand wieder auf ihren Rädern.",
       "donne": []
     },
     {
@@ -586,7 +586,7 @@
       "n": 4,
       "a": "D5",
       "b": ["D1", "I1", "T9"],
-      "aussi": [["D5", "I2"], ["D5", "X2"], ["D5", "X4"], ["D5", "X5"], ["I3", "I1"], ["I3", "T9"], ["I3", "D1"], ["D4", "I1"], ["D4", "T9"], ["D4", "D1"]],
+      "aussi": [["D5", "I2"], ["D5", "X2"], ["D5", "X4"], ["D5", "X5"], ["I3", "I1"], ["I3", "T9"], ["I3", "D1"], ["D4", "I1"], ["D4", "T9"], ["D4", "D1"], ["D5", "T1"], ["D5", "X1"], ["D5", "D7"], ["D5", "D12"], ["D5", "D2"]],
       "raison": "lieu",
       "dire": "Das Fahrtenbuch schickt die 27 um 22:05 Uhr über die Brücke zum Hafen. Die Brücke war seit 21:30 Uhr gesperrt, der Wagen ist trocken, und Dot hat niemanden rausfahren sehen.",
       "donne": "X4",
@@ -614,7 +614,7 @@
       "n": 6,
       "a": "T6",
       "b": ["I9", "E3"],
-      "aussi": [["T6", "X6"], ["T6", "I12"]],
+      "aussi": [["T6", "X6"], ["T6", "I12"], ["D1", "I9"], ["D1", "X6"], ["D1", "E3"], ["D1", "I12"]],
       "raison": "objet",
       "dire": "Finch hat gestern Abend 4000 Dollar gezählt. Der Safe ist leer, und der einzige Daumen darin ist der von Halloran.",
       "donne": "X6",
@@ -628,7 +628,7 @@
       "n": 7,
       "a": "T7",
       "b": ["D6"],
-      "aussi": [["T7", "X7"], ["T7", "E2"]],
+      "aussi": [["T7", "X7"], ["T7", "E2"], ["D5", "D6"]],
       "raison": "heure",
       "dire": "Nora sagt, sie hat den Kopfhörer nie abgenommen. Um 22:04 und um 22:50 Uhr hat es geklingelt, und niemand ging ran.",
       "donne": "X7",
@@ -642,7 +642,7 @@
       "n": 8,
       "a": "T8",
       "b": ["E2"],
-      "aussi": [["T8", "D11"], ["T8", "X8"], ["X8", "D4"]],
+      "aussi": [["T8", "D11"], ["T8", "X8"], ["X8", "D4"], ["X7", "E2"]],
       "raison": "objet",
       "dire": "Nora hat nie einen Wagen angefasst. Ihr Daumen ist auf dem Hebel der 27.",
       "donne": "X8",
@@ -729,8 +729,20 @@
     ["I10", "D11"],
     ["D9", "D11"],
     ["T4", "X5"],
-    ["X7", "E2"],
-    ["X7", "X8"]
+    ["X7", "X8"],
+    ["I3", "I2"],
+    ["T1", "T9"],
+    ["D4", "T1"],
+    ["D4", "X1"],
+    ["D4", "T2"],
+    ["D4", "E2"],
+    ["D2", "I4"],
+    ["D1", "T6"],
+    ["X2", "D12"],
+    ["D12", "T9"],
+    ["T4", "E2"],
+    ["T7", "I6"],
+    ["I6", "D6"]
   ],
   "soiree": {
     "consigne": "Wer war wo? Schreib mit Bleistift, was man dir erzählt, und mit Tinte, was du beweisen kannst.",

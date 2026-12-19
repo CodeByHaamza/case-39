@@ -36,6 +36,8 @@ export interface MotsCube {
   defaire: string;
   melanger: string;
   ranger: string;
+  /** Ce qui se passe bien apres le generique, si le cube est en ordre (Generique.tsx). */
+  apres: string[];
 }
 
 /** Un quart de tour, en ms. Le meme temps que dans cube.module.css. */

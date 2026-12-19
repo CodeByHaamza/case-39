@@ -1,0 +1,50 @@
+name: Something broke
+description: A bug in the game, the tools or the printed kit
+title: "Bug: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Write in English or in French. **No spoilers in the title**, please.
+  - type: textarea
+    id: quoi
+    attributes:
+      label: What happened?
+      placeholder: I clicked on…, and…
+    validations:
+      required: true
+  - type: textarea
+    id: attendu
+    attributes:
+      label: What did you expect?
+  - type: textarea
+    id: etapes
+    attributes:
+      label: How to see it
+      placeholder: |
+        1. Go to…
+        2. Click on…
+    validations:
+      required: true
+  - type: dropdown
+    id: affaire
+    attributes:
+      label: Which case?
+      options: ["Case 1", "Case 2", "Case 3", "All of them, or none"]
+    validations:
+      required: true
+  - type: dropdown
+    id: lancement
+    attributes:
+      label: How do you run it?
+      options: ["make jouer", "docker run", "make dev", "Codespaces", "The printed kit"]
+  - type: input
+    id: navigateur
+    attributes:
+      label: Browser and device
+      placeholder: Firefox 150 on Windows, Safari on an iPhone…
+  - type: textarea
+    id: reste
+    attributes:
+      label: Pictures, or anything else

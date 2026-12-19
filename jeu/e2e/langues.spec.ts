@@ -1,5 +1,5 @@
 /** Les six langues : le jeu s'ouvre dans celle du lecteur, on en change dans les reglages, et les mots longs tiennent partout. */
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page } from "./base";
 import { NOMS, TEXTES } from "../src/ecran/textes";
 import { HTML, LANGUES, type Langue } from "../src/moteur/langues";
 import {

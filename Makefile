@@ -6,10 +6,21 @@ NPM := npm --prefix jeu
 COMPOSE := docker compose
 
 .DEFAULT_GOAL := help
-.PHONY: help install hooks dev verifier graphe fabriquer documents test e2e images images-refaire check up down logs reset
+.PHONY: help jouer install hooks dev verifier graphe fabriquer documents test e2e images images-refaire check up down logs reset
 
 help: ## Cette aide
 	@grep -hE '^[a-z0-9-]+:.*## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*## "} {printf "  make %-15s %s\n", $$1, $$2}'
+
+jouer: .env ## Lance le jeu et prepare tout ce qu'il faut (il faut Docker, et rien d'autre)
+	$(COMPOSE) up --build -d --wait
+	@echo
+	@$(COMPOSE) port jeu 3000 | sed 's|.*:|  Il pleut toujours. Le bureau est ouvert : http://localhost:|'
+	@echo "  Pour fermer : make down"
+
+# Le secret qui signe les sauvegardes : tire au hasard une fois, il ne quitte pas cette machine.
+.env:
+	@umask 077 && printf 'CASE39_SECRET=%s\n' "$$(openssl rand -hex 32)" > .env
+	@echo "Un secret neuf est dans .env. Garde ce fichier : sans lui, tes sauvegardes ne se relisent plus."
 
 install: hooks ## Installe le jeu, le navigateur des tests et les hooks git
 	$(NPM) ci
@@ -51,6 +62,7 @@ check: verifier ## Tout, comme la CI, avant de pousser (sans les images)
 	$(NPM) run format:check
 	$(NPM) run lint
 	$(NPM) run typecheck
+	$(NPM) run inutiles
 	$(NPM) test
 	$(NPM) run build
 	$(NPM) run e2e

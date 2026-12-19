@@ -10,7 +10,7 @@ import styles from "./tableau.module.css";
 const PUNAISE = 7;
 
 /** Sans `onRetirer`, le fil est prouve : il ne se retire plus. */
-export type AreteFil = Edge<{ raison: string; onRetirer?: () => void }, "fil">;
+type AreteFil = Edge<{ raison: string; onRetirer?: () => void }, "fil">;
 
 function FilRouge({ sourceX, sourceY, targetX, targetY, data }: EdgeProps<AreteFil>) {
   const { t } = use(Contexte)!;

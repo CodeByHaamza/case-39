@@ -61,14 +61,14 @@ export interface Lieu {
   contient: string[];
 }
 
-export interface Indice {
+interface Indice {
   id: string;
   nom: string;
   lieu: string;
   texte: string;
 }
 
-export interface Temoignage {
+interface Temoignage {
   id: string;
   qui: string;
   sujet: string;
@@ -85,7 +85,7 @@ export interface Confrontation {
 }
 
 /** Une trace de doigts sur un objet. Le joueur la releve, puis cherche a qui elle est. */
-export interface Empreinte {
+interface Empreinte {
   id: string;
   /** L'indice ou le document ou elle se trouve. */
   sur: string;
@@ -95,7 +95,7 @@ export interface Empreinte {
   texte: string;
 }
 
-export interface PieceDocument {
+interface PieceDocument {
   id: string;
   nom: string;
   /** "depart", un lieu, ou la confrontation qui le donne. */

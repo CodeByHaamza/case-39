@@ -83,7 +83,7 @@ La commande lance le vérificateur de l'affaire, le format, le lint, les types, 
 
 Si le test de bout en bout casse, son rapport est joint au run pendant sept jours.
 
-[.github/workflows/accueil.yml](../.github/workflows/accueil.yml) laisse un mot sur chaque pull request, quand elle s'ouvre et quand elle est fusionnée. Il a le droit d'écrire, donc il ne télécharge jamais le code de la PR.
+[.github/workflows/accueil.yml](../.github/workflows/accueil.yml) laisse un mot sur chaque pull request, quand elle s'ouvre et quand elle est fusionnée. Il a le droit d'écrire, donc il ne télécharge jamais le code de la PR : il se réveille après la CI (`workflow_run`), puis à la fusion.
 
 Dependabot propose les mises à jour chaque semaine, et la CI les teste. Deux versions majeures sont bloquées exprès : `@types/node` (le jeu tourne sur Node 24) et TypeScript 7 (le lint ne le suit pas encore).
 
